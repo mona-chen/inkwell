@@ -13,8 +13,11 @@ xml.urlset xmlns: "http://www.sitemaps.org/schemas/sitemap/0.9" do
   end
 
   @posts.each do |post|
+    # post.url is the theme's canonical URL for the post (/blog/:slug). post_url(post)
+    # is the Rails route (/posts/:slug). Emitting one and declaring the other as
+    # canonical is what kept these pages out of the index.
     xml.url do
-      xml.loc post_url(post)
+      xml.loc "#{request.base_url}#{post.url.presence || post_path(post)}"
       xml.lastmod post.updated_at.to_date.iso8601
       xml.changefreq "monthly"
       xml.priority "0.7"
