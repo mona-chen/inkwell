@@ -4,6 +4,11 @@ class PostsController < ApplicationController
   def index
     # Static themes render their own listing, including ?category=, tag archives and search.
     params[:tag] ||= params[:slug] if params[:slug].present?
+    # /posts is the Rails route; the theme's own listing lives elsewhere (/blog). Serving both
+    # splits the same page across two URLs, so send the legacy one to the theme's.
+    if (theme_path = theme_blog_path("blog_index")) && !request.path.start_with?(theme_path)
+      return redirect_to with_query(theme_path), status: :moved_permanently
+    end
     return if render_theme_blog("blog_index")
 
     @posts = Current.site.posts.published.includes(:author)
@@ -27,6 +32,11 @@ class PostsController < ApplicationController
 
   def show
     @post = Current.site.posts.published.friendly.find(params[:id])
+    # Same reason as #index: /posts/:slug duplicates the theme's /blog/:slug. Make the theme URL
+    # the only one that returns 200, so the canonical tag and the sitemap agree with reality.
+    if (theme_path = theme_post_path(@post)) && request.path != theme_path
+      return redirect_to with_query(theme_path), status: :moved_permanently
+    end
     return if render_theme_blog("blog_post", slug: @post.slug)
 
     @head_meta = Inkwell::Hooks.filter(:head_meta, [], post: @post)
@@ -44,6 +54,34 @@ class PostsController < ApplicationController
   end
 
   private
+
+  def theme_blog_path(role)
+    runtime = ThemePackages::Runtime.for(@current_theme)
+    return nil unless runtime&.manifest&.kind == "static"
+
+    path = runtime.manifest.templates[role]
+    return nil unless path && runtime.manifest.routes.key?(path) && !path.include?(":")
+
+    path
+  end
+
+  def theme_post_path(post)
+    # A per-post canonical override wins over the theme's URL; redirecting past it would fight
+    # the author's own instruction, so leave those posts alone.
+    return nil if post.respond_to?(:canonical_url_override) && post.canonical_url_override.present?
+
+    runtime = ThemePackages::Runtime.for(@current_theme)
+    return nil unless runtime&.manifest&.kind == "static"
+
+    path = runtime.manifest.templates["blog_post"]
+    return nil unless path && runtime.manifest.routes.key?(path) && path.include?(":slug")
+
+    path.sub(/:slug\z/, post.slug.to_s)
+  end
+
+  def with_query(path)
+    request.query_string.present? ? "#{path}?#{request.query_string}" : path
+  end
 
   def render_theme_blog(role, slug: nil)
     runtime = ThemePackages::Runtime.for(@current_theme)
