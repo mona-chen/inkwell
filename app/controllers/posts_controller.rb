@@ -34,7 +34,7 @@ class PostsController < ApplicationController
     @post = Current.site.posts.published.friendly.find(params[:id])
     # Same reason as #index: /posts/:slug duplicates the theme's /blog/:slug. Make the theme URL
     # the only one that returns 200, so the canonical tag and the sitemap agree with reality.
-    if (theme_path = theme_post_path(@post)) && request.path != theme_path
+    if (theme_path = canonical_path_for(@post)) && request.path != theme_path
       return redirect_to with_query(theme_path), status: :moved_permanently
     end
     return if render_theme_blog("blog_post", slug: @post.slug)
@@ -66,10 +66,6 @@ class PostsController < ApplicationController
   end
 
   def theme_post_path(post)
-    # A per-post canonical override wins over the theme's URL; redirecting past it would fight
-    # the author's own instruction, so leave those posts alone.
-    return nil if post.respond_to?(:canonical_url_override) && post.canonical_url_override.present?
-
     runtime = ThemePackages::Runtime.for(@current_theme)
     return nil unless runtime&.manifest&.kind == "static"
 
@@ -77,6 +73,18 @@ class PostsController < ApplicationController
     return nil unless path && runtime.manifest.routes.key?(path) && path.include?(":slug")
 
     path.sub(/:slug\z/, post.slug.to_s)
+  end
+
+  # Where a post says it lives: its own canonical override first, then the theme's post route.
+  # Returns a path on this host, so a cross-host override does not bounce visitors elsewhere.
+  def canonical_path_for(post)
+    raw = post.respond_to?(:canonical_url_override) ? post.canonical_url_override.presence : nil
+    raw ||= theme_post_path(post)
+    return nil if raw.blank?
+
+    raw.to_s.start_with?("http") ? URI.parse(raw.to_s).path.presence : raw.to_s
+  rescue URI::InvalidURIError
+    nil
   end
 
   def with_query(path)
