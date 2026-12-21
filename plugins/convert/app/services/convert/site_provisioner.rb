@@ -10,6 +10,7 @@ module Convert
     Result = Struct.new(:site, :link, :created, keyword_init: true)
 
     SUBDOMAIN_PATTERN = /\A[a-z0-9](?:[a-z0-9-]{1,61}[a-z0-9])?\z/
+    REQUIRED_PLUGIN_SLUGS = %w[convert page_builder].freeze
     RESERVED_SUBDOMAINS = %w[
       admin api app assets blog cdn convert dashboard dev docs mail platform www
       signup sign-in login register my sites site help support status
@@ -75,6 +76,7 @@ module Convert
           capability_tier: "customer"
         )
         Convert::Entitlements.apply_to_site!(site, entitlements)
+        ensure_required_plugins!(site)
         provision_default_plugins!(site)
         link = Convert::SiteLink.create!(
           site: site,
@@ -108,6 +110,7 @@ module Convert
         attributes[:entitlements] = entitlements if entitlements
         link.update!(attributes) if attributes.any?
         Convert::Entitlements.apply_to_site!(site, entitlements) if entitlements
+        ensure_required_plugins!(site)
         ensure_owner!(site, owner) if owner
       end
       Result.new(site: site.reload, link: link.reload, created: false)
@@ -205,6 +208,61 @@ module Convert
           activation.active = true
         end
       end
+    end
+
+    # Convert provisioning depends on the Convert hooks and the Ink Builder UI. Make sure
+    # both InstalledPlugin rows exist and are globally active, their hooks are registered
+    # in this process, and the new site has an explicit active activation (so deactivation
+    # rows or global-mode settings cannot hide them).
+    def ensure_required_plugins!(site)
+      return unless defined?(InstalledPlugin)
+
+      REQUIRED_PLUGIN_SLUGS.each do |slug|
+        engine = defined?(Inkwell::PluginManager) ? Inkwell::PluginManager.find(slug) : nil
+        record = InstalledPlugin.find_or_create_by!(slug: slug) do |plugin|
+          plugin.name = engine&.plugin_name.presence || slug.humanize
+          plugin.version = engine&.plugin_version
+        end
+        activate_plugin_record!(record, engine, slug) unless record.active?
+        register_plugin_hooks!(slug, engine)
+        activate_plugin_for_site!(site, record)
+      end
+    end
+
+    def activate_plugin_record!(record, engine, slug)
+      if defined?(Inkwell::PluginManager) && engine && Inkwell::PluginManager.respond_to?(:activate!)
+        Inkwell::PluginManager.activate!(slug)
+      else
+        record.update!(active: true)
+        engine&.instance&.on_activate
+      end
+    end
+
+    def register_plugin_hooks!(slug, engine)
+      return unless defined?(Inkwell::Hooks) && engine.respond_to?(:instance)
+      return unless engine.instance.respond_to?(:on_activate)
+
+      listeners = Inkwell::Hooks.listeners_for(slug)
+      return if listeners[:actions].any? || listeners[:filters].any?
+
+      engine.instance.on_activate
+    end
+
+    def activate_plugin_for_site!(site, record)
+      return unless defined?(Multisite::PluginGate) && defined?(Multisite::SitePluginActivation)
+      return unless site.respond_to?(:plugin_activations)
+
+      activation = site.plugin_activations.find_or_initialize_by(installed_plugin_id: record.id)
+      activation.active = true
+      activation.save! if activation.changed?
+      clear_plugin_gate_cache!(site)
+    end
+
+    def clear_plugin_gate_cache!(site)
+      cache = Thread.current[:multisite_plugin_gate]
+      return unless cache.is_a?(Hash)
+
+      cache.delete_if { |(cached_site_id, _slug), _value| cached_site_id == site.id }
     end
 
     def validate_subdomain!(subdomain)
