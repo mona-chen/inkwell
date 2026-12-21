@@ -332,6 +332,33 @@ export default function registerInkElements(registry) {
         inlineEditable: { setting: 'text' },
         render: ({ domDocument }, node) => { const root = make(domDocument, 'label', 'ink-el-label', node.settings.text || ''); if (node.settings.forId) root.htmlFor = node.settings.forId; return root; },
     });
+    register(registry, {
+        type: 'convert-form', title: 'Convert Form', icon: 'dynamic_form', category: 'Form',
+        keywords: ['convert', 'form', 'lead', 'submission'],
+        defaults: { settings: { form_id: '', layout: 'stacked', button_text: '' }, styles: { base: {} } },
+        controls: [
+            { tab: 'content', section: 'Convert form', name: 'form_id', type: 'text', label: 'Form public ID', placeholder: 'form_abc123', description: 'The public_id of a published form in Convert.' },
+            { tab: 'content', section: 'Convert form', name: 'layout', type: 'select', label: 'Layout', options: [{ value: 'stacked', label: 'Stacked' }, { value: 'inline', label: 'Inline' }] },
+            { tab: 'content', section: 'Convert form', name: 'button_text', type: 'text', label: 'Button text', placeholder: 'Submit' },
+            ...spacing,
+        ],
+        render: ({ domDocument }, node) => {
+            const settings = node.settings || {};
+            const clientConfig = (typeof window !== 'undefined' && window.inkBuilderClientConfig && window.inkBuilderClientConfig.convert) || {};
+            const layout = settings.layout === 'inline' ? 'inline' : 'stacked';
+            const root = make(domDocument, 'div', `ink-el-convert-form is-${layout}`);
+            root.dataset.convertForm = settings.form_id || '';
+            root.dataset.convertUrl = clientConfig.url || '';
+            root.dataset.convertLayout = layout;
+            if (settings.button_text) root.dataset.convertButtonText = settings.button_text;
+            const preview = make(domDocument, 'div', 'ink-el-convert-form-preview', settings.form_id ? `Convert form · ${settings.form_id}` : 'Convert form — choose a form ID');
+            preview.dataset.inkEditorOnly = '';
+            preview.setAttribute('aria-hidden', 'true');
+            preview.style.cssText = 'display:flex;align-items:center;justify-content:center;min-height:96px;padding:16px;border:1px dashed currentColor;border-radius:8px;opacity:.72;font-size:13px;';
+            root.appendChild(preview);
+            return root;
+        },
+    });
     const appendSafeSvgMarkup = (domDocument, root, markup) => {
         if (!markup || typeof markup !== 'string') return;
         const parser = new domDocument.defaultView.DOMParser();

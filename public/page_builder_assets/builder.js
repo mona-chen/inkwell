@@ -24411,6 +24411,69 @@ function registerInkElements(registry) {
       return root;
     }
   });
+  register(registry, {
+    type: 'convert-form',
+    title: 'Convert Form',
+    icon: 'dynamic_form',
+    category: 'Form',
+    keywords: ['convert', 'form', 'lead', 'submission'],
+    defaults: {
+      settings: {
+        form_id: '',
+        layout: 'stacked',
+        button_text: ''
+      },
+      styles: {
+        base: {}
+      }
+    },
+    controls: [{
+      tab: 'content',
+      section: 'Convert form',
+      name: 'form_id',
+      type: 'text',
+      label: 'Form public ID',
+      placeholder: 'form_abc123',
+      description: 'The public_id of a published form in Convert.'
+    }, {
+      tab: 'content',
+      section: 'Convert form',
+      name: 'layout',
+      type: 'select',
+      label: 'Layout',
+      options: [{
+        value: 'stacked',
+        label: 'Stacked'
+      }, {
+        value: 'inline',
+        label: 'Inline'
+      }]
+    }, {
+      tab: 'content',
+      section: 'Convert form',
+      name: 'button_text',
+      type: 'text',
+      label: 'Button text',
+      placeholder: 'Submit'
+    }].concat(spacing),
+    render: function render(_ref22, node) {
+      var domDocument = _ref22.domDocument;
+      var settings = node.settings || {};
+      var clientConfig = typeof window !== 'undefined' && window.inkBuilderClientConfig && window.inkBuilderClientConfig.convert || {};
+      var layout = settings.layout === 'inline' ? 'inline' : 'stacked';
+      var root = make(domDocument, 'div', "ink-el-convert-form is-".concat(layout));
+      root.dataset.convertForm = settings.form_id || '';
+      root.dataset.convertUrl = clientConfig.url || '';
+      root.dataset.convertLayout = layout;
+      if (settings.button_text) root.dataset.convertButtonText = settings.button_text;
+      var preview = make(domDocument, 'div', 'ink-el-convert-form-preview', settings.form_id ? "Convert form \xB7 ".concat(settings.form_id) : 'Convert form — choose a form ID');
+      preview.dataset.inkEditorOnly = '';
+      preview.setAttribute('aria-hidden', 'true');
+      preview.style.cssText = 'display:flex;align-items:center;justify-content:center;min-height:96px;padding:16px;border:1px dashed currentColor;border-radius:8px;opacity:.72;font-size:13px;';
+      root.appendChild(preview);
+      return root;
+    }
+  });
   var appendSafeSvgMarkup = function appendSafeSvgMarkup(domDocument, root, markup) {
     if (!markup || typeof markup !== 'string') return;
     var parser = new domDocument.defaultView.DOMParser();
@@ -24466,13 +24529,13 @@ function registerInkElements(registry) {
         type: 'color',
         label: 'Stroke'
       }], spacing, vectorAdvanced),
-      render: function render(_ref22, node) {
-        var domDocument = _ref22.domDocument;
+      render: function render(_ref23, node) {
+        var domDocument = _ref23.domDocument;
         var root = domDocument.createElementNS('http://www.w3.org/2000/svg', tag);
-        Object.entries(node.settings || {}).forEach(function (_ref23) {
-          var _ref24 = _slicedToArray(_ref23, 2),
-            name = _ref24[0],
-            value = _ref24[1];
+        Object.entries(node.settings || {}).forEach(function (_ref24) {
+          var _ref25 = _slicedToArray(_ref24, 2),
+            name = _ref25[0],
+            value = _ref25[1];
           if (!['cssClasses', 'cssId', 'markup'].includes(name) && value !== '' && value != null) root.setAttribute(name, String(value));
         });
         if (tag === 'svg') appendSafeSvgMarkup(domDocument, root, node.settings.markup);
@@ -24772,8 +24835,8 @@ function registerInkElements(registry) {
       type: 'box-shadow',
       label: 'Box shadow'
     }].concat(spacing),
-    render: function render(_ref25, node) {
-      var domDocument = _ref25.domDocument;
+    render: function render(_ref26, node) {
+      var domDocument = _ref26.domDocument;
       var requested = String(node.settings.tag || 'div').toLowerCase();
       var tag = /^[a-z][a-z0-9-]*$/.test(requested) && !['html', 'head', 'body', 'script', 'style', 'link', 'meta', 'base'].includes(requested) ? requested : 'div';
       var namespace = String(node.settings.namespace || 'http://www.w3.org/1999/xhtml');
@@ -24786,10 +24849,10 @@ function registerInkElements(registry) {
           attributes = {};
         }
       }
-      Object.entries(attributes || {}).forEach(function (_ref26) {
-        var _ref27 = _slicedToArray(_ref26, 2),
-          name = _ref27[0],
-          value = _ref27[1];
+      Object.entries(attributes || {}).forEach(function (_ref27) {
+        var _ref28 = _slicedToArray(_ref27, 2),
+          name = _ref28[0],
+          value = _ref28[1];
         if (!name || /^on/i.test(name) || ['srcdoc'].includes(name.toLowerCase()) || value == null) return;
         try {
           root.setAttribute(name, String(value));
@@ -24797,11 +24860,11 @@ function registerInkElements(registry) {
       });
       return root;
     },
-    appendChildren: function appendChildren(_ref28) {
-      var element = _ref28.element,
-        node = _ref28.node,
-        create = _ref28.create,
-        domDocument = _ref28.domDocument;
+    appendChildren: function appendChildren(_ref29) {
+      var element = _ref29.element,
+        node = _ref29.node,
+        create = _ref29.create,
+        domDocument = _ref29.domDocument;
       var segments = node.settings.textSegments || [];
       if (typeof segments === 'string') {
         try {
@@ -24875,8 +24938,8 @@ function registerInkElements(registry) {
       units: ['px', 'rem'],
       responsive: true
     }].concat(spacing),
-    render: function render(_ref29, node) {
-      var domDocument = _ref29.domDocument;
+    render: function render(_ref30, node) {
+      var domDocument = _ref30.domDocument;
       var root = icon(domDocument, node.settings.icon, 'ink-el-icon');
       root.setAttribute('aria-label', node.settings.label || '');
       if (Number(node.settings.rotate)) root.style.transform = "rotate(".concat(Number(node.settings.rotate), "deg)");
@@ -24975,8 +25038,8 @@ function registerInkElements(registry) {
         property: 'color',
         part: 'description'
       }], spacing),
-      render: function render(_ref30, node) {
-        var domDocument = _ref30.domDocument;
+      render: function render(_ref31, node) {
+        var domDocument = _ref31.domDocument;
         var root = make(domDocument, 'div', "ink-el-".concat(type));
         var content = make(domDocument, 'div', 'ink-el-box-copy');
         content.append(make(domDocument, 'h3', 'ink-el-box-title', node.settings.title), make(domDocument, 'p', 'ink-el-box-desc', node.settings.description));
@@ -25060,8 +25123,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'text'
     }].concat(spacing),
-    render: function render(_ref31, node) {
-      var domDocument = _ref31.domDocument;
+    render: function render(_ref32, node) {
+      var domDocument = _ref32.domDocument;
       var root = make(domDocument, 'ul', 'ink-el-icon-list');
       (node.settings.items || []).forEach(function (item) {
         var li = make(domDocument, 'li');
@@ -25141,8 +25204,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'title'
     }].concat(spacing),
-    render: function render(_ref32, node) {
-      var domDocument = _ref32.domDocument;
+    render: function render(_ref33, node) {
+      var domDocument = _ref33.domDocument;
       var root = make(domDocument, 'div', 'ink-el-counter');
       var number = make(domDocument, 'div', 'ink-el-counter-number');
       var prefix = node.settings.prefix ? make(domDocument, 'span', '', node.settings.prefix) : null;
@@ -25195,8 +25258,8 @@ function registerInkElements(registry) {
       label: 'Bar color',
       part: 'bar'
     }].concat(spacing),
-    render: function render(_ref33, node) {
-      var domDocument = _ref33.domDocument;
+    render: function render(_ref34, node) {
+      var domDocument = _ref34.domDocument;
       var root = make(domDocument, 'div', 'ink-el-progress');
       var track = make(domDocument, 'div', 'ink-el-progress-track');
       var bar = make(domDocument, 'div', 'ink-el-progress-value');
@@ -25259,8 +25322,8 @@ function registerInkElements(registry) {
       property: 'font-size',
       part: 'icon'
     }].concat(spacing),
-    render: function render(_ref34, node) {
-      var domDocument = _ref34.domDocument;
+    render: function render(_ref35, node) {
+      var domDocument = _ref35.domDocument;
       var root = make(domDocument, 'div', 'ink-el-rating');
       root.setAttribute('role', 'img');
       root.setAttribute('aria-label', "".concat(node.settings.label, ": ").concat(node.settings.rating, " out of ").concat(node.settings.scale || 5));
@@ -25357,8 +25420,8 @@ function registerInkElements(registry) {
       property: 'border-radius',
       part: 'avatar'
     }].concat(spacing),
-    render: function render(_ref35, node) {
-      var domDocument = _ref35.domDocument;
+    render: function render(_ref36, node) {
+      var domDocument = _ref36.domDocument;
       var root = make(domDocument, 'figure', 'ink-el-testimonial');
       root.append(make(domDocument, 'blockquote', '', node.settings.quote));
       var caption = make(domDocument, 'figcaption');
@@ -25431,8 +25494,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'panel'
     }].concat(spacing),
-    render: function render(_ref36, node) {
-      var domDocument = _ref36.domDocument;
+    render: function render(_ref37, node) {
+      var domDocument = _ref37.domDocument;
       var root = make(domDocument, 'div', 'ink-el-tabs');
       var panels = (node.children || []).filter(function (child) {
         return child.type === 'tab-panel';
@@ -25476,10 +25539,10 @@ function registerInkElements(registry) {
     },
     // Panel children render as plain store children, so they need their tabpanel wiring here
     // (text-mode panels get theirs in render above).
-    appendChildren: function appendChildren(_ref37) {
-      var childrenRoot = _ref37.childrenRoot,
-        node = _ref37.node,
-        create = _ref37.create;
+    appendChildren: function appendChildren(_ref38) {
+      var childrenRoot = _ref38.childrenRoot,
+        node = _ref38.node,
+        create = _ref38.create;
       (node.children || []).forEach(function (child, index) {
         var element = create(child);
         element.classList.add('ink-el-tab-panel');
@@ -25516,8 +25579,8 @@ function registerInkElements(registry) {
       label: 'Tab label',
       description: "Label shown on the tab button for this panel."
     }],
-    render: function render(_ref38, node) {
-      var domDocument = _ref38.domDocument;
+    render: function render(_ref39, node) {
+      var domDocument = _ref39.domDocument;
       var root = make(domDocument, 'div', 'ink-el-tab-panel');
       root.dataset.inkChildren = '';
       root.dataset.inkPanelLabel = String(node.settings.label || 'Tab');
@@ -25567,8 +25630,8 @@ function registerInkElements(registry) {
         property: 'color',
         part: 'content'
       }].concat(spacing),
-      render: function render(_ref39, node) {
-        var domDocument = _ref39.domDocument;
+      render: function render(_ref40, node) {
+        var domDocument = _ref40.domDocument;
         var root = make(domDocument, 'div', 'ink-el-accordion');
         (node.settings.items || []).forEach(function (item, index) {
           var detail = make(domDocument, 'details');
@@ -25696,8 +25759,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'content'
     }].concat(spacing),
-    render: function render(_ref40, node) {
-      var domDocument = _ref40.domDocument;
+    render: function render(_ref41, node) {
+      var domDocument = _ref41.domDocument;
       var root = make(domDocument, 'div', 'ink-el-timeline-accordion');
       (node.settings.items || []).forEach(function (item) {
         var article = make(domDocument, 'article', 'ink-el-timeline-item');
@@ -25714,10 +25777,10 @@ function registerInkElements(registry) {
       });
       return root;
     },
-    mount: function mount(_ref41) {
+    mount: function mount(_ref42) {
       var _node$settings$defaul;
-      var element = _ref41.element,
-        node = _ref41.node;
+      var element = _ref42.element,
+        node = _ref42.node;
       var imported = !!node.settings.importedDom;
       // The importer marks the trigger/content pair it inferred on any site, so an imported
       // timeline is driven by structure rather than by one framework's layer names.
@@ -25780,9 +25843,9 @@ function registerInkElements(registry) {
         element.removeEventListener('keydown', keydown, true);
       };
     },
-    unmount: function unmount(_ref42) {
+    unmount: function unmount(_ref43) {
       var _element$__inkTimelin;
-      var element = _ref42.element;
+      var element = _ref43.element;
       return (_element$__inkTimelin = element.__inkTimelineCleanup) === null || _element$__inkTimelin === void 0 ? void 0 : _element$__inkTimelin.call(element);
     }
   });
@@ -25844,8 +25907,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'message'
     }].concat(spacing),
-    render: function render(_ref43, node) {
-      var domDocument = _ref43.domDocument;
+    render: function render(_ref44, node) {
+      var domDocument = _ref44.domDocument;
       var colors = {
         info: '#6ec1e4',
         success: '#61ce70',
@@ -25883,8 +25946,8 @@ function registerInkElements(registry) {
       type: 'media',
       label: 'Audio file'
     }].concat(spacing),
-    render: function render(_ref44, node) {
-      var domDocument = _ref44.domDocument;
+    render: function render(_ref45, node) {
+      var domDocument = _ref45.domDocument;
       var root = make(domDocument, 'audio', 'ink-el-audio');
       root.src = node.settings.src || '';
       root.controls = true;
@@ -25920,8 +25983,8 @@ function registerInkElements(registry) {
       type: 'media',
       label: 'Poster'
     }].concat(spacing),
-    render: function render(_ref45, node) {
-      var domDocument = _ref45.domDocument;
+    render: function render(_ref46, node) {
+      var domDocument = _ref46.domDocument;
       var root = make(domDocument, 'video', 'ink-el-video');
       root.src = node.settings.src || '';
       root.poster = node.settings.poster || '';
@@ -25957,8 +26020,8 @@ function registerInkElements(registry) {
       min: 1,
       max: 20
     }].concat(spacing),
-    render: function render(_ref46, node) {
-      var domDocument = _ref46.domDocument;
+    render: function render(_ref47, node) {
+      var domDocument = _ref47.domDocument;
       var root = make(domDocument, 'iframe', 'ink-el-map');
       root.loading = 'lazy';
       root.referrerPolicy = 'no-referrer-when-downgrade';
@@ -25995,8 +26058,8 @@ function registerInkElements(registry) {
     icon: 'collections',
     defaults: galleryDefaults,
     controls: galleryControls,
-    render: function render(_ref47, node) {
-      var domDocument = _ref47.domDocument;
+    render: function render(_ref48, node) {
+      var domDocument = _ref48.domDocument;
       var root = make(domDocument, 'div', 'ink-el-gallery');
       root.dataset.lightbox = node.settings.lightbox === false ? 'false' : 'true';
       (node.settings.images || []).forEach(function (item) {
@@ -26060,8 +26123,8 @@ function registerInkElements(registry) {
       max: 12000,
       step: 500
     }].concat(spacing),
-    render: function render(_ref48, node) {
-      var domDocument = _ref48.domDocument;
+    render: function render(_ref49, node) {
+      var domDocument = _ref49.domDocument;
       var root = make(domDocument, 'div', 'ink-el-carousel');
       root.dataset.autoplay = node.settings.autoplay ? 'true' : 'false';
       root.dataset.loop = node.settings.loop ? 'true' : 'false';
@@ -26126,8 +26189,8 @@ function registerInkElements(registry) {
       }
     },
     controls: [items('items', [textField('label', 'Label'), textField('icon', 'Icon'), textField('url', 'URL')])].concat(spacing),
-    render: function render(_ref49, node) {
-      var domDocument = _ref49.domDocument;
+    render: function render(_ref50, node) {
+      var domDocument = _ref50.domDocument;
       var root = make(domDocument, 'div', 'ink-el-social');
       (node.settings.items || []).forEach(function (item) {
         var link = make(domDocument, 'a');
@@ -26166,8 +26229,8 @@ function registerInkElements(registry) {
       type: 'number',
       label: 'Offset'
     }].concat(spacing),
-    render: function render(_ref50, node) {
-      var domDocument = _ref50.domDocument;
+    render: function render(_ref51, node) {
+      var domDocument = _ref51.domDocument;
       var root = make(domDocument, 'span', 'ink-el-anchor');
       root.id = node.settings.id || '';
       root.style.setProperty('--anchor-offset', "".concat(node.settings.offset || 0, "px"));
@@ -26200,8 +26263,8 @@ function registerInkElements(registry) {
       type: 'url',
       label: 'URL'
     }, typographyControls].concat(spacing),
-    render: function render(_ref51, node) {
-      var domDocument = _ref51.domDocument;
+    render: function render(_ref52, node) {
+      var domDocument = _ref52.domDocument;
       var root = make(domDocument, 'a', 'ink-el-read-more', node.settings.text);
       root.href = url(node.settings.url) || '#';
       root.append(icon(domDocument, 'arrow_forward'));
@@ -26242,8 +26305,8 @@ function registerInkElements(registry) {
       type: 'code',
       label: 'JSON payload'
     }].concat(spacing),
-    render: function render(_ref52, node) {
-      var domDocument = _ref52.domDocument;
+    render: function render(_ref53, node) {
+      var domDocument = _ref53.domDocument;
       var root = make(domDocument, 'div', 'ink-el-plugin', node.settings.provider && node.settings.widget ? "".concat(node.settings.provider, " / ").concat(node.settings.widget) : 'Choose an installed Ink extension widget');
       root.dataset.inkPluginProvider = node.settings.provider || '';
       root.dataset.inkPluginWidget = node.settings.widget || '';
