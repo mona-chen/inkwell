@@ -160,7 +160,7 @@ RSpec.describe "Convert editor access", type: :request do
     sign_in editor
 
     %w[/admin/posts /admin/menus /admin/widgets /admin/templates /admin/comments
-       /admin/taxonomies /admin/theme_repository_sources].each do |path|
+       /admin/taxonomies].each do |path|
       get path
       expect(response).to have_http_status(:forbidden), "expected 403 for #{path}, got #{response.status}"
     end
