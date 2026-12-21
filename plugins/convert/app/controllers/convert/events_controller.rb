@@ -54,14 +54,11 @@ module Convert
 
     def data
       @data ||= begin
-        if request.content_type.to_s.include?("json") && request.raw_post.to_s.present?
-          parsed = JSON.parse(request.raw_post)
-          parsed.is_a?(Hash) ? parsed : {}
-        else
-          params.to_unsafe_h
-        end
+        raw = request.raw_post.to_s
+        parsed = (JSON.parse(raw) if raw.present? && (request.content_type.to_s.include?("json") || params[:event].blank?))
+        parsed.is_a?(Hash) && parsed.key?("event") ? parsed : params.to_unsafe_h
       rescue JSON::ParserError
-        {}
+        params.to_unsafe_h
       end
     end
 
