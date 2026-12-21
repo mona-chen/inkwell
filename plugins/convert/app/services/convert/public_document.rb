@@ -2,10 +2,10 @@
 
 module Convert
   # Nokogiri post-processor for public HTML: annotates the body with the page identity
-  # used by the visitor beacon, makes sure the form script + visitor script exist (including
-  # for static themes that do not render the Rails layouts), points Convert form containers
-  # at the site's current Convert URL, and injects the "Made with Ruut" badge when the
-  # plan does not remove branding.
+  # used by the visitor beacon, makes sure the visitor script exists (including for static
+  # themes that do not render the Rails layouts), points Convert form containers at the
+  # site's current Convert URL, loads Convert's own form embed script once per page, and
+  # injects the "Made with Ruut" badge when the plan does not remove branding.
   module PublicDocument
     module_function
 
@@ -51,9 +51,10 @@ module Convert
         container["data-convert-site-id"] = site.id.to_s
       end
 
+      return if convert_url.blank?
       return if document.at_css("script[data-convert-form-script]")
 
-      body.add_child(Nokogiri::HTML5.fragment(Convert::PublicScripts.form_script_tag))
+      body.add_child(Nokogiri::HTML5.fragment(Convert::PublicScripts.form_script_tag(convert_url)))
     end
 
     def ensure_visitor_script!(document, body)

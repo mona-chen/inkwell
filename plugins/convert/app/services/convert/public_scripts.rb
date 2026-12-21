@@ -2,7 +2,8 @@
 
 module Convert
   # Client-side snippets injected on linked sites. No secrets: the visitor script only
-  # manages the first-party visitor cookie and posts page_viewed beacons when ink_vid=1.
+  # manages the first-party visitor cookie, marks submitted forms, and posts page_viewed
+  # beacons when ink_vid=1.
   module PublicScripts
     VISITOR_SCRIPT = <<~JS.freeze
       (function () {
@@ -23,6 +24,9 @@ module Convert
           token = Array.prototype.map.call(bytes, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
           writeCookie("ink_vt", token);
         }
+        document.addEventListener("convert:form-submitted", function () {
+          writeCookie("ink_vid", "1");
+        });
         if (!/(?:^|; )ink_vid=1(?:;|$)/.test(document.cookie)) { return; }
         function queryParams() {
           var result = {};
@@ -60,14 +64,9 @@ module Convert
       %(<script data-convert-visitor>#{VISITOR_SCRIPT}</script>)
     end
 
-    def form_script_tag
-      %(<script src="#{ERB::Util.html_escape(form_script_path)}" defer data-convert-form-script></script>)
-    end
-
-    def form_script_path
-      ActionController::Base.helpers.asset_path("convert_form.js")
-    rescue StandardError
-      "/assets/convert_form.js"
+    def form_script_tag(convert_url)
+      src = "#{convert_url.to_s.delete_suffix('/')}/forms/embed.js"
+      %(<script src="#{ERB::Util.html_escape(src)}" async data-convert-form-script></script>)
     end
   end
 end

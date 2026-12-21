@@ -69,7 +69,7 @@ RSpec.describe "Convert public rendering and admin settings", type: :request do
   describe "convert-form public render" do
     before { create_convert_link(site, organisation_id: "42") }
 
-    it "emits the container, current Convert URL, site id, and the plugin script" do
+    it "emits the container, current Convert URL, site id, and Convert's embed script once" do
       page = site.pages.create!(
         title: "Form Page", slug: "form-page", status: "published", template: "default", author: owner,
         content: [ { "type" => "page_builder", "data" => {
@@ -92,30 +92,37 @@ RSpec.describe "Convert public rendering and admin settings", type: :request do
 
       scripts = doc.css("script[data-convert-form-script]")
       expect(scripts.size).to eq(1)
-      expect(scripts.first["src"]).to match(%r{\A/assets/convert_form(-[0-9a-f]+)?\.js\z})
+      expect(scripts.first["src"]).to eq("#{ConvertSpecHelpers::CONVERT_URL}/forms/embed.js")
+      expect(scripts.first["async"]).not_to be_nil
+      expect(response.body).not_to include("convert_form.js")
       expect(doc.css("script[data-convert-visitor]").size).to eq(1)
       expect(doc.at_css("body")["data-convert-page-id"]).to eq(page.id.to_s)
       expect(doc.at_css("body")["data-convert-page-title"]).to eq("Form Page")
     end
 
-    it "serves the Convert form script from the plugin asset path" do
-      get ActionController::Base.helpers.asset_path("convert_form.js")
+    it "uses the link's Convert URL for the embed script without doubling slashes" do
+      Convert::SiteLink.find_by!(site: site).update!(convert_url: "#{ConvertSpecHelpers::CONVERT_URL}/")
+      page = site.pages.create!(
+        title: "Slash Form", slug: "slash-form", status: "published", template: "default", author: owner,
+        content: [ { "type" => "page_builder", "data" => { "html" => '<div data-convert-form="form_abc"></div>' } } ]
+      )
+
+      get "/pages/#{page.slug}"
 
       expect(response).to have_http_status(:ok)
-      expect(response.media_type).to include("javascript")
-      expect(response.body).to include("/public/forms/")
-      expect(response.body).to include("ink_vid")
-      expect(response.body).to include("data-convert-form")
-      expect(response.body).not_to include("rk_live")
+      doc = Nokogiri::HTML5.parse(response.body)
+      expect(doc.at_css("script[data-convert-form-script]")["src"]).to eq("#{ConvertSpecHelpers::CONVERT_URL}/forms/embed.js")
     end
   end
 
   describe "visitor identity script" do
-    it "is included on linked active sites and omitted for unlinked sites" do
+    it "is included on linked active sites, marks submitted forms, and is omitted for unlinked sites" do
       create_convert_link(site, organisation_id: "42")
       get "/"
       expect(response.body).to include("data-convert-visitor")
       expect(response.body).to include("ink_vt")
+      expect(response.body).to include("convert:form-submitted")
+      expect(response.body).to include("ink_vid")
       set_cookie = response.headers["Set-Cookie"].to_s
       expect(set_cookie).to include("ink_vt=")
       expect(set_cookie).to match(/samesite=lax/i)

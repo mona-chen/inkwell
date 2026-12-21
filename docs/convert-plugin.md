@@ -11,7 +11,7 @@ The integration is mounted at `/convert`:
   `/convert/api/sites/:site_id/rotate`
 - SSO from Convert into the editor: `GET /convert/sso?token=...`
 - Browser page-event beacon: `POST /convert/events`
-- Public Convert form script: served from the plugin asset path (`convert_form.js`)
+- Public Convert form embed script: loaded from the linked Convert site (`{convert_url}/forms/embed.js`)
 - Admin connection page: `/convert/settings` (also aliased at `/plugins/convert/settings`)
 
 ## Environment
@@ -157,11 +157,27 @@ The Ink Builder registers a `convert-form` element (props `form_id`, `layout`, o
 `button_text`) with a text input for the Convert form `public_id` and an editor preview
 placeholder. Public output is a container with `data-convert-form`, `data-convert-url`,
 `data-convert-site-id`, `data-convert-layout`, and optional `data-convert-button-text`.
-The plugin serves `convert_form.js` (Propshaft); it initialises every form on the page,
-fetches `{convert_url}/public/forms/:public_id`, renders accessible fields, posts
-`{ fields, context }` (visitor token, site id, page id, url, referrer, `utm_*`) to
-`/public/forms/:public_id/submissions`, shows success or follows `success.redirect_url`,
-sets `ink_vid=1`, and displays field errors from Convert's 422 JSON.
+
+For linked sites, `Convert::PublicDocument` loads Convert's own embed script once per page
+that contains a form container:
+
+```html
+<script src="{convert_url}/forms/embed.js" async data-convert-form-script></script>
+```
+
+That script owns rendering every Convert block type and submitting to Convert's public
+forms API. Submissions send `context` with `visitor_token` (from the `ink_vt` cookie when
+it is 32 lowercase hex characters), `site_id`, `page_id`, `url`, `referrer`, and the
+`utm_source`/`utm_medium`/`utm_campaign`/`utm_term`/`utm_content` query params, and
+successful submissions dispatch `convert:form-submitted` on the container before any
+redirect.
+
+The plugin's visitor script listens for `convert:form-submitted` on `document` and sets
+`ink_vid=1` (one year, SameSite=Lax, path `/`), which enables page-view beacons. Inkwell no
+longer ships a form renderer of its own.
+
+This supersedes Contract §8, which described a plugin-served renderer script and a
+separate form config GET; the public output now uses Convert's `/forms/embed.js`.
 
 ## Liquid UTM data source
 
