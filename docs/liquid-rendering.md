@@ -81,6 +81,11 @@ end
 from author strings. Plugin source records are supplied through render `locals` (for example
 `ContentRenderer.render(content, locals: { product: product })`).
 
+Plugin data sources may also declare `"resolver" => ->(context) { ... }`. The renderer calls
+it when no local value is supplied (context exposes `request_params`, `site`, `view_context`
+and the current records), and strips resolver keys from the editor catalog. The Convert
+plugin uses this for `{{ utm.source }}` and friends on public pages.
+
 ## Migration from ERB-era records
 
 Before this change the Builder stored ERB converted from tokens. `PageBuilder::ErbToTokens`

@@ -102,6 +102,9 @@ module Admin
       return nil if item[:admin_only] && !user&.admin?
       # Capability-gated items are hidden on customer sites whose tier disables them.
       return nil if item[:capability].present? && site && !site.capability?(item[:capability])
+      if item[:visible].respond_to?(:call)
+        return nil unless item[:visible].call(site: site, user: user)
+      end
 
       children = Array(item[:children]).filter_map { |child| build_nav_item(child, user: user, pending_count: pending_count, site: site) }
       badge = item[:label] == "Comments" && pending_count.to_i.positive? ? pending_count : nil

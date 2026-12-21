@@ -116,6 +116,23 @@ module PageBuilder
       site.posts.published.where(author: author).order(published_at: :desc).to_a
     end
 
+    # Request params for data sources that resolve from the current request (e.g. UTM
+    # parameters). Nil outside a request (serializers, background renders).
+    def request_params
+      return @request_params if defined?(@request_params)
+
+      @request_params = begin
+        request = view_context.request if view_context.respond_to?(:request)
+        if request.nil? && view_context.respond_to?(:controller)
+          controller = view_context.controller
+          request = controller.request if controller.respond_to?(:request)
+        end
+        request&.params
+      rescue StandardError
+        nil
+      end
+    end
+
     private
 
     def loop_definitions
@@ -180,7 +197,7 @@ module PageBuilder
         "author" => drop_for(author, "author")
       }
       extra_sources.each do |name, definition|
-        source_record = local_value(name)
+        source_record = source_record_for(name, definition)
         fields = definition["fields"] || definition[:fields] || {}
         values[name] = FieldsDrop.new(source_record, FieldsDrop.tree_for(fields.keys)) if source_record
       end
@@ -196,6 +213,19 @@ module PageBuilder
 
     def extra_sources
       DataSources.sources.reject { |name, _| CORE_SOURCES.include?(name) }
+    end
+
+    def source_record_for(name, definition)
+      record = local_value(name)
+      return record unless record.nil?
+
+      resolver = definition["resolver"] || definition[:resolver]
+      return nil unless resolver.respond_to?(:call)
+
+      resolver.arity.zero? ? resolver.call : resolver.call(self)
+    rescue StandardError => error
+      Rails.logger.warn("[PageBuilder::ContentRenderer] data source #{name} resolver failed: #{error.class}: #{error.message}")
+      nil
     end
 
     def drop_for(source_record, source_name)

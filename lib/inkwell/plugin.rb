@@ -42,6 +42,12 @@ module Inkwell
         val ? (@_plugin_version = val) : @_plugin_version
       end
 
+      # Optional capability a plugin needs for a site. Provisioning helpers use this to
+      # avoid activating plugins a customer-tier site is not allowed to run.
+      def plugin_required_capability(val = nil)
+        val ? (@_plugin_required_capability = val) : @_plugin_required_capability
+      end
+
       # Called by a plugin to add an entry to the admin sidebar, e.g.:
       #   register_admin_nav(label: "SEO", path: "/admin/plugins/seo/settings", icon: "search", section: "Site")
       #   register_admin_nav(label: "Sites", path: "/plugins/multisite/admin/sites", icon: "globe_2", admin_only: true, section: "Workspace")
@@ -52,7 +58,7 @@ module Inkwell
       #     { label: "Products", path: "/plugins/commerce/products", icon: "package" }
       #   ])
       #   register_admin_nav(label: "Custom CSS", path: "/plugins/css", icon: "palette", section: "Site", parent: "Appearance")
-      def register_admin_nav(label:, path: nil, icon: "puzzle-piece", admin_only: false, section: "Extensions", parent: nil, children: [], capability: nil)
+      def register_admin_nav(label:, path: nil, icon: "puzzle-piece", admin_only: false, section: "Extensions", parent: nil, children: [], capability: nil, visible: nil)
         (@_admin_nav_items ||= []) << {
           label: label,
           path: path,
@@ -61,7 +67,8 @@ module Inkwell
           section: section,
           parent: parent,
           children: normalize_nav_children(children),
-          capability: capability
+          capability: capability,
+          visible: visible
         }
       end
 

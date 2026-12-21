@@ -69,6 +69,7 @@ module PageBuilder
 
     # Keys that are server-side only and must never be serialized into the editor payload.
     INTERNAL_LOOP_KEYS = %w[resolver legacy_scope scope].freeze
+    INTERNAL_SOURCE_KEYS = %w[resolver].freeze
 
     def self.sources
       Inkwell::Hooks.filter(:builder_data_sources, SOURCES.deep_dup)
@@ -79,10 +80,13 @@ module PageBuilder
     end
 
     def self.catalog
+      source_catalog = sources.transform_values do |definition|
+        definition.is_a?(Hash) ? definition.reject { |key, _| INTERNAL_SOURCE_KEYS.include?(key.to_s) } : definition
+      end
       loops = loop_sources.transform_values do |definition|
         definition.reject { |key, _| INTERNAL_LOOP_KEYS.include?(key.to_s) }
       end
-      { "sources" => sources, "loops" => loops }
+      { "sources" => source_catalog, "loops" => loops }
     end
 
     def self.as_json

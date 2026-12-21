@@ -180,6 +180,8 @@ module PageBuilder
       else
         save_document
       end
+    rescue ActiveRecord::RecordInvalid => error
+      render json: { error: error.record.errors.full_messages.to_sentence }, status: :unprocessable_entity
     end
 
     def save_document
