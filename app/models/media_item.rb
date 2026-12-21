@@ -71,7 +71,7 @@ class MediaItem < ApplicationRecord
     return unless file.attached? && file.representable?
 
     Rails.application.routes.url_helpers.rails_representation_path(
-      file.variant(resize_to_limit: [300, 300]).processed, only_path: true
+      file.variant(resize_to_limit: [300, 300]), only_path: true
     )
   rescue StandardError
     url # non-image files (pdf, etc) fall back to a direct link, no variant possible
