@@ -1,7 +1,7 @@
 module ThemeRuntime
   # Renders stored block content into the HTML string exposed by the theme data
-  # contract. It never evaluates stored strings as markup; text is escaped and
-  # only Builder-owned page HTML (already produced by the real renderer) is kept.
+  # contract. Text is escaped, structured blocks emit fixed HTML, and Builder page HTML is
+  # resolved through PageBuilder::ContentRenderer (sandboxed Liquid — never Ruby/ERB).
   #
   # Every block emits semantic HTML with stable `ink-*` hook classes so any theme
   # can style the full vocabulary (tables, FAQs, takeaways, stats, CTAs, embeds…).
@@ -16,13 +16,13 @@ module ThemeRuntime
 
     attr_reader :toc, :faq
 
-    def self.render(blocks)
-      new(blocks).render
+    def self.render(blocks, record: nil, view_context: nil)
+      new(blocks, record: record, view_context: view_context).render
     end
 
     # Full analysis in a single pass: html, table of contents and FAQ entries.
-    def self.analyze(blocks)
-      renderer = new(blocks)
+    def self.analyze(blocks, record: nil, view_context: nil)
+      renderer = new(blocks, record: record, view_context: view_context)
       html = renderer.render
       { "html" => html, "toc" => renderer.toc, "faq" => renderer.faq }
     end
@@ -50,8 +50,10 @@ module ThemeRuntime
       nil
     end
 
-    def initialize(blocks)
+    def initialize(blocks, record: nil, view_context: nil)
       @blocks = Array(blocks)
+      @record = record
+      @view_context = view_context
       @toc = []
       @faq = []
       @anchors = Hash.new(0)
@@ -85,7 +87,17 @@ module ThemeRuntime
       when "cta" then render_cta(data)
       when "embed" then render_embed(data)
       when "rich_text" then render_rich_text(data["json"])
-      when "page_builder" then data["html"].to_s
+      when "page_builder"
+        if defined?(PageBuilder::ContentRenderer)
+          PageBuilder::ContentRenderer.render(
+            data["html"].to_s,
+            record: @record,
+            view_context: @view_context,
+            locals: @record ? { page: @record } : {}
+          )
+        else
+          data["html"].to_s
+        end
       end
     end
 

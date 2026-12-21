@@ -3,6 +3,11 @@ require "rails_helper"
 RSpec.describe "Plugin-registered templates and data sources", type: :request do
   after { Inkwell::Hooks.remove_source!("commerce") }
 
+  # Struct + class-level memo so both the sample lambda and expectations share the record type.
+  let(:product_class) { Struct.new(:title, :price) }
+  let(:sample_product) { product_class.new("Sample product", "9.99") }
+  let(:product) { product_class.new("Widget", "19.00") }
+
   before do
     Inkwell::Hooks.on_filter(:page_template_roles, source: "commerce") do |roles|
       roles + [ { role: "commerce.single_product", label: "Single product", description: "Product page", icon: "shopping_bag", plugin: "commerce" } ]
@@ -11,7 +16,7 @@ RSpec.describe "Plugin-registered templates and data sources", type: :request do
       sources.merge("product" => { "label" => "Product", "fields" => { "title" => "Title", "price" => "Price" }, "plugin" => "commerce" })
     end
     Inkwell::Hooks.on_filter(:builder_loop_sources, source: "commerce") do |loops|
-      loops.merge("products" => { "label" => "Products", "var" => "product", "scope" => "Current.site.products.published", "plugin" => "commerce" })
+      loops.merge("products" => { "label" => "Products", "var" => "product", "resolver" => ->(_context) { [ product ] }, "plugin" => "commerce" })
     end
     Inkwell::Hooks.on_filter(:builder_sample_data, source: "commerce") do |data, site:|
       data.merge("product" => { "title" => "Sample product", "price" => "9.99" })
@@ -40,13 +45,16 @@ RSpec.describe "Plugin-registered templates and data sources", type: :request do
     expect(catalog["loops"]).to include("products")
   end
 
-  it "converts plugin loop and field tokens via ErbConverter" do
-    erb = PageBuilder::ErbConverter.convert(
-      "{{ loop products:3 }}<h2>{{ product.title }}</h2>{{ /loop }}",
-      document_root: "@page"
+  it "renders plugin loop and field tokens via ContentRenderer" do
+    html = PageBuilder::ContentRenderer.render(
+      "{{ loop products:3 }}<h2>{{ product.title }} ({{ product.price }})</h2>{{ /loop }}"
     )
-    expect(erb).to include("Current.site.products.published.limit(3).each do |product|")
-    expect(erb).to include("product.title")
+    expect(html).to include("Widget (19.00)")
+  end
+
+  it "resolves a plugin-registered source from locals" do
+    html = PageBuilder::ContentRenderer.render("{{ product.title }}", locals: { product: product })
+    expect(html).to eq("Widget")
   end
 
   it "merges plugin sample data for canvas preview" do

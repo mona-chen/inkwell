@@ -45,6 +45,19 @@ never inspect build output to understand behavior.
   (editable elements), the rendered HTML (`.ink-el-*` markers), and custom CSS/JS. Restyling
   the canvas CSS only changes how the canvas *looks*; it never touches stored data, so no
   design is ever lost.
+- **Dynamic content is Liquid, never ERB**: stored Builder HTML/custom CSS/custom JS keep raw
+  `{{ source.field }}`, `{{ loop name:n }}…{{ /loop }}` and `{{ blocks }}` tokens — never
+  converted to Ruby at save time. `PageBuilder::ContentRenderer`
+  (`plugins/page_builder/app/services/page_builder/content_renderer.rb`) renders them with
+  Liquid in strict, sandboxed mode: Drops expose only the fields allow-listed in
+  `PageBuilder::DataSources`, loop sources resolve through code-owned symbols or plugin
+  `resolver` callables (never string scopes/eval/send), unknown variables render empty,
+  unknown loop tokens stay inert text, literal `<%`/`<%= ... %>`/`%>` is plain text, and
+  Liquid errors log and fall back to the raw content. `BuilderBlockComponent` and
+  `ThemeRuntime::ContentHtml` use this renderer — never reintroduce
+  `render inline: ..., type: :erb` for stored content. ERB-era records convert back with
+  `bin/rails builder:liquid_migrate` (dry run by default; `APPLY=1` writes). See
+  `docs/liquid-rendering.md`.
 
 **Ownership (mental model)**: the Ink Builder OWNS the design vocabulary — the `.ink-el-*`
 hook classes, the canvas stylesheets, the Ink element registries, and the renderer. The

@@ -5,12 +5,13 @@ module PageBuilder
   #
   # Plugins extend the registry by filtering:
   #   :builder_data_sources  — merge new sources, e.g. { "product" => { "label" => "Product", "fields" => {...}, "plugin" => "commerce" } }
-  #   :builder_loop_sources  — merge new loop sources, e.g. { "products" => { "label" => "Products", "var" => "product", "scope" => "Current.site.products.published", "plugin" => "commerce" } }
+  #   :builder_loop_sources  — merge new loop sources, e.g. { "products" => { "label" => "Products", "var" => "product", "resolver" => ->(ctx) { ... }, "plugin" => "commerce" } }
   #   :builder_sample_data   — merge preview values used on the canvas
   #
-  # Paths use `{{ source.field }}` token syntax so published rendering reuses the existing
-  # ErbConverter pipeline. Only fields that exist as real model methods should be listed —
-  # a missing method would raise when the published template renders.
+  # Paths use `{{ source.field }}` token syntax and are rendered by
+  # PageBuilder::ContentRenderer through Liquid — never evaluated as Ruby. Only fields that
+  # exist as real model methods should be listed, and every field must be a safe, read-only
+  # value (no destructive or association methods).
   module DataSources
     SOURCES = {
       "site" => {
@@ -51,11 +52,23 @@ module PageBuilder
       }
     }.freeze
 
+    # Each core loop names a pre-defined resolver in LOOP_RESOLVERS by symbol — never a
+    # string of Ruby code. Plugin loops supply a callable under "resolver" via the
+    # :builder_loop_sources filter (receives a PageBuilder::ContentRenderer context).
     LOOP_SOURCES = {
-      "author_posts" => { "label" => "Current author's posts (profile template)", "var" => "post", "scope" => "@posts" },
-      "posts" => { "label" => "Posts", "var" => "post", "scope" => "Current.site.posts.published" },
-      "pages" => { "label" => "Pages", "var" => "page", "scope" => "Current.site.pages.published" }
+      "author_posts" => { "label" => "Current author's posts (profile template)", "var" => "post", "resolver" => :author_posts },
+      "posts" => { "label" => "Posts", "var" => "post", "resolver" => :site_posts },
+      "pages" => { "label" => "Pages", "var" => "page", "resolver" => :site_pages }
     }.freeze
+
+    LOOP_RESOLVERS = {
+      author_posts: ->(context) { context.posts_for_author },
+      site_posts: ->(context) { context.site ? context.site.posts.published.recent.to_a : [] },
+      site_pages: ->(context) { context.site ? context.site.pages.published.ordered.to_a : [] }
+    }.freeze
+
+    # Keys that are server-side only and must never be serialized into the editor payload.
+    INTERNAL_LOOP_KEYS = %w[resolver legacy_scope scope].freeze
 
     def self.sources
       Inkwell::Hooks.filter(:builder_data_sources, SOURCES.deep_dup)
@@ -66,7 +79,10 @@ module PageBuilder
     end
 
     def self.catalog
-      { "sources" => sources, "loops" => loop_sources }
+      loops = loop_sources.transform_values do |definition|
+        definition.reject { |key, _| INTERNAL_LOOP_KEYS.include?(key.to_s) }
+      end
+      { "sources" => sources, "loops" => loops }
     end
 
     def self.as_json

@@ -28,10 +28,6 @@ module AgentAccess
       workspace = PageBuilder::Workspace.find_by(site: site, record_type: record.class.name, record_id: record.id)
       return unless workspace&.document.present?
       shared = workspace.document.deep_dup
-      root = record.is_a?(Page) ? "@page" : "@post"
-      { "customCss" => "custom_css", "customJs" => "custom_js" }.each_key do |key|
-        shared[key] = PageBuilder::ErbConverter.convert(shared[key].to_s, document_root: root)
-      end
       raise Error, "Builder shared draft has uncompiled changes. Open the editor and save its draft before publishing." unless saved_document(record) == shared
     end
 

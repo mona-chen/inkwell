@@ -5,7 +5,7 @@ module PageBuilder
 
     plugin_name "Ink Builder"
     plugin_slug "page_builder"
-    plugin_description "Drag-and-drop page builder that saves as ERB, so built sections can use dynamic data ({{ page.title }}, {{ loop posts:3 }})."
+    plugin_description "Drag-and-drop page builder that saves Liquid-compatible tokens ({{ page.title }}, {{ loop posts:3 }}) with sandboxed dynamic data rendering."
     plugin_version "1.0.0"
 
     register_admin_nav(label: "Ink Builder", path: "/builder", icon: "layout", section: "Site")

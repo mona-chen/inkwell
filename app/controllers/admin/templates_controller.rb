@@ -43,13 +43,11 @@ module Admin
     private
 
     def seed_template_content(page, content)
-      return unless defined?(PageBuilder::ErbConverter)
-
       data =
         if content.is_a?(Hash)
           content.stringify_keys.slice("html", "store", "custom_css", "custom_js")
         else
-          { "html" => PageBuilder::ErbConverter.convert(content.to_s, document_root: "@page") }
+          { "html" => content.to_s }
         end
       page.update!(content: [ { "type" => "page_builder", "data" => data } ])
     end

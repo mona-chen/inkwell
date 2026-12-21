@@ -7,10 +7,9 @@ RSpec.describe "Builder content-type templates", type: :request do
 
   def builder_page(title:, slug:, role_name:, raw_html:)
     page = site.pages.create!(title: title, slug: slug, status: "published", template: "default", author: user)
-    converted = PageBuilder::ErbConverter.convert(raw_html, document_root: "@page")
     page.update!(
       template_for: role_name,
-      content: [ { "type" => "page_builder", "data" => { "html" => converted, "store" => { "version" => 2, "type" => "page", "settings" => {}, "children" => [] } } } ]
+      content: [ { "type" => "page_builder", "data" => { "html" => raw_html, "store" => { "version" => 2, "type" => "page", "settings" => {}, "children" => [] } } } ]
     )
     page
   end
