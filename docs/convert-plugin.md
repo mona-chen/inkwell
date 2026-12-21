@@ -28,8 +28,10 @@ The integration is mounted at `/convert`:
 Development and test default to local encryption keys in
 `config/initializers/active_record_encryption.rb` when the env vars/credentials are absent.
 Production should configure real keys. The plugin's hooks are gated per site by
-`Multisite::PluginGate`; activate the `convert` plugin (InstalledPlugin) on the
-installation.
+`Multisite::PluginGate`. Convert provisioning installs, activates (globally and for the
+site in both per-site and global plugin modes), and wires the `convert` and `page_builder`
+plugins automatically; for non-Convert installations, activate the `convert` plugin
+(`InstalledPlugin`) once.
 
 ## Platform API
 
@@ -42,11 +44,16 @@ Responses are JSON: `{ "ok": true, ... }` or `{ "ok": false, "error": "..." }`.
 
 ### `POST /convert/api/sites`
 
-Provisions a customer-tier Site, its owner User (site-scoped admin membership), inherits
-default plugin activations (skipping plugins whose required capability the customer tier
-disallows), and stores a `Convert::SiteLink` with encrypted API key/site secret and an
-entitlements snapshot. Calls are idempotent on `organisation_id`: repeat calls update
-name, entitlements, and keys and return the same site (200 instead of 201).
+Provisions a customer-tier Site, its owner User (site-scoped admin membership plus a
+per-site `Convert::SsoIdentity` so the same owner email on several customer sites resolves
+to independent users), and ensures the `convert` and `page_builder` plugins are installed,
+globally active, hooked in the current process, and activated for the new site (so both
+per-site and global plugin modes run the Convert public hooks without manual activation).
+It also inherits default plugin activations (skipping plugins whose required capability the
+customer tier disallows), and stores a `Convert::SiteLink` with encrypted API key/site
+secret and an entitlements snapshot. Calls are idempotent on `organisation_id`: repeat calls
+update name, entitlements, and keys, repair the required plugin activations, and return the
+same site (200 instead of 201).
 
 ### `PUT /convert/api/sites/:site_id/entitlements`
 
@@ -79,7 +86,11 @@ Entitlements are stored on `convert_site_links.entitlements` (jsonb). Inkwell en
 
 ## SSO
 
-Convert redirects to `GET {INKWELL_URL}/convert/sso?token=<token>` where:
+Convert redirects the browser to the site's own host —
+`GET <scheme>://<site domain>/convert/sso?token=<token>` (scheme from `INKWELL_URL`; its
+port is kept only when `INKWELL_URL` is localhost/127.0.0.1) — so Inkwell resolves
+`Current.site` from the request host and the Devise session cookie plus the `/admin`
+redirect stay on that site's host. The token is:
 
 ```
 token = base64url(payload_json) + "." + base64url(HMAC-SHA256(site_secret, base64url(payload_json)))
@@ -91,11 +102,34 @@ the HMAC with that link's `site_secret` (constant time), requires the payload `s
 match the host site, requires `org` to match the link, enforces `exp - iat <= 120` and a
 live expiry, and consumes the nonce once until expiry (Rails.cache / Solid Cache).
 
-The user lookup is scoped to the site: a new email creates a site-scoped account; an email
-owned by another site is rejected. `admin` maps to a site owner/admin membership,
-`editor` to an editor membership. Successful SSO signs the user in with Devise and
-redirects to a relative `/admin` path (or `/admin` when `return_to` is missing or
-unsafe). Any failure returns a 403 page with a "Return to Convert" link.
+### Per-site identities and the trusted-site guard
+
+Identities live in `convert_sso_identities` (`site_id`, lowercased `email` → `user_id`):
+
+- The same Convert email on several customer sites resolves to independent users, each with
+  access only to its own site, so `users.email` stays globally unique. Repeat sign-ins reuse
+  the same identity and user.
+- For a customer site, SSO only ever signs in (or attaches a membership to) a user whose
+  home site and every membership are customer-tier, Convert-linked sites and who is not a
+  platform admin. An email that belongs to a trusted-tier site member (or to a non-Convert
+  site) never signs in as that user: a dedicated per-site user is created instead, with the
+  internal login email `convert-<site_id>-<sha256(email)[0,16]>@sso.invalid` and a random
+  unusable password. The identity row maps the real Convert email to that dedicated user.
+- `admin` maps to a `site_owner` membership and `editor` to an `editor` membership. When the
+  user's home site is this site, their global role is synced up or down to match the SSO
+  role; platform admins are never modified.
+- Successful SSO replaces any previously signed-in user, signs the user in with Devise and
+  redirects to a relative `/admin` path (or `/admin` when `return_to` is missing or unsafe).
+  Any failure returns a 403 page with a "Return to Convert" link.
+
+### Editor access
+
+`editor` users (Convert-created or otherwise) enter `/admin`, Pages and the Builder through
+the existing `edit_pages` capability plus site membership, and can create, edit and publish
+pages within the Convert `max_pages` limit. They receive 403 from settings, users, themes
+(including theme design/routes/parts), plugins, API tokens/agent credentials, and
+`/convert/settings`. Roles without page capabilities (authors, subscribers) and users from
+other sites remain outside the admin.
 
 ## Visitor identity and page events
 
@@ -143,7 +177,7 @@ on public pages.
 Linked sites get a Convert entry in the Extensions navigation pointing to
 `/convert/settings`. The read-only page shows link status, organisation id, site domain,
 entitlements, and a "Return to Convert" link; it is hidden from navigation and returns 404
-for unlinked sites.
+for unlinked sites. Editors receive 403 on this page.
 
 ## Tests
 
@@ -151,6 +185,8 @@ for unlinked sites.
 DATABASE_URL=postgres://localhost/inkwell_test_convert RAILS_ENV=test bundle exec rspec \
   spec/requests/convert_platform_api_spec.rb \
   spec/requests/convert_sso_spec.rb \
+  spec/requests/convert_editor_access_spec.rb \
+  spec/requests/convert_provisioning_public_spec.rb \
   spec/requests/convert_events_spec.rb \
   spec/requests/convert_entitlements_spec.rb \
   spec/requests/convert_public_spec.rb \
@@ -158,7 +194,8 @@ DATABASE_URL=postgres://localhost/inkwell_test_convert RAILS_ENV=test bundle exe
 ```
 
 The specs cover HMAC accept/reject/timestamp windows, provisioning idempotency, customer
-tier/owner scoping/plugin inheritance, SSO valid/expired/bad-signature/reused-nonce/
-foreign-site/open-redirect, entitlement enforcement, suspended/deleted 503 and admin
-blocking, events validation/rate limiting/job payloads, and public Convert form/UTM
-rendering.
+tier/owner scoping/plugin inheritance, required plugin activation on freshly provisioned
+public pages, SSO valid/expired/bad-signature/reused-nonce/foreign-site/open-redirect,
+per-site identities and the trusted-site guard, the site-host SSO flow, editor
+allowed/denied paths, entitlement enforcement, suspended/deleted 503 and admin blocking,
+events validation/rate limiting/job payloads, and public Convert form/UTM rendering.
