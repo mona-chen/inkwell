@@ -155,4 +155,27 @@ RSpec.describe "Convert editor access", type: :request do
     get "/admin"
     expect(response).to redirect_to("/")
   end
+
+  it "denies editors every admin screen that is not on the editor allow-list" do
+    sign_in editor
+
+    %w[/admin/posts /admin/menus /admin/widgets /admin/templates /admin/comments
+       /admin/taxonomies /admin/theme_repository_sources].each do |path|
+      get path
+      expect(response).to have_http_status(:forbidden), "expected 403 for #{path}, got #{response.status}"
+    end
+  end
+
+  it "keeps editors on trusted-tier sites out of the admin entirely" do
+    trusted = Site.create!(name: "Blog", domain: "blog.example.com", subdomain: "blog", active_theme: "default", capability_tier: "trusted")
+    blog_editor = User.create!(name: "Blog Editor", email: "blog-editor@example.test", password: "password123", site: trusted, role: Convert::Roles.editor!)
+    host! trusted.domain
+    sign_in blog_editor
+
+    get "/admin"
+    expect(response).to redirect_to("/")
+
+    get "/admin/pages"
+    expect(response).to redirect_to("/")
+  end
 end

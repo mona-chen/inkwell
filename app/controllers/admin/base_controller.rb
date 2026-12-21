@@ -15,9 +15,20 @@ module Admin
 
     # Role capabilities describe what a user can do; site membership describes where.
     # Both must agree, so a signed-in user from another tenant cannot act on Current.site.
+    # Admin screens an editor-only user (see User#editor_admin?) may open. Everything
+    # else is denied by default, so a new admin controller never leaks to editors.
+    EDITOR_CONTROLLERS = %w[
+      admin/dashboard admin/pages admin/media admin/profiles admin/post_revisions
+      ai_writer/completions ai_writer/images ai_writer/web ai_writer/visual_reviews
+      image_sources/searches
+    ].freeze
+
     def require_admin_access!
       allowed = current_user&.can_access_admin?(Current.site)
-      redirect_to main_app.root_path, alert: "Not authorized" unless allowed
+      return redirect_to(main_app.root_path, alert: "Not authorized") unless allowed
+      return unless current_user.editor_admin?(Current.site)
+
+      render plain: "Forbidden", status: :forbidden unless EDITOR_CONTROLLERS.include?(controller_path)
     end
 
     def enforce_admin_capability!(*capabilities)

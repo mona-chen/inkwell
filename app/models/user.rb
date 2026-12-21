@@ -94,12 +94,25 @@ class User < ApplicationRecord
   end
 
   # Entry to the admin workspace is capability + membership: owners/admins manage the
-  # site, content editors (edit_pages) can work on pages and the Builder.
+  # site. Content editors (edit_pages) get the limited editor workspace only on
+  # customer-tier sites; trusted sites keep the original manage_site-only rule.
   def can_access_admin?(site)
     return true if admin?
     return false unless site
 
-    (can?(:manage_site) && manages_site?(site)) || (can?(:edit_pages) && accesses_site?(site))
+    manages_admin?(site) || editor_admin?(site)
+  end
+
+  def manages_admin?(site)
+    site.present? && can?(:manage_site) && manages_site?(site)
+  end
+
+  # Editor-only admin access: no manage_site, edit_pages on a customer-tier site.
+  def editor_admin?(site)
+    return false if admin? || site.blank? || manages_admin?(site)
+    return false unless site.respond_to?(:customer_tier?) && site.customer_tier?
+
+    can?(:edit_pages) && accesses_site?(site)
   end
 
   # Deactivated accounts can't sign in or receive reset instructions.
