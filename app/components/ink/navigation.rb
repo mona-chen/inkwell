@@ -1,20 +1,25 @@
 module Ink
   class Navigation < Component
-    def initialize(groups:, brand_title: "Inkwell", brand_sub: "Studio", footer: nil)
+    # `brand:` and `after_nav:` are optional callables that replace the default brand block
+    # and add content between the navigation and the footer (used by platform experiences).
+    def initialize(groups:, brand_title: "Inkwell", brand_sub: "Studio", footer: nil, brand: nil, after_nav: nil)
       @groups = groups
       @brand_title = brand_title
       @brand_sub = brand_sub
       @footer = footer
+      @brand = brand
+      @after_nav = after_nav
     end
 
     def view_template
       div(class: "flex flex-col h-full bg-sidebar text-sidebar-foreground", data: { ink: "app-navigation" }) do
-        render_brand
+        @brand ? @brand.call : render_brand
         nav(class: "flex flex-1 flex-col gap-0.5 overflow-y-auto px-2.5 pb-3 pt-1", aria: { label: "Workspace navigation" }) do
           @groups.each do |group|
             render_group(group)
           end
         end
+        @after_nav&.call
         render_footer if @footer
       end
     end

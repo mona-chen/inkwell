@@ -66,8 +66,13 @@ module Admin
     # Custom CSS and custom scripts are code features gated by :custom_code.
     def visible_sections
       SECTIONS.reject do |key, _item|
-        %w[custom_css custom_scripts].include?(key) && @site && !@site.capability?(:custom_code)
+        (%w[custom_css custom_scripts].include?(key) && @site && !@site.capability?(:custom_code)) ||
+          experience&.hidden_settings_section?(key)
       end
+    end
+
+    def experience
+      helpers.admin_experience if helpers.respond_to?(:admin_experience)
     end
 
     def render_custom_css_section

@@ -71,8 +71,40 @@ module Admin
     #
     # Plugin items merge into their target section; with `parent:` they attach beneath an
     # existing item (e.g. Appearance), and `children:` nests further items.
-    def self.build_nav_groups(user:, pending_count: 0, site: nil)
+    def self.build_nav_groups(user:, pending_count: 0, site: nil, experience: nil)
       site ||= (defined?(Current) ? Current.site : nil)
+      experience ||= Inkwell::AdminExperience.for(site: site, user: user)
+      groups = build_raw_nav_groups(user: user, pending_count: pending_count, site: site)
+      merged = {}
+      groups.each do |label, items|
+        visible = filter_nav_items(items, experience: experience, user: user, site: site)
+        next if visible.empty?
+
+        (merged[experience.group_label(label)] ||= []).concat(visible)
+      end
+      merged.to_a
+    end
+
+    # Drops items the experience hides or the user can't open (editors only reach the
+    # editor allow-list), and applies experience-specific labels.
+    def self.filter_nav_items(items, experience:, user:, site:)
+      items.filter_map do |item|
+        next if item[:path].present? && (experience.hidden_path?(item[:path]) || experience.nav_hidden_path?(item[:path]))
+        next if item[:path].present? && !nav_path_allowed?(item[:path], user: user, site: site)
+
+        children = item[:children] ? filter_nav_items(item[:children], experience: experience, user: user, site: site) : nil
+        item.merge(label: experience.nav_label(item[:path], item[:label]), children: children.presence).compact
+      end
+    end
+
+    def self.nav_path_allowed?(path, user:, site:)
+      return true unless user.respond_to?(:editor_admin?) && user.editor_admin?(site)
+
+      controller = path.to_s.sub(%r{\A/}, "").split("/").first(2).join("/")
+      Admin::BaseController::EDITOR_CONTROLLERS.include?(controller)
+    end
+
+    def self.build_raw_nav_groups(user:, pending_count: 0, site: nil)
       groups = GROUPS.filter_map do |group|
         items = group[:items].filter_map { |item| build_nav_item(item, user: user, pending_count: pending_count, site: site) }
         [ group[:label], items ] if items.any?

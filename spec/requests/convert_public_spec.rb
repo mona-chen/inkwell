@@ -137,7 +137,7 @@ RSpec.describe "Convert public rendering and admin settings", type: :request do
   end
 
   describe "admin settings and navigation" do
-    it "shows link status, organisation, read-only entitlements, and Return to Convert" do
+    it "shows plan details, status, what the plan includes, and Return to Convert" do
       link = create_convert_link(site, organisation_id: "42", convert_api_key: "rk_live_site", site_secret: "s" * 64)
       link.update!(entitlements: link.entitlements.merge("max_pages" => 50, "plan" => "growth", "custom_code" => true))
       sign_in owner
@@ -145,10 +145,12 @@ RSpec.describe "Convert public rendering and admin settings", type: :request do
       get "/convert/settings"
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("42")
-      expect(response.body).to include("Active")
-      expect(response.body).to include("Maximum pages")
+      expect(response.body).to include("Plan details")
+      expect(response.body).to include("Live")
+      expect(response.body).to include("Growth")
+      expect(response.body).to include("Pages")
       expect(response.body).to include("50")
+      expect(response.body).to include("#{ConvertSpecHelpers::CONVERT_URL}/wallet/billing")
       expect(response.body).to include("Return to Convert")
       expect(response.body).to include(ConvertSpecHelpers::CONVERT_URL)
       expect(response.body).not_to include("rk_live_site")
@@ -169,14 +171,16 @@ RSpec.describe "Convert public rendering and admin settings", type: :request do
       expect(response.body).not_to include("/convert/settings")
     end
 
-    it "shows Convert navigation for linked sites" do
+    it "links linked sites to their plan details from the Pages home, not the sidebar" do
       create_convert_link(site, organisation_id: "42")
       sign_in owner
 
       get "/admin"
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("/convert/settings")
+      expect(response.body).to include('href="/convert/settings"')
+      nav = Nokogiri::HTML(response.body).css("#admin-navigation a").map { |a| a["href"] }
+      expect(nav).not_to include("/convert/settings")
     end
   end
 end

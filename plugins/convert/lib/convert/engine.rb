@@ -38,6 +38,7 @@ module Convert
     end
 
     def on_activate
+      Convert::PlatformExperience.register!(plugin_slug)
       Inkwell::Hooks.on_filter(:builder_data_sources, source: plugin_slug) do |sources|
         Convert::DataSources.register!(sources)
       end

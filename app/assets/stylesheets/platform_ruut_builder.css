@@ -1,0 +1,46 @@
+/*
+ * Ruut platform look for the Ink Builder chrome (app bar, panels, menus). Loaded only for
+ * Convert-linked sites. The builder themes itself through --ink-editor-* tokens, so this
+ * re-points them at Convert's purple, neutrals and Geist. Page/canvas typography is never
+ * touched: that belongs to the customer's site.
+ */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("Geist-Variable.woff2") format("woff2");
+}
+
+html[data-platform="ruut"] {
+  --ink-editor-font: "Geist", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ink-editor-appbar: #111111;
+  --ink-editor-panel: #141414;
+  --ink-editor-surface: #1F1F1F;
+  --ink-editor-hover: #262626;
+  --ink-editor-border: #2A2A2A;
+  --ink-editor-text: #F0F0F0;
+  --ink-editor-muted: #999999;
+  --ink-editor-faint: #666666;
+  --ink-editor-accent: #A855F7;
+  --ink-editor-accent-bright: #C084FC;
+  --ink-editor-accent-soft: rgba(168, 85, 247, .16);
+  --ink-editor-stage: #0D0D0D;
+}
+
+html[data-platform="ruut"][data-ink-theme="light"] {
+  --ink-editor-appbar: #FAFAFA;
+  --ink-editor-panel: #FFFFFF;
+  --ink-editor-surface: #F7F7F7;
+  --ink-editor-hover: #F0F0F0;
+  --ink-editor-border: #E7E7E7;
+  --ink-editor-text: #1F1F1F;
+  --ink-editor-muted: #6F6F6F;
+  --ink-editor-faint: #959595;
+  --ink-editor-accent: #9333EA;
+  --ink-editor-accent-bright: #A855F7;
+  --ink-editor-accent-soft: rgba(168, 85, 247, .10);
+  --ink-editor-stage: #EDEDED;
+}
+
+html[data-platform="ruut"] body { font-feature-settings: normal; }

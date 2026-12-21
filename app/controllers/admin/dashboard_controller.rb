@@ -1,6 +1,10 @@
 module Admin
   class DashboardController < BaseController
     def show
+      if admin_experience.home == :pages
+        return render Admin::PlatformHomePage.new(site: Current.site, user: current_user, experience: admin_experience)
+      end
+
       @recent_posts = Current.site.posts.where.not(status: "trashed").includes(:author).order(updated_at: :desc).limit(5)
       @published_posts = Current.site.posts.published.count
       @total_pages = Current.site.pages.where(template_for: nil).where.not(status: "trashed").count

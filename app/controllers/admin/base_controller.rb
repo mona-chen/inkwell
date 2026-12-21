@@ -3,6 +3,8 @@ module Admin
     layout "admin"
     before_action :authenticate_user!
     before_action :require_admin_access!
+    before_action :enforce_admin_experience!
+    helper_method :admin_experience
 
     # Restrict an admin controller to platform admins or users holding one of the
     # listed role capabilities. Renders 403 so editors get a clear denial instead of a
@@ -29,6 +31,22 @@ module Admin
       return unless current_user.editor_admin?(Current.site)
 
       render plain: "Forbidden", status: :forbidden unless EDITOR_CONTROLLERS.include?(controller_path)
+    end
+
+    def admin_experience
+      @admin_experience ||= Inkwell::AdminExperience.for(site: Current.site, user: current_user)
+    end
+
+    # Areas an experience hides (e.g. the blog for a Convert Pages site) are refused on the
+    # server too, so a bookmarked or typed URL can't reach them.
+    def enforce_admin_experience!
+      return unless admin_experience.hidden_path?(request.path)
+
+      respond_to do |format|
+        format.html { redirect_to main_app.admin_root_path, alert: admin_experience.hidden_message }
+        format.json { render json: { error: admin_experience.hidden_message }, status: :not_found }
+        format.any { head :not_found }
+      end
     end
 
     def enforce_admin_capability!(*capabilities)

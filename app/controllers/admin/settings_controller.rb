@@ -16,6 +16,9 @@ module Admin
     before_action :require_custom_code_capability!, only: :update
 
     def show
+      if admin_experience.hidden_settings_section?(settings_section)
+        return redirect_to admin_settings_path, status: :see_other, alert: admin_experience.hidden_message
+      end
       if %w[custom_css custom_scripts].include?(settings_section) && !site_capability_granted?(:custom_code)
         return deny_site_capability!(:custom_code)
       end

@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-ink-theme="dark">
+<% builder_experience = Inkwell::AdminExperience.for(site: Current.site, user: (current_user if respond_to?(:current_user))) %>
+<html lang="en" data-ink-theme="dark"<%= raw(%( data-platform="#{ERB::Util.h(builder_experience.platform)}")) if builder_experience.ruut? %>>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <%= csrf_meta_tags %>
   <%= javascript_importmap_tags %>
-  <title>Ink Builder — Inkwell</title>
+  <title><%= builder_experience.ruut? ? "Editor — #{builder_experience.product_name}" : "Ink Builder — Inkwell" %></title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +17,7 @@
   <% builder_css_version = File.mtime(Rails.root.join("public/page_builder_assets/builder.css")).to_i rescue 1 %>
   <% builder_js_version = File.mtime(Rails.root.join("public/page_builder_assets/builder.js")).to_i rescue 1 %>
   <link href="/page_builder_assets/builder.css?v=<%= builder_css_version %>" rel="stylesheet" />
+  <%= stylesheet_link_tag "platform_ruut_builder" if builder_experience.ruut? %>
   <script src="/page_builder_assets/builder.js?v=<%= builder_js_version %>"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css" rel="stylesheet">
