@@ -1,8 +1,9 @@
 module PageBuilder
   # Renders a page designated as a content-type template (single_post / archive / index) in
-  # place of the theme's default template. The template's own builder HTML is ERB; dynamic
-  # `{{ post.* }}` tokens resolve through the `post:` local, and `{{ page.* }}` through the
-  # controller's `@page` (set to the current item by the caller).
+  # place of the theme's default template. The template's own builder HTML carries `{{ }}`
+  # tokens rendered through PageBuilder::BuilderBlockComponent (Liquid): `{{ post.* }}`
+  # resolves through the `post:` local, and `{{ page.* }}` through the controller's `@page`
+  # (set to the current item by the caller).
   module TemplateRenderer
     module_function
 

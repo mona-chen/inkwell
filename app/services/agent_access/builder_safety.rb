@@ -1,6 +1,7 @@
 module AgentAccess
-  # The human Builder supports trusted ERB, but a visual-edit credential must not
-  # become a server-code credential. Reuse its data catalog for allowed bindings.
+  # Stored Builder content is rendered through sandboxed Liquid, but a visual-edit credential
+  # must still not be able to seed raw ERB or unlisted dynamic fields. Reuse the data catalog
+  # for allowed bindings.
   module BuilderSafety
     module_function
     def validate!(value, client_code: false, path: [])

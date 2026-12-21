@@ -291,7 +291,7 @@ module Docs
       p do
         plain "The Builder is a visual editor that stores a "
         strong { "recursive element store" }
-        plain " (version 2) — not templates. The canvas renders from the store; publishing serializes the canvas to HTML and converts dynamic tokens to server-rendered ERB."
+        plain " (version 2) — not templates. The canvas renders from the store; publishing serializes the canvas to HTML and leaves dynamic tokens for the sandboxed Liquid renderer."
       end
 
       h3 { "Element store" }
@@ -329,7 +329,7 @@ module Docs
           code { "{{ blocks }}" }
           plain ")."
         end
-        li { plain "Tokens are converted to ERB at save; the published page evaluates them per request, resolving live data." }
+        li { plain "Tokens stay as {{ }} in stored HTML and render per request through sandboxed Liquid (never Ruby/ERB), resolving live data." }
       end
     end
 
@@ -502,10 +502,11 @@ module Docs
                                          "fields" => { "title" => "Title", "price" => "Price" } })
           end
 
-          # Loop sources usable by Query Loop
+          # Loop sources usable by Query Loop. `resolver` is a callable receiving the render
+          # context (site, post, author, locals) and returning the collection to iterate.
           Inkwell::Hooks.on_filter(:builder_loop_sources, source: plugin_slug) do |loops|
             loops.merge("products" => { "label" => "Products", "var" => "product",
-                                        "scope" => "Current.site.products.published" })
+                                        "resolver" => ->(ctx) { ctx.site.products.published.to_a } })
           end
 
           # Canvas preview values

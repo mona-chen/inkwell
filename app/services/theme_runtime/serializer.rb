@@ -80,7 +80,7 @@ module ThemeRuntime
     # `full: false` is the lightweight card shape used in listings (no body HTML).
     def post_payload(post, full: true)
       document = ContentDocument.new(post.content_blocks)
-      analysis = full ? ContentHtml.analyze(post.content_blocks) : { "html" => "", "toc" => [], "faq" => [] }
+      analysis = full ? ContentHtml.analyze(post.content_blocks, record: post) : { "html" => "", "toc" => [], "faq" => [] }
       categories = post.categories.order(:name).map { |term| term_payload(term) }
       payload = {
         "type" => "post",
@@ -142,7 +142,7 @@ module ThemeRuntime
         "title" => page.title.to_s,
         "slug" => page.slug.to_s,
         "url" => page.url,
-        "html" => ContentHtml.render(page.content_blocks),
+        "html" => ContentHtml.render(page.content_blocks, record: page),
         "excerpt" => page.seo_description.presence || page.auto_meta_description.to_s,
         "published_at" => nil,
         "updated_at" => page.updated_at&.utc&.iso8601,

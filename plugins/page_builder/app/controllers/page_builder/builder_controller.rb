@@ -36,8 +36,15 @@ module PageBuilder
       @record.title = draft_title if draft_title.is_a?(String) && draft_title.present?
       ThemeManager.activate_for_request!(self, Current.site.active_theme, preview: true)
       return preview_content_template if @record.is_a?(Page) && @record.template_for.present?
-      template = @record.is_a?(Page) ? "pages/#{@record.template}" : "posts/show"
-      locals = @record.is_a?(Page) ? { page: @record } : { post: @record }
+      if @record.is_a?(Page)
+        @page = @record
+        template = "pages/#{@record.template}"
+        locals = { page: @record }
+      else
+        @post = @record
+        template = "posts/show"
+        locals = { post: @record }
+      end
       render template: template, locals: locals, layout: "application"
     rescue ActionView::MissingTemplate
       fallback = @record.is_a?(Page) ? "pages/default" : "posts/show"
@@ -165,11 +172,10 @@ module PageBuilder
     end
 
     def save_document
-      root = @record.is_a?(Page) ? "@page" : "@post"
-      erb = ErbConverter.convert(params[:html].to_s, document_root: root)
+      html = params[:html].to_s
       store = params[:store].presence
-      custom_css = ErbConverter.convert(params[:custom_css].to_s, document_root: root)
-      custom_js = ErbConverter.convert(params[:custom_js].to_s, document_root: root)
+      custom_css = params[:custom_css].to_s
+      custom_js = params[:custom_js].to_s
       @record.class.transaction do
         publishing = ActiveModel::Type::Boolean.new.cast(params[:publish])
         site_parts = {}
@@ -186,7 +192,7 @@ module PageBuilder
         end
 
         blocks = @record.editing_blocks.deep_dup
-        block = { "type" => "page_builder", "data" => { "html" => erb } }
+        block = { "type" => "page_builder", "data" => { "html" => html } }
         block["data"]["site_parts"] = site_parts.slice("header", "footer") if !publishing && site_parts.present?
         block["data"]["store"] = store if store
         block["data"]["custom_css"] = custom_css if custom_css.present?
@@ -209,7 +215,9 @@ module PageBuilder
 
       render json: {
         ok: true,
-        erb_length: erb.length,
+        # Kept under the historical key for existing builder clients; content is stored as
+        # raw `{{ }}` tokens now, not ERB.
+        erb_length: html.length,
         status: @record.status,
         public_url: public_record_url,
         preview_url: preview_record_url
