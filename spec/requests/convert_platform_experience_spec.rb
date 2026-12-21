@@ -29,6 +29,12 @@ RSpec.describe "Ruut platform admin experience", type: :request do
     sign_in owner
   end
 
+  def builder_client_config
+    payload = response.body[/window\.inkBuilderClientConfig = (.+);/, 1]
+    expect(payload).to be_present
+    JSON.parse(payload)
+  end
+
   context "when the site is linked to Convert" do
     before { create_convert_link(site) }
 
@@ -84,6 +90,19 @@ RSpec.describe "Ruut platform admin experience", type: :request do
       expect(response.body).not_to include("/admin/themes")
       expect(response.body).not_to include("/admin/templates")
     end
+
+    it "hides blog blocks in the builder client config" do
+      page = site.pages.create!(title: "Ruut Landing", template: "default", author: owner)
+
+      get "/builder/page/#{page.id}"
+
+      expect(response).to have_http_status(:ok)
+      config = builder_client_config
+      expect(config["hiddenArchetypes"]).to eq(%w[blogList blogPost profile])
+      expect(config["hiddenElements"]).to eq(%w[query-loop post-content])
+      expect(config.dig("convert", "enabled")).to be(true)
+      expect(config.dig("convert", "url")).to eq(ConvertSpecHelpers::CONVERT_URL)
+    end
   end
 
   context "when the Convert link is suspended" do
@@ -103,6 +122,17 @@ RSpec.describe "Ruut platform admin experience", type: :request do
 
       get "/admin/posts"
       expect(response).to have_http_status(:ok)
+    end
+
+    it "leaves the builder's blog blocks visible" do
+      page = site.pages.create!(title: "Standard Landing", template: "default", author: owner)
+
+      get "/builder/page/#{page.id}"
+
+      expect(response).to have_http_status(:ok)
+      config = builder_client_config
+      expect(config).not_to have_key("hiddenArchetypes")
+      expect(config).not_to have_key("hiddenElements")
     end
   end
 end

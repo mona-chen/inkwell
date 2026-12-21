@@ -9,6 +9,7 @@ import { DEFAULT_THEME_COLORS, DEFAULT_THEME_TYPOGRAPHY } from './themeDefaults.
 import { listArchetypes } from './sectionArchetypes.js';
 import { SECTION_ICONS } from './editorIcons.js';
 import { THEME_PRESETS, applyDesignTokens, presetTokens, tokenVariables } from './designTokens.js';
+import { isArchetypeHidden, isElementHidden } from './clientConfig.js';
 
 const labelFor = (option) => typeof option === 'object' ? option.label : String(option).replace(/-/g, ' ');
 const valueFor = (option) => typeof option === 'object' ? option.value : option;
@@ -377,7 +378,7 @@ export default class PanelManager {
         const draw = (query = '') => {
             groups.replaceChildren();
             this.renderSectionLibrary(groups, query);
-            const definitions = this.runtime.elements.list().filter((definition) => !definition.internal && !definition.legacy && `${definition.title} ${definition.keywords.join(' ')}`.toLowerCase().includes(query.toLowerCase()));
+            const definitions = this.runtime.elements.list().filter((definition) => !definition.internal && !definition.legacy && !isElementHidden(definition.type) && `${definition.title} ${definition.keywords.join(' ')}`.toLowerCase().includes(query.toLowerCase()));
             const categorized = Map.groupBy ? Map.groupBy(definitions, (definition) => definition.category) : definitions.reduce((map, definition) => map.set(definition.category, [...(map.get(definition.category) || []), definition]), new Map());
             categorized.forEach((items, category) => {
                 const section = document.createElement('details'); section.className = 'ink-v2-library-section'; section.open = true;
@@ -432,10 +433,12 @@ export default class PanelManager {
     }
 
     insertArchetype(name, variant) {
+        if (isArchetypeHidden(name)) return;
         this.runtime.events.emit('archetype:insert', { name, variant, parentId: this.insertionParentId || null });
     }
 
     insertDefinition(type) {
+        if (isElementHidden(type)) return;
         const selected = this.runtime.selection.selectedId && this.runtime.document.get(this.runtime.selection.selectedId);
         let overrides = {};
         if (type === 'columns') {

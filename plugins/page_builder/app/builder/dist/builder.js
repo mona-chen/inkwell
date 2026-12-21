@@ -1405,11 +1405,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _CopilotTools_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./CopilotTools.js */ "./src/core/CopilotTools.js");
 /* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
 /* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
-/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
-/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
-/* harmony import */ var _styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../styles/canvas.scss?asString */ "./src/styles/canvas.scss?asString");
-/* harmony import */ var _styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../styles/canvas-editor.scss?asString */ "./src/styles/canvas-editor.scss?asString");
-/* harmony import */ var _styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../styles/canvas-magic.scss?asString */ "./src/styles/canvas-magic.scss?asString");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
+/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
+/* harmony import */ var _styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../styles/canvas.scss?asString */ "./src/styles/canvas.scss?asString");
+/* harmony import */ var _styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../styles/canvas-editor.scss?asString */ "./src/styles/canvas-editor.scss?asString");
+/* harmony import */ var _styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../styles/canvas-magic.scss?asString */ "./src/styles/canvas-magic.scss?asString");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
@@ -1433,6 +1434,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 
 
 
@@ -1577,9 +1579,9 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.mainContainer.appendChild(this.iframe);
       this.iframeDoc = this.iframe.contentDocument;
       this.iframeDoc.open();
-      this.iframeDoc.write("<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded\"><style id=\"ink-canvas-base\">".concat(CANVAS_BASE_CSS, "</style><style id=\"ink-site-styles\">").concat(this.options.siteStylesCss || '', "</style><style id=\"ink-canvas-styles\">").concat(_styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_12__, "</style><style id=\"ink-magic-canvas-styles\">").concat(_styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_14__, "</style><style id=\"ink-editor-canvas-styles\">").concat(EDITOR_CANVAS_CSS).concat(_styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_13__, "</style></head><body><main class=\"ink-canvas-root\" data-ink-canvas-root></main></body></html>"));
+      this.iframeDoc.write("<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded\"><style id=\"ink-canvas-base\">".concat(CANVAS_BASE_CSS, "</style><style id=\"ink-site-styles\">").concat(this.options.siteStylesCss || '', "</style><style id=\"ink-canvas-styles\">").concat(_styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_13__, "</style><style id=\"ink-magic-canvas-styles\">").concat(_styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_15__, "</style><style id=\"ink-editor-canvas-styles\">").concat(EDITOR_CANVAS_CSS).concat(_styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_14__, "</style></head><body><main class=\"ink-canvas-root\" data-ink-canvas-root></main></body></html>"));
       this.iframeDoc.close();
-      this.canvasIconObserver = (0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_11__.installLucideIcons)(this.iframeDoc, {
+      this.canvasIconObserver = (0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_12__.installLucideIcons)(this.iframeDoc, {
         filter: function filter(icon) {
           return Boolean(icon.closest('.ink-editor-toolbar, .ink-editor-context-menu, .ink-editor-empty, .ink-empty-action, .ink-empty-back, .ink-lightbox'));
         }
@@ -1953,6 +1955,7 @@ var BuilderV2 = /*#__PURE__*/function () {
         sticky = _ref10.sticky;
       var definition = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__.archetype)(name);
       if (!definition) throw new TypeError("Unknown section \"".concat(name, "\"."));
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_10__.isArchetypeHidden)(name)) throw new TypeError("Section \"".concat(name, "\" is not available on this site."));
       var runtime = this.runtime;
       var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_8__.tokensFromPageSettings)(runtime.document.data.settings);
       var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__.buildSection)(name, {
@@ -1970,7 +1973,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       // drop re-targets, so a drop never silently disappears.
       var probe = runtime.create('section', {});
       while (parent && !runtime.elements.accepts(parent, probe)) parent = runtime.document.parentOf(parent.id);
-      var node = (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_10__.materializeSpec)(runtime, built.spec, parent);
+      var node = (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_11__.materializeSpec)(runtime, built.spec, parent);
       var insertion = {
         parentId: ((_parent = parent) === null || _parent === void 0 ? void 0 : _parent.id) || null,
         index: index == null ? parent ? ((_parent$children = parent.children) === null || _parent$children === void 0 ? void 0 : _parent$children.length) || 0 : runtime.document.data.children.length : index
@@ -1998,7 +2001,7 @@ var BuilderV2 = /*#__PURE__*/function () {
         archetype: name,
         variant: built.variant,
         role: built.role,
-        nodes: (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_10__.specNodeCount)(built.spec),
+        nodes: (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_11__.specNodeCount)(built.spec),
         sectionClass: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__.sectionClass)(name)
       };
     }
@@ -5178,6 +5181,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mediaTools_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./mediaTools.js */ "./src/core/mediaTools.js");
 /* harmony import */ var _webTools_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./webTools.js */ "./src/core/webTools.js");
 /* harmony import */ var _reviewTools_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./reviewTools.js */ "./src/core/reviewTools.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -5195,6 +5199,7 @@ function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
 
 
 
@@ -5327,7 +5332,7 @@ function createCopilotTools(runtime, builder) {
     // Legacy and shelved types stay registered (existing pages keep rendering, tools can still
     // target them by id), but they are not vocabulary the AI should compose new work from.
     runtime.elements.list().filter(function (definition) {
-      return !definition.internal && !definition.legacy;
+      return !definition.internal && !definition.legacy && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isElementHidden)(definition.type);
     }).forEach(function (definition) {
       var category = definition.category || 'Other';
       var compact = compactDefinition(definition);
@@ -5592,8 +5597,17 @@ function createCopilotTools(runtime, builder) {
   // single leftover section with no explanation.
   var specRejection = function specRejection(specs, label) {
     var problems = [];
+    var _hiddenElementProblems = function hiddenElementProblems(spec, path) {
+      if (!spec || _typeof(spec) !== 'object' || Array.isArray(spec)) return;
+      if (typeof spec.type === 'string' && (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isElementHidden)(spec.type)) problems.push("".concat(path, " uses \"").concat(spec.type, "\", which is not available on this site"));
+      if (Array.isArray(spec.children)) spec.children.forEach(function (child, index) {
+        return _hiddenElementProblems(child, "".concat(path, ".children[").concat(index, "]"));
+      });
+    };
     specs.forEach(function (spec, index) {
-      return (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_5__.specProblems)(runtime, spec, "".concat(label === 'replace_page' ? 'children' : 'tree', "[").concat(index, "]"), null, problems);
+      var path = "".concat(label === 'replace_page' ? 'children' : 'tree', "[").concat(index, "]");
+      (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_5__.specProblems)(runtime, spec, path, null, problems);
+      _hiddenElementProblems(spec, path);
     });
     if (!problems.length) return null;
     var shown = problems.slice(0, 8);
@@ -5849,7 +5863,15 @@ function createCopilotTools(runtime, builder) {
   var ensureArchetypeCss = function ensureArchetypeCss(tokens) {
     return (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.ensureDesignCss)(builder.customCode.getCss(), tokens);
   };
+  var assertVisibleSections = function assertVisibleSections(sections) {
+    var requested = Array.isArray(sections) ? sections : [];
+    requested.forEach(function (entry) {
+      var name = typeof entry === 'string' ? entry : entry === null || entry === void 0 ? void 0 : entry.name;
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
+    });
+  };
   var composeLandingPage = function composeLandingPage(args) {
+    assertVisibleSections(args.sections);
     var tokens = tokensFromArgs(args);
     var composed = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_4__.composePage)(args.sections, {
       tokens: tokens,
@@ -5866,6 +5888,7 @@ function createCopilotTools(runtime, builder) {
     });
   };
   var composeArchetypePage = function composeArchetypePage(args) {
+    assertVisibleSections(args.sections);
     var tokens = tokensFromArgs(args);
     var composed = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_4__.composePage)(args.sections, {
       tokens: tokens,
@@ -5890,6 +5913,7 @@ function createCopilotTools(runtime, builder) {
   var composeSection = function composeSection(args) {
     var _parent$children2;
     var name = args.archetype || args.name;
+    if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
     if (!(0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_4__.archetype)(name)) throw new TypeError("Unknown archetype \"".concat(name, "\". Call list_archetypes first."));
     var tokens = args.tokens ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.normalizeTokens)(args.tokens) : liveTokens();
     var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_4__.buildSection)(name, {
@@ -6262,6 +6286,7 @@ function createCopilotTools(runtime, builder) {
           {
             var _target$node$children;
             if (!runtime.elements.has(args.type)) return "unknown element type: ".concat(args.type);
+            if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isElementHidden)(args.type)) return "\"".concat(args.type, "\" is not available on this site");
             if (target && !runtime.elements.get(target.node.type).acceptsChildren) return 'target cannot contain children';
             var node = runtime.insert(args.type, {
               parentId: (target === null || target === void 0 ? void 0 : target.node.id) || null,
@@ -9532,6 +9557,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _controls_index_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./controls/index.js */ "./src/core/controls/index.js");
 /* harmony import */ var _DragDropManager_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./DragDropManager.js */ "./src/core/DragDropManager.js");
 /* harmony import */ var _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./ContextMenuManager.js */ "./src/core/ContextMenuManager.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
@@ -9548,6 +9574,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 
 
 
@@ -9761,6 +9788,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       var _this3 = this;
       var target = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var overrides = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_17__.isElementHidden)(type)) throw new TypeError("\"".concat(type, "\" is not available on this site."));
       var node = this.create(type, overrides);
       this.history.execute({
         label: "Add ".concat(this.elements.get(type).title),
@@ -10718,12 +10746,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ FinderManager)
 /* harmony export */ });
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 var FinderManager = /*#__PURE__*/function () {
   function FinderManager(runtime) {
     _classCallCheck(this, FinderManager);
@@ -10797,7 +10827,7 @@ var FinderManager = /*#__PURE__*/function () {
         return section;
       };
       var definitions = this.runtime.elements.list().filter(function (item) {
-        return "".concat(item.title, " ").concat(item.category, " ").concat((item.keywords || []).join(' ')).toLowerCase().includes(query);
+        return !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_0__.isElementHidden)(item.type) && "".concat(item.title, " ").concat(item.category, " ").concat((item.keywords || []).join(' ')).toLowerCase().includes(query);
       }).slice(0, 12);
       if (definitions.length) {
         var section = group('Add element');
@@ -11268,6 +11298,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
 /* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
 /* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -11287,6 +11318,7 @@ function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Sym
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+
 
 
 
@@ -12030,7 +12062,7 @@ var PanelManager = /*#__PURE__*/function () {
         groups.replaceChildren();
         _this4.renderSectionLibrary(groups, query);
         var definitions = _this4.runtime.elements.list().filter(function (definition) {
-          return !definition.internal && !definition.legacy && "".concat(definition.title, " ").concat(definition.keywords.join(' ')).toLowerCase().includes(query.toLowerCase());
+          return !definition.internal && !definition.legacy && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_10__.isElementHidden)(definition.type) && "".concat(definition.title, " ").concat(definition.keywords.join(' ')).toLowerCase().includes(query.toLowerCase());
         });
         var categorized = Map.groupBy ? Map.groupBy(definitions, function (definition) {
           return definition.category;
@@ -12109,6 +12141,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "insertArchetype",
     value: function insertArchetype(name, variant) {
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_10__.isArchetypeHidden)(name)) return;
       this.runtime.events.emit('archetype:insert', {
         name: name,
         variant: variant,
@@ -12118,6 +12151,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "insertDefinition",
     value: function insertDefinition(type) {
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_10__.isElementHidden)(type)) return;
       var selected = this.runtime.selection.selectedId && this.runtime.document.get(this.runtime.selection.selectedId);
       var overrides = {};
       if (type === 'columns') {
@@ -15415,6 +15449,58 @@ var ViewportManager = /*#__PURE__*/function () {
   }]);
 }();
 
+
+/***/ }),
+
+/***/ "./src/core/clientConfig.js":
+/*!**********************************!*\
+  !*** ./src/core/clientConfig.js ***!
+  \**********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   hiddenArchetypeNames: () => (/* binding */ hiddenArchetypeNames),
+/* harmony export */   hiddenElementTypes: () => (/* binding */ hiddenElementTypes),
+/* harmony export */   isArchetypeHidden: () => (/* binding */ isArchetypeHidden),
+/* harmony export */   isElementHidden: () => (/* binding */ isElementHidden)
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+// Host-provided builder capabilities. The layout writes window.inkBuilderClientConfig; a site
+// may hide blocks it does not use (for example blog blocks on Convert-linked Ruut Pages sites).
+// Missing or malformed values hide nothing, and hidden blocks stay registered so existing pages
+// that contain them still render and edit normally.
+
+var clientConfig = function clientConfig() {
+  if (typeof window === 'undefined' || !window) return null;
+  var config = window.inkBuilderClientConfig;
+  return config && _typeof(config) === 'object' && !Array.isArray(config) ? config : null;
+};
+var hiddenNames = function hiddenNames(key) {
+  var _clientConfig;
+  var value = (_clientConfig = clientConfig()) === null || _clientConfig === void 0 ? void 0 : _clientConfig[key];
+  if (!Array.isArray(value)) return new Set();
+  return new Set(value.filter(function (name) {
+    return typeof name === 'string';
+  }).map(function (name) {
+    return name.trim().toLowerCase();
+  }).filter(Boolean));
+};
+function hiddenArchetypeNames() {
+  return hiddenNames('hiddenArchetypes');
+}
+function hiddenElementTypes() {
+  return hiddenNames('hiddenElements');
+}
+function isArchetypeHidden(name) {
+  var key = String(name !== null && name !== void 0 ? name : '').trim().toLowerCase();
+  return key.length > 0 && hiddenArchetypeNames().has(key);
+}
+function isElementHidden(type) {
+  var key = String(type !== null && type !== void 0 ? type : '').trim().toLowerCase();
+  return key.length > 0 && hiddenElementTypes().has(key);
+}
 
 /***/ }),
 
@@ -30570,11 +30656,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   sectionClass: () => (/* binding */ sectionClass)
 /* harmony export */ });
 /* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -31255,8 +31341,22 @@ var ARCHETYPES = {
 // Component behaviour (the price switch, the orbit deck) lives in the design system sheet itself.
 var PRICING_CSS = _designTokens_js__WEBPACK_IMPORTED_MODULE_0__.COMPONENT_CSS;
 var ARCHETYPE_NAMES = Object.keys(ARCHETYPES);
+var configuredHiddenArchetypes = function configuredHiddenArchetypes() {
+  if (typeof window === 'undefined' || !window) return new Set();
+  var config = window.inkBuilderClientConfig;
+  var hidden = config && _typeof(config) === 'object' && !Array.isArray(config) ? config.hiddenArchetypes : null;
+  if (!Array.isArray(hidden)) return new Set();
+  return new Set(hidden.filter(function (name) {
+    return typeof name === 'string';
+  }).map(function (name) {
+    return name.trim().toLowerCase();
+  }).filter(Boolean));
+};
 function listArchetypes() {
-  return ARCHETYPE_NAMES.map(function (name) {
+  var hidden = configuredHiddenArchetypes();
+  return ARCHETYPE_NAMES.filter(function (name) {
+    return !hidden.has(name.toLowerCase());
+  }).map(function (name) {
     return {
       name: name,
       label: ARCHETYPES[name].label,

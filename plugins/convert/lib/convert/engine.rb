@@ -52,7 +52,11 @@ module Convert
         link = Current.site.respond_to?(:convert_site_link) ? Current.site.convert_site_link : nil
         next config unless link&.active?
 
-        config.merge("convert" => { "url" => link.effective_convert_url.to_s, "enabled" => true })
+        config.merge(
+          "convert" => { "url" => link.effective_convert_url.to_s, "enabled" => true },
+          "hiddenArchetypes" => %w[blogList blogPost profile],
+          "hiddenElements" => %w[query-loop post-content]
+        )
       end
       Inkwell::Hooks.on_filter(:body_scripts, source: plugin_slug, priority: 20) do |html, site:|
         link = site.respond_to?(:convert_site_link) ? site.convert_site_link : nil

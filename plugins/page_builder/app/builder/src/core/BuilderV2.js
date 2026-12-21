@@ -8,6 +8,7 @@ import FinderManager from './FinderManager.js';
 import { createCopilotTools } from './CopilotTools.js';
 import { ensureDesignCss, tokensFromPageSettings } from './designTokens.js';
 import { archetype, buildSection, sectionClass } from './sectionArchetypes.js';
+import { isArchetypeHidden } from './clientConfig.js';
 import { materializeSpec, specNodeCount } from './elementSpec.js';
 import { installLucideIcons } from './editorIcons.js';
 import inkCanvasCss from '../styles/canvas.scss?asString';
@@ -442,6 +443,7 @@ export default class BuilderV2 {
     insertArchetype(name, { variant, parentId = null, index = null, content, media, sticky } = {}) {
         const definition = archetype(name);
         if (!definition) throw new TypeError(`Unknown section "${name}".`);
+        if (isArchetypeHidden(name)) throw new TypeError(`Section "${name}" is not available on this site.`);
         const runtime = this.runtime;
         const tokens = tokensFromPageSettings(runtime.document.data.settings);
         const built = buildSection(name, {

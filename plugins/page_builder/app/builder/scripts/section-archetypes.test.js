@@ -48,6 +48,44 @@ test("every archetype declares a label, category, variants and a build function"
     assert.throws(() => buildSection('nope'), /Unknown archetype/);
 });
 
+test("hidden archetypes from the client config are left out of the listing", () => {
+    const previous = globalThis.window;
+    try {
+        globalThis.window = { inkBuilderClientConfig: { hiddenArchetypes: ['blogList', 'BLOGPOST', ' profile '] } };
+        const names = listArchetypes().map((entry) => entry.name);
+        assert.deepEqual(names, ARCHETYPE_NAMES.filter((name) => !['blogList', 'blogPost', 'profile'].includes(name)));
+        assert.ok(archetype('blogList'), 'hidden sections stay defined so existing pages still resolve');
+    } finally {
+        if (previous === undefined) delete globalThis.window;
+        else globalThis.window = previous;
+    }
+});
+
+test("missing or malformed hidden config hides nothing", () => {
+    const previous = globalThis.window;
+    const all = listArchetypes().map((entry) => entry.name);
+    try {
+        const cases = [
+            undefined,
+            null,
+            'blogList',
+            [],
+            { hiddenArchetypes: 'blogList' },
+            { hiddenArchetypes: null },
+            { hiddenArchetypes: { blogList: true } },
+            { hiddenArchetypes: [null, 7, '', '  ', 'unknown'] },
+        ];
+        for (const value of cases) {
+            if (value === undefined) delete globalThis.window;
+            else globalThis.window = { inkBuilderClientConfig: value };
+            assert.deepEqual(listArchetypes().map((entry) => entry.name), all);
+        }
+    } finally {
+        if (previous === undefined) delete globalThis.window;
+        else globalThis.window = previous;
+    }
+});
+
 test("every archetype and variant emits only registered element types and declared settings", () => {
     const seen = new Set();
     for (const name of ARCHETYPE_NAMES) {

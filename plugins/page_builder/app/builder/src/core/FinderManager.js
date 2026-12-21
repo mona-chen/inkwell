@@ -1,3 +1,5 @@
+import { isElementHidden } from './clientConfig.js';
+
 export default class FinderManager {
     constructor(runtime) { this.runtime = runtime; }
     mount() {
@@ -15,7 +17,7 @@ export default class FinderManager {
     render() {
         const query = this.input.value.trim().toLowerCase(); this.results.replaceChildren();
         const group = (title) => { const section = document.createElement('section'); section.innerHTML = `<h3>${title}</h3>`; this.results.appendChild(section); return section; };
-        const definitions = this.runtime.elements.list().filter((item) => `${item.title} ${item.category} ${(item.keywords || []).join(' ')}`.toLowerCase().includes(query)).slice(0, 12);
+        const definitions = this.runtime.elements.list().filter((item) => !isElementHidden(item.type) && `${item.title} ${item.category} ${(item.keywords || []).join(' ')}`.toLowerCase().includes(query)).slice(0, 12);
         if (definitions.length) {
             const section = group('Add element');
             const selected = this.runtime.selection.selectedId && this.runtime.document.get(this.runtime.selection.selectedId);
