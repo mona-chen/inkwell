@@ -1,5 +1,7 @@
 module Admin
   class ThemesController < BaseController
+    require_admin_capability! :manage_themes, :manage_site
+
     require_site_capability! :theme_install, only: %i[import]
     require_site_capability! :theme_delete, only: %i[destroy]
 

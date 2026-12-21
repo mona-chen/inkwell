@@ -1,5 +1,6 @@
 module Admin
   class LivePluginsController < BaseController
+    require_admin_capability! :manage_site
     require_site_capability! :live_plugins
 
     def update

@@ -1,5 +1,7 @@
 module Admin
   class PluginsController < BaseController
+    require_admin_capability! :manage_plugins, :manage_site
+
     before_action :require_super_admin!
     require_site_capability! :plugin_management, only: %i[activate deactivate]
 

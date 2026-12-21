@@ -1,5 +1,7 @@
 module Admin
   class AgentCredentialsController < BaseController
+    require_admin_capability! :manage_site
+
     before_action :require_site_owner!
     def create
       scopes = params[:scopes].is_a?(Array) ? params[:scopes].map(&:to_s).uniq : []

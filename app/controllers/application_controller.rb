@@ -14,7 +14,7 @@ class ApplicationController < ActionController::Base
 
   # Send admins to the dashboard after signing in; everyone else to the public home.
   def after_sign_in_path_for(resource)
-    resource&.can?(:manage_site) || resource&.admin? ? admin_root_path : root_path
+    resource&.can_access_admin?(Current.site) ? admin_root_path : root_path
   end
 
   def after_sign_out_path_for(_resource_or_scope)

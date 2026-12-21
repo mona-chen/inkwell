@@ -86,6 +86,22 @@ class User < ApplicationRecord
     site_id == site.id || user_sites.exists?(site: site, role: "admin")
   end
 
+  # Whether the user holds any membership (home site or granted role) on the site.
+  def accesses_site?(site)
+    return false unless site
+
+    site_id == site.id || user_sites.exists?(site_id: site.id)
+  end
+
+  # Entry to the admin workspace is capability + membership: owners/admins manage the
+  # site, content editors (edit_pages) can work on pages and the Builder.
+  def can_access_admin?(site)
+    return true if admin?
+    return false unless site
+
+    (can?(:manage_site) && manages_site?(site)) || (can?(:edit_pages) && accesses_site?(site))
+  end
+
   # Deactivated accounts can't sign in or receive reset instructions.
   def active_for_authentication?
     super && deactivated_at.nil?

@@ -280,7 +280,7 @@ module PageBuilder
     end
 
     def require_admin_access!
-      allowed = current_user && (current_user.admin? || (current_user.can?(:manage_site) && Current.site && current_user.manages_site?(Current.site)))
+      allowed = current_user&.can_access_admin?(Current.site)
       redirect_to root_path, alert: "Not authorized" unless allowed
     end
 

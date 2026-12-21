@@ -1,5 +1,7 @@
 module Admin
   class SettingsController < BaseController
+    require_admin_capability! :manage_site
+
     SECTIONS = %w[general discussion homepage custom_css custom_scripts agents api maintenance].freeze
     # Columns on Site edited directly from the settings form.
     SITE_ATTRIBUTES = %w[name].freeze
