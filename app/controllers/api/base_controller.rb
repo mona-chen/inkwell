@@ -1,5 +1,7 @@
 module Api
   class BaseController < ActionController::API
+    include SiteCapabilityGate
+
     before_action :set_current_site
     before_action :authenticate_api_token
 

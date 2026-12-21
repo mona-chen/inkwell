@@ -1,5 +1,6 @@
 module Admin
   class ThemeRoutesController < BaseController
+    require_site_capability! :theme_code_edit
     before_action :set_route
 
     def edit

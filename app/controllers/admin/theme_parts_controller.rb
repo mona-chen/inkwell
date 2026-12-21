@@ -1,5 +1,7 @@
 module Admin
   class ThemePartsController < BaseController
+    require_site_capability! :theme_code_edit
+
     def index
       render json: { theme: Current.site.active_theme, parts: parts.declarations.keys.map { |key| summary(key) } }
     end

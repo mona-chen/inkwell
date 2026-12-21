@@ -1,5 +1,8 @@
 module Admin
   class ThemesController < BaseController
+    require_site_capability! :theme_install, only: %i[import]
+    require_site_capability! :theme_delete, only: %i[destroy]
+
     def index
       @themes = Theme.discover
       @active_theme = Current.site.active_theme
@@ -25,6 +28,8 @@ module Admin
     def activate
       ThemeRuntime::Releases.activate!(site: Current.site, slug: params[:id])
       redirect_to admin_themes_path, notice: "Theme activated."
+    rescue ThemeRuntime::Releases::Disallowed => error
+      deny_site_capability!(:theme_install, error.message)
     rescue ThemeRuntime::Releases::Error => error
       redirect_to admin_themes_path, alert: error.message
     end

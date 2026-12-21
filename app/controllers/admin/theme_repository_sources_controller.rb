@@ -1,6 +1,7 @@
 module Admin
   class ThemeRepositorySourcesController < BaseController
     before_action :platform_admin!
+    require_site_capability! :theme_install
 
     def create
       attrs = source_params
@@ -50,6 +51,8 @@ module Admin
         source.update!(auto_activate: false)
       end
       redirect_to admin_themes_path, notice: "Theme release activated. Automatic activation paused."
+    rescue ThemeRuntime::Releases::Disallowed => error
+      deny_site_capability!(:theme_install, error.message)
     rescue ThemePackages::Invalid, ThemeRuntime::Releases::Error => error
       redirect_to admin_themes_path, alert: error.message
     end

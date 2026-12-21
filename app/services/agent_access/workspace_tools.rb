@@ -54,6 +54,9 @@ module AgentAccess
       event = ctx.site.agent_activities.find(args["activity_id"])
       raise Error, "This activity has no Builder change to restore" unless event.tool == "page_builder.workspace_patch" && event.status == "success" && event.before_state["workspace_id"]
       ws = PageBuilder::Workspace.find_by!(id: event.before_state["workspace_id"], site: ctx.site)
+      if custom_code?(event.before_state["document"]) && !ctx.site.capability?(:custom_code)
+        raise Error, SiteCapabilities.denied_message(:custom_code, site: ctx.site)
+      end
       kind = ws.record_type == "Page" ? "page" : "post"
       record = ctx.record(kind, ws.record_id)
       ctx.authorize!(record, :update)
@@ -71,6 +74,9 @@ module AgentAccess
       record, ws = workspace(ctx, args)
       ws.with_lock do
         raise Error, "Workspace changed; read it again" unless ws.revision == args["revision"]
+        if operations_write_custom_code?(args["operations"]) && !ctx.site.capability?(:custom_code)
+          raise Error, SiteCapabilities.denied_message(:custom_code, site: ctx.site)
+        end
         ctx.activity.before_state = { "workspace_id" => ws.id, "document" => ws.document.deep_dup }
         args["operations"].each do |operation|
           BuilderSafety.validate!(operation["path"], client_code: true)
@@ -82,6 +88,19 @@ module AgentAccess
         ctx.activity.after_state = { "workspace_id" => ws.id, "document" => ws.document.deep_dup }
       end
       read(ctx, args)
+    end
+
+    def custom_code?(document)
+      %w[customCss customJs].any? { |key| document.is_a?(Hash) && document[key].to_s.strip.present? }
+    end
+
+    def operations_write_custom_code?(operations)
+      Array(operations).any? do |operation|
+        next false unless operation.is_a?(Hash) && %w[customCss customJs].include?(Array(operation["path"]).first.to_s)
+        next false if operation["remove"]
+
+        operation["value"].to_s.strip.present?
+      end
     end
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_23_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -430,6 +430,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_150000) do
   create_table "sites", force: :cascade do |t|
     t.boolean "active", default: true, null: false
     t.string "active_theme", default: "default", null: false
+    t.string "capability_tier", default: "trusted", null: false
     t.datetime "created_at", null: false
     t.string "domain", null: false
     t.boolean "is_default", default: false, null: false

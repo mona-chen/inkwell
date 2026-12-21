@@ -110,7 +110,7 @@ module Multisite
       end
 
       def site_params
-        params.require(:site).permit(:name, :domain, :subdomain, :is_default, :plan, :logo_url)
+        params.require(:site).permit(:name, :domain, :subdomain, :is_default, :plan, :logo_url, :capability_tier)
       end
 
       def add_custom_domain(site)

@@ -107,7 +107,7 @@ module Multisite
 
         form_with(url: onboarding_path(step: "theme"), method: :post, class: "space-y-4") do |f|
           div(class: "space-y-3") do
-            Theme.discover.each do |theme|
+            Theme.discover.select { |theme| @site.theme_activation_allowed?(theme[:slug]) }.each do |theme|
               label(class: "flex items-center gap-3 rounded-lg border border-border p-3 cursor-pointer hover:bg-muted/50") do
                 f.radio_button :active_theme, theme[:slug], class: "h-4 w-4 border-border text-primary focus:ring-ring/20"
                 div do

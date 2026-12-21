@@ -79,8 +79,8 @@ module AgentAccess
 
     def tools
       definitions = []
-      add = ->(name, scope, description, schema, read_only = false, &handler) do
-        definitions << Inkwell::Mcp::Tool.new(name: "inkwell.#{name}", scope: scope, description: description, schema: schema, read_only: read_only, &handler)
+      add = ->(name, scope, description, schema, read_only = false, capability: nil, &handler) do
+        definitions << Inkwell::Mcp::Tool.new(name: "inkwell.#{name}", scope: scope, description: description, schema: schema, read_only: read_only, capability: capability, &handler)
       end
       add.call("site", "site:read", "Inspect this site, theme and agent permissions. All tools are restricted to this site.", object, true) do |ctx, _|
         { id: ctx.site.id, name: ctx.site.name, theme: ctx.site.active_theme, scopes: ctx.credential.scopes, builder: "Visual designs use page_builder.workspace_read and workspace_patch. Open the returned editor URL to compile/preview shared drafts with the real Builder; workspace edits never publish themselves." }

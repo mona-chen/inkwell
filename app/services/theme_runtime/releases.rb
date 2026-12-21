@@ -3,10 +3,19 @@ module ThemeRuntime
   # Preview/activation never run package scripts; builds are separate.
   class Releases
     class Error < StandardError; end
+    # Raised when a customer-tier site tries to activate a theme outside its allow-list.
+    class Disallowed < Error; end
 
     class << self
       def activate!(site:, slug:, build_routes: true)
-        raise Error, "Unknown theme release" unless ThemeManager.available.include?(slug.to_s)
+        slug = slug.to_s
+        raise Error, "Unknown theme release" unless ThemeManager.available.include?(slug)
+        unless site.theme_activation_allowed?(slug)
+          raise Disallowed,
+            "Theme release \"#{slug}\" cannot be activated on this site. Customer-tier sites may only activate " \
+            "allow-listed themes (#{Array(site.allowed_theme_releases).join(', ')}); theme installation and " \
+            "release management are installation-wide admin actions."
+        end
 
         runtime = ThemePackages::Runtime.for(slug)
         if runtime

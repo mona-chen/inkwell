@@ -1,6 +1,7 @@
 module Admin
   class PluginsController < BaseController
     before_action :require_super_admin!
+    require_site_capability! :plugin_management, only: %i[activate deactivate]
 
     def index
       @plugins = InstalledPlugin.order(:name)

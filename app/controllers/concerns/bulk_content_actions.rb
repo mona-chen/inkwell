@@ -12,6 +12,9 @@ module BulkContentActions
     unless (%w[publish draft trash restore delete] + (kind == "pages" ? ["publish_original"] : [])).include?(action)
       return redirect_to_bulk(kind, "Choose a bulk action.", alert: true)
     end
+    if action == "publish_original" && !enforce_site_capability!(:raw_html_server)
+      return
+    end
 
     relation.klass.transaction do
       records = relation.where(id: ids).order(:id).lock.to_a

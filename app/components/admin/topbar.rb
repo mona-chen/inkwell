@@ -103,10 +103,10 @@ module Admin
         { label: "Comments", href: admin_comments_path, description: "Review conversations" },
         { label: "Site design", href: admin_design_path, description: "Themes and visual identity" },
         { label: "Navigation", href: admin_menus_path, description: "Menus and site structure" },
-        { label: "Plugins", href: admin_plugins_path, description: "Extend the platform" },
+        { label: "Plugins", href: admin_plugins_path, description: "Extend the platform", capability: :plugin_management },
         { label: "Users", href: admin_users_path, description: "People and access" },
         { label: "Settings", href: admin_settings_path, description: "Site-wide configuration" }
-      ]
+      ].select { |destination| destination[:capability].blank? || @current_site.nil? || @current_site.capability?(destination[:capability]) }
     end
   end
 end

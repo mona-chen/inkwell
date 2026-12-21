@@ -90,10 +90,14 @@ module PageBuilder
     # slug. The browser never submits an arbitrary filesystem path, and copied scripts are not
     # returned: only the reviewed, native builder payload produced by map-site-capture.js is.
     def workspace_captures
+      return deny_builder_capability!(:raw_html_server) unless site_capability_granted?(:raw_html_server)
+      return render json: { captures: [] } unless site_captures_root.directory?
+
       removed_captures = Array(Current.site.setting("removed_site_captures", []))
       captures = Dir.children(site_captures_root).filter_map do |capture_id|
         next if removed_captures.include?(capture_id)
         next unless valid_capture_id?(capture_id)
+        next unless capture_visible_to_current_site?(capture_id)
 
         directory = site_captures_root.join(capture_id)
         manifest_path = directory.join("manifest.json")
@@ -122,6 +126,8 @@ module PageBuilder
 
     def workspace_capture
       return render json: { error: "Invalid capture" }, status: :bad_request unless valid_capture_id?(params[:capture_id])
+      return deny_builder_capability!(:raw_html_server) unless site_capability_granted?(:raw_html_server)
+      return render json: { error: "Capture not found" }, status: :not_found unless capture_visible_to_current_site?(params[:capture_id])
 
       directory = site_captures_root.join(params[:capture_id])
       payload_path = directory.join("site-builder-payload.json")
@@ -135,6 +141,8 @@ module PageBuilder
 
     def import_workspace_capture
       return render json: { error: "Invalid capture" }, status: :bad_request unless valid_capture_id?(params[:capture_id])
+      return deny_builder_capability!(:raw_html_server) unless site_capability_granted?(:raw_html_server)
+      return render json: { error: "Capture not found" }, status: :not_found unless capture_visible_to_current_site?(params[:capture_id])
 
       payload_path = site_captures_root.join(params[:capture_id], "site-builder-payload.json")
       return render json: { error: "Mapped site capture not found" }, status: :not_found unless payload_path.file?
@@ -151,6 +159,9 @@ module PageBuilder
     end
 
     def save
+      if !site_capability_granted?(:custom_code) && (params[:custom_css].to_s.strip.present? || params[:custom_js].to_s.strip.present?)
+        return deny_builder_capability!(:custom_code)
+      end
       workspace = Workspace.find_by(site: Current.site, record_type: @record.class.name, record_id: @record.id)
       if workspace && workspace.document.present?
         workspace.with_lock do
@@ -217,6 +228,7 @@ module PageBuilder
     end
 
     def publish_original_import
+      return deny_builder_capability!(:raw_html_server) unless site_capability_granted?(:raw_html_server)
       return render json: { error: "Only imported pages have an original publication track." }, status: :unprocessable_entity unless @record.is_a?(Page) && @record.original_import_available?
 
       @record.publish_original_import!
@@ -248,8 +260,35 @@ module PageBuilder
       "page_builder"
     end
 
+    # A missing or foreign record must not render inside the builder layout (which expects
+    # a loaded @record); answer with a plain 404 instead.
+    def render_not_found
+      respond_to do |format|
+        format.html { render plain: "Not found", status: :not_found }
+        format.any { head :not_found }
+      end
+    end
+
     def require_admin_access!
-      redirect_to root_path, alert: "Not authorized" unless current_user&.can?(:manage_site) || current_user&.admin?
+      allowed = current_user && (current_user.admin? || (current_user.can?(:manage_site) && Current.site && current_user.manages_site?(Current.site)))
+      redirect_to root_path, alert: "Not authorized" unless allowed
+    end
+
+    # Builder endpoints always answer JSON so the editor can surface the reason.
+    def deny_builder_capability!(capability)
+      render json: { error: SiteCapabilities.denied_message(capability, site: Current.site), capability: capability.to_s }, status: :forbidden
+      false
+    end
+
+    # Captures produced by a WebsiteImport belong to that site; legacy captures with no
+    # import record are only visible to trusted sites.
+    def capture_visible_to_current_site?(capture_id)
+      website_import = WebsiteImport.find_by(capture_id: capture_id)
+      if website_import
+        website_import.site_id == Current.site.id
+      else
+        Current.site&.trusted_tier? == true
+      end
     end
 
     def set_record

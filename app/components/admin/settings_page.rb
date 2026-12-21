@@ -48,7 +48,7 @@ module Admin
 
       render SettingsLayout.new(id: "site-settings") do |layout|
         layout.navigation(label: "Settings sections") do |navigation|
-          SECTIONS.each do |key, item|
+          visible_sections.each do |key, item|
             navigation.item(
               item.fetch(:label),
               href: admin_settings_path(section: key),
@@ -62,6 +62,13 @@ module Admin
     end
 
     private
+
+    # Custom CSS and custom scripts are code features gated by :custom_code.
+    def visible_sections
+      SECTIONS.reject do |key, _item|
+        %w[custom_css custom_scripts].include?(key) && @site && !@site.capability?(:custom_code)
+      end
+    end
 
     def render_custom_css_section
       render SettingsSection.new(title: "Site-wide custom CSS", description: "Applies to public pages, original imports, and frontend themes. Your admin and sign-in screens stay unaffected.") do |section|
@@ -315,7 +322,7 @@ module Admin
               form.field(:name, label: "Agent name", control_html: { placeholder: "Website assistant", required: true })
               fieldset(class: "grid gap-2 sm:grid-cols-2") do
                 legend(class: "mb-3 text-sm font-medium") { "Permissions" }
-                AgentCredential::SCOPES.each do |scope|
+                visible_scopes.each do |scope|
                   label(class: "flex items-start gap-3 rounded-md bg-muted/30 p-2 text-sm") do
                     input(type: "checkbox", name: "scopes[]", value: scope, checked: scope == "site:read", class: "mt-1 h-4 w-4 shrink-0 accent-primary")
                     span(class: "space-y-1") do
@@ -364,19 +371,21 @@ module Admin
             end
           end
       end
-      agent_disclosure("Plugin deployments", "Manage live frontend releases.") do
-          if @site.live_plugins.none?
-            p(class: "text-sm text-muted-foreground") { "No live plugin releases. An agent with plugins:deploy can stage and activate a CSS/JavaScript package through MCP." }
-          end
-          @site.live_plugins.includes(:active_release).order(:slug).each do |plugin|
-            p(class: "text-sm") { "#{plugin.slug} · #{plugin.active_release ? "Live: #{plugin.active_release.manifest['version']}" : 'Inactive'} · #{plugin.releases.count} releases" }
-            form_with(url: admin_live_plugin_path(plugin), method: :patch, builder: Ink::FormBuilder, html: { class: "mt-3 mb-5 space-y-3" }) do |form|
-              form.hidden_field(:expected_active_release_id, value: plugin.active_release_id, id: "plugin_#{plugin.id}_expected_release")
-              label(for: "plugin_#{plugin.id}_release", class: "block text-xs font-medium") { "Deploy #{plugin.slug}" }
-              form.field(:release_id, as: :select, label: false, control_html: { id: "plugin_#{plugin.id}_release" }, value: plugin.active_release_id.to_s, options: [["Disabled", ""]] + plugin.releases.order(id: :desc).map { |release| ["#{release.manifest['version']} · release #{release.id}", release.id.to_s] })
-              render Button.new("Apply release", variant: :secondary, type: :submit, size: :sm, data: { turbo_confirm: "Change this plugin on the public site?" })
+      if @site.capability?(:live_plugins)
+        agent_disclosure("Plugin deployments", "Manage live frontend releases.") do
+            if @site.live_plugins.none?
+              p(class: "text-sm text-muted-foreground") { "No live plugin releases. An agent with plugins:deploy can stage and activate a CSS/JavaScript package through MCP." }
             end
-          end
+            @site.live_plugins.includes(:active_release).order(:slug).each do |plugin|
+              p(class: "text-sm") { "#{plugin.slug} · #{plugin.active_release ? "Live: #{plugin.active_release.manifest['version']}" : 'Inactive'} · #{plugin.releases.count} releases" }
+              form_with(url: admin_live_plugin_path(plugin), method: :patch, builder: Ink::FormBuilder, html: { class: "mt-3 mb-5 space-y-3" }) do |form|
+                form.hidden_field(:expected_active_release_id, value: plugin.active_release_id, id: "plugin_#{plugin.id}_expected_release")
+                label(for: "plugin_#{plugin.id}_release", class: "block text-xs font-medium") { "Deploy #{plugin.slug}" }
+                form.field(:release_id, as: :select, label: false, control_html: { id: "plugin_#{plugin.id}_release" }, value: plugin.active_release_id.to_s, options: [["Disabled", ""]] + plugin.releases.order(id: :desc).map { |release| ["#{release.manifest['version']} · release #{release.id}", release.id.to_s] })
+                render Button.new("Apply release", variant: :secondary, type: :submit, size: :sm, data: { turbo_confirm: "Change this plugin on the public site?" })
+              end
+            end
+        end
       end
       agent_disclosure("Recent activity", "Review tool calls and their outcomes.") do
           if @site.agent_activities.none?
@@ -399,6 +408,12 @@ module Admin
         end
         div(class: "border-t border-border p-4", &block)
       end
+    end
+
+    def visible_scopes
+      return AgentCredential::SCOPES if @site.capability?(:mcp_write)
+
+      AgentCredential::SCOPES.select { |scope| AgentCredential::READ_ONLY_SCOPES.include?(scope) }
     end
 
     def render_api_section

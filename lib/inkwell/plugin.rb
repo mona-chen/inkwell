@@ -52,7 +52,7 @@ module Inkwell
       #     { label: "Products", path: "/plugins/commerce/products", icon: "package" }
       #   ])
       #   register_admin_nav(label: "Custom CSS", path: "/plugins/css", icon: "palette", section: "Site", parent: "Appearance")
-      def register_admin_nav(label:, path: nil, icon: "puzzle-piece", admin_only: false, section: "Extensions", parent: nil, children: [])
+      def register_admin_nav(label:, path: nil, icon: "puzzle-piece", admin_only: false, section: "Extensions", parent: nil, children: [], capability: nil)
         (@_admin_nav_items ||= []) << {
           label: label,
           path: path,
@@ -60,16 +60,17 @@ module Inkwell
           admin_only: admin_only,
           section: section,
           parent: parent,
-          children: normalize_nav_children(children)
+          children: normalize_nav_children(children),
+          capability: capability
         }
       end
 
       # Definitions live on the engine class, not activation callbacks. Discovery is
       # evaluated per request so deactivation works in every web process immediately.
-      def register_mcp_tool(name:, scope:, description:, schema:, read_only: false, &handler)
+      def register_mcp_tool(name:, scope:, description:, schema:, read_only: false, capability: nil, &handler)
         @_mcp_tools ||= {}
         raise ArgumentError, "Duplicate MCP tool #{name}" if @_mcp_tools.key?(name)
-        @_mcp_tools[name] = { scope: scope, description: description, schema: schema, read_only: read_only, handler: handler }
+        @_mcp_tools[name] = { scope: scope, description: description, schema: schema, read_only: read_only, capability: capability, handler: handler }
       end
 
       def mcp_tools

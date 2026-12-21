@@ -17,7 +17,7 @@ module AgentAccess
         { values: data, revision: revision(data) }
       end
       string = { type: "string", maxLength: 65_536 }
-      write = Inkwell::Mcp::Tool.new(name: "inkwell.settings_update", scope: "settings:write", description: "Update site-wide CSS, script tags or Builder theme defaults immediately. Code runs on public pages. Requires the revision from settings_read. Existing rendered Builder pages may need republishing to adopt theme style changes.", schema: CoreTools.object({ revision: { type: "string" }, values: CoreTools.object({ custom_css: string, custom_scripts_head: string, custom_scripts_body: string, builder_styles: { type: "object" } }) }, %w[revision values])) do |ctx, args|
+      write = Inkwell::Mcp::Tool.new(name: "inkwell.settings_update", scope: "settings:write", capability: :custom_code, description: "Update site-wide CSS, script tags or Builder theme defaults immediately. Code runs on public pages. Requires the revision from settings_read. Existing rendered Builder pages may need republishing to adopt theme style changes.", schema: CoreTools.object({ revision: { type: "string" }, values: CoreTools.object({ custom_css: string, custom_scripts_head: string, custom_scripts_body: string, builder_styles: { type: "object" } }) }, %w[revision values])) do |ctx, args|
         ctx.site.with_lock do
           previous = values(ctx.site)
           raise Error, "Settings changed. Read settings again." unless revision(previous) == args["revision"]

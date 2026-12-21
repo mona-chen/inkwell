@@ -46,7 +46,7 @@ module Admin
       {
         label: "Tools",
         items: [
-          { label: "Import website", path: "/admin/website_imports", icon: "globe" }
+          { label: "Import website", path: "/admin/website_imports", icon: "globe", capability: :raw_html_server }
         ]
       },
       {
@@ -54,7 +54,7 @@ module Admin
         items: [
           { label: "Users", path: "/admin/users", icon: "users" },
           { label: "Settings", path: "/admin/settings", icon: "cog-6-tooth" },
-          { label: "Plugins", path: "/admin/plugins", icon: "puzzle-piece" }
+          { label: "Plugins", path: "/admin/plugins", icon: "puzzle-piece", capability: :plugin_management }
         ]
       },
       {
@@ -71,14 +71,15 @@ module Admin
     #
     # Plugin items merge into their target section; with `parent:` they attach beneath an
     # existing item (e.g. Appearance), and `children:` nests further items.
-    def self.build_nav_groups(user:, pending_count: 0)
+    def self.build_nav_groups(user:, pending_count: 0, site: nil)
+      site ||= (defined?(Current) ? Current.site : nil)
       groups = GROUPS.filter_map do |group|
-        items = group[:items].filter_map { |item| build_nav_item(item, user: user, pending_count: pending_count) }
+        items = group[:items].filter_map { |item| build_nav_item(item, user: user, pending_count: pending_count, site: site) }
         [ group[:label], items ] if items.any?
       end
 
       Inkwell::PluginManager.admin_nav_items.each do |nav|
-        item = build_nav_item(nav, user: user, pending_count: pending_count)
+        item = build_nav_item(nav, user: user, pending_count: pending_count, site: site)
         next unless item
 
         section = { "Publish" => "Content", "Site" => "Site design", "Extensions" => "Tools", "Workspace" => "Administration" }.fetch(nav[:section].to_s, nav[:section].presence || "Tools")
@@ -97,10 +98,12 @@ module Admin
       groups
     end
 
-    def self.build_nav_item(item, user:, pending_count: 0)
+    def self.build_nav_item(item, user:, pending_count: 0, site: nil)
       return nil if item[:admin_only] && !user&.admin?
+      # Capability-gated items are hidden on customer sites whose tier disables them.
+      return nil if item[:capability].present? && site && !site.capability?(item[:capability])
 
-      children = Array(item[:children]).filter_map { |child| build_nav_item(child, user: user, pending_count: pending_count) }
+      children = Array(item[:children]).filter_map { |child| build_nav_item(child, user: user, pending_count: pending_count, site: site) }
       badge = item[:label] == "Comments" && pending_count.to_i.positive? ? pending_count : nil
       {
         label: item[:label],
@@ -175,7 +178,7 @@ module Admin
     end
 
     def build_nav_groups
-      self.class.build_nav_groups(user: @user, pending_count: Comment.joins(:post).where(posts: { site_id: @current_site&.id }).pending.count)
+      self.class.build_nav_groups(user: @user, pending_count: Comment.joins(:post).where(posts: { site_id: @current_site&.id }).pending.count, site: @current_site)
     end
   end
 end

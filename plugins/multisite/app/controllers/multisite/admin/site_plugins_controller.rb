@@ -2,6 +2,7 @@ module Multisite
   module Admin
     class SitePluginsController < BaseController
       before_action :find_site
+      before_action :require_plugin_management!, only: %i[set_mode activate deactivate]
 
       def index
         @plugins = InstalledPlugin.order(:name)
@@ -46,6 +47,12 @@ module Multisite
       end
 
       private
+
+      def require_plugin_management!
+        return if @site.capability?(:plugin_management)
+
+        render plain: SiteCapabilities.denied_message(:plugin_management, site: @site), status: :forbidden
+      end
 
       def find_site
         @site = Site.find(params[:site_id])

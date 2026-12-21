@@ -11,6 +11,10 @@ module AgentAccess
     end
 
     def tools
+      all_tools.select { |tool| @credential.allows?(tool.scope) && tool.available_for?(@credential.site) }.sort_by(&:name)
+    end
+
+    def all_tools
       definitions = CoreTools.tools + EditorialTools.tools + SettingsTools.tools + LivePlugins.tools + ThemeTools.tools
       Inkwell::PluginManager.discovered.each do |engine|
         next unless self.class.plugin_active?(@credential.site, engine.plugin_slug)
@@ -20,12 +24,19 @@ module AgentAccess
       end
       definitions.concat(LivePlugins.plugin_tools(@credential.site))
       raise Error, "Conflicting plugin tool names" if definitions.map(&:name).uniq.size != definitions.size
-      definitions.select { |tool| @credential.allows?(tool.scope) }.sort_by(&:name)
+      definitions
     end
 
     def call(name, arguments)
       tool = tools.find { |item| item.name == name }
-      raise Error, "Unknown tool or missing permission" unless tool
+      unless tool
+        blocked = all_tools.find { |item| item.name == name }
+        if blocked && @credential.allows?(blocked.scope) && !blocked.available_for?(@credential.site)
+          missing = blocked.capability && !@credential.site.capability?(blocked.capability) ? blocked.capability : :mcp_write
+          raise Error, SiteCapabilities.denied_message(missing, site: @credential.site)
+        end
+        raise Error, "Unknown tool or missing permission"
+      end
       event = AgentActivity.new(site: @credential.site, agent_credential: @credential, tool: name, status: "success", arguments_digest: Digest::SHA256.hexdigest(arguments.to_json))
       result = nil
       AgentActivity.transaction do
