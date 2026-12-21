@@ -1,0 +1,12 @@
+Convert::Engine.routes.draw do
+  get "sso" => "sso#show", as: :sso
+  post "events" => "events#create", as: :events
+  get "settings" => "settings#show", as: :settings
+
+  namespace :api do
+    post "sites" => "sites#create", as: :sites
+    put "sites/:site_id/entitlements" => "sites#update_entitlements", as: :site_entitlements
+    put "sites/:site_id/status" => "sites#update_status", as: :site_status
+    post "sites/:site_id/rotate" => "sites#rotate", as: :site_rotate
+  end
+end

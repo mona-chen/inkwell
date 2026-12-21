@@ -144,6 +144,13 @@ Rails.application.routes.draw do
   # Page Builder gets its own top-level mount so the URL is clean (/builder/...)
   mount PageBuilder::Engine => "/builder"
 
+  # Convert: platform API, SSO, visitor events, public form script, and admin settings live
+  # under /convert (the contract's mount point).
+  if defined?(Convert::Engine)
+    mount Convert::Engine => "/convert"
+    get "plugins/convert/settings", to: "convert/settings#show"
+  end
+
   # Multisite: self-serve site creation gets clean top-level URLs (/signup, /new-site)
   # instead of nested under the plugin mount. Only present when the plugin is installed.
   if defined?(Multisite::Engine)
@@ -158,7 +165,7 @@ Rails.application.routes.draw do
   # Every other plugin's own routes.rb is mounted here automatically.
   Inkwell::PluginManager.discovered.each do |engine_class|
     next unless engine_class.paths["config/routes.rb"].existent.any?
-    next if [PageBuilder::Engine, (Multisite::Engine if defined?(Multisite::Engine))].compact.include?(engine_class)
+    next if [PageBuilder::Engine, (Multisite::Engine if defined?(Multisite::Engine)), (Convert::Engine if defined?(Convert::Engine))].compact.include?(engine_class)
 
     mount engine_class => "/plugins/#{engine_class.instance.plugin_slug}"
   end

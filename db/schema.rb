@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -144,6 +144,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000000) do
     t.bigint "site_id", null: false
     t.datetime "updated_at", null: false
     t.index ["site_id"], name: "index_contact_form_messages_on_site_id"
+  end
+
+  create_table "convert_site_links", force: :cascade do |t|
+    t.text "convert_api_key"
+    t.string "convert_url"
+    t.datetime "created_at", null: false
+    t.jsonb "entitlements", default: {}, null: false
+    t.string "organisation_id", null: false
+    t.bigint "site_id", null: false
+    t.text "site_secret"
+    t.string "status", default: "active", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organisation_id"], name: "index_convert_site_links_on_organisation_id", unique: true
+    t.index ["site_id"], name: "index_convert_site_links_on_site_id", unique: true
   end
 
   create_table "github_app_connections", force: :cascade do |t|
@@ -812,6 +826,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000000) do
   add_foreign_key "comments", "posts"
   add_foreign_key "comments", "users"
   add_foreign_key "contact_form_messages", "sites"
+  add_foreign_key "convert_site_links", "sites"
   add_foreign_key "github_app_connections", "sites"
   add_foreign_key "github_app_connections", "users"
   add_foreign_key "live_plugin_releases", "live_plugins"

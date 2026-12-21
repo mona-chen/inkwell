@@ -1,0 +1,193 @@
+# frozen_string_literal: true
+
+module Convert
+  # Provisions (or idempotently updates) an Inkwell site for a Convert organisation.
+  # Reuses the multisite registration shape: customer-tier site, site_owner user with a
+  # site admin membership, default plugin activations, and a Convert::SiteLink.
+  class SiteProvisioner
+    class Invalid < StandardError; end
+
+    Result = Struct.new(:site, :link, :created, keyword_init: true)
+
+    SUBDOMAIN_PATTERN = /\A[a-z0-9](?:[a-z0-9-]{1,61}[a-z0-9])?\z/
+    RESERVED_SUBDOMAINS = %w[
+      admin api app assets blog cdn convert dashboard dev docs mail platform www
+      signup sign-in login register my sites site help support status
+    ].freeze
+
+    def self.apply_status!(link, status)
+      raise ArgumentError, "invalid status" unless Convert::SiteLink::STATUSES.include?(status)
+
+      site = link.site
+      ActiveRecord::Base.transaction do
+        link.update!(status: status)
+        case status
+        when "deleted"
+          site.update!(active: false)
+        when "active", "suspended"
+          site.update!(active: true)
+        end
+      end
+      link
+    end
+
+    def initialize(payload)
+      @payload = payload.is_a?(Hash) ? payload.deep_stringify_keys : {}
+    end
+
+    def call
+      organisation_id = @payload["organisation_id"].to_s.strip
+      raise Invalid, "organisation_id is required" if organisation_id.blank?
+
+      existing = Convert::SiteLink.find_by(organisation_id: organisation_id)
+      return update_existing(existing) if existing
+
+      create_new(organisation_id)
+    rescue ActiveRecord::RecordNotUnique
+      existing = Convert::SiteLink.find_by(organisation_id: organisation_id)
+      return update_existing(existing) if existing
+
+      raise Invalid, "site could not be provisioned"
+    end
+
+    private
+
+    def create_new(organisation_id)
+      subdomain = @payload["subdomain"].to_s.strip.downcase
+      validate_subdomain!(subdomain)
+      domain = "#{subdomain}.#{Convert::Config.sites_domain}"
+      raise Invalid, "That subdomain is already taken." if subdomain_taken?(subdomain, domain)
+
+      owner = validate_owner!(required: true)
+      entitlements = normalized_entitlements
+      raise Invalid, "owner is required" unless owner
+
+      site = nil
+      link = nil
+      ActiveRecord::Base.transaction do
+        site = Site.create!(
+          name: @payload["organisation_name"].to_s.strip.presence || subdomain,
+          domain: domain,
+          subdomain: subdomain,
+          active_theme: "default",
+          plan: entitlements["plan"].to_s.presence || "free",
+          active: true,
+          capability_tier: "customer"
+        )
+        Convert::Entitlements.apply_to_site!(site, entitlements)
+        provision_default_plugins!(site)
+        ensure_owner!(site, owner)
+        link = Convert::SiteLink.create!(
+          site: site,
+          organisation_id: organisation_id,
+          convert_url: convert_url_value,
+          convert_api_key: @payload["convert_api_key"].to_s.presence,
+          site_secret: @payload["site_secret"].to_s.presence,
+          entitlements: entitlements,
+          status: "active"
+        )
+      end
+      Result.new(site: site, link: link, created: true)
+    rescue ActiveRecord::RecordInvalid => error
+      raise Invalid, error.record.errors.full_messages.to_sentence.presence || "site could not be provisioned"
+    end
+
+    def update_existing(link)
+      site = link.site
+      owner = validate_owner!(required: false)
+      entitlements = @payload.key?("entitlements") ? normalized_entitlements : nil
+
+      ActiveRecord::Base.transaction do
+        name = @payload["organisation_name"].to_s.strip
+        site.update!(name: name) if name.present? && site.name != name
+
+        attributes = {}
+        attributes[:convert_url] = convert_url_value if @payload.key?("convert_url") && convert_url_value.present?
+        attributes[:convert_api_key] = @payload["convert_api_key"].to_s if @payload["convert_api_key"].to_s.present?
+        attributes[:site_secret] = @payload["site_secret"].to_s if @payload["site_secret"].to_s.present?
+        attributes[:entitlements] = entitlements if entitlements
+        link.update!(attributes) if attributes.any?
+        Convert::Entitlements.apply_to_site!(site, entitlements) if entitlements
+        ensure_owner!(site, owner) if owner
+      end
+      Result.new(site: site.reload, link: link.reload, created: false)
+    rescue ActiveRecord::RecordInvalid => error
+      raise Invalid, error.record.errors.full_messages.to_sentence.presence || "site could not be updated"
+    end
+
+    def normalized_entitlements
+      value = @payload["entitlements"]
+      return {} if value.nil?
+      raise Invalid, "entitlements must be an object" unless value.is_a?(Hash)
+
+      Convert::Entitlements.normalize(value)
+    end
+
+    def validate_owner!(required:)
+      owner = @payload["owner"]
+      return nil if owner.nil? && !required
+      raise Invalid, "owner is required" if owner.nil? || !owner.is_a?(Hash)
+
+      owner = owner.deep_stringify_keys
+      email = owner["email"].to_s.strip.downcase
+      return nil if email.blank? && !required
+      raise Invalid, "owner email is invalid" unless email.match?(URI::MailTo::EMAIL_REGEXP)
+
+      { "email" => email, "name" => owner["name"].to_s.strip }
+    end
+
+    def ensure_owner!(site, owner)
+      return nil unless owner
+
+      email = owner["email"]
+      name = owner["name"].presence || email.split("@").first
+      user = User.find_by(email: email)
+      if user.nil?
+        user = User.create!(
+          name: name,
+          email: email,
+          password: SecureRandom.base58(32),
+          site: site,
+          role: Convert::Roles.site_owner!
+        )
+      elsif user.site_id != site.id && !user.user_sites.exists?(site_id: site.id)
+        raise Invalid, "owner email belongs to another site"
+      end
+
+      membership = Multisite::UserSite.find_or_initialize_by(user: user, site: site)
+      membership.role = "admin"
+      membership.save!
+      user
+    end
+
+    def provision_default_plugins!(site)
+      return unless defined?(InstalledPlugin) && defined?(Multisite::PluginGate)
+
+      InstalledPlugin.where(active: true).find_each do |plugin|
+        engine = Inkwell::PluginManager.find(plugin.slug)
+        required_capability = engine.respond_to?(:plugin_required_capability) ? engine.plugin_required_capability : nil
+        next if required_capability.present? && !site.capability?(required_capability)
+
+        site.plugin_activations.find_or_create_by!(installed_plugin_id: plugin.id) do |activation|
+          activation.active = true
+        end
+      end
+    end
+
+    def validate_subdomain!(subdomain)
+      raise Invalid, "Please choose a subdomain." if subdomain.blank?
+      unless subdomain.match?(SUBDOMAIN_PATTERN)
+        raise Invalid, "Subdomain can only contain lowercase letters, numbers, and hyphens (no leading/trailing hyphens)."
+      end
+      raise Invalid, "That subdomain is reserved." if RESERVED_SUBDOMAINS.include?(subdomain)
+    end
+
+    def subdomain_taken?(subdomain, domain)
+      Site.where(subdomain: subdomain).or(Site.where("lower(domain) = ?", domain.downcase)).exists?
+    end
+
+    def convert_url_value
+      @payload["convert_url"].to_s.strip.presence
+    end
+  end
+end
