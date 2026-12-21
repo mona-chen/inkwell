@@ -6,7 +6,7 @@ class AuthorsController < ApplicationController
     raise ActiveRecord::RecordNotFound unless @author
     return if render_theme_author
 
-    @posts = @author.posts.published.order(published_at: :desc).page(params[:page]).per(9)
+    @posts = Current.site.posts.published.where(author: @author).order(published_at: :desc).page(params[:page]).per(9)
     if !preview_theme_defaults? && (template = Page.template_for(Current.site, "single_author"))
       @page = template
       @template_body = PageBuilder::TemplateRenderer.render(template, view_context: view_context, locals: { author: @author })

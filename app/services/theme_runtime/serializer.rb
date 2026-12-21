@@ -162,7 +162,7 @@ module ThemeRuntime
         "title" => user.job_title.to_s,
         "avatar" => absolute(user.avatar_display_url),
         "links" => user.profile_links.map { |link| link.slice("label", "url", "kind") },
-        "posts_count" => user.posts.published.count
+        "posts_count" => site.posts.published.where(author: user).count
       }
     end
 

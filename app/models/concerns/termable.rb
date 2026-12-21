@@ -19,7 +19,7 @@ module Termable
   def term_ids_by_taxonomy=(hash)
     hash.each do |taxonomy, ids|
       terms.where(taxonomy: taxonomy).destroy_all
-      Term.where(id: ids).each { |t| terms << t }
+      site.terms.where(taxonomy: taxonomy, id: ids).each { |t| terms << t }
     end
   end
 end

@@ -12,6 +12,7 @@ class Post < ApplicationRecord
   friendly_id :title, use: :slugged
 
   validates :title, presence: true
+  validate :featured_image_belongs_to_site
 
   scope :published, -> { where(status: "published").where("published_at <= ?", Time.current) }
   scope :scheduled, -> { where(status: "scheduled").where("scheduled_for > ?", Time.current) }
@@ -55,6 +56,11 @@ class Post < ApplicationRecord
   def reading_time
     words = ContentDocument.new(content_blocks).words.size
     [ (words / 220.0).ceil, 1 ].max
+  end
+
+  def featured_image_belongs_to_site
+    return unless featured_image
+    errors.add(:featured_image, "must be an image from this site's media library") unless featured_image.site_id == site_id
   end
 
   # Featured image URL: explicit featured_image (media library) or the first image block.

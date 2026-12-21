@@ -6,7 +6,7 @@ module Admin
 
     def index
       @users = Current.site.users.includes(:role).order(:name)
-      render Admin::UsersPage.new(users: @users, roles: Role.order(:name), current_user: current_user)
+      render Admin::UsersPage.new(users: @users, roles: Role.order(:name), current_user: current_user, site: Current.site)
     end
 
     def create
