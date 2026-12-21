@@ -76,7 +76,6 @@ module Convert
         )
         Convert::Entitlements.apply_to_site!(site, entitlements)
         provision_default_plugins!(site)
-        ensure_owner!(site, owner)
         link = Convert::SiteLink.create!(
           site: site,
           organisation_id: organisation_id,
@@ -86,6 +85,7 @@ module Convert
           entitlements: entitlements,
           status: "active"
         )
+        ensure_owner!(site, owner)
       end
       Result.new(site: site, link: link, created: true)
     rescue ActiveRecord::RecordInvalid => error
@@ -139,25 +139,58 @@ module Convert
     def ensure_owner!(site, owner)
       return nil unless owner
 
-      email = owner["email"]
+      email = owner["email"].to_s.strip.downcase
       name = owner["name"].presence || email.split("@").first
-      user = User.find_by(email: email)
-      if user.nil?
-        user = User.create!(
-          name: name,
-          email: email,
-          password: SecureRandom.base58(32),
-          site: site,
-          role: Convert::Roles.site_owner!
-        )
-      elsif user.site_id != site.id && !user.user_sites.exists?(site_id: site.id)
-        raise Invalid, "owner email belongs to another site"
-      end
+      identity = Convert::SsoIdentity.find_by(site: site, email: email)
+      user = identity.user if identity && owner_user_usable?(identity.user, site)
+      user ||= find_reusable_owner(site, email)
+      user ||= create_owner_user!(site, email, name)
+      save_owner_identity!(identity, site: site, email: email, user: user)
 
       membership = Multisite::UserSite.find_or_initialize_by(user: user, site: site)
       membership.role = "admin"
       membership.save!
       user
+    end
+
+    def owner_user_usable?(user, site)
+      return false unless user
+      return true unless site.respond_to?(:customer_tier?) && site.customer_tier?
+
+      Convert::SsoUsers.safe_customer_user?(user)
+    end
+
+    def find_reusable_owner(site, email)
+      candidate = User.find_by(email: email)
+      return nil unless candidate
+      return nil unless candidate.site_id == site.id || candidate.user_sites.exists?(site_id: site.id)
+      return nil unless owner_user_usable?(candidate, site)
+
+      candidate
+    end
+
+    def create_owner_user!(site, email, name)
+      login_email = User.exists?(email: email) ? Convert::SsoUsers.dedicated_email_for(site, email) : email
+      existing = User.find_by(email: login_email)
+      if existing
+        return existing if owner_user_usable?(existing, site)
+
+        raise Invalid, "owner account could not be provisioned"
+      end
+
+      User.create!(
+        name: name,
+        email: login_email,
+        password: SecureRandom.base58(32),
+        site: site,
+        role: Convert::Roles.site_owner!
+      )
+    end
+
+    def save_owner_identity!(identity, site:, email:, user:)
+      identity ||= Convert::SsoIdentity.find_or_initialize_by(site: site, email: email)
+      identity.user = user
+      identity.save!
     end
 
     def provision_default_plugins!(site)

@@ -8,6 +8,7 @@ module Convert
       return render_failure(result.link) unless result.ok?
 
       user = Convert::SsoUsers.find_or_create!(site: Current.site, payload: result.payload)
+      sign_out(:user) if user_signed_in? && current_user != user
       sign_in(user)
       redirect_to safe_return_to(result.payload["return_to"])
     rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotUnique, ArgumentError

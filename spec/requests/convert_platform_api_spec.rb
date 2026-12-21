@@ -94,6 +94,54 @@ RSpec.describe "Convert platform API", type: :request do
       expect(site.capability?(:theme_install)).to be(false)
     end
 
+    it "provisions independent owner users when the same email owns two customer sites" do
+      platform_post "/convert/api/sites", provision_payload
+      expect(response).to have_http_status(:created)
+      first_site = Site.find(JSON.parse(response.body)["site_id"])
+
+      platform_post "/convert/api/sites", provision_payload(
+        "organisation_id" => "43",
+        "organisation_name" => "Beta",
+        "subdomain" => "beta",
+        "owner" => { "email" => "owner@acme.test", "name" => "Ada Owner" }
+      )
+      expect(response).to have_http_status(:created)
+      second_site = Site.find(JSON.parse(response.body)["site_id"])
+
+      first_owner = first_site.convert_sso_identities.find_by!(email: "owner@acme.test").user
+      second_owner = second_site.convert_sso_identities.find_by!(email: "owner@acme.test").user
+
+      expect(first_owner.id).not_to eq(second_owner.id)
+      expect(first_owner.accessible_site_ids).to eq([ first_site.id ])
+      expect(second_owner.accessible_site_ids).to eq([ second_site.id ])
+      expect(second_owner.email).not_to eq("owner@acme.test")
+    end
+
+    it "does not reuse a trusted-site admin as a customer owner" do
+      trusted_site = Site.create!(name: "Trusted", domain: "trusted.ruutpages.com", capability_tier: "trusted")
+      trusted_role = Role.find_or_create_by!(name: "site_owner") do |role|
+        role.capabilities = Convert::Roles::CAPABILITIES["site_owner"]
+      end
+      trusted_admin = User.create!(
+        name: "Trusted Admin", email: "trusted-owner@acme.test", password: "password123",
+        site: trusted_site, role: trusted_role
+      )
+
+      platform_post "/convert/api/sites", provision_payload(
+        "organisation_id" => "44",
+        "owner" => { "email" => "trusted-owner@acme.test", "name" => "Trusted Admin" }
+      )
+      expect(response).to have_http_status(:created)
+      site = Site.find(JSON.parse(response.body)["site_id"])
+      owner = site.convert_sso_identities.find_by!(email: "trusted-owner@acme.test").user
+
+      expect(owner.id).not_to eq(trusted_admin.id)
+      expect(owner.email).to eq(Convert::SsoUsers.dedicated_email_for(site, "trusted-owner@acme.test"))
+      expect(owner.accessible_site_ids).to eq([ site.id ])
+      expect(trusted_admin.user_sites.exists?(site: site)).to be(false)
+      expect(trusted_admin.reload.site_id).to eq(trusted_site.id)
+    end
+
     it "inherits active default plugins but never customer-forbidden ones" do
       allowed = InstalledPlugin.find_or_create_by!(slug: "newsletter") { |p| p.name = "Subscribers"; p.version = "1.0" }
       allowed.update!(active: true)
