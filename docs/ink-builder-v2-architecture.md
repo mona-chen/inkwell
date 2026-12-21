@@ -79,6 +79,21 @@ Each registered definition supplies:
 
 Container, Flexbox, Grid, Div, Heading, Paragraph, Image, Button, SVG, Divider and Spacer are foundation elements. Magic UI components build on the same contract and may expose lifecycle hooks for measured animation.
 
+## Dynamic content rendering
+
+Builder HTML, custom CSS and custom JS are stored as normalised HTML containing `{{ }}`
+tokens (`{{ site.name }}`, `{{ page.title }}`, `{{ post.title }}`, `{{ author.name }}`,
+`{{ loop posts:3 }}…{{ /loop }}`, `{{ blocks }}`, plus plugin-registered sources). The
+tokens are saved verbatim and rendered per request by `PageBuilder::ContentRenderer` through
+Liquid in strict, sandboxed mode — stored Builder content is never evaluated as Ruby/ERB.
+Core and plugin loop sources resolve through code-owned symbols or `"resolver"` callables in
+`PageBuilder::DataSources`, and Drops expose only allow-listed fields. Unknown variables
+render empty, unknown loop tokens stay inert text, literal `<%` is plain text, and Liquid
+errors log and fall back to raw content instead of failing the page. `BuilderBlockComponent`
+and `ThemeRuntime::ContentHtml` share this renderer; the v2 canvas keeps previewing the same
+tokens with sample data. See `docs/liquid-rendering.md` and the `builder:liquid_migrate` rake
+task for converting ERB-era records back to tokens.
+
 ## Editor services
 
 - `EditorDocument`: normalized tree, id index, traversal, insertion, movement, duplication and removal.
