@@ -27,6 +27,10 @@ class SiteController < ApplicationController
 
     return if runtime&.render(self, "/")
 
+    # A plugin can supply the homepage of a site that has none yet (complete HTML document).
+    starter = Inkwell::Hooks.filter(:starter_home_document, nil, site: Current.site)
+    return render html: starter.html_safe, layout: false if starter.present?
+
     @posts = Current.site.posts.published.recent.limit(10)
     @head_meta = Inkwell::Hooks.filter(:head_meta, [], post: nil)
     render "site/home"

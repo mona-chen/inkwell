@@ -6,6 +6,9 @@ module Convert
   # users with a clear 403 message (while trusted platform admins can still recover the
   # site). Runs after Multisite::SiteResolver when present so it can override the site
   # resolved for a deactivated (deleted) linked site.
+  #
+  # Addresses on the customer sites domain that belong to no site get a 404 page. Without
+  # this they would fall back to the platform's own site, sign-in page included.
   class SiteStatusMiddleware
     PASS_THROUGH_PREFIXES = %w[
       /admin /builder /plugins /users /convert /mcp
@@ -18,6 +21,8 @@ module Convert
 
     def call(env)
       request = ActionDispatch::Request.new(env)
+      return html_response(404, Convert::PublicPages.unclaimed(request.host)) if unclaimed_host?(request)
+
       site, link = blocked_site_for(request)
       return @app.call(env) unless site && link
 
@@ -29,13 +34,26 @@ module Convert
         @app.call(env)
       else
         body = Convert::StatusPage.html(link_status: link.status, public: true, return_url: link.effective_convert_url)
-        [ 503, { "Content-Type" => "text/html; charset=utf-8", "Content-Length" => body.bytesize.to_s, "Cache-Control" => "no-store" }, [ body ] ]
+        html_response(503, body)
       end
     ensure
       Current.reset if set_current
     end
 
     private
+
+    def html_response(status, body)
+      [ status, { "Content-Type" => "text/html; charset=utf-8", "Content-Length" => body.bytesize.to_s, "Cache-Control" => "no-store" }, [ body ] ]
+    end
+
+    def unclaimed_host?(request)
+      base = Convert::Config.platform_enabled? && Convert::Config.configured_sites_domain
+      return false unless base && request.host.to_s.downcase.end_with?(".#{base}")
+
+      find_site_by_host(request).nil?
+    rescue ActiveRecord::ActiveRecordError
+      false
+    end
 
     def blocked_site_for(request)
       site = Current.site

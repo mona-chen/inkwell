@@ -63,7 +63,14 @@ class ApplicationController < ActionController::Base
   # doesn't ship one); plain 404 for JSON/API requests.
   def render_not_found
     respond_to do |format|
-      format.html { render "errors/not_found", status: :not_found }
+      format.html do
+        document = Inkwell::Hooks.filter(:not_found_document, nil, site: Current.site)
+        if document.present?
+          render html: document.html_safe, layout: false, status: :not_found
+        else
+          render "errors/not_found", status: :not_found
+        end
+      end
       format.any { head :not_found }
     end
   end

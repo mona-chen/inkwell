@@ -19,7 +19,12 @@ module Convert
     end
 
     def sites_domain
-      ENV["CONVERT_SITES_DOMAIN"].to_s.strip.presence || Site.multisite_base_domain
+      configured_sites_domain || Site.multisite_base_domain
+    end
+
+    # Only the explicit setting: nil means this install has no domain set aside for customers.
+    def configured_sites_domain
+      ENV["CONVERT_SITES_DOMAIN"].to_s.strip.downcase.presence
     end
   end
 end

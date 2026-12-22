@@ -58,6 +58,12 @@ module Convert
           "hiddenElements" => %w[query-loop post-content]
         )
       end
+      Inkwell::Hooks.on_filter(:starter_home_document, source: plugin_slug) do |document, site:|
+        document || Convert::PublicPages.starter_home(site)
+      end
+      Inkwell::Hooks.on_filter(:not_found_document, source: plugin_slug) do |document, site:|
+        document || Convert::PublicPages.missing_page(site)
+      end
       Inkwell::Hooks.on_filter(:body_scripts, source: plugin_slug, priority: 20) do |html, site:|
         link = site.respond_to?(:convert_site_link) ? site.convert_site_link : nil
         next html unless link&.active?
