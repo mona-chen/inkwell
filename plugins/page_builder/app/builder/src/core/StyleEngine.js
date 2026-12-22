@@ -10,6 +10,7 @@ const componentStateSelector = (state) => `[data-ink-state="${stateNameFromKey(s
 const DEVICE_WIDTHS = { desktop: null, tablet: 'tablet', mobile: 'mobile' };
 import { usedFonts, fontImportUrl, customFontFaces } from './fonts.js';
 import { designSystemCss } from './designTokens.js';
+import { filterCss, RADIUS_WORDS } from './styleValues.js';
 
 const blurValue = (value) => {
     const size = value && typeof value === 'object' ? Number(value.size) : Number.parseFloat(value);
@@ -97,7 +98,7 @@ export default class StyleEngine {
         }
         // Shadow records also have a blur field. They must reach the x/y branch below;
         // only a record without positional axes is a CSS-filter control value.
-        if (value && typeof value === 'object' && !('x' in value || 'y' in value) && ['blur', 'brightness', 'contrast', 'saturate', 'hue'].some((key) => key in value)) return `blur(${Number(value.blur) || 0}px) brightness(${Number(value.brightness) || 100}%) contrast(${Number(value.contrast) || 100}%) saturate(${Number(value.saturate) || 100}%) hue-rotate(${Number(value.hue) || 0}deg)`;
+        if (value && typeof value === 'object' && !('x' in value || 'y' in value) && ['blur', 'brightness', 'contrast', 'saturate', 'hue'].some((key) => key in value)) return filterCss(value);
         if (value && typeof value === 'object' && 'strokeWidth' in value) return `${Number(value.strokeWidth) || 0}${value.unit || 'px'} ${value.color || 'currentColor'}`;
         if (value && typeof value === 'object' && 'size' in value) return sizeCss(value);
         if (value && typeof value === 'object' && ['top', 'right', 'bottom', 'left'].some((side) => side in value)) {
@@ -126,7 +127,9 @@ export default class StyleEngine {
             .map(([property, value]) => {
                 const css = property === 'background-image' && typeof value === 'string' && value && !/^(url|linear-gradient|radial-gradient)/.test(value)
                     ? `url("${value.replaceAll('"', '\\"')}")`
-                    : this.value(value);
+                    : property === 'border-radius' && typeof value === 'string' && RADIUS_WORDS[value.trim().toLowerCase()]
+                        ? RADIUS_WORDS[value.trim().toLowerCase()]
+                        : this.value(value);
                 if (css === null) { this.reportUnsupported(property, value, context); return ''; }
                 return `${property}:${css};`;
             })

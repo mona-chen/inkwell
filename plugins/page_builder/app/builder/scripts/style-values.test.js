@@ -47,3 +47,11 @@ test('sided records gain the unit the inspector and compiler both read', async (
     assert.equal(normalizeStyleValue('fit-content'), 'fit-content', 'plain CSS strings pass through');
     assert.deepEqual(normalizeStyleValue([{ unit: 'px', value: 4 }]), [{ size: 4, unit: 'px' }], 'lists normalize item by item');
 });
+
+test('filters accept plain numbers and size records, and write only what changes', async () => {
+    const { filterCss, RADIUS_WORDS } = await load();
+    assert.equal(filterCss({ blur: { size: 120, unit: 'px' } }), 'blur(120px)');
+    assert.equal(filterCss({ blur: 8, brightness: 110 }), 'blur(8px) brightness(110%)');
+    assert.equal(filterCss({ blur: 0, brightness: 100 }), 'none');
+    assert.equal(RADIUS_WORDS.pill, '9999px');
+});

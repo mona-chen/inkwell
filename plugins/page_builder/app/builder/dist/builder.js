@@ -15321,8 +15321,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./motionGroups.js */ "./src/core/motionGroups.js");
 /* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./fonts.js */ "./src/core/fonts.js");
 /* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
-/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
-/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
+/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
+/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -15362,6 +15362,7 @@ var DEVICE_WIDTHS = {
   tablet: 'tablet',
   mobile: 'mobile'
 };
+
 
 
 var blurValue = function blurValue(value) {
@@ -15519,17 +15520,17 @@ var StyleEngine = /*#__PURE__*/function () {
       // `{ value, unit }` is the CSS-native spelling of the canonical `{ size, unit }`. Normalizing
       // it here means a payload that says "7px" renders as 7px instead of falling back to whatever
       // the element's default size was.
-      if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.isRecord)(_value) && !Object.hasOwn(_value, 'size') && (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.shapeOf)(_value) === 'size') {
-        var converted = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.sizeCss)(_value);
+      if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.isRecord)(_value) && !Object.hasOwn(_value, 'size') && (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.shapeOf)(_value) === 'size') {
+        var converted = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.sizeCss)(_value);
         if (converted) return converted;
       }
       // Shadow records also have a blur field. They must reach the x/y branch below;
       // only a record without positional axes is a CSS-filter control value.
       if (_value && _typeof(_value) === 'object' && !('x' in _value || 'y' in _value) && ['blur', 'brightness', 'contrast', 'saturate', 'hue'].some(function (key) {
         return key in _value;
-      })) return "blur(".concat(Number(_value.blur) || 0, "px) brightness(").concat(Number(_value.brightness) || 100, "%) contrast(").concat(Number(_value.contrast) || 100, "%) saturate(").concat(Number(_value.saturate) || 100, "%) hue-rotate(").concat(Number(_value.hue) || 0, "deg)");
+      })) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.filterCss)(_value);
       if (_value && _typeof(_value) === 'object' && 'strokeWidth' in _value) return "".concat(Number(_value.strokeWidth) || 0).concat(_value.unit || 'px', " ").concat(_value.color || 'currentColor');
-      if (_value && _typeof(_value) === 'object' && 'size' in _value) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.sizeCss)(_value);
+      if (_value && _typeof(_value) === 'object' && 'size' in _value) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.sizeCss)(_value);
       if (_value && _typeof(_value) === 'object' && ['top', 'right', 'bottom', 'left'].some(function (side) {
         return side in _value;
       })) {
@@ -15552,7 +15553,7 @@ var StyleEngine = /*#__PURE__*/function () {
       }
       // An object the compiler cannot express is dropped by `declarations` and reported there.
       // Stringifying it would publish "[object Object]" as a real declaration.
-      return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.isRecord)(_value) ? null : _value;
+      return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.isRecord)(_value) ? null : _value;
     }
   }, {
     key: "declarations",
@@ -15568,7 +15569,7 @@ var StyleEngine = /*#__PURE__*/function () {
         var _ref5 = _slicedToArray(_ref4, 2),
           property = _ref5[0],
           value = _ref5[1];
-        var css = property === 'background-image' && typeof value === 'string' && value && !/^(url|linear-gradient|radial-gradient)/.test(value) ? "url(\"".concat(value.replaceAll('"', '\\"'), "\")") : _this2.value(value);
+        var css = property === 'background-image' && typeof value === 'string' && value && !/^(url|linear-gradient|radial-gradient)/.test(value) ? "url(\"".concat(value.replaceAll('"', '\\"'), "\")") : property === 'border-radius' && typeof value === 'string' && _styleValues_js__WEBPACK_IMPORTED_MODULE_5__.RADIUS_WORDS[value.trim().toLowerCase()] ? _styleValues_js__WEBPACK_IMPORTED_MODULE_5__.RADIUS_WORDS[value.trim().toLowerCase()] : _this2.value(value);
         if (css === null) {
           _this2.reportUnsupported(property, value, context);
           return '';
@@ -15589,8 +15590,8 @@ var StyleEngine = /*#__PURE__*/function () {
         device: (context === null || context === void 0 ? void 0 : context.device) || null,
         state: (context === null || context === void 0 ? void 0 : context.state) || null,
         property: property,
-        problem: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.shapeOf)(value) === 'unknown' ? 'unrecognized value shape' : 'unrecognized value',
-        value: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.previewValue)(value)
+        problem: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.shapeOf)(value) === 'unknown' ? 'unrecognized value shape' : 'unrecognized value',
+        value: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.previewValue)(value)
       });
     }
   }, {
@@ -15743,16 +15744,16 @@ var StyleEngine = /*#__PURE__*/function () {
       this.diagnostics = [];
       var settings = document.data.settings || {};
       var theme = settings.theme || {};
-      var colors = Object.fromEntries(Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_COLORS).map(function (_ref12) {
+      var colors = Object.fromEntries(Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_COLORS).map(function (_ref12) {
         var _theme$colors;
         var _ref13 = _slicedToArray(_ref12, 2),
           key = _ref13[0],
           fallback = _ref13[1];
         return [key, ((_theme$colors = theme.colors) === null || _theme$colors === void 0 ? void 0 : _theme$colors[key]) || "var(--ink-site-color-".concat(key, ",").concat(fallback, ")")];
       }));
-      var typography = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_TYPOGRAPHY), theme.typography || {});
-      var spacing = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_SPACING), theme.spacing || {});
-      var css = ":root{--ink-color-primary:".concat(colors.primary, ";--ink-color-secondary:").concat(colors.secondary, ";--ink-color-text:").concat(colors.text, ";--ink-color-accent:").concat(colors.accent, ";--ink-content-width:").concat((_theme$spacing = theme.spacing) !== null && _theme$spacing !== void 0 && _theme$spacing.contentWidth ? "".concat(Number(spacing.contentWidth), "px") : "var(--ink-site-content-width,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_SPACING.contentWidth, "px)"), ";--ink-page-gutter:").concat(((_theme$spacing2 = theme.spacing) === null || _theme$spacing2 === void 0 ? void 0 : _theme$spacing2.pageGutter) != null ? "".concat(Number(spacing.pageGutter) || 0, "px") : "var(--ink-site-page-gutter,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_SPACING.pageGutter, "px)"), ";--ink-section-gap:").concat(((_theme$spacing3 = theme.spacing) === null || _theme$spacing3 === void 0 ? void 0 : _theme$spacing3.sectionGap) != null ? "".concat(Number(spacing.sectionGap) || 0, "px") : "var(--ink-site-section-gap,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_SPACING.sectionGap, "px)"), "}body{background:").concat(settings.backgroundColor || '#ffffff', ";color:var(--ink-color-text);font-family:").concat(((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || "var(--ink-site-font-family,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, ")"), ";font-size:").concat((_theme$typography2 = theme.typography) !== null && _theme$typography2 !== void 0 && _theme$typography2.baseSize ? "".concat(Number(typography.baseSize), "px") : "var(--ink-site-base-size,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_TYPOGRAPHY.baseSize, "px)"), ";line-height:").concat(((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || "var(--ink-site-line-height,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, ")"), "}.ink-canvas-root{display:flex;flex-direction:column;gap:var(--ink-section-gap);padding-inline:var(--ink-page-gutter);color:inherit}");
+      var typography = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_TYPOGRAPHY), theme.typography || {});
+      var spacing = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_SPACING), theme.spacing || {});
+      var css = ":root{--ink-color-primary:".concat(colors.primary, ";--ink-color-secondary:").concat(colors.secondary, ";--ink-color-text:").concat(colors.text, ";--ink-color-accent:").concat(colors.accent, ";--ink-content-width:").concat((_theme$spacing = theme.spacing) !== null && _theme$spacing !== void 0 && _theme$spacing.contentWidth ? "".concat(Number(spacing.contentWidth), "px") : "var(--ink-site-content-width,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_SPACING.contentWidth, "px)"), ";--ink-page-gutter:").concat(((_theme$spacing2 = theme.spacing) === null || _theme$spacing2 === void 0 ? void 0 : _theme$spacing2.pageGutter) != null ? "".concat(Number(spacing.pageGutter) || 0, "px") : "var(--ink-site-page-gutter,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_SPACING.pageGutter, "px)"), ";--ink-section-gap:").concat(((_theme$spacing3 = theme.spacing) === null || _theme$spacing3 === void 0 ? void 0 : _theme$spacing3.sectionGap) != null ? "".concat(Number(spacing.sectionGap) || 0, "px") : "var(--ink-site-section-gap,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_SPACING.sectionGap, "px)"), "}body{background:").concat(settings.backgroundColor || '#ffffff', ";color:var(--ink-color-text);font-family:").concat(((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || "var(--ink-site-font-family,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, ")"), ";font-size:").concat((_theme$typography2 = theme.typography) !== null && _theme$typography2 !== void 0 && _theme$typography2.baseSize ? "".concat(Number(typography.baseSize), "px") : "var(--ink-site-base-size,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_TYPOGRAPHY.baseSize, "px)"), ";line-height:").concat(((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || "var(--ink-site-line-height,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, ")"), "}.ink-canvas-root{display:flex;flex-direction:column;gap:var(--ink-section-gap);padding-inline:var(--ink-page-gutter);color:inherit}");
       // Token variables + section vocabulary, for pages that opted into the design system. Ahead of
       // node rules, so a node's own style always wins over the shared vocabulary.
       css += (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.designSystemCss)(settings);
@@ -28543,7 +28544,7 @@ function renderShell(domDocument, node, rootClass) {
 // a page-width contract, but they do own a surface, an optional overlay, and a child-layout
 // root so Freeform, Stack, and Grid remain interchangeable without changing the tree.
 function renderFrame(domDocument, node) {
-  var _node$settings2, _node$settings3, _node$children;
+  var _node$settings2, _node$settings3, _node$styles3, _node$children;
   var link = _typeof((_node$settings2 = node.settings) === null || _node$settings2 === void 0 ? void 0 : _node$settings2.link) === 'object' ? node.settings.link : {
     url: (_node$settings3 = node.settings) === null || _node$settings3 === void 0 ? void 0 : _node$settings3.link
   };
@@ -28560,9 +28561,13 @@ function renderFrame(domDocument, node) {
   // content decides the size. It is chrome (see canvas-editor.scss), never a stored style: a
   // persisted 120x80 minimum would publish, and would pin a Frame that hugs, or that the author
   // sized by hand (a drawn 7px dot is an empty Frame too).
-  if (!((_node$children = node.children) !== null && _node$children !== void 0 && _node$children.length)) {
-    var _node$styles3;
-    var base = ((_node$styles3 = node.styles) === null || _node$styles3 === void 0 || (_node$styles3 = _node$styles3.desktop) === null || _node$styles3 === void 0 ? void 0 : _node$styles3.base) || {};
+  // A Frame that paints something (a fill, a border, a shadow) or takes its size from its
+  // parent's flex/grid track is a drawn shape -- a chart bar, a dot, a glow -- not a placeholder.
+  var base = ((_node$styles3 = node.styles) === null || _node$styles3 === void 0 || (_node$styles3 = _node$styles3.desktop) === null || _node$styles3 === void 0 ? void 0 : _node$styles3.base) || {};
+  var drawn = ['background', 'background-color', 'background-image', 'border', 'box-shadow', 'flex', 'flex-grow', 'grid-column', 'grid-row'].some(function (key) {
+    return base[key] !== undefined && base[key] !== '';
+  });
+  if (!((_node$children = node.children) !== null && _node$children !== void 0 && _node$children.length) && !drawn) {
     if (base.width === undefined || (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_1__.isHugSize)(base.width)) root.classList.add('ink-is-empty-w');
     if (base.height === undefined || (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_1__.isHugSize)(base.height)) root.classList.add('ink-is-empty-h');
   }
@@ -33899,9 +33904,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   FILTER_KEYS: () => (/* binding */ FILTER_KEYS),
 /* harmony export */   GAP_KEYS: () => (/* binding */ GAP_KEYS),
 /* harmony export */   HUG_SIZES: () => (/* binding */ HUG_SIZES),
+/* harmony export */   RADIUS_WORDS: () => (/* binding */ RADIUS_WORDS),
 /* harmony export */   SHADOW_KEYS: () => (/* binding */ SHADOW_KEYS),
 /* harmony export */   SIZE_KEYS: () => (/* binding */ SIZE_KEYS),
 /* harmony export */   STROKE_KEYS: () => (/* binding */ STROKE_KEYS),
+/* harmony export */   filterCss: () => (/* binding */ filterCss),
 /* harmony export */   isHugSize: () => (/* binding */ isHugSize),
 /* harmony export */   isRecord: () => (/* binding */ isRecord),
 /* harmony export */   isUnsupportedValue: () => (/* binding */ isUnsupportedValue),
@@ -34036,6 +34043,37 @@ function previewValue(value) {
 var HUG_SIZES = new Set(['fit-content', 'max-content', 'min-content', 'auto']);
 var isHugSize = function isHugSize(value) {
   return typeof value === 'string' && HUG_SIZES.has(value.trim().toLowerCase());
+};
+
+// A filter record from the panel ({ blur: 8 }) or from the AI ({ blur: { size: 120, unit: 'px' } }).
+// Each field may be a number, a numeric string or a size record; only the functions that change
+// anything are written, so an untouched filter is `none` rather than a chain of no-ops.
+var filterNumber = function filterNumber(value) {
+  var _value$size;
+  if (value && _typeof(value) === 'object') return Number.parseFloat((_value$size = value.size) !== null && _value$size !== void 0 ? _value$size : value.value);
+  return Number.parseFloat(value);
+};
+function filterCss(value) {
+  var parts = [];
+  var blur = filterNumber(value.blur);
+  if (Number.isFinite(blur) && blur > 0) parts.push("blur(".concat(blur, "px)"));
+  [['brightness', 100, '%'], ['contrast', 100, '%'], ['saturate', 100, '%'], ['hue', 0, 'deg']].forEach(function (_ref) {
+    var _ref2 = _slicedToArray(_ref, 3),
+      key = _ref2[0],
+      neutral = _ref2[1],
+      unit = _ref2[2];
+    var amount = filterNumber(value[key]);
+    if (Number.isFinite(amount) && amount !== neutral) parts.push("".concat(key === 'hue' ? 'hue-rotate' : key, "(").concat(amount).concat(unit, ")"));
+  });
+  return parts.length ? parts.join(' ') : 'none';
+}
+// Shape words people (and the AI) use for corners.
+var RADIUS_WORDS = {
+  pill: '9999px',
+  round: '9999px',
+  full: '9999px',
+  circle: '50%',
+  none: '0'
 };
 
 /***/ }),

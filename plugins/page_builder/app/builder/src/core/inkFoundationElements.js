@@ -131,8 +131,11 @@ function renderFrame(domDocument, node) {
     // content decides the size. It is chrome (see canvas-editor.scss), never a stored style: a
     // persisted 120x80 minimum would publish, and would pin a Frame that hugs, or that the author
     // sized by hand (a drawn 7px dot is an empty Frame too).
-    if (!node.children?.length) {
-        const base = node.styles?.desktop?.base || {};
+    // A Frame that paints something (a fill, a border, a shadow) or takes its size from its
+    // parent's flex/grid track is a drawn shape -- a chart bar, a dot, a glow -- not a placeholder.
+    const base = node.styles?.desktop?.base || {};
+    const drawn = ['background', 'background-color', 'background-image', 'border', 'box-shadow', 'flex', 'flex-grow', 'grid-column', 'grid-row'].some((key) => base[key] !== undefined && base[key] !== '');
+    if (!node.children?.length && !drawn) {
         if (base.width === undefined || isHugSize(base.width)) root.classList.add('ink-is-empty-w');
         if (base.height === undefined || isHugSize(base.height)) root.classList.add('ink-is-empty-h');
     }

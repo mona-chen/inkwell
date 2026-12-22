@@ -93,3 +93,24 @@ export function previewValue(value) {
 // "as wide as my content" and "never narrower than 120px" cannot both be a design decision.
 export const HUG_SIZES = new Set(['fit-content', 'max-content', 'min-content', 'auto']);
 export const isHugSize = (value) => typeof value === 'string' && HUG_SIZES.has(value.trim().toLowerCase());
+
+// A filter record from the panel ({ blur: 8 }) or from the AI ({ blur: { size: 120, unit: 'px' } }).
+// Each field may be a number, a numeric string or a size record; only the functions that change
+// anything are written, so an untouched filter is `none` rather than a chain of no-ops.
+const filterNumber = (value) => {
+    if (value && typeof value === 'object') return Number.parseFloat(value.size ?? value.value);
+    return Number.parseFloat(value);
+};
+export function filterCss(value) {
+    const parts = [];
+    const blur = filterNumber(value.blur);
+    if (Number.isFinite(blur) && blur > 0) parts.push(`blur(${blur}px)`);
+    [['brightness', 100, '%'], ['contrast', 100, '%'], ['saturate', 100, '%'], ['hue', 0, 'deg']].forEach(([key, neutral, unit]) => {
+        const amount = filterNumber(value[key]);
+        if (Number.isFinite(amount) && amount !== neutral) parts.push(`${key === 'hue' ? 'hue-rotate' : key}(${amount}${unit})`);
+    });
+    return parts.length ? parts.join(' ') : 'none';
+}
+// Shape words people (and the AI) use for corners.
+export const RADIUS_WORDS = { pill: '9999px', round: '9999px', full: '9999px', circle: '50%', none: '0' };
+
