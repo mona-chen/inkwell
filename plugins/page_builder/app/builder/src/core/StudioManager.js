@@ -153,11 +153,28 @@ export default class StudioManager {
             const value = (parseFloat(style[side]) || 0) + distance * sign * (side === primary ? 1 : -1);
             return { id, before: structuredClone(node.styles), patch: { [this.runtime.responsive.device]: { base: { [side]: { size: value, unit: 'px' } } } } };
         }).filter(Boolean);
-        if (!changes.length) return false;
+        if (!changes.length) return this.reorder(ids, sign);
         this.runtime.history.execute({ label: 'Nudge selection',
             do: () => changes.forEach(({ id, patch }) => this.runtime.document.update(id, { styles: patch })),
             undo: () => changes.forEach(({ id, before }) => { const node = this.runtime.document.get(id); if (node) { node.styles = structuredClone(before); this.runtime.events.emit('document:update', { id, patch: { styles: before } }); } }),
         });
+        return true;
+    }
+
+    // Arrow keys on a layer that sits in a stack (not positioned) move it one place earlier or
+    // later among its siblings, as Framer does, so a card or a section can be reordered from the
+    // keyboard. The selection stays on the moved layer and one undo puts it back.
+    reorder(ids, sign) {
+        if (ids.length !== 1) return false;
+        const id = ids[0]; const node = this.runtime.document.get(id);
+        if (!node || node.settings.locked) return false;
+        const parent = this.runtime.document.parentOf(id);
+        const siblings = parent ? parent.children : this.runtime.document.data.children;
+        const index = siblings.findIndex((child) => child.id === id);
+        const next = index + sign;
+        if (index < 0 || next < 0 || next >= siblings.length) return true; // at an end: swallow the key, do nothing
+        this.runtime.move(id, { parentId: parent?.id || null, index: sign > 0 ? index + 2 : index - 1 });
+        this.runtime.selection.select(id);
         return true;
     }
 

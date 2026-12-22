@@ -15,6 +15,7 @@ import registerInkElements from './inkElements.js';
 import PanelManager from './PanelManager.js';
 import * as controlsModule from './controls/index.js';
 import DragDropManager from './DragDropManager.js';
+import CanvasSpacingManager from './CanvasSpacingManager.js';
 import ContextMenuManager from './ContextMenuManager.js';
 import { isElementHidden } from './clientConfig.js';
 import { childHostOf } from './childHost.js';
@@ -117,6 +118,7 @@ export default class EditorRuntime {
         if (panel) {
             this.panel = new PanelManager({ runtime: this, container: panel, role: 'main' }).mount();
             this.dragDrop = new DragDropManager({ runtime: this, canvas: root, library: panel }).mount();
+            this.spacing = new CanvasSpacingManager({ runtime: this, canvas: root }).mount();
         }
         if (settingsPanel) this.settingsPanel = new PanelManager({ runtime: this, container: settingsPanel, role: 'settings' }).mount();
         this.contextMenu = new ContextMenuManager({ runtime: this, canvas: root }).mount();

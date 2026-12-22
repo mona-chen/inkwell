@@ -3568,6 +3568,585 @@ var CanvasRenderer = /*#__PURE__*/function () {
 
 /***/ }),
 
+/***/ "./src/core/CanvasSpacingManager.js":
+/*!******************************************!*\
+  !*** ./src/core/CanvasSpacingManager.js ***!
+  \******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ CanvasSpacingManager)
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+// Spacing you can see and drag, and distances you can read, on the canvas itself.
+//
+// Padding: with one layer selected and the pointer over it, its padding shows as tinted bands
+// inside its edges. Drag a band to change that side; hold Shift to change all four sides, or
+// Option to change the opposite pair with it. Gap: between the children of a stack or grid, the
+// gap shows as a band you drag to widen or narrow it. Both are Framer's stack handles.
+//
+// Measure: hold Option with a layer selected and point at any other layer to read the distances
+// between them (or from the layer to the inside of its container), as in Figma and Framer.
+//
+// Everything here lives in one editor-only layer of fixed-position boxes in the canvas document,
+// redrawn on the next frame after anything that can move them. A drag previews with inline styles
+// and commits once, as one undoable style change, on release.
+
+var SIDES = ['top', 'right', 'bottom', 'left'];
+var OPPOSITE = {
+  top: 'bottom',
+  bottom: 'top',
+  left: 'right',
+  right: 'left'
+};
+var px = function px(value) {
+  return Math.max(0, Math.round(value));
+};
+var num = function num(value) {
+  return value === 'normal' ? 0 : Number.parseFloat(value) || 0;
+};
+var CanvasSpacingManager = /*#__PURE__*/function () {
+  function CanvasSpacingManager() {
+    var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+      runtime = _ref.runtime,
+      canvas = _ref.canvas;
+    _classCallCheck(this, CanvasSpacingManager);
+    this.runtime = runtime;
+    this.canvas = canvas;
+    this.doc = canvas.ownerDocument;
+    this.view = this.doc.defaultView;
+    this.layer = null;
+    this.measureLayer = null;
+    this.drag = null;
+    this.frame = 0;
+    this.inside = false;
+    this.unsubs = [];
+  }
+  return _createClass(CanvasSpacingManager, [{
+    key: "mount",
+    value: function mount() {
+      var _this = this,
+        _this$view$parent;
+      this.layer = this.box('ink-spacing-layer', this.doc.body);
+      this.measureLayer = this.box('ink-measure-layer', this.doc.body);
+      var schedule = function schedule() {
+        return _this.schedule();
+      };
+      ['selection:change', 'document:update', 'document:move', 'document:insert', 'document:remove', 'document:replace', 'responsive:change'].forEach(function (name) {
+        var off = _this.runtime.events.on(name, schedule);
+        if (typeof off === 'function') _this.unsubs.push(off);
+      });
+      var listen = function listen(target, type, handler, options) {
+        target.addEventListener(type, handler, options);
+        _this.unsubs.push(function () {
+          return target.removeEventListener(type, handler, options);
+        });
+      };
+      listen(this.view, 'scroll', schedule, true);
+      listen(this.view, 'resize', schedule);
+      // Window capture runs before the document's own capture listeners, so a press on a band
+      // never reaches the marquee, the move drag or the selection.
+      listen(this.view, 'pointerdown', function (event) {
+        return _this.onPointerDown(event);
+      }, true);
+      listen(this.doc, 'pointermove', function (event) {
+        return _this.onPointerMove(event);
+      }, true);
+      listen(this.doc, 'pointerleave', function () {
+        _this.setInside(false);
+        _this.clearMeasure();
+      }, true);
+      var keys = function keys(event) {
+        if (event.key === 'Alt' && event.type === 'keyup') _this.clearMeasure();
+      };
+      listen(this.doc, 'keyup', keys, true);
+      var parentDoc = (_this$view$parent = this.view.parent) === null || _this$view$parent === void 0 ? void 0 : _this$view$parent.document;
+      if (parentDoc && parentDoc !== this.doc) listen(parentDoc, 'keyup', keys, true);
+      this.schedule();
+      return this;
+    }
+  }, {
+    key: "destroy",
+    value: function destroy() {
+      var _this$layer, _this$measureLayer;
+      this.finishDrag(false);
+      this.unsubs.forEach(function (off) {
+        return off();
+      });
+      this.unsubs = [];
+      (_this$layer = this.layer) === null || _this$layer === void 0 || _this$layer.remove();
+      (_this$measureLayer = this.measureLayer) === null || _this$measureLayer === void 0 || _this$measureLayer.remove();
+    }
+  }, {
+    key: "box",
+    value: function box(className, parent) {
+      var element = this.doc.createElement('div');
+      element.className = className;
+      element.dataset.inkEditorOnly = '';
+      parent.appendChild(element);
+      return element;
+    }
+  }, {
+    key: "place",
+    value: function place(element, rect) {
+      element.style.left = "".concat(rect.left, "px");
+      element.style.top = "".concat(rect.top, "px");
+      element.style.width = "".concat(Math.max(0, rect.width), "px");
+      element.style.height = "".concat(Math.max(0, rect.height), "px");
+      return element;
+    }
+  }, {
+    key: "schedule",
+    value: function schedule() {
+      var _this2 = this;
+      if (this.frame) return;
+      this.frame = this.view.requestAnimationFrame(function () {
+        _this2.frame = 0;
+        _this2.render();
+      });
+    }
+  }, {
+    key: "designing",
+    value: function designing() {
+      var body = this.doc.body.classList;
+      return body.contains('ink-builder-design') && !['ink-is-resizing', 'ink-is-position-dragging', 'ink-is-rotating', 'ink-is-drawing-frame'].some(function (name) {
+        return body.contains(name);
+      });
+    }
+  }, {
+    key: "target",
+    value: function target() {
+      var _this$runtime$canvas$;
+      var ids = _toConsumableArray(this.runtime.selection.selectedIds || []);
+      if (ids.length !== 1) return null;
+      var node = this.runtime.document.get(ids[0]);
+      var element = (_this$runtime$canvas$ = this.runtime.canvas.instances.get(ids[0])) === null || _this$runtime$canvas$ === void 0 ? void 0 : _this$runtime$canvas$.element;
+      if (!node || !element || !element.isConnected || node.settings.locked) return null;
+      return {
+        node: node,
+        element: element
+      };
+    }
+
+    // The children that take part in the layer's layout: rendered layers, not editor chrome.
+  }, {
+    key: "layoutChildren",
+    value: function layoutChildren(element) {
+      return _toConsumableArray(element.children).filter(function (child) {
+        var _child$dataset;
+        return ((_child$dataset = child.dataset) === null || _child$dataset === void 0 ? void 0 : _child$dataset.inkElementId) && child.getClientRects().length;
+      });
+    }
+  }, {
+    key: "render",
+    value: function render() {
+      var _this3 = this;
+      this.layer.replaceChildren();
+      var target = this.designing() ? this.target() : null;
+      this.current = target;
+      if (!target) {
+        this.layer.classList.remove('is-visible');
+        return;
+      }
+      var node = target.node,
+        element = target.element;
+      var style = this.view.getComputedStyle(element);
+      var rect = element.getBoundingClientRect();
+      var border = Object.fromEntries(SIDES.map(function (side) {
+        return [side, num(style["border".concat(side[0].toUpperCase()).concat(side.slice(1), "Width")])];
+      }));
+      var pad = Object.fromEntries(SIDES.map(function (side) {
+        return [side, num(style["padding".concat(side[0].toUpperCase()).concat(side.slice(1))])];
+      }));
+      var inner = {
+        left: rect.left + border.left,
+        top: rect.top + border.top,
+        right: rect.right - border.right,
+        bottom: rect.bottom - border.bottom
+      };
+      var container = element.dataset.inkKind !== 'widget';
+      var content = {
+        left: inner.left + pad.left,
+        right: inner.right - pad.right,
+        top: inner.top + pad.top,
+        bottom: inner.bottom - pad.bottom
+      };
+      // A side with no padding still gets a grab strip just inside the edge, so padding can be
+      // pulled out of nothing, as in Framer. Its thickness follows the canvas zoom.
+      var scale = Number.parseFloat(this.view.getComputedStyle(this.doc.body).getPropertyValue('--ink-editor-canvas-scale')) || 1;
+      var grab = 6 / scale;
+      var thick = function thick(value) {
+        return container ? Math.max(value, grab) : value;
+      };
+      var bands = {
+        top: {
+          left: inner.left,
+          top: inner.top,
+          width: inner.right - inner.left,
+          height: thick(pad.top)
+        },
+        bottom: {
+          left: inner.left,
+          top: inner.bottom - thick(pad.bottom),
+          width: inner.right - inner.left,
+          height: thick(pad.bottom)
+        },
+        left: {
+          left: inner.left,
+          top: inner.top + thick(pad.top),
+          width: thick(pad.left),
+          height: inner.bottom - inner.top - thick(pad.top) - thick(pad.bottom)
+        },
+        right: {
+          left: inner.right - thick(pad.right),
+          top: inner.top + thick(pad.top),
+          width: thick(pad.right),
+          height: inner.bottom - inner.top - thick(pad.top) - thick(pad.bottom)
+        }
+      };
+      SIDES.forEach(function (side) {
+        if (!container && !pad[side]) return;
+        if (rect.width < 24 || rect.height < 24) return;
+        var band = _this3.place(_this3.box("ink-spacing-band is-padding is-".concat(side).concat(pad[side] ? '' : ' is-empty'), _this3.layer), bands[side]);
+        band.dataset.inkSpacing = 'padding';
+        band.dataset.side = side;
+        var grip = _this3.box('ink-spacing-grip', band);
+        grip.textContent = String(px(pad[side]));
+      });
+      var display = style.display;
+      if (/flex|grid/.test(display)) {
+        var children = this.layoutChildren(element);
+        var columnGap = num(style.columnGap);
+        var rowGap = num(style.rowGap);
+        var seen = new Set();
+        for (var index = 1; index < children.length; index += 1) {
+          var a = children[index - 1].getBoundingClientRect();
+          var b = children[index].getBoundingClientRect();
+          var overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          var overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          var gap = null;
+          if (b.left >= a.right - 1 && overlapY > 0) gap = {
+            axis: 'column',
+            rect: {
+              left: a.right,
+              top: Math.max(a.top, b.top),
+              width: b.left - a.right,
+              height: overlapY
+            },
+            value: columnGap
+          };
+          // A row gap belongs to the whole row, so it spans the content box.
+          else if (b.top >= a.bottom - 1) gap = {
+            axis: 'row',
+            rect: {
+              left: /grid/.test(display) ? content.left : overlapX > 0 ? Math.max(a.left, b.left) : a.left,
+              top: a.bottom,
+              width: /grid/.test(display) ? content.right - content.left : overlapX > 0 ? overlapX : a.width,
+              height: b.top - a.bottom
+            },
+            value: rowGap
+          };
+          if (!gap || gap.rect.width < 1 && gap.rect.height < 1) continue;
+          var key = "".concat(gap.axis, ":").concat(Math.round(gap.rect.left), ":").concat(Math.round(gap.rect.top));
+          if (seen.has(key)) continue;
+          seen.add(key);
+          // An empty gap still gets a grab strip, centred on the seam.
+          if (gap.axis === 'column' && gap.rect.width < 6) {
+            gap.rect.left -= (6 - gap.rect.width) / 2;
+            gap.rect.width = 6;
+          }
+          if (gap.axis === 'row' && gap.rect.height < 6) {
+            gap.rect.top -= (6 - gap.rect.height) / 2;
+            gap.rect.height = 6;
+          }
+          var band = this.place(this.box("ink-spacing-band is-gap is-".concat(gap.axis), this.layer), gap.rect);
+          band.dataset.inkSpacing = 'gap';
+          band.dataset.axis = gap.axis;
+          var grip = this.box('ink-spacing-grip', band);
+          grip.textContent = String(px(gap.value));
+        }
+      }
+      this.layer.classList.toggle('is-visible', this.inside || !!this.drag);
+      this.layer.classList.toggle('is-dragging', !!this.drag);
+      if (this.drag) this.layer.querySelectorAll('.ink-spacing-band').forEach(function (band) {
+        return band.classList.toggle('is-active', _this3.matchesDrag(band));
+      });
+    }
+  }, {
+    key: "matchesDrag",
+    value: function matchesDrag(band) {
+      var drag = this.drag;
+      if (!drag) return false;
+      if (drag.kind === 'gap') return band.dataset.inkSpacing === 'gap' && band.dataset.axis === drag.axis;
+      return band.dataset.inkSpacing === 'padding' && (drag.sides || [drag.side]).includes(band.dataset.side);
+    }
+  }, {
+    key: "setInside",
+    value: function setInside(inside) {
+      if (this.inside === inside) return;
+      this.inside = inside;
+      this.layer.classList.toggle('is-visible', inside || !!this.drag);
+    }
+  }, {
+    key: "onPointerMove",
+    value: function onPointerMove(event) {
+      if (this.drag) return;
+      var target = this.current;
+      if (!target || !this.designing()) {
+        this.setInside(false);
+        this.clearMeasure();
+        return;
+      }
+      var rect = target.element.getBoundingClientRect();
+      this.setInside(event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom);
+      if (event.altKey) {
+        var _event$target$closest, _event$target;
+        var over = (_event$target$closest = (_event$target = event.target).closest) === null || _event$target$closest === void 0 ? void 0 : _event$target$closest.call(_event$target, '[data-ink-element-id]');
+        if (over && over !== target.element) this.measure(target.element, over);else this.clearMeasure();
+      } else this.clearMeasure();
+    }
+
+    // ---------------------------------------------------------------------------- dragging
+  }, {
+    key: "onPointerDown",
+    value: function onPointerDown(event) {
+      var _event$target$closest2,
+        _event$target2,
+        _this4 = this;
+      var band = (_event$target$closest2 = (_event$target2 = event.target).closest) === null || _event$target$closest2 === void 0 ? void 0 : _event$target$closest2.call(_event$target2, '.ink-spacing-band');
+      if (!band || event.button !== 0 || !this.current || !this.designing()) return;
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+      var _this$current = this.current,
+        node = _this$current.node,
+        element = _this$current.element;
+      var style = this.view.getComputedStyle(element);
+      this.drag = {
+        id: node.id,
+        element: element,
+        kind: band.dataset.inkSpacing,
+        side: band.dataset.side,
+        axis: band.dataset.axis,
+        startX: event.clientX,
+        startY: event.clientY,
+        moved: false,
+        device: this.runtime.responsive.device || 'desktop',
+        basePad: Object.fromEntries(SIDES.map(function (side) {
+          return [side, num(style["padding".concat(side[0].toUpperCase()).concat(side.slice(1))])];
+        })),
+        baseGap: {
+          row: num(style.rowGap),
+          column: num(style.columnGap)
+        }
+      };
+      this.drag.pad = _objectSpread({}, this.drag.basePad);
+      this.drag.gap = _objectSpread({}, this.drag.baseGap);
+      var move = function move(pointer) {
+        return _this4.onDragMove(pointer);
+      };
+      var up = function up() {
+        return _this4.finishDrag(true);
+      };
+      var key = function key(keyEvent) {
+        if (keyEvent.key === 'Escape') _this4.finishDrag(false);
+      };
+      this.drag.listeners = {
+        move: move,
+        up: up,
+        key: key
+      };
+      this.view.addEventListener('pointermove', move, true);
+      this.view.addEventListener('pointerup', up, true);
+      this.view.addEventListener('pointercancel', up, true);
+      this.view.addEventListener('keydown', key, true);
+      this.doc.body.classList.add('ink-is-spacing');
+      this.ensureTooltip();
+      this.render();
+    }
+  }, {
+    key: "onDragMove",
+    value: function onDragMove(event) {
+      var drag = this.drag;
+      if (!drag) return;
+      event.preventDefault();
+      event.stopPropagation();
+      var dx = event.clientX - drag.startX;
+      var dy = event.clientY - drag.startY;
+      if (!drag.moved && Math.hypot(dx, dy) < 2) return;
+      drag.moved = true;
+      // Hold Cmd/Ctrl for steps of 8, the usual spacing scale.
+      var step = function step(value) {
+        return event.metaKey || event.ctrlKey ? Math.round(value / 8) * 8 : Math.round(value);
+      };
+      var label;
+      if (drag.kind === 'padding') {
+        var delta = {
+          top: dy,
+          bottom: -dy,
+          left: dx,
+          right: -dx
+        }[drag.side];
+        var value = Math.max(0, step(drag.basePad[drag.side] + delta));
+        drag.sides = event.shiftKey ? SIDES : event.altKey ? [drag.side, OPPOSITE[drag.side]] : [drag.side];
+        drag.pad = _objectSpread({}, drag.basePad);
+        drag.sides.forEach(function (side) {
+          drag.pad[side] = value;
+        });
+        SIDES.forEach(function (side) {
+          return drag.element.style.setProperty("padding-".concat(side), "".concat(drag.pad[side], "px"));
+        });
+        label = "".concat(event.shiftKey ? 'Padding' : event.altKey ? /top|bottom/.test(drag.side) ? 'Padding Y' : 'Padding X' : "Padding ".concat(drag.side), " ").concat(value);
+      } else {
+        var _delta = drag.axis === 'column' ? dx : dy;
+        var _value = Math.max(0, step(drag.baseGap[drag.axis] + _delta));
+        drag.gap = _objectSpread(_objectSpread({}, drag.baseGap), {}, _defineProperty({}, drag.axis, _value));
+        drag.element.style.setProperty(drag.axis === 'column' ? 'column-gap' : 'row-gap', "".concat(_value, "px"));
+        label = "Gap ".concat(_value);
+      }
+      this.tooltip.textContent = label;
+      this.tooltip.style.left = "".concat(event.clientX, "px");
+      this.tooltip.style.top = "".concat(event.clientY, "px");
+      this.tooltip.hidden = false;
+      this.render();
+    }
+  }, {
+    key: "finishDrag",
+    value: function finishDrag(commit) {
+      var drag = this.drag;
+      if (!drag) return;
+      var _drag$listeners = drag.listeners,
+        move = _drag$listeners.move,
+        up = _drag$listeners.up,
+        key = _drag$listeners.key;
+      this.view.removeEventListener('pointermove', move, true);
+      this.view.removeEventListener('pointerup', up, true);
+      this.view.removeEventListener('pointercancel', up, true);
+      this.view.removeEventListener('keydown', key, true);
+      this.doc.body.classList.remove('ink-is-spacing');
+      if (this.tooltip) this.tooltip.hidden = true;
+      this.drag = null;
+      ['padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'column-gap', 'row-gap'].forEach(function (property) {
+        return drag.element.style.removeProperty(property);
+      });
+      if (commit && drag.moved) {
+        var patch = drag.kind === 'padding' ? {
+          padding: _objectSpread(_objectSpread({}, Object.fromEntries(SIDES.map(function (side) {
+            return [side, drag.pad[side]];
+          }))), {}, {
+            unit: 'px'
+          })
+        } : {
+          gap: {
+            row: drag.gap.row,
+            column: drag.gap.column,
+            unit: 'px'
+          }
+        };
+        this.runtime.update(drag.id, {
+          styles: _defineProperty({}, drag.device, {
+            base: patch
+          })
+        }, drag.kind === 'padding' ? 'Change padding' : 'Change gap');
+      }
+      this.schedule();
+    }
+  }, {
+    key: "ensureTooltip",
+    value: function ensureTooltip() {
+      if (this.tooltip) return;
+      this.tooltip = this.box('ink-spacing-tooltip', this.doc.body);
+      this.tooltip.hidden = true;
+    }
+
+    // ---------------------------------------------------------------------------- measuring
+  }, {
+    key: "clearMeasure",
+    value: function clearMeasure() {
+      var _this$measureLayer2;
+      if ((_this$measureLayer2 = this.measureLayer) !== null && _this$measureLayer2 !== void 0 && _this$measureLayer2.childElementCount) this.measureLayer.replaceChildren();
+    }
+  }, {
+    key: "measure",
+    value: function measure(fromElement, toElement) {
+      var _this5 = this;
+      this.clearMeasure();
+      var a = fromElement.getBoundingClientRect();
+      var b = toElement.getBoundingClientRect();
+      var outline = this.place(this.box('ink-measure-target', this.measureLayer), {
+        left: b.left,
+        top: b.top,
+        width: b.width,
+        height: b.height
+      });
+      outline.dataset.inkEditorOnly = '';
+      var line = function line(orientation, start, end, cross) {
+        var length = end - start;
+        if (length < 1) return;
+        var marker = _this5.box("ink-measure-line is-".concat(orientation), _this5.measureLayer);
+        if (orientation === 'horizontal') _this5.place(marker, {
+          left: start,
+          top: cross,
+          width: length,
+          height: 0
+        });else _this5.place(marker, {
+          left: cross,
+          top: start,
+          width: 0,
+          height: length
+        });
+        var label = _this5.box('ink-measure-label', marker);
+        label.textContent = String(Math.round(length));
+      };
+      var contains = function contains(outer, innerRect) {
+        return outer.left <= innerRect.left && outer.right >= innerRect.right && outer.top <= innerRect.top && outer.bottom >= innerRect.bottom;
+      };
+      var midY = (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2;
+      var midX = (Math.max(a.left, b.left) + Math.min(a.right, b.right)) / 2;
+      if (contains(b, a) || contains(a, b)) {
+        var _ref2 = contains(b, a) ? [b, a] : [a, b],
+          _ref3 = _slicedToArray(_ref2, 2),
+          outer = _ref3[0],
+          innerRect = _ref3[1];
+        var cy = innerRect.top + innerRect.height / 2;
+        var cx = innerRect.left + innerRect.width / 2;
+        line('horizontal', outer.left, innerRect.left, cy);
+        line('horizontal', innerRect.right, outer.right, cy);
+        line('vertical', outer.top, innerRect.top, cx);
+        line('vertical', innerRect.bottom, outer.bottom, cx);
+        return;
+      }
+      var crossY = Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top) ? midY : a.top + a.height / 2;
+      var crossX = Math.min(a.right, b.right) > Math.max(a.left, b.left) ? midX : a.left + a.width / 2;
+      if (b.left >= a.right) line('horizontal', a.right, b.left, crossY);else if (a.left >= b.right) line('horizontal', b.right, a.left, crossY);
+      if (b.top >= a.bottom) line('vertical', a.bottom, b.top, crossX);else if (a.top >= b.bottom) line('vertical', b.bottom, a.top, crossX);
+    }
+  }]);
+}();
+
+
+/***/ }),
+
 /***/ "./src/core/CodeFormatter.js":
 /*!***********************************!*\
   !*** ./src/core/CodeFormatter.js ***!
@@ -7774,6 +8353,13 @@ var DragDropManager = /*#__PURE__*/function () {
           if (!_this.onFrameDrawPointerDown(event) && !_this.onMarqueePointerDown(event)) _this.onPositionPointerDown(event);
         };
         this.iframeDoc.addEventListener('pointerdown', pointerDown, true);
+        var doubleClick = function doubleClick(event) {
+          return _this.onResizeHandleDoubleClick(event);
+        };
+        this.iframeDoc.addEventListener('dblclick', doubleClick, true);
+        this._unsubs.push(function () {
+          return _this.iframeDoc.removeEventListener('dblclick', doubleClick, true);
+        });
         this._unsubs.push(function () {
           return _this.iframeDoc.removeEventListener('pointerdown', pointerDown, true);
         });
@@ -8798,6 +9384,33 @@ var DragDropManager = /*#__PURE__*/function () {
       var rawH = storedValue(node, 'height', device);
       var baseW = parseSize(rawW, Math.round(rect.width));
       var baseH = parseSize(rawH, Math.round(rect.height));
+
+      // Snap targets, in viewport coordinates: the parent's content box (edges and centre) and the
+      // edges of every sibling. A moving edge that lands within a few pixels of one sticks to it,
+      // and an edge that reaches the parent's far side reads as Fill.
+      var parentElement = element.parentElement;
+      var parentRect = parentElement.getBoundingClientRect();
+      var parentStyle = view.getComputedStyle(parentElement);
+      var content = {
+        left: parentRect.left + (parseFloat(parentStyle.borderLeftWidth) || 0) + (parseFloat(parentStyle.paddingLeft) || 0),
+        right: parentRect.right - (parseFloat(parentStyle.borderRightWidth) || 0) - (parseFloat(parentStyle.paddingRight) || 0),
+        top: parentRect.top + (parseFloat(parentStyle.borderTopWidth) || 0) + (parseFloat(parentStyle.paddingTop) || 0),
+        bottom: parentRect.bottom - (parseFloat(parentStyle.borderBottomWidth) || 0) - (parseFloat(parentStyle.paddingBottom) || 0)
+      };
+      var siblingRects = _toConsumableArray(parentElement.children).filter(function (child) {
+        var _child$dataset;
+        return child !== element && ((_child$dataset = child.dataset) === null || _child$dataset === void 0 ? void 0 : _child$dataset.inkElementId);
+      }).map(function (child) {
+        return child.getBoundingClientRect();
+      }).filter(function (box) {
+        return box.width || box.height;
+      });
+      var snapX = [content.left, content.right, (content.left + content.right) / 2].concat(_toConsumableArray(siblingRects.flatMap(function (box) {
+        return [box.left, box.right];
+      })));
+      var snapY = [content.top, content.bottom].concat(_toConsumableArray(siblingRects.flatMap(function (box) {
+        return [box.top, box.bottom];
+      })));
       this.resizeDrag = {
         id: id,
         node: node,
@@ -8806,6 +9419,10 @@ var DragDropManager = /*#__PURE__*/function () {
         direction: direction,
         baseW: baseW,
         baseH: baseH,
+        content: content,
+        snapX: snapX,
+        snapY: snapY,
+        fill: false,
         startX: event.clientX,
         startY: event.clientY,
         origLeft: rect.left,
@@ -8854,16 +9471,53 @@ var DragDropManager = /*#__PURE__*/function () {
       event.preventDefault();
       event.stopPropagation();
       var d = drag.direction;
+      // Snap the moving edge (Alt turns snapping off). Works in viewport pixels before any unit
+      // conversion, then reports which line it caught so a guide can be drawn there.
+      var guides = [];
+      var snapEdge = function snapEdge(edge, targets, axis) {
+        if (event.altKey) return 0;
+        var best = null;
+        targets.forEach(function (target) {
+          var delta = target - edge;
+          if (Math.abs(delta) <= 6 && (!best || Math.abs(delta) < Math.abs(best))) best = delta;
+        });
+        if (best === null) return 0;
+        guides.push({
+          axis: axis,
+          value: edge + best
+        });
+        return best;
+      };
+      var sdx = dx;
+      var sdy = dy;
+      if (d.includes('e')) sdx += snapEdge(drag.origRight + dx, drag.snapX, 'x');else if (d.includes('w')) sdx += snapEdge(drag.origLeft + dx, drag.snapX, 'x');
+      if (d.includes('s')) sdy += snapEdge(drag.origBottom + dy, drag.snapY, 'y');else if (d.includes('n')) sdy += snapEdge(drag.origTop + dy, drag.snapY, 'y');
+      // Fill: the layer spans the parent's content box edge to edge on the dragged axis.
+      var near = function near(a, b) {
+        return Math.abs(a - b) <= 1;
+      };
+      var left = d.includes('w') ? drag.origLeft + sdx : drag.origLeft;
+      var right = d.includes('e') ? drag.origRight + sdx : drag.origRight;
+      drag.fill = (d.includes('e') || d.includes('w')) && !event.shiftKey && near(left, drag.content.left) && near(right, drag.content.right);
+      this.renderResizeGuides(guides);
       var newW = drag.baseW.size;
       var newH = drag.baseH.size;
       var pxToUnit = function pxToUnit(px, unit) {
         if (unit === 'rem') return px / (Number.parseFloat(_this11.iframeDoc.defaultView.getComputedStyle(_this11.iframeDoc.documentElement).fontSize) || 16);
         return px;
       };
-      if (d.includes('e')) newW = drag.baseW.size + pxToUnit(dx, drag.baseW.unit);
-      if (d.includes('w')) newW = drag.baseW.size - pxToUnit(dx, drag.baseW.unit);
-      if (d.includes('s')) newH = drag.baseH.size + pxToUnit(dy, drag.baseH.unit);
-      if (d.includes('n')) newH = drag.baseH.size - pxToUnit(dy, drag.baseH.unit);
+      // A percentage size converts through the parent's content width, so a 50% layer dragged
+      // to 600px of a 1200px parent reads 50 → 50, not 50 → 650.
+      var widthUnit = function widthUnit(px) {
+        return drag.baseW.unit === '%' ? px / Math.max(1, drag.content.right - drag.content.left) * 100 : pxToUnit(px, drag.baseW.unit);
+      };
+      var heightUnit = function heightUnit(px) {
+        return drag.baseH.unit === '%' ? px / Math.max(1, drag.content.bottom - drag.content.top) * 100 : pxToUnit(px, drag.baseH.unit);
+      };
+      if (d.includes('e')) newW = drag.baseW.size + widthUnit(sdx);
+      if (d.includes('w')) newW = drag.baseW.size - widthUnit(sdx);
+      if (d.includes('s')) newH = drag.baseH.size + heightUnit(sdy);
+      if (d.includes('n')) newH = drag.baseH.size - heightUnit(sdy);
       if (event.shiftKey) {
         var delta = Math.max(Math.abs(newW - drag.baseW.size), Math.abs(newH - drag.baseH.size));
         if (d.includes('e') || d.includes('w')) newH = drag.baseH.size + (newW >= drag.baseW.size ? delta : -delta);else newW = drag.baseW.size + (newH >= drag.baseH.size ? delta : -delta);
@@ -8878,8 +9532,12 @@ var DragDropManager = /*#__PURE__*/function () {
         size: newH,
         unit: drag.baseH.unit
       };
-      drag.element.style.width = "".concat(newW).concat(drag.baseW.unit);
-      drag.element.style.height = "".concat(newH).concat(drag.baseH.unit);
+      var touchesW = /[ew]/.test(d);
+      var touchesH = /[ns]/.test(d) || event.shiftKey;
+      if (touchesW) drag.element.style.width = drag.fill ? '100%' : "".concat(newW).concat(drag.baseW.unit);
+      if (touchesH) drag.element.style.height = "".concat(newH).concat(drag.baseH.unit);
+      drag.touchesW = touchesW;
+      drag.touchesH = touchesH;
       // For fit-content elements (buttons), also stretch the visual surface so it fills the
       // explicit root size. Without this, the root grows but the surface stays content-sized.
       var surface = drag.element.querySelector(':scope > .ink-el-button-surface');
@@ -8888,6 +9546,56 @@ var DragDropManager = /*#__PURE__*/function () {
         surface.style.height = '100%';
       }
       this.renderResizeTooltip(drag, newW, newH);
+    }
+  }, {
+    key: "renderResizeGuides",
+    value: function renderResizeGuides(guides) {
+      var _this12 = this;
+      this.clearSpatialOverlays('guides');
+      var view = this.iframeDoc.defaultView;
+      guides.forEach(function (guide) {
+        var line = _this12.iframeDoc.createElement('div');
+        line.className = "ink-snap-guide is-".concat(guide.axis === 'x' ? 'vertical' : 'horizontal');
+        line.dataset.inkEditorOnly = '';
+        if (guide.axis === 'x') {
+          line.style.left = "".concat(guide.value, "px");
+          line.style.top = '0px';
+          line.style.height = "".concat(view.innerHeight, "px");
+        } else {
+          line.style.top = "".concat(guide.value, "px");
+          line.style.left = '0px';
+          line.style.width = "".concat(view.innerWidth, "px");
+        }
+        _this12.iframeDoc.body.appendChild(line);
+        _this12.snapGuides.push(line);
+      });
+    }
+
+    // Double-click an edge handle: that axis hugs its content again (Framer's Fit), the quickest
+    // way back from a fixed size. Width becomes fit-content, height auto.
+  }, {
+    key: "onResizeHandleDoubleClick",
+    value: function onResizeHandleDoubleClick(event) {
+      var _event$target$closest9, _event$target9;
+      var handle = (_event$target$closest9 = (_event$target9 = event.target).closest) === null || _event$target$closest9 === void 0 ? void 0 : _event$target$closest9.call(_event$target9, '[data-ink-resize-handle]');
+      if (!handle) return false;
+      var element = handle.closest('[data-ink-element-id]');
+      var id = element === null || element === void 0 ? void 0 : element.dataset.inkElementId;
+      var node = id && this.runtime.document.get(id);
+      if (!node || node.settings.locked) return false;
+      event.preventDefault();
+      event.stopPropagation();
+      var direction = handle.dataset.inkResizeHandle;
+      var device = this.runtime.responsive.device || 'desktop';
+      var patch = {};
+      if (/[ew]/.test(direction)) patch.width = 'fit-content';
+      if (/[ns]/.test(direction)) patch.height = 'auto';
+      this.runtime.update(id, {
+        styles: _defineProperty({}, device, {
+          base: patch
+        })
+      }, 'Fit content');
+      return true;
     }
   }, {
     key: "ensureResizeTooltip",
@@ -8903,7 +9611,9 @@ var DragDropManager = /*#__PURE__*/function () {
     key: "renderResizeTooltip",
     value: function renderResizeTooltip(drag, w, h) {
       if (!this.resizeTooltip) return;
-      this.resizeTooltip.textContent = "".concat(Math.round(w), " \xD7 ").concat(Math.round(h));
+      var width = drag.fill ? 'Fill' : "".concat(Math.round(w)).concat(drag.baseW.unit === 'px' ? '' : drag.baseW.unit);
+      var height = "".concat(Math.round(h)).concat(drag.baseH.unit === 'px' ? '' : drag.baseH.unit);
+      this.resizeTooltip.textContent = "".concat(width, " \xD7 ").concat(height);
       var rect = drag.element.getBoundingClientRect();
       this.resizeTooltip.style.left = "".concat(rect.left + rect.width / 2, "px");
       this.resizeTooltip.style.top = "".concat(rect.top, "px");
@@ -8933,11 +9643,16 @@ var DragDropManager = /*#__PURE__*/function () {
         surface.style.removeProperty('min-height');
         surface.style.removeProperty('height');
       }
+      this.clearSpatialOverlays('guides');
       if (commit && drag.moved) {
-        var patch = {
-          width: drag.valueW,
-          height: drag.valueH
-        };
+        // Only the axis that was dragged is written: pulling the right edge must not freeze a
+        // layer's height that was hugging its content.
+        var patch = {};
+        if (drag.touchesW) patch.width = drag.fill ? {
+          size: 100,
+          unit: '%'
+        } : drag.valueW;
+        if (drag.touchesH) patch.height = drag.valueH;
         // The button root has align-items:flex-end (SCSS), which pushes the surface to the
         // bottom when height is explicit. Override to stretch so the surface fills the root.
         var computed = this.iframeDoc.defaultView.getComputedStyle(drag.element);
@@ -8955,11 +9670,11 @@ var DragDropManager = /*#__PURE__*/function () {
   }, {
     key: "onRadiusPointerDown",
     value: function onRadiusPointerDown(event) {
-      var _event$target$closest9,
-        _event$target9,
-        _this12 = this;
+      var _event$target$closest10,
+        _event$target10,
+        _this13 = this;
       if (event.button !== 0 || this.radiusDrag || !this.iframeDoc.body.classList.contains('ink-builder-design')) return false;
-      var knob = (_event$target$closest9 = (_event$target9 = event.target).closest) === null || _event$target$closest9 === void 0 ? void 0 : _event$target$closest9.call(_event$target9, '[data-ink-radius-handle]');
+      var knob = (_event$target$closest10 = (_event$target10 = event.target).closest) === null || _event$target$closest10 === void 0 ? void 0 : _event$target$closest10.call(_event$target10, '[data-ink-radius-handle]');
       if (!knob) return false;
       var element = knob.closest('[data-ink-element-id]');
       if (!element || this.canvas.contains(element) === false || element.dataset.inkLocked || element.dataset.inkKind === 'column') return false;
@@ -9001,13 +9716,13 @@ var DragDropManager = /*#__PURE__*/function () {
       };
       this.ensureRadiusTooltip();
       var move = function move(pointer) {
-        return _this12.onRadiusPointerMove(pointer);
+        return _this13.onRadiusPointerMove(pointer);
       };
       var up = function up() {
-        return _this12.finishRadiusDrag(true);
+        return _this13.finishRadiusDrag(true);
       };
       var cancel = function cancel(key) {
-        if (key.key === 'Escape') _this12.finishRadiusDrag(false);
+        if (key.key === 'Escape') _this13.finishRadiusDrag(false);
       };
       this.radiusDrag.listeners = {
         move: move,
@@ -9360,7 +10075,7 @@ var DragDropManager = /*#__PURE__*/function () {
   }, {
     key: "onDrop",
     value: function onDrop(event) {
-      var _this13 = this;
+      var _this14 = this;
       event.preventDefault();
       if (this.cancelled) {
         this.endDrag();
@@ -9368,7 +10083,7 @@ var DragDropManager = /*#__PURE__*/function () {
       }
       var payload = this.resolvePayload(event);
       var intent = this.intent || function () {
-        var i = _this13.computeIntent(event);
+        var i = _this14.computeIntent(event);
         return i || null;
       }();
       this.endDrag();
@@ -9956,11 +10671,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _PanelManager_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./PanelManager.js */ "./src/core/PanelManager.js");
 /* harmony import */ var _controls_index_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./controls/index.js */ "./src/core/controls/index.js");
 /* harmony import */ var _DragDropManager_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./DragDropManager.js */ "./src/core/DragDropManager.js");
-/* harmony import */ var _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./ContextMenuManager.js */ "./src/core/ContextMenuManager.js");
-/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
-/* harmony import */ var _childHost_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./childHost.js */ "./src/core/childHost.js");
-/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
-/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _CanvasSpacingManager_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./CanvasSpacingManager.js */ "./src/core/CanvasSpacingManager.js");
+/* harmony import */ var _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./ContextMenuManager.js */ "./src/core/ContextMenuManager.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _childHost_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./childHost.js */ "./src/core/childHost.js");
+/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
@@ -9980,6 +10696,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 
 
 
@@ -10180,13 +10897,17 @@ var EditorRuntime = /*#__PURE__*/function () {
           canvas: root,
           library: panel
         }).mount();
+        this.spacing = new _CanvasSpacingManager_js__WEBPACK_IMPORTED_MODULE_17__["default"]({
+          runtime: this,
+          canvas: root
+        }).mount();
       }
       if (settingsPanel) this.settingsPanel = new _PanelManager_js__WEBPACK_IMPORTED_MODULE_14__["default"]({
         runtime: this,
         container: settingsPanel,
         role: 'settings'
       }).mount();
-      this.contextMenu = new _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_17__["default"]({
+      this.contextMenu = new _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_18__["default"]({
         runtime: this,
         canvas: root
       }).mount();
@@ -10198,7 +10919,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       var _this3 = this;
       var target = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var overrides = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_18__.isElementHidden)(type)) throw new TypeError("\"".concat(type, "\" is not available on this site."));
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_19__.isElementHidden)(type)) throw new TypeError("\"".concat(type, "\" is not available on this site."));
       var node = this.create(type, overrides);
       this.history.execute({
         label: "Add ".concat(this.elements.get(type).title),
@@ -10532,7 +11253,7 @@ var EditorRuntime = /*#__PURE__*/function () {
         return (_this13$canvas$instan = _this13.canvas.instances.get(node.id)) === null || _this13$canvas$instan === void 0 ? void 0 : _this13$canvas$instan.element;
       }).filter(Boolean);
       var parentElement = parent ? (_this$canvas$instance = this.canvas.instances.get(parent.id)) === null || _this$canvas$instance === void 0 ? void 0 : _this$canvas$instance.element : this.canvas.root;
-      var childHost = (0,_childHost_js__WEBPACK_IMPORTED_MODULE_19__.childHostOf)(parentElement);
+      var childHost = (0,_childHost_js__WEBPACK_IMPORTED_MODULE_20__.childHostOf)(parentElement);
       if (nodes.length !== ordered.length || !parentElement || !childHost) return null;
       var rects = nodes.map(function (element) {
         return element.getBoundingClientRect();
@@ -10824,7 +11545,7 @@ var EditorRuntime = /*#__PURE__*/function () {
   }, {
     key: "componentOf",
     value: function componentOf(id) {
-      return (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.componentRootOf)(this.document, id);
+      return (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.componentRootOf)(this.document, id);
     }
 
     // Where a new top-level layer goes: the end of the page, but above the site footer, so content
@@ -10862,7 +11583,7 @@ var EditorRuntime = /*#__PURE__*/function () {
             case 3:
               _context.prev = 3;
               _context.next = 6;
-              return (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.saveSiteComponent)(entry);
+              return (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.saveSiteComponent)(entry);
             case 6:
               saved = _context.sent;
               if (saved) {
@@ -10873,7 +11594,7 @@ var EditorRuntime = /*#__PURE__*/function () {
             case 9:
               current = (_this$document$data$s2 = this.document.data.settings.components) === null || _this$document$data$s2 === void 0 ? void 0 : _this$document$data$s2[componentId];
               if (current) current.version = saved.version;
-              (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.instancesOf)(this.document, componentId).forEach(function (copy) {
+              (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.instancesOf)(this.document, componentId).forEach(function (copy) {
                 copy.settings.componentVersion = saved.version;
               });
               this.events.emit('components:saved', {
@@ -10909,11 +11630,11 @@ var EditorRuntime = /*#__PURE__*/function () {
       var node = this.document.get(id);
       if (!node || this.componentOf(id)) return null;
       var componentId = "cmp_".concat(Math.random().toString(36).slice(2, 10));
-      var label = name || (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_20__.layerName)(node, this.elements.get(node.type));
+      var label = name || (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_21__.layerName)(node, this.elements.get(node.type));
       this.snapshotStep("Create component \u201C".concat(label, "\u201D"), function () {
         var live = _this17.document.get(id);
-        var keyedRoot = (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.keyed)(live);
-        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.designFrom)(keyedRoot);
+        var keyedRoot = (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.keyed)(live);
+        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.designFrom)(keyedRoot);
         design.settings = _objectSpread(_objectSpread({}, design.settings), {}, {
           label: label
         });
@@ -10926,7 +11647,7 @@ var EditorRuntime = /*#__PURE__*/function () {
         _this17.document.data.settings = _objectSpread(_objectSpread({}, _this17.document.data.settings), {}, {
           components: components
         });
-        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.instantiate)(design, componentId, keyedRoot));
+        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.instantiate)(design, componentId, keyedRoot));
       });
       this.publishComponent(componentId);
       return componentId;
@@ -10939,7 +11660,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       var target = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var entry = (_this$document$data$s3 = this.document.data.settings.components) === null || _this$document$data$s3 === void 0 ? void 0 : _this$document$data$s3[componentId];
       if (!entry) return null;
-      var node = (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.instantiate)(entry.tree, componentId, null, entry.version || null);
+      var node = (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.instantiate)(entry.tree, componentId, null, entry.version || null);
       if (target.parentId === undefined && target.index === undefined) target = {
         parentId: null,
         index: this.rootAppendIndex()
@@ -10970,15 +11691,15 @@ var EditorRuntime = /*#__PURE__*/function () {
       var entry = (_this$document$data$s4 = this.document.data.settings.components) === null || _this$document$data$s4 === void 0 ? void 0 : _this$document$data$s4[componentId];
       if (!entry) return false;
       this.snapshotStep("Update all \u201C".concat(entry.name, "\u201D"), function () {
-        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.designFrom)((0,_components_js__WEBPACK_IMPORTED_MODULE_21__.keyed)(_this19.document.get(root.id)));
+        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.designFrom)((0,_components_js__WEBPACK_IMPORTED_MODULE_22__.keyed)(_this19.document.get(root.id)));
         delete design.settings.componentId;
         _this19.document.data.settings = _objectSpread(_objectSpread({}, _this19.document.data.settings), {}, {
           components: _objectSpread(_objectSpread({}, _this19.document.data.settings.components), {}, _defineProperty({}, componentId, _objectSpread(_objectSpread({}, entry), {}, {
             tree: design
           })))
         });
-        (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.instancesOf)(_this19.document, componentId).forEach(function (copy) {
-          return Object.assign(copy, (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.instantiate)(design, componentId, copy));
+        (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.instancesOf)(_this19.document, componentId).forEach(function (copy) {
+          return Object.assign(copy, (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.instantiate)(design, componentId, copy));
         });
       });
       this.publishComponent(componentId);
@@ -10997,7 +11718,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       if (!entry) return false;
       this.snapshotStep("Reset \u201C".concat(entry.name, "\u201D"), function () {
         var live = _this20.document.get(root.id);
-        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.instantiate)(entry.tree, entry.id, live));
+        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.instantiate)(entry.tree, entry.id, live));
       });
       return true;
     }
@@ -11010,7 +11731,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       if (!root) return false;
       this.snapshotStep('Detach from component', function () {
         var live = _this21.document.get(root.id);
-        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.detached)(live));
+        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.detached)(live));
       });
       return true;
     }
@@ -15244,7 +15965,7 @@ var StudioManager = /*#__PURE__*/function () {
           })
         };
       }).filter(Boolean);
-      if (!changes.length) return false;
+      if (!changes.length) return this.reorder(ids, sign);
       this.runtime.history.execute({
         label: 'Nudge selection',
         "do": function _do() {
@@ -15273,6 +15994,31 @@ var StudioManager = /*#__PURE__*/function () {
           });
         }
       });
+      return true;
+    }
+
+    // Arrow keys on a layer that sits in a stack (not positioned) move it one place earlier or
+    // later among its siblings, as Framer does, so a card or a section can be reordered from the
+    // keyboard. The selection stays on the moved layer and one undo puts it back.
+  }, {
+    key: "reorder",
+    value: function reorder(ids, sign) {
+      if (ids.length !== 1) return false;
+      var id = ids[0];
+      var node = this.runtime.document.get(id);
+      if (!node || node.settings.locked) return false;
+      var parent = this.runtime.document.parentOf(id);
+      var siblings = parent ? parent.children : this.runtime.document.data.children;
+      var index = siblings.findIndex(function (child) {
+        return child.id === id;
+      });
+      var next = index + sign;
+      if (index < 0 || next < 0 || next >= siblings.length) return true; // at an end: swallow the key, do nothing
+      this.runtime.move(id, {
+        parentId: (parent === null || parent === void 0 ? void 0 : parent.id) || null,
+        index: sign > 0 ? index + 2 : index - 1
+      });
+      this.runtime.selection.select(id);
       return true;
     }
   }, {
@@ -35588,7 +36334,7 @@ var TabsManager = /*#__PURE__*/function () {
 /***/ ((module) => {
 
 "use strict";
-module.exports = "html:has(> body.ink-builder-design), body.ink-builder-design {\n  overflow: clip !important;\n  overscroll-behavior: none;\n}\n\n.ink-el-frame.ink-is-empty-w {\n  min-width: 120px;\n}\n\n.ink-el-frame.ink-is-empty-h {\n  min-height: 80px;\n}\n\nbody.ink-builder-design {\n  --ink-editor-accent: #0099ff;\n  --ink-handle-scale: calc(1 / var(--ink-editor-canvas-scale, 1));\n}\nbody.ink-builder-design .ink-canvas-root:has(> .ink-element) {\n  padding-top: 0;\n}\nbody.ink-builder-design .ink-element[data-ink-kind=container] > .ink-editor-overlay {\n  box-shadow: none;\n}\nbody.ink-builder-design .ink-element:hover > .ink-editor-overlay {\n  box-shadow: 0 0 0 calc(1px * var(--ink-handle-scale)) var(--ink-editor-accent);\n}\nbody.ink-builder-design .ink-element.ink-is-selected > .ink-editor-overlay,\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=container] > .ink-editor-overlay {\n  box-shadow: 0 0 0 calc(1px * var(--ink-handle-scale)) var(--ink-editor-accent);\n}\nbody.ink-builder-design .ink-editor-toolbar {\n  display: none;\n}\nbody.ink-builder-design .ink-resize-handle.is-corner {\n  width: calc(7px * var(--ink-handle-scale));\n  height: calc(7px * var(--ink-handle-scale));\n  border-width: calc(1px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=nw] {\n  top: calc(-3.5px * var(--ink-handle-scale));\n  left: calc(-3.5px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=ne] {\n  top: calc(-3.5px * var(--ink-handle-scale));\n  right: calc(-3.5px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=sw] {\n  bottom: calc(-3.5px * var(--ink-handle-scale));\n  left: calc(-3.5px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=se] {\n  bottom: calc(-3.5px * var(--ink-handle-scale));\n  right: calc(-3.5px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle.is-edge {\n  background: transparent;\n}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=n], body.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=s] {\n  height: calc(8px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=e], body.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=w] {\n  width: calc(8px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle[data-ink-resize-handle=nw], body.ink-builder-design .ink-resize-handle[data-ink-resize-handle=se] {\n  cursor: nwse-resize;\n}\nbody.ink-builder-design .ink-resize-handle[data-ink-resize-handle=ne], body.ink-builder-design .ink-resize-handle[data-ink-resize-handle=sw] {\n  cursor: nesw-resize;\n}\nbody.ink-builder-design .ink-resize-handle[data-ink-resize-handle=n], body.ink-builder-design .ink-resize-handle[data-ink-resize-handle=s] {\n  cursor: ns-resize;\n}\nbody.ink-builder-design .ink-resize-handle[data-ink-resize-handle=e], body.ink-builder-design .ink-resize-handle[data-ink-resize-handle=w] {\n  cursor: ew-resize;\n}\nbody.ink-builder-design .ink-rotate-handle {\n  top: calc(-24px * var(--ink-handle-scale));\n  width: calc(9px * var(--ink-handle-scale));\n  height: calc(9px * var(--ink-handle-scale));\n  margin-left: calc(-4.5px * var(--ink-handle-scale));\n  border-width: calc(1px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-rotate-handle::before {\n  bottom: calc(-15px * var(--ink-handle-scale));\n  height: calc(15px * var(--ink-handle-scale));\n  width: calc(1px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-radius-handle {\n  top: calc(13px * var(--ink-handle-scale));\n  right: calc(13px * var(--ink-handle-scale));\n  width: calc(7px * var(--ink-handle-scale));\n  height: calc(7px * var(--ink-handle-scale));\n  border-width: calc(1px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-editor-root-empty {\n  min-height: calc(180px * var(--ink-handle-scale));\n  max-width: calc(100% - 80px * var(--ink-handle-scale));\n  margin: calc(40px * var(--ink-handle-scale)) auto;\n  border-width: calc(1px * var(--ink-handle-scale));\n  border-radius: calc(10px * var(--ink-handle-scale));\n  gap: calc(14px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-editor-root-empty .ink-empty-caption {\n  font: calc(12px * var(--ink-handle-scale))/1.5 Inter, sans-serif;\n  color: #798390;\n}\nbody.ink-builder-design .ink-resize-tooltip, body.ink-builder-design .ink-radius-tooltip, body.ink-builder-design .ink-rotate-tooltip {\n  font-size: calc(11px * var(--ink-handle-scale));\n  line-height: 1.4;\n  padding: calc(3px * var(--ink-handle-scale)) calc(6px * var(--ink-handle-scale));\n}\n\nbody.ink-comment-mode, body.ink-comment-mode * {\n  cursor: crosshair !important;\n}\n\nbody.ink-builder-design.ink-comment-mode, body.ink-builder-design.ink-comment-mode * {\n  cursor: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 3h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H10l-7 5V7a4 4 0 0 1 2-4Z' fill='%23eeb643' stroke='%23171717' stroke-width='1.5'/%3E%3Cpath d='M10 12h8m-4-4v8' stroke='%23171717' stroke-width='2'/%3E%3C/svg%3E\") 3 26, crosshair !important;\n}\nbody.ink-builder-design.ink-comment-mode .ink-resize-handle, body.ink-builder-design.ink-comment-mode .ink-rotate-handle, body.ink-builder-design.ink-comment-mode .ink-radius-handle {\n  display: none !important;\n}\nbody.ink-builder-design.ink-comment-mode .ink-element.ink-is-selected > .ink-editor-overlay {\n  box-shadow: none;\n}\nbody.ink-builder-design.ink-comment-mode .ink-element:hover > .ink-editor-overlay {\n  box-shadow: 0 0 0 calc(1px * var(--ink-handle-scale)) #eeb643;\n}";
+module.exports = "html:has(> body.ink-builder-design), body.ink-builder-design {\n  overflow: clip !important;\n  overscroll-behavior: none;\n}\n\n.ink-el-frame.ink-is-empty-w {\n  min-width: 120px;\n}\n\n.ink-el-frame.ink-is-empty-h {\n  min-height: 80px;\n}\n\nbody.ink-builder-design {\n  --ink-editor-accent: #0099ff;\n  --ink-handle-scale: calc(1 / var(--ink-editor-canvas-scale, 1));\n}\nbody.ink-builder-design .ink-canvas-root:has(> .ink-element) {\n  padding-top: 0;\n}\nbody.ink-builder-design .ink-element[data-ink-kind=container] > .ink-editor-overlay {\n  box-shadow: none;\n}\nbody.ink-builder-design .ink-element:hover > .ink-editor-overlay {\n  box-shadow: 0 0 0 calc(1px * var(--ink-handle-scale)) var(--ink-editor-accent);\n}\nbody.ink-builder-design .ink-element.ink-is-selected > .ink-editor-overlay,\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=container] > .ink-editor-overlay {\n  box-shadow: 0 0 0 calc(1px * var(--ink-handle-scale)) var(--ink-editor-accent);\n}\nbody.ink-builder-design .ink-editor-toolbar {\n  display: none;\n}\nbody.ink-builder-design .ink-resize-handle.is-corner {\n  width: calc(7px * var(--ink-handle-scale));\n  height: calc(7px * var(--ink-handle-scale));\n  border-width: calc(1px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=nw] {\n  top: calc(-3.5px * var(--ink-handle-scale));\n  left: calc(-3.5px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=ne] {\n  top: calc(-3.5px * var(--ink-handle-scale));\n  right: calc(-3.5px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=sw] {\n  bottom: calc(-3.5px * var(--ink-handle-scale));\n  left: calc(-3.5px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=se] {\n  bottom: calc(-3.5px * var(--ink-handle-scale));\n  right: calc(-3.5px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle.is-edge {\n  background: transparent;\n}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=n], body.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=s] {\n  height: calc(8px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=e], body.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=w] {\n  width: calc(8px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-resize-handle[data-ink-resize-handle=nw], body.ink-builder-design .ink-resize-handle[data-ink-resize-handle=se] {\n  cursor: nwse-resize;\n}\nbody.ink-builder-design .ink-resize-handle[data-ink-resize-handle=ne], body.ink-builder-design .ink-resize-handle[data-ink-resize-handle=sw] {\n  cursor: nesw-resize;\n}\nbody.ink-builder-design .ink-resize-handle[data-ink-resize-handle=n], body.ink-builder-design .ink-resize-handle[data-ink-resize-handle=s] {\n  cursor: ns-resize;\n}\nbody.ink-builder-design .ink-resize-handle[data-ink-resize-handle=e], body.ink-builder-design .ink-resize-handle[data-ink-resize-handle=w] {\n  cursor: ew-resize;\n}\nbody.ink-builder-design .ink-rotate-handle {\n  top: calc(-24px * var(--ink-handle-scale));\n  width: calc(9px * var(--ink-handle-scale));\n  height: calc(9px * var(--ink-handle-scale));\n  margin-left: calc(-4.5px * var(--ink-handle-scale));\n  border-width: calc(1px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-rotate-handle::before {\n  bottom: calc(-15px * var(--ink-handle-scale));\n  height: calc(15px * var(--ink-handle-scale));\n  width: calc(1px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-radius-handle {\n  top: calc(13px * var(--ink-handle-scale));\n  right: calc(13px * var(--ink-handle-scale));\n  width: calc(7px * var(--ink-handle-scale));\n  height: calc(7px * var(--ink-handle-scale));\n  border-width: calc(1px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-editor-root-empty {\n  min-height: calc(180px * var(--ink-handle-scale));\n  max-width: calc(100% - 80px * var(--ink-handle-scale));\n  margin: calc(40px * var(--ink-handle-scale)) auto;\n  border-width: calc(1px * var(--ink-handle-scale));\n  border-radius: calc(10px * var(--ink-handle-scale));\n  gap: calc(14px * var(--ink-handle-scale));\n}\nbody.ink-builder-design .ink-editor-root-empty .ink-empty-caption {\n  font: calc(12px * var(--ink-handle-scale))/1.5 Inter, sans-serif;\n  color: #798390;\n}\nbody.ink-builder-design .ink-resize-tooltip, body.ink-builder-design .ink-radius-tooltip, body.ink-builder-design .ink-rotate-tooltip {\n  font-size: calc(11px * var(--ink-handle-scale));\n  line-height: 1.4;\n  padding: calc(3px * var(--ink-handle-scale)) calc(6px * var(--ink-handle-scale));\n}\n\nbody.ink-comment-mode, body.ink-comment-mode * {\n  cursor: crosshair !important;\n}\n\nbody.ink-builder-design.ink-comment-mode, body.ink-builder-design.ink-comment-mode * {\n  cursor: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 3h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H10l-7 5V7a4 4 0 0 1 2-4Z' fill='%23eeb643' stroke='%23171717' stroke-width='1.5'/%3E%3Cpath d='M10 12h8m-4-4v8' stroke='%23171717' stroke-width='2'/%3E%3C/svg%3E\") 3 26, crosshair !important;\n}\nbody.ink-builder-design.ink-comment-mode .ink-resize-handle, body.ink-builder-design.ink-comment-mode .ink-rotate-handle, body.ink-builder-design.ink-comment-mode .ink-radius-handle {\n  display: none !important;\n}\nbody.ink-builder-design.ink-comment-mode .ink-element.ink-is-selected > .ink-editor-overlay {\n  box-shadow: none;\n}\nbody.ink-builder-design.ink-comment-mode .ink-element:hover > .ink-editor-overlay {\n  box-shadow: 0 0 0 calc(1px * var(--ink-handle-scale)) #eeb643;\n}\n\nbody.ink-builder-design .ink-spacing-layer {\n  position: fixed;\n  inset: 0;\n  z-index: 9990;\n  pointer-events: none;\n  opacity: 0;\n  transition: opacity 0.15s ease;\n}\nbody.ink-builder-design .ink-spacing-layer.is-visible {\n  opacity: 1;\n}\nbody.ink-builder-design .ink-spacing-band {\n  position: fixed;\n  pointer-events: none;\n  box-sizing: border-box;\n  background: repeating-linear-gradient(-45deg, rgba(255, 78, 199, 0.16) 0 calc(1px * var(--ink-handle-scale)), rgba(255, 78, 199, 0.06) 0 calc(5px * var(--ink-handle-scale)));\n}\nbody.ink-builder-design .ink-spacing-layer.is-visible .ink-spacing-band {\n  pointer-events: auto;\n}\nbody.ink-builder-design .ink-spacing-band.is-empty {\n  background: transparent;\n}\nbody.ink-builder-design .ink-spacing-band.is-padding.is-top, body.ink-builder-design .ink-spacing-band.is-padding.is-bottom, body.ink-builder-design .ink-spacing-band.is-gap.is-row {\n  cursor: ns-resize;\n}\nbody.ink-builder-design .ink-spacing-band.is-padding.is-left, body.ink-builder-design .ink-spacing-band.is-padding.is-right, body.ink-builder-design .ink-spacing-band.is-gap.is-column {\n  cursor: ew-resize;\n}\nbody.ink-builder-design .ink-spacing-band:hover, body.ink-builder-design .ink-spacing-band.is-active {\n  background: repeating-linear-gradient(-45deg, rgba(255, 78, 199, 0.34) 0 calc(1px * var(--ink-handle-scale)), rgba(255, 78, 199, 0.14) 0 calc(5px * var(--ink-handle-scale)));\n}\nbody.ink-builder-design .ink-spacing-grip {\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  transform: translate(-50%, -50%);\n  min-width: calc(18px * var(--ink-handle-scale));\n  padding: calc(1px * var(--ink-handle-scale)) calc(5px * var(--ink-handle-scale));\n  border-radius: calc(4px * var(--ink-handle-scale));\n  background: #ff4ec7;\n  color: #fff;\n  font: 600 calc(10px * var(--ink-handle-scale))/1.4 Inter, ui-sans-serif, system-ui, sans-serif;\n  text-align: center;\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 0.12s ease;\n  white-space: nowrap;\n}\nbody.ink-builder-design .ink-spacing-band:hover > .ink-spacing-grip, body.ink-builder-design .ink-spacing-band.is-active > .ink-spacing-grip {\n  opacity: 1;\n}\nbody.ink-builder-design.ink-is-spacing, body.ink-builder-design.ink-is-spacing * {\n  cursor: grabbing !important;\n  user-select: none;\n}\nbody.ink-builder-design .ink-spacing-tooltip {\n  position: fixed;\n  z-index: 10001;\n  transform: translate(calc(12px * var(--ink-handle-scale)), calc(12px * var(--ink-handle-scale)));\n  padding: calc(3px * var(--ink-handle-scale)) calc(6px * var(--ink-handle-scale));\n  border-radius: calc(4px * var(--ink-handle-scale));\n  background: #17191c;\n  color: #fff;\n  font: calc(11px * var(--ink-handle-scale))/1.4 Inter, ui-sans-serif, system-ui, sans-serif;\n  pointer-events: none;\n  white-space: nowrap;\n}\nbody.ink-builder-design .ink-measure-layer {\n  position: fixed;\n  inset: 0;\n  z-index: 9995;\n  pointer-events: none;\n}\nbody.ink-builder-design .ink-measure-target {\n  position: fixed;\n  box-sizing: border-box;\n  outline: calc(1px * var(--ink-handle-scale)) dashed #ff3b30;\n}\nbody.ink-builder-design .ink-measure-line {\n  position: fixed;\n  color: #ff3b30;\n}\nbody.ink-builder-design .ink-measure-line.is-horizontal {\n  border-top: calc(1px * var(--ink-handle-scale)) solid currentColor;\n}\nbody.ink-builder-design .ink-measure-line.is-vertical {\n  border-left: calc(1px * var(--ink-handle-scale)) solid currentColor;\n}\nbody.ink-builder-design .ink-measure-label {\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  transform: translate(-50%, -50%);\n  padding: calc(1px * var(--ink-handle-scale)) calc(5px * var(--ink-handle-scale));\n  border-radius: calc(4px * var(--ink-handle-scale));\n  background: #ff3b30;\n  color: #fff;\n  font: 600 calc(10px * var(--ink-handle-scale))/1.4 Inter, ui-sans-serif, system-ui, sans-serif;\n  white-space: nowrap;\n}\n\nbody.ink-builder-design:is(.ink-is-resizing, .ink-is-position-dragging, .ink-is-rotating, .ink-is-drawing-frame) .ink-spacing-layer {\n  opacity: 0;\n  pointer-events: none;\n}";
 
 /***/ }),
 

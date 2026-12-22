@@ -93,6 +93,9 @@ export default class DragDropManager {
         if (this.iframeDoc) {
             const pointerDown = (event) => { if (this.onRotatePointerDown(event)) return; if (this.onResizePointerDown(event)) return; if (this.onRadiusPointerDown(event)) return; if (!this.onFrameDrawPointerDown(event) && !this.onMarqueePointerDown(event)) this.onPositionPointerDown(event); };
             this.iframeDoc.addEventListener('pointerdown', pointerDown, true);
+            const doubleClick = (event) => this.onResizeHandleDoubleClick(event);
+            this.iframeDoc.addEventListener('dblclick', doubleClick, true);
+            this._unsubs.push(() => this.iframeDoc.removeEventListener('dblclick', doubleClick, true));
             this._unsubs.push(() => this.iframeDoc.removeEventListener('pointerdown', pointerDown, true));
             this.iframeDoc.addEventListener('dragenter', (event) => this.onDragEnterOver(event), true);
             this.iframeDoc.addEventListener('dragover', (event) => this.onDragEnterOver(event), true);
@@ -642,8 +645,26 @@ export default class DragDropManager {
         const baseW = parseSize(rawW, Math.round(rect.width));
         const baseH = parseSize(rawH, Math.round(rect.height));
 
+        // Snap targets, in viewport coordinates: the parent's content box (edges and centre) and the
+        // edges of every sibling. A moving edge that lands within a few pixels of one sticks to it,
+        // and an edge that reaches the parent's far side reads as Fill.
+        const parentElement = element.parentElement;
+        const parentRect = parentElement.getBoundingClientRect();
+        const parentStyle = view.getComputedStyle(parentElement);
+        const content = {
+            left: parentRect.left + (parseFloat(parentStyle.borderLeftWidth) || 0) + (parseFloat(parentStyle.paddingLeft) || 0),
+            right: parentRect.right - (parseFloat(parentStyle.borderRightWidth) || 0) - (parseFloat(parentStyle.paddingRight) || 0),
+            top: parentRect.top + (parseFloat(parentStyle.borderTopWidth) || 0) + (parseFloat(parentStyle.paddingTop) || 0),
+            bottom: parentRect.bottom - (parseFloat(parentStyle.borderBottomWidth) || 0) - (parseFloat(parentStyle.paddingBottom) || 0),
+        };
+        const siblingRects = [...parentElement.children]
+            .filter((child) => child !== element && child.dataset?.inkElementId)
+            .map((child) => child.getBoundingClientRect()).filter((box) => box.width || box.height);
+        const snapX = [content.left, content.right, (content.left + content.right) / 2, ...siblingRects.flatMap((box) => [box.left, box.right])];
+        const snapY = [content.top, content.bottom, ...siblingRects.flatMap((box) => [box.top, box.bottom])];
+
         this.resizeDrag = {
-            id, node, element, device, direction, baseW, baseH,
+            id, node, element, device, direction, baseW, baseH, content, snapX, snapY, fill: false,
             startX: event.clientX, startY: event.clientY,
             origLeft: rect.left, origTop: rect.top, origRight: rect.right, origBottom: rect.bottom,
             origWidth: rect.width, origHeight: rect.height,
@@ -671,16 +692,42 @@ export default class DragDropManager {
         drag.moved = true;
         event.preventDefault(); event.stopPropagation();
         const d = drag.direction;
+        // Snap the moving edge (Alt turns snapping off). Works in viewport pixels before any unit
+        // conversion, then reports which line it caught so a guide can be drawn there.
+        const guides = [];
+        const snapEdge = (edge, targets, axis) => {
+            if (event.altKey) return 0;
+            let best = null;
+            targets.forEach((target) => { const delta = target - edge; if (Math.abs(delta) <= 6 && (!best || Math.abs(delta) < Math.abs(best))) best = delta; });
+            if (best === null) return 0;
+            guides.push({ axis, value: edge + best });
+            return best;
+        };
+        let sdx = dx; let sdy = dy;
+        if (d.includes('e')) sdx += snapEdge(drag.origRight + dx, drag.snapX, 'x');
+        else if (d.includes('w')) sdx += snapEdge(drag.origLeft + dx, drag.snapX, 'x');
+        if (d.includes('s')) sdy += snapEdge(drag.origBottom + dy, drag.snapY, 'y');
+        else if (d.includes('n')) sdy += snapEdge(drag.origTop + dy, drag.snapY, 'y');
+        // Fill: the layer spans the parent's content box edge to edge on the dragged axis.
+        const near = (a, b) => Math.abs(a - b) <= 1;
+        const left = d.includes('w') ? drag.origLeft + sdx : drag.origLeft;
+        const right = d.includes('e') ? drag.origRight + sdx : drag.origRight;
+        drag.fill = (d.includes('e') || d.includes('w')) && !event.shiftKey && near(left, drag.content.left) && near(right, drag.content.right);
+        this.renderResizeGuides(guides);
         let newW = drag.baseW.size;
         let newH = drag.baseH.size;
         const pxToUnit = (px, unit) => {
             if (unit === 'rem') return px / (Number.parseFloat(this.iframeDoc.defaultView.getComputedStyle(this.iframeDoc.documentElement).fontSize) || 16);
             return px;
         };
-        if (d.includes('e')) newW = drag.baseW.size + pxToUnit(dx, drag.baseW.unit);
-        if (d.includes('w')) newW = drag.baseW.size - pxToUnit(dx, drag.baseW.unit);
-        if (d.includes('s')) newH = drag.baseH.size + pxToUnit(dy, drag.baseH.unit);
-        if (d.includes('n')) newH = drag.baseH.size - pxToUnit(dy, drag.baseH.unit);
+        // A percentage size converts through the parent's content width, so a 50% layer dragged
+        // to 600px of a 1200px parent reads 50 → 50, not 50 → 650.
+        const widthUnit = (px) => drag.baseW.unit === '%' ? px / Math.max(1, drag.content.right - drag.content.left) * 100 : pxToUnit(px, drag.baseW.unit);
+        const heightUnit = (px) => drag.baseH.unit === '%' ? px / Math.max(1, drag.content.bottom - drag.content.top) * 100 : pxToUnit(px, drag.baseH.unit);
+        if (d.includes('e')) newW = drag.baseW.size + widthUnit(sdx);
+        if (d.includes('w')) newW = drag.baseW.size - widthUnit(sdx);
+        if (d.includes('s')) newH = drag.baseH.size + heightUnit(sdy);
+        if (d.includes('n')) newH = drag.baseH.size - heightUnit(sdy);
         if (event.shiftKey) {
             const delta = Math.max(Math.abs(newW - drag.baseW.size), Math.abs(newH - drag.baseH.size));
             if (d.includes('e') || d.includes('w')) newH = drag.baseH.size + (newW >= drag.baseW.size ? delta : -delta);
@@ -690,13 +737,46 @@ export default class DragDropManager {
         newH = Math.max(1, Math.round(newH * 10) / 10);
         drag.valueW = { size: newW, unit: drag.baseW.unit };
         drag.valueH = { size: newH, unit: drag.baseH.unit };
-        drag.element.style.width = `${newW}${drag.baseW.unit}`;
-        drag.element.style.height = `${newH}${drag.baseH.unit}`;
+        const touchesW = /[ew]/.test(d); const touchesH = /[ns]/.test(d) || event.shiftKey;
+        if (touchesW) drag.element.style.width = drag.fill ? '100%' : `${newW}${drag.baseW.unit}`;
+        if (touchesH) drag.element.style.height = `${newH}${drag.baseH.unit}`;
+        drag.touchesW = touchesW; drag.touchesH = touchesH;
         // For fit-content elements (buttons), also stretch the visual surface so it fills the
         // explicit root size. Without this, the root grows but the surface stays content-sized.
         const surface = drag.element.querySelector(':scope > .ink-el-button-surface');
         if (surface) { surface.style.minHeight = '0'; surface.style.height = '100%'; }
         this.renderResizeTooltip(drag, newW, newH);
+    }
+
+    renderResizeGuides(guides) {
+        this.clearSpatialOverlays('guides');
+        const view = this.iframeDoc.defaultView;
+        guides.forEach((guide) => {
+            const line = this.iframeDoc.createElement('div');
+            line.className = `ink-snap-guide is-${guide.axis === 'x' ? 'vertical' : 'horizontal'}`;
+            line.dataset.inkEditorOnly = '';
+            if (guide.axis === 'x') { line.style.left = `${guide.value}px`; line.style.top = '0px'; line.style.height = `${view.innerHeight}px`; }
+            else { line.style.top = `${guide.value}px`; line.style.left = '0px'; line.style.width = `${view.innerWidth}px`; }
+            this.iframeDoc.body.appendChild(line); this.snapGuides.push(line);
+        });
+    }
+
+    // Double-click an edge handle: that axis hugs its content again (Framer's Fit), the quickest
+    // way back from a fixed size. Width becomes fit-content, height auto.
+    onResizeHandleDoubleClick(event) {
+        const handle = event.target.closest?.('[data-ink-resize-handle]');
+        if (!handle) return false;
+        const element = handle.closest('[data-ink-element-id]');
+        const id = element?.dataset.inkElementId; const node = id && this.runtime.document.get(id);
+        if (!node || node.settings.locked) return false;
+        event.preventDefault(); event.stopPropagation();
+        const direction = handle.dataset.inkResizeHandle;
+        const device = this.runtime.responsive.device || 'desktop';
+        const patch = {};
+        if (/[ew]/.test(direction)) patch.width = 'fit-content';
+        if (/[ns]/.test(direction)) patch.height = 'auto';
+        this.runtime.update(id, { styles: { [device]: { base: patch } } }, 'Fit content');
+        return true;
     }
 
     ensureResizeTooltip() {
@@ -710,7 +790,9 @@ export default class DragDropManager {
 
     renderResizeTooltip(drag, w, h) {
         if (!this.resizeTooltip) return;
-        this.resizeTooltip.textContent = `${Math.round(w)} × ${Math.round(h)}`;
+        const width = drag.fill ? 'Fill' : `${Math.round(w)}${drag.baseW.unit === 'px' ? '' : drag.baseW.unit}`;
+        const height = `${Math.round(h)}${drag.baseH.unit === 'px' ? '' : drag.baseH.unit}`;
+        this.resizeTooltip.textContent = `${width} × ${height}`;
         const rect = drag.element.getBoundingClientRect();
         this.resizeTooltip.style.left = `${rect.left + rect.width / 2}px`;
         this.resizeTooltip.style.top = `${rect.top}px`;
@@ -733,8 +815,13 @@ export default class DragDropManager {
         // Clean up any surface stretch applied during drag.
         const surface = drag.element.querySelector(':scope > .ink-el-button-surface');
         if (surface) { surface.style.removeProperty('min-height'); surface.style.removeProperty('height'); }
+        this.clearSpatialOverlays('guides');
         if (commit && drag.moved) {
-            const patch = { width: drag.valueW, height: drag.valueH };
+            // Only the axis that was dragged is written: pulling the right edge must not freeze a
+            // layer's height that was hugging its content.
+            const patch = {};
+            if (drag.touchesW) patch.width = drag.fill ? { size: 100, unit: '%' } : drag.valueW;
+            if (drag.touchesH) patch.height = drag.valueH;
             // The button root has align-items:flex-end (SCSS), which pushes the surface to the
             // bottom when height is explicit. Override to stretch so the surface fills the root.
             const computed = this.iframeDoc.defaultView.getComputedStyle(drag.element);

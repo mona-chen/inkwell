@@ -43,3 +43,35 @@ body.ink-builder-design.ink-comment-mode {
   .ink-element.ink-is-selected > .ink-editor-overlay { box-shadow: none; }
   .ink-element:hover > .ink-editor-overlay { box-shadow: 0 0 0 calc(1px * var(--ink-handle-scale)) #eeb643; }
 }
+
+// Spacing handles and measuring (CanvasSpacingManager). Padding bands are tinted and hatched like
+// Framer's; a band shows its value on hover and while dragged. Sizes divide by the canvas zoom so
+// handles and labels stay the same on screen at any zoom.
+body.ink-builder-design {
+  .ink-spacing-layer { position: fixed; inset: 0; z-index: 9990; pointer-events: none; opacity: 0; transition: opacity .15s ease; }
+  .ink-spacing-layer.is-visible { opacity: 1; }
+  .ink-spacing-band { position: fixed; pointer-events: none; box-sizing: border-box;
+    background: repeating-linear-gradient(-45deg, rgba(255, 78, 199, .16) 0 calc(1px * var(--ink-handle-scale)), rgba(255, 78, 199, .06) 0 calc(5px * var(--ink-handle-scale))); }
+  .ink-spacing-layer.is-visible .ink-spacing-band { pointer-events: auto; }
+  .ink-spacing-band.is-empty { background: transparent; }
+  .ink-spacing-band.is-padding.is-top, .ink-spacing-band.is-padding.is-bottom, .ink-spacing-band.is-gap.is-row { cursor: ns-resize; }
+  .ink-spacing-band.is-padding.is-left, .ink-spacing-band.is-padding.is-right, .ink-spacing-band.is-gap.is-column { cursor: ew-resize; }
+  .ink-spacing-band:hover, .ink-spacing-band.is-active { background: repeating-linear-gradient(-45deg, rgba(255, 78, 199, .34) 0 calc(1px * var(--ink-handle-scale)), rgba(255, 78, 199, .14) 0 calc(5px * var(--ink-handle-scale))); }
+  .ink-spacing-grip { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); min-width: calc(18px * var(--ink-handle-scale));
+    padding: calc(1px * var(--ink-handle-scale)) calc(5px * var(--ink-handle-scale)); border-radius: calc(4px * var(--ink-handle-scale));
+    background: #ff4ec7; color: #fff; font: 600 calc(10px * var(--ink-handle-scale)) / 1.4 Inter, ui-sans-serif, system-ui, sans-serif; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .12s ease; white-space: nowrap; }
+  .ink-spacing-band:hover > .ink-spacing-grip, .ink-spacing-band.is-active > .ink-spacing-grip { opacity: 1; }
+  &.ink-is-spacing, &.ink-is-spacing * { cursor: grabbing !important; user-select: none; }
+  .ink-spacing-tooltip { position: fixed; z-index: 10001; transform: translate(calc(12px * var(--ink-handle-scale)), calc(12px * var(--ink-handle-scale)));
+    padding: calc(3px * var(--ink-handle-scale)) calc(6px * var(--ink-handle-scale)); border-radius: calc(4px * var(--ink-handle-scale));
+    background: #17191c; color: #fff; font: calc(11px * var(--ink-handle-scale)) / 1.4 Inter, ui-sans-serif, system-ui, sans-serif; pointer-events: none; white-space: nowrap; }
+  .ink-measure-layer { position: fixed; inset: 0; z-index: 9995; pointer-events: none; }
+  .ink-measure-target { position: fixed; box-sizing: border-box; outline: calc(1px * var(--ink-handle-scale)) dashed #ff3b30; }
+  .ink-measure-line { position: fixed; color: #ff3b30; }
+  .ink-measure-line.is-horizontal { border-top: calc(1px * var(--ink-handle-scale)) solid currentColor; }
+  .ink-measure-line.is-vertical { border-left: calc(1px * var(--ink-handle-scale)) solid currentColor; }
+  .ink-measure-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: calc(1px * var(--ink-handle-scale)) calc(5px * var(--ink-handle-scale));
+    border-radius: calc(4px * var(--ink-handle-scale)); background: #ff3b30; color: #fff; font: 600 calc(10px * var(--ink-handle-scale)) / 1.4 Inter, ui-sans-serif, system-ui, sans-serif; white-space: nowrap; }
+}
+body.ink-builder-design:is(.ink-is-resizing, .ink-is-position-dragging, .ink-is-rotating, .ink-is-drawing-frame) .ink-spacing-layer { opacity: 0; pointer-events: none; }
