@@ -393,6 +393,11 @@ export default function registerInkFoundationElements(registry) {
         styleMap: {
             'icon-gap': { property: '--ink-icon-gap', transform: (value) => `${Number(value.size) || 0}${value.unit || 'px'}` },
             'background-color': { part: 'surface', property: 'background-color' },
+            // The shorthand and gradients paint the same surface; on the wrapper they would sit
+            // behind the default fill as a square block.
+            background: { part: 'surface', property: 'background' },
+            'background-image': { part: 'surface', property: 'background-image' },
+            'backdrop-filter': { part: 'surface', property: 'backdrop-filter' },
             padding: { part: 'surface' },
             'border-radius': { part: 'surface' },
             border: { part: 'surface' },

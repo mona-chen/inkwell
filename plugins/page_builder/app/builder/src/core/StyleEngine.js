@@ -103,7 +103,13 @@ export default class StyleEngine {
         if (value && typeof value === 'object' && 'size' in value) return sizeCss(value);
         if (value && typeof value === 'object' && ['top', 'right', 'bottom', 'left'].some((side) => side in value)) {
             const unit = value.unit || 'px';
-            return ['top', 'right', 'bottom', 'left'].map((side) => `${Number(value[side]) || 0}${unit}`).join(' ');
+            // A side may be a number in the record's unit, or a CSS word/length of its own ("auto",
+            // "10%"): margin: { left: 'auto', right: 'auto' } is how a block centres itself.
+            return ['top', 'right', 'bottom', 'left'].map((side) => {
+                const raw = value[side];
+                if (typeof raw === 'string' && raw.trim() && !Number.isFinite(Number(raw))) return /^(auto|inherit|0)$|^-?[\d.]+(px|%|em|rem|vh|vw|ch)$/.test(raw.trim()) ? raw.trim() : '0';
+                return `${Number(raw) || 0}${unit}`;
+            }).join(' ');
         }
         if (value && typeof value === 'object' && ('row' in value || 'column' in value)) {
             const unit = value.unit || 'px'; return `${Number(value.row) || 0}${unit} ${Number(value.column) || 0}${unit}`;
@@ -122,7 +128,11 @@ export default class StyleEngine {
     }
 
     declarations(values = {}, context = null) {
-        return Object.entries(values)
+        // An element's default fill is a longhand (background-color); an author's fill is often the
+        // shorthand. Writing the longhand first lets the shorthand win, as the author intended.
+        const entries = Object.entries(values);
+        if ('background' in values && 'background-color' in values) entries.sort(([a], [b]) => (a === 'background-color' ? -1 : b === 'background-color' ? 1 : 0));
+        return entries
             .filter(([, value]) => value !== null && value !== undefined && value !== '')
             .map(([property, value]) => {
                 const css = property === 'background-image' && typeof value === 'string' && value && !/^(url|linear-gradient|radial-gradient)/.test(value)

@@ -15535,8 +15535,12 @@ var StyleEngine = /*#__PURE__*/function () {
         return side in _value;
       })) {
         var unit = _value.unit || 'px';
+        // A side may be a number in the record's unit, or a CSS word/length of its own ("auto",
+        // "10%"): margin: { left: 'auto', right: 'auto' } is how a block centres itself.
         return ['top', 'right', 'bottom', 'left'].map(function (side) {
-          return "".concat(Number(_value[side]) || 0).concat(unit);
+          var raw = _value[side];
+          if (typeof raw === 'string' && raw.trim() && !Number.isFinite(Number(raw))) return /^(auto|inherit|0)$|^-?[\d.]+(px|%|em|rem|vh|vw|ch)$/.test(raw.trim()) ? raw.trim() : '0';
+          return "".concat(Number(raw) || 0).concat(unit);
         }).join(' ');
       }
       if (_value && _typeof(_value) === 'object' && ('row' in _value || 'column' in _value)) {
@@ -15561,14 +15565,24 @@ var StyleEngine = /*#__PURE__*/function () {
       var _this2 = this;
       var values = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
       var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
-      return Object.entries(values).filter(function (_ref2) {
-        var _ref3 = _slicedToArray(_ref2, 2),
-          value = _ref3[1];
+      // An element's default fill is a longhand (background-color); an author's fill is often the
+      // shorthand. Writing the longhand first lets the shorthand win, as the author intended.
+      var entries = Object.entries(values);
+      if ('background' in values && 'background-color' in values) entries.sort(function (_ref2, _ref3) {
+        var _ref4 = _slicedToArray(_ref2, 1),
+          a = _ref4[0];
+        var _ref5 = _slicedToArray(_ref3, 1),
+          b = _ref5[0];
+        return a === 'background-color' ? -1 : b === 'background-color' ? 1 : 0;
+      });
+      return entries.filter(function (_ref6) {
+        var _ref7 = _slicedToArray(_ref6, 2),
+          value = _ref7[1];
         return value !== null && value !== undefined && value !== '';
-      }).map(function (_ref4) {
-        var _ref5 = _slicedToArray(_ref4, 2),
-          property = _ref5[0],
-          value = _ref5[1];
+      }).map(function (_ref8) {
+        var _ref9 = _slicedToArray(_ref8, 2),
+          property = _ref9[0],
+          value = _ref9[1];
         var css = property === 'background-image' && typeof value === 'string' && value && !/^(url|linear-gradient|radial-gradient)/.test(value) ? "url(\"".concat(value.replaceAll('"', '\\"'), "\")") : property === 'border-radius' && typeof value === 'string' && _styleValues_js__WEBPACK_IMPORTED_MODULE_5__.RADIUS_WORDS[value.trim().toLowerCase()] ? _styleValues_js__WEBPACK_IMPORTED_MODULE_5__.RADIUS_WORDS[value.trim().toLowerCase()] : _this2.value(value);
         if (css === null) {
           _this2.reportUnsupported(property, value, context);
@@ -15615,10 +15629,10 @@ var StyleEngine = /*#__PURE__*/function () {
           var settings = deviceStyles[state] || {};
           if (!Object.keys(settings).length) return 1; // continue
           var bySelector = new Map();
-          Object.entries(settings).forEach(function (_ref6) {
-            var _ref7 = _slicedToArray(_ref6, 2),
-              key = _ref7[0],
-              value = _ref7[1];
+          Object.entries(settings).forEach(function (_ref10) {
+            var _ref11 = _slicedToArray(_ref10, 2),
+              key = _ref11[0],
+              value = _ref11[1];
             if (value === undefined || value === null || value === '') return;
             var descriptor = map[key] || LAYER_STYLE_MAP[key] || {};
             var control = meta.get(key) || {};
@@ -15705,15 +15719,15 @@ var StyleEngine = /*#__PURE__*/function () {
       var allowed = new Set(['transform', 'opacity', 'filter', 'clip-path', 'background-color', 'color']);
       var frames = motion.keyframes.map(function (frame, index) {
         var offset = Number.isFinite(Number(frame.offset)) ? Math.max(0, Math.min(1, Number(frame.offset))) : index / Math.max(1, motion.keyframes.length - 1);
-        var declarations = Object.entries(frame).filter(function (_ref8) {
-          var _ref9 = _slicedToArray(_ref8, 2),
-            property = _ref9[0],
-            value = _ref9[1];
+        var declarations = Object.entries(frame).filter(function (_ref12) {
+          var _ref13 = _slicedToArray(_ref12, 2),
+            property = _ref13[0],
+            value = _ref13[1];
           return property !== 'offset' && allowed.has(property) && value !== null && value !== undefined && value !== '';
-        }).map(function (_ref10) {
-          var _ref11 = _slicedToArray(_ref10, 2),
-            property = _ref11[0],
-            value = _ref11[1];
+        }).map(function (_ref14) {
+          var _ref15 = _slicedToArray(_ref14, 2),
+            property = _ref15[0],
+            value = _ref15[1];
           return "".concat(property, ":").concat(String(value).replace(/[{}]/g, ''), ";");
         }).join('');
         return "".concat(Math.round(offset * 10000) / 100, "%{").concat(declarations, "}");
@@ -15744,11 +15758,11 @@ var StyleEngine = /*#__PURE__*/function () {
       this.diagnostics = [];
       var settings = document.data.settings || {};
       var theme = settings.theme || {};
-      var colors = Object.fromEntries(Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_COLORS).map(function (_ref12) {
+      var colors = Object.fromEntries(Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_COLORS).map(function (_ref16) {
         var _theme$colors;
-        var _ref13 = _slicedToArray(_ref12, 2),
-          key = _ref13[0],
-          fallback = _ref13[1];
+        var _ref17 = _slicedToArray(_ref16, 2),
+          key = _ref17[0],
+          fallback = _ref17[1];
         return [key, ((_theme$colors = theme.colors) === null || _theme$colors === void 0 ? void 0 : _theme$colors[key]) || "var(--ink-site-color-".concat(key, ",").concat(fallback, ")")];
       }));
       var typography = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_TYPOGRAPHY), theme.typography || {});
@@ -29876,6 +29890,20 @@ function registerInkFoundationElements(registry) {
         part: 'surface',
         property: 'background-color'
       },
+      // The shorthand and gradients paint the same surface; on the wrapper they would sit
+      // behind the default fill as a square block.
+      background: {
+        part: 'surface',
+        property: 'background'
+      },
+      'background-image': {
+        part: 'surface',
+        property: 'background-image'
+      },
+      'backdrop-filter': {
+        part: 'surface',
+        property: 'backdrop-filter'
+      },
       padding: {
         part: 'surface'
       },
@@ -32721,7 +32749,7 @@ function _taggedTemplateLiteral(e, t) { return t || (t = e.slice(0)), Object.fre
 // The group's reference is the group element itself, or its parent when the group asked for
 // `scrub.reference = "parent"`. Group members never measure their own transform, which is what
 // keeps a scrubbed transform from feeding back into the scroll position.
-var SCROLL_MOTION_RUNTIME = String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["(function () {\n    if (window.__inkScrollMotion) return;\n    window.__inkScrollMotion = true;\n    const records = new Map();\n    const reduced = matchMedia('(prefers-reduced-motion: reduce)');\n    let scheduled = false;\n    const inactive = () => reduced.matches || document.body.classList.contains('ink-builder-design');\n    const allowed = new Set(['offset', 'transform', 'opacity', 'filter', 'clip-path', 'background-color', 'color']);\n    const clamp01 = (value) => Math.max(0, Math.min(1, value));\n    function groupOf(element) {\n        const owner = element.closest('[data-ink-motion-group]');\n        if (!owner) return null;\n        try {\n            const group = JSON.parse(owner.getAttribute('data-ink-motion-group') || 'null');\n            return group && group.trigger === 'scroll' ? { owner, group } : null;\n        } catch (error) { return null; }\n    }\n    function referenceOf(element) {\n        const scoped = groupOf(element);\n        if (!scoped) return element.parentElement;\n        return scoped.group.scrub && scoped.group.scrub.reference === 'parent' ? (scoped.owner.parentElement || scoped.owner) : scoped.owner;\n    }\n    function progressFor(rect, motion) {\n        let progress = clamp01((innerHeight - rect.top) / (innerHeight + rect.height));\n        const scrub = motion.scrub || (motion.scrubWindow);\n        if (scrub && typeof scrub === 'object') {\n            const start = Number(scrub.start) || 0;\n            const end = Number.isFinite(Number(scrub.end)) ? Number(scrub.end) : 1;\n            progress = clamp01((progress - start) / Math.max(0.0001, end - start));\n        }\n        return progress;\n    }\n    function update() {\n        scheduled = false;\n        const frameRects = new Map();\n        for (const [element, record] of records) {\n            if (!element.isConnected || inactive()) {\n                record.animation.cancel(); records.delete(element); continue;\n            }\n            if (record.trigger === 'scroll') {\n                const reference = record.reference || element.parentElement;\n                let rect = frameRects.get(reference);\n                // The reference is the stable scroll section: animating the target's transform must\n                // never alter its own scroll measurement (which causes feedback and jitter). One\n                // measurement per reference per frame is shared by every member of a group.\n                if (!rect) { rect = reference.getBoundingClientRect(); frameRects.set(reference, rect); }\n                record.animation.currentTime = progressFor(rect, record.motion) * record.duration;\n            } else {\n                const rect = element.parentElement.getBoundingClientRect();\n                if (!record.started && rect.top < innerHeight && rect.bottom > 0) {\n                    record.started = true; record.animation.play();\n                }\n            }\n        }\n    }\n    function schedule() {\n        if (!scheduled) { scheduled = true; requestAnimationFrame(update); }\n    }\n    function scan() {\n        if (!inactive()) document.querySelectorAll('[data-ink-scroll-motion]').forEach((element) => {\n            if (records.has(element)) return;\n            try {\n                const motion = JSON.parse(element.getAttribute('data-ink-scroll-motion'));\n                if (!['scroll', 'enter'].includes(motion.trigger) || !Array.isArray(motion.keyframes) || motion.keyframes.length < 2) return;\n                const frames = motion.keyframes.map((frame) => Object.fromEntries(Object.entries(frame).filter(([key]) => allowed.has(key))));\n                const duration = Math.max(1, Number(motion.duration) || 800);\n                const animation = element.animate(frames, {\n                    duration, fill: 'both', iterations: 1,\n                    easing: motion.easing || 'linear',\n                    delay: motion.trigger === 'enter' ? Number(motion.delay) || 0 : 0,\n                });\n                animation.pause();\n                records.set(element, {\n                    animation, duration, motion, trigger: motion.trigger,\n                    reference: motion.trigger === 'scroll' ? referenceOf(element) : null,\n                    started: false,\n                });\n            } catch (error) { console.warn('Ink motion could not start', error.message); }\n        });\n        schedule();\n    }\n    addEventListener('scroll', schedule, { passive: true, capture: true });\n    addEventListener('resize', schedule, { passive: true });\n    reduced.addEventListener('change', scan);\n    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });\n    new MutationObserver(scan).observe(document.body, { attributes: true, attributeFilter: ['class'] });\n    scan();\n})();"])));
+var SCROLL_MOTION_RUNTIME = String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["(function () {\n    if (window.__inkScrollMotion) return;\n    window.__inkScrollMotion = true;\n    const records = new Map();\n    const reduced = matchMedia('(prefers-reduced-motion: reduce)');\n    let scheduled = false;\n    const inactive = () => reduced.matches || document.body.classList.contains('ink-builder-design');\n    const allowed = new Set(['offset', 'transform', 'opacity', 'filter', 'clip-path', 'background-color', 'color']);\n    const clamp01 = (value) => Math.max(0, Math.min(1, value));\n    function groupOf(element) {\n        const owner = element.closest('[data-ink-motion-group]');\n        if (!owner) return null;\n        try {\n            const group = JSON.parse(owner.getAttribute('data-ink-motion-group') || 'null');\n            return group && group.trigger === 'scroll' ? { owner, group } : null;\n        } catch (error) { return null; }\n    }\n    function referenceOf(element) {\n        const scoped = groupOf(element);\n        if (!scoped) return element.parentElement;\n        return scoped.group.scrub && scoped.group.scrub.reference === 'parent' ? (scoped.owner.parentElement || scoped.owner) : scoped.owner;\n    }\n    function pinnedOf(reference) {\n        try {\n            const group = JSON.parse(reference.getAttribute('data-ink-motion-group') || 'null');\n            return Boolean(group && group.pin && group.pin.enabled !== false);\n        } catch (error) { return false; }\n    }\n    function progressFor(rect, motion, pinned) {\n        // A pinned section's timeline runs across the stretch where its stage is held in place:\n        // from the moment its top reaches the top of the viewport until its bottom reaches the\n        // bottom. Anything else scrubs from entering the viewport to leaving it.\n        let progress = pinned && rect.height > innerHeight\n            ? clamp01(-rect.top / (rect.height - innerHeight))\n            : clamp01((innerHeight - rect.top) / (innerHeight + rect.height));\n        const scrub = motion.scrub || (motion.scrubWindow);\n        if (scrub && typeof scrub === 'object') {\n            const start = Number(scrub.start) || 0;\n            const end = Number.isFinite(Number(scrub.end)) ? Number(scrub.end) : 1;\n            progress = clamp01((progress - start) / Math.max(0.0001, end - start));\n        }\n        return progress;\n    }\n    function update() {\n        scheduled = false;\n        const frameRects = new Map();\n        for (const [element, record] of records) {\n            if (!element.isConnected || inactive()) {\n                record.animation.cancel(); records.delete(element); continue;\n            }\n            if (record.trigger === 'scroll') {\n                const reference = record.reference || element.parentElement;\n                let rect = frameRects.get(reference);\n                // The reference is the stable scroll section: animating the target's transform must\n                // never alter its own scroll measurement (which causes feedback and jitter). One\n                // measurement per reference per frame is shared by every member of a group.\n                if (!rect) { rect = reference.getBoundingClientRect(); frameRects.set(reference, rect); }\n                record.animation.currentTime = progressFor(rect, record.motion, record.pinned) * record.duration;\n            } else {\n                const rect = element.parentElement.getBoundingClientRect();\n                if (!record.started && rect.top < innerHeight && rect.bottom > 0) {\n                    record.started = true; record.animation.play();\n                }\n            }\n        }\n    }\n    function schedule() {\n        if (!scheduled) { scheduled = true; requestAnimationFrame(update); }\n    }\n    function scan() {\n        if (!inactive()) document.querySelectorAll('[data-ink-scroll-motion]').forEach((element) => {\n            if (records.has(element)) return;\n            try {\n                const motion = JSON.parse(element.getAttribute('data-ink-scroll-motion'));\n                if (!['scroll', 'enter'].includes(motion.trigger) || !Array.isArray(motion.keyframes) || motion.keyframes.length < 2) return;\n                const frames = motion.keyframes.map((frame) => Object.fromEntries(Object.entries(frame).filter(([key]) => allowed.has(key))));\n                const duration = Math.max(1, Number(motion.duration) || 800);\n                const animation = element.animate(frames, {\n                    duration, fill: 'both', iterations: 1,\n                    easing: motion.easing || 'linear',\n                    delay: motion.trigger === 'enter' ? Number(motion.delay) || 0 : 0,\n                });\n                animation.pause();\n                records.set(element, {\n                    animation, duration, motion, trigger: motion.trigger,\n                    reference: motion.trigger === 'scroll' ? referenceOf(element) : null,\n                    pinned: motion.trigger === 'scroll' ? pinnedOf(referenceOf(element) || element.parentElement) : false,\n                    started: false,\n                });\n            } catch (error) { console.warn('Ink motion could not start', error.message); }\n        });\n        schedule();\n    }\n    addEventListener('scroll', schedule, { passive: true, capture: true });\n    addEventListener('resize', schedule, { passive: true });\n    reduced.addEventListener('change', scan);\n    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });\n    new MutationObserver(scan).observe(document.body, { attributes: true, attributeFilter: ['class'] });\n    scan();\n})();"])));
 
 /***/ }),
 

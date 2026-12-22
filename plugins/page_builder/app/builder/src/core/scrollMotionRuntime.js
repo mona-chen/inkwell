@@ -29,8 +29,19 @@ export const SCROLL_MOTION_RUNTIME = String.raw`(function () {
         if (!scoped) return element.parentElement;
         return scoped.group.scrub && scoped.group.scrub.reference === 'parent' ? (scoped.owner.parentElement || scoped.owner) : scoped.owner;
     }
-    function progressFor(rect, motion) {
-        let progress = clamp01((innerHeight - rect.top) / (innerHeight + rect.height));
+    function pinnedOf(reference) {
+        try {
+            const group = JSON.parse(reference.getAttribute('data-ink-motion-group') || 'null');
+            return Boolean(group && group.pin && group.pin.enabled !== false);
+        } catch (error) { return false; }
+    }
+    function progressFor(rect, motion, pinned) {
+        // A pinned section's timeline runs across the stretch where its stage is held in place:
+        // from the moment its top reaches the top of the viewport until its bottom reaches the
+        // bottom. Anything else scrubs from entering the viewport to leaving it.
+        let progress = pinned && rect.height > innerHeight
+            ? clamp01(-rect.top / (rect.height - innerHeight))
+            : clamp01((innerHeight - rect.top) / (innerHeight + rect.height));
         const scrub = motion.scrub || (motion.scrubWindow);
         if (scrub && typeof scrub === 'object') {
             const start = Number(scrub.start) || 0;
@@ -53,7 +64,7 @@ export const SCROLL_MOTION_RUNTIME = String.raw`(function () {
                 // never alter its own scroll measurement (which causes feedback and jitter). One
                 // measurement per reference per frame is shared by every member of a group.
                 if (!rect) { rect = reference.getBoundingClientRect(); frameRects.set(reference, rect); }
-                record.animation.currentTime = progressFor(rect, record.motion) * record.duration;
+                record.animation.currentTime = progressFor(rect, record.motion, record.pinned) * record.duration;
             } else {
                 const rect = element.parentElement.getBoundingClientRect();
                 if (!record.started && rect.top < innerHeight && rect.bottom > 0) {
@@ -82,6 +93,7 @@ export const SCROLL_MOTION_RUNTIME = String.raw`(function () {
                 records.set(element, {
                     animation, duration, motion, trigger: motion.trigger,
                     reference: motion.trigger === 'scroll' ? referenceOf(element) : null,
+                    pinned: motion.trigger === 'scroll' ? pinnedOf(referenceOf(element) || element.parentElement) : false,
                     started: false,
                 });
             } catch (error) { console.warn('Ink motion could not start', error.message); }
