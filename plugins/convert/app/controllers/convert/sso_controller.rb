@@ -23,15 +23,17 @@ module Convert
              status: :forbidden, content_type: "text/html"
     end
 
-    # Only same-origin relative admin paths are accepted; anything else falls back to /admin.
+    # Where Convert may land someone: the admin, one page in the Builder, or a funnel.
+    LANDING_PATHS = %r{\A/(?:admin(?:/.*)?|builder/page/\d+|plugins/funnels(?:/\d+)?)\z}
+
+    # Only those same-origin relative paths are accepted; anything else falls back to /admin.
     def safe_return_to(value)
       candidate = value.to_s
-      return "/admin" unless candidate.start_with?("/admin")
       return "/admin" if candidate.start_with?("//") || candidate.include?("\\") || candidate.match?(/[\r\n\0]/)
 
       uri = URI.parse(candidate)
       path = uri.path.to_s
-      return "/admin" unless uri.scheme.nil? && uri.host.nil? && (path == "/admin" || path.start_with?("/admin/"))
+      return "/admin" unless uri.scheme.nil? && uri.host.nil? && path.match?(LANDING_PATHS) && path.split("/").exclude?("..")
 
       candidate
     rescue URI::InvalidURIError

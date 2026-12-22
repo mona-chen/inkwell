@@ -103,7 +103,7 @@ module Funnels
             else
               div(class: "fnl-step__blank") { render Ink::Icon.new(:layout_template, size: :md) }
             end
-            a(href: "/builder/page/#{page.id}", class: "fnl-step__open") { span { "Open in Builder" } }
+            a(href: step.builder_path, class: "fnl-step__open") { span { "Open in Builder" } }
           end
           div(class: "fnl-step__body") do
             div(class: "fnl-step__head") do
@@ -113,13 +113,13 @@ module Funnels
                   span(class: "fnl-chip") { step.kind_label }
                 end
                 div(class: "fnl-step__page") do
-                  a(href: "/builder/page/#{page.id}") { page.title }
+                  a(href: step.builder_path) { page.title }
                   span(class: "fnl-step__url") { page.url }
                   render StatusBadge.new(published ? "published" : "draft", label: published ? "Published" : "Draft page")
                 end
               end
               render RowMenu.new(id: "step-#{step.id}-menu", label: "Actions for #{step.name}") do |menu|
-                menu.link("Open in Builder", "/builder/page/#{page.id}", icon: :pen_tool)
+                menu.link("Open in Builder", step.builder_path, icon: :pen_tool)
                 menu.link("View page", page.url, icon: :external_link, target: "_blank") if published
                 menu.link("Edit step", "#step-#{step.id}-dialog", icon: :pencil)
                 menu.action("Move up", "/plugins/funnels/#{@funnel.id}/steps/#{step.id}/move", method: :patch, params: { direction: "up" }, icon: :arrow_up) if index.positive?

@@ -564,3 +564,51 @@ html[data-admin] [data-ink="app-navigation"] > div:last-child { border-top-color
   .fnl-step__card { grid-template-columns: 1fr; }
   .fnl-step__preview { border-right: 0; border-bottom: 1px solid var(--border); min-height: 180px; }
 }
+
+
+/* ── New page: pick a starting point ───────────────────────────────────── */
+.np { display: grid; gap: 28px; margin-top: 24px; max-width: 1080px; }
+.np-name { max-width: 420px; }
+.np-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.np-wide { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color 140ms var(--ink-ease), background-color 140ms var(--ink-ease); }
+.np-wide:hover, .np-card:hover { border-color: var(--primary); }
+.np-wide:focus-visible, .np-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.np-wide__icon { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
+.np strong { display: block; font-size: 14px; font-weight: 600; }
+.np small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--muted-foreground); }
+.np-group h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+.np-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 14px; }
+.np-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color 140ms var(--ink-ease); }
+.np-card__body { padding: 12px 14px 14px; }
+.np-thumb { display: block; height: 168px; overflow: hidden; padding: 16px 18px 0; border-bottom: 1px solid var(--border); background: var(--ink-surface-subtle); }
+.np-sheet { display: flex; flex-direction: column; gap: 11px; height: 220px; padding: 11px 12px; border-radius: 7px 7px 0 0; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 10px 24px -14px rgb(0 0 0 / 0.35); transition: transform 260ms var(--ink-ease); }
+@media (prefers-reduced-motion: no-preference) { .np-card:hover .np-sheet { transform: translateY(-14px); } }
+.np-b { --ink-line: color-mix(in srgb, var(--foreground) 14%, transparent); display: grid; flex: none; gap: 5px; }
+.np-b i { display: block; height: 4px; border-radius: 3px; background: var(--ink-line); }
+.np-b--nav { grid-template-columns: 26px 1fr 20px; }
+.np-b--nav i:nth-child(2) { width: 34px; justify-self: end; }
+.np-b--nav i:nth-child(3) { background: var(--primary); }
+.np-b--hero { grid-template: 9px 4px 10px / 1fr 38%; align-content: center; padding: 8px 0; }
+.np-b--hero::after { content: ""; grid-area: 1 / 2 / 4 / 3; min-height: 42px; border-radius: 5px; background: color-mix(in srgb, var(--primary) 20%, transparent); }
+.np-b--hero i:nth-child(1), .np-b--center i:nth-child(1) { height: 9px; background: color-mix(in srgb, var(--foreground) 34%, transparent); }
+.np-b--hero i:nth-child(3), .np-b--center i:nth-child(3), .np-b--cta i:nth-child(3) { width: 30px; height: 9px; background: var(--primary); }
+.np-b--center, .np-b--cta { justify-items: center; padding: 10px 0 4px; }
+.np-b--center i:nth-child(1) { width: 64%; }
+.np-b--center i:nth-child(2), .np-b--cta i:nth-child(2) { width: 46%; }
+.np-b--cards, .np-b--price { grid-template-columns: repeat(3, 1fr); }
+.np-b--cards i { height: 30px; border-radius: 5px; }
+.np-b--price i { height: 46px; border-radius: 5px; }
+.np-b--price i:nth-child(2) { background: color-mix(in srgb, var(--primary) 34%, transparent); }
+.np-b--quote { grid-template-columns: 1fr 1fr; }
+.np-b--quote i { height: 24px; border-radius: 5px; }
+.np-b--people { grid-template-columns: repeat(4, 1fr); justify-items: center; }
+.np-b--people i { width: 22px; height: 22px; border-radius: 50%; }
+.np-b--faq i { height: 9px; }
+.np-b--form { width: 58%; justify-self: center; margin: 0 auto; }
+.np-b--form i { height: 10px; }
+.np-b--form i:nth-child(3) { background: var(--primary); }
+.np-b--cta { border-radius: 5px; background: color-mix(in srgb, var(--primary) 9%, transparent); }
+.np-b--cta i:nth-child(1) { width: 56%; height: 7px; }
+
+/* A row's Edit button and its menu stay on one line. */
+.np-row-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; white-space: nowrap; }

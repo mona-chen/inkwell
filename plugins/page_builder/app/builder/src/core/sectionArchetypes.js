@@ -15,7 +15,7 @@ import { COMPONENT_CSS, DEFAULT_TOKENS, normalizeTokens } from './designTokens.j
 // Layers the section vocabulary styles completely start with an empty base bucket, so the element's
 // generic defaults (a Container's column flex and 10px padding, a Button's dark fill and padding)
 // never sit on top of `.ink-arch-*` and fight it.
-const VOCABULARY_STYLED = new Set(['container', 'button', 'heading', 'paragraph', 'link']);
+const VOCABULARY_STYLED = new Set(['section', 'container', 'button', 'heading', 'paragraph', 'link']);
 const node = (type, settings = {}, children = []) => ({ type, settings, ...(VOCABULARY_STYLED.has(type) ? { styles: { base: {} } } : {}), ...(children.length ? { children } : {}) });
 const heading = (text, tag = 'h2', className = 'ink-arch-title') => node('heading', { text: text || '', tag, cssClasses: className });
 const paragraph = (text, className = 'ink-arch-body') => node('paragraph', { text: text || '', cssClasses: className });

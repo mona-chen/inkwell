@@ -9,6 +9,7 @@ import {
     DEFAULT_TOKENS, applyDesignTokens, describeTokens, designSystemPatch, normalizeTokens, presetNames, presetTokens, tokenVariables, tokensFromPageSettings,
 } from './designTokens.js';
 import { archetype, buildSection, composePage, listArchetypes } from './sectionArchetypes.js';
+import { composeStarter } from './pageStarters.js';
 import { materializeSpec, specNodeCount, specProblems } from './elementSpec.js';
 import { auditStore } from './designAudit.js';
 import { isUnsupportedValue, previewValue, shapeOf } from './styleValues.js';
@@ -380,14 +381,16 @@ export function createCopilotTools(runtime, builder) {
         });
     };
 
-    const replacePage = (args) => {
+    // `build` is how specs become layers: a model's tree is refused retired elements, while the section
+    // archetypes, which are ours and still made of some of them, go through as they are.
+    const replacePage = (args, build = materializeAi) => {
         if (!Array.isArray(args.children) || !args.children.length) throw new TypeError('replace_page requires a non-empty children array; the existing page was preserved. Send the complete tree in one call, or build the page section by section with append_tree when it is too large for one payload.');
         const specs = args.children;
         const broken = specRejection(specs, 'replace_page');
         if (broken) throw new TypeError(broken);
         const nodeCount = specs.reduce((sum, spec) => sum + countSpec(spec), 0);
         if (nodeCount > MAX_TREE_NODES) throw new RangeError(`Page has ${nodeCount} nodes; maximum is ${MAX_TREE_NODES}.`);
-        const children = specs.map((spec) => materializeAi(spec));
+        const children = specs.map((spec) => build(spec));
         const before = { store: runtime.serialize(), css: builder.customCode.getCss(), js: builder.customCode.getJs() };
         const after = {
             store: {
@@ -478,7 +481,7 @@ export function createCopilotTools(runtime, builder) {
         return replacePage({
             settings: { backgroundColor: tokens.colors.background, designTokens: tokens },
             children: composed.children,
-        });
+        }, materialize);
     };
 
     const composeArchetypePage = (args) => {
@@ -489,8 +492,22 @@ export function createCopilotTools(runtime, builder) {
             settings: { backgroundColor: tokens.colors.background, designTokens: tokens },
             children: composed.children,
             customJs: args.customJs == null ? undefined : args.customJs,
-        });
+        }, materialize);
         return { ...result, sections: composed.children.map((child) => child.settings.role || child.type), tokens: describeTokens(tokens) };
+    };
+
+    // A new page's starting design (see pageStarters.js). Only ever fills an empty page.
+    const startPage = (name) => {
+        if (runtime.document.data.children.length) return false;
+        // Without a site design of its own the page gets a stronger type scale than the neutral default,
+        // so the hero reads as a headline. A site that has set its brand keeps its own scale.
+        const live = liveTokens();
+        const neutral = live.typography.scale === DEFAULT_TOKENS.typography.scale;
+        const tokens = neutral ? normalizeTokens({ ...live, typography: { ...live.typography, scale: 1.36, headingTracking: -0.035 } }) : live;
+        const children = composeStarter(name, { composePage, tokens, convertForm: Boolean(window.inkBuilderClientConfig?.convert?.enabled) });
+        if (!children) return false;
+        replacePage({ settings: { backgroundColor: tokens.colors.background, designTokens: tokens }, children }, materialize);
+        return true;
     };
 
     const composeSection = (args) => {
@@ -829,7 +846,7 @@ export function createCopilotTools(runtime, builder) {
     // site can serve them: the library list always, generate_image only once an image model is
     // configured. Advertising a tool the server cannot fulfil stalls a design run.
     return {
-        apply, execute, context, index, resolve, MUTATING_TOOLS,
+        apply, execute, context, index, resolve, startPage, MUTATING_TOOLS,
         resetReviewBudget: review.resetReviewBudget,
         get TOOLS() { return TOOLS.concat(review.available() ? [review.tool] : []).concat(availableMediaTools()).concat(availableWebTools()); },
         isMutation: (name) => MUTATING_TOOLS.has(name),

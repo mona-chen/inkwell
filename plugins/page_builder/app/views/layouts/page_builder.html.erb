@@ -61,7 +61,7 @@
 
   <header class="ink-appbar">
     <div class="ink-appbar-start">
-      <button type="button" class="ink-appbar-logo" aria-label="Back to Inkwell" title="Save and return to Inkwell" onclick="returnToInkwell()">
+      <button type="button" class="ink-appbar-logo" aria-label="<%= builder_return_label %>" title="Save and go back" onclick="returnToInkwell()">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
       </button>
       <button type="button" class="ink-appbar-action is-primary" data-panel="elements" title="Add elements" aria-label="Add elements"><span class="material-symbols-rounded">add</span><span>Insert</span></button>
@@ -115,7 +115,10 @@
         <button type="button" onclick="builder?.toggleHotkeys?.()"><span class="material-symbols-rounded">help</span><span>Keyboard shortcuts</span></button>
         <button type="button" onclick="toggleTheme()"><span class="material-symbols-rounded" id="themeModeIcon">dark_mode</span><span id="themeModeLabel">Light mode</span></button>
         <button type="button" onclick="clearPage()"><span class="material-symbols-rounded">delete_sweep</span><span>Clear page</span></button>
-        <button type="button" onclick="returnToInkwell()"><span class="material-symbols-rounded">close</span><span>Back to Inkwell</span></button>
+        <button type="button" onclick="returnToInkwell()"><span class="material-symbols-rounded">close</span><span><%= builder_return_label %></span></button>
+        <% if @record.is_a?(Page) && @record.template_for.blank? %>
+          <button type="button" onclick="openPageSettings()"><span class="material-symbols-rounded">settings</span><span>Page settings</span></button>
+        <% end %>
       </div>
     </div>
   </header>
@@ -267,7 +270,15 @@
           document.querySelector('.spin-loader').remove();
           hidePageLoader();
           if (typeof applyCustomCode === 'function') applyCustomCode();
-          if (new URLSearchParams(window.location.search).get('panel') === 'site') builder.openPanelScreen('site');
+          var query = new URLSearchParams(window.location.search);
+          if (query.get('panel') === 'site') builder.openPanelScreen('site');
+          // A page created from "New page" arrives with its starting design. Compose it once, save it,
+          // and drop the parameter so a reload never brings it back over later edits.
+          if (query.get('start')) {
+            try { if (builder.copilotTools.startPage(query.get('start'))) saveDraftToInkwell(); } catch (error) { console.error(error); }
+            query.delete('start');
+            history.replaceState(null, '', window.location.pathname + (query.toString() ? '?' + query : ''));
+          }
         });
       });
 
@@ -325,7 +336,12 @@
 
     async function returnToInkwell() {
       var saved = await builder.studio.saveDraft();
-      if (saved?.ok) window.location.assign(<%= (@record.is_a?(Page) && @record.template_for.to_s.start_with?("site_") ? "/admin/design?section=parts" : @record.is_a?(Page) && @record.template_for.present? ? "/admin/templates" : "/admin/#{@record.is_a?(Page) ? 'pages' : 'posts'}/#{@record.id}/edit").to_json.html_safe %>);
+      if (saved?.ok) window.location.assign(<%= (@record.is_a?(Page) && @record.template_for.to_s.start_with?("site_") ? "/admin/design?section=parts" : @record.is_a?(Page) && @record.template_for.present? ? "/admin/templates" : @record.is_a?(Page) ? builder_return_path : "/admin/posts/#{@record.id}/edit").to_json.html_safe %>);
+    }
+
+    async function openPageSettings() {
+      var saved = await builder.studio.saveDraft();
+      if (saved?.ok) window.location.assign('/admin/pages/' + recordId + '/edit');
     }
 
     async function persistBuilderDocument(publish) {
@@ -367,12 +383,30 @@
         btn.disabled = false;
         btn.innerHTML = '<span class="material-symbols-rounded">check</span><span>Published</span>';
         setTimeout(function () { btn.innerHTML = '<span class="material-symbols-rounded">publish</span><span>Publish</span>'; }, 1400);
+        showPublishedCard();
         try { localStorage.setItem('inkwell_pb_' + recordType + '_' + recordId, Date.now()); } catch (e) {}
       }).catch(function (error) {
         btn.disabled = false;
         btn.innerHTML = '<span class="material-symbols-rounded">error</span><span>Retry publish</span>';
         console.error(error);
       });
+    }
+
+    // Publishing ends with the page's address, ready to open or copy.
+    function showPublishedCard() {
+      if (!publicPageUrl) return;
+      document.getElementById('publishedCard')?.remove();
+      var url = new URL(publicPageUrl, window.location.origin).href;
+      var card = document.createElement('div');
+      card.id = 'publishedCard'; card.className = 'ink-published'; card.setAttribute('role', 'status');
+      card.innerHTML = '<strong>Your page is live</strong><code></code><div><button type="button" data-copy>Copy link</button><a target="_blank" rel="noopener">View page</a></div><button type="button" class="ink-published-close" aria-label="Close">×</button>';
+      card.querySelector('code').textContent = url.replace(/^https?:\/\//, '');
+      card.querySelector('a').href = url;
+      card.querySelector('[data-copy]').addEventListener('click', function (event) {
+        navigator.clipboard.writeText(url).then(function () { event.target.textContent = 'Copied'; });
+      });
+      card.querySelector('.ink-published-close').addEventListener('click', function () { card.remove(); });
+      document.body.appendChild(card);
     }
 
     function publishOriginalImport() {

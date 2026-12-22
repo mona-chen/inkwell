@@ -13,8 +13,27 @@ module Admin
       render Admin::PagesPage.new(pages: @pages, theme_routes: @theme_routes, status: params[:status], q: params[:q])
     end
 
+    # "New page" asks what the page is for and opens the Builder. ?editor=text keeps the
+    # written-page editor for people who only need text.
     def new
       @page = Current.site.pages.build(author: current_user)
+      return if params[:editor] == "text" || !PageStarters.available?
+
+      render_starters
+    end
+
+    def start
+      starter = PageStarters.find(Current.site, params[:starter])
+      return redirect_to(new_admin_page_path, alert: "Pick a starting point.") unless starter
+
+      title = params[:title].to_s.strip.presence || (starter.key == "blank" ? "Untitled page" : starter.label)
+      @page = Current.site.pages.build(title: title, author: current_user, status: "draft", template: "landing")
+      authorize @page, :create?
+      if @page.save
+        redirect_to PageStarters.builder_path(@page, start: (starter.key unless starter.key == "blank"))
+      else
+        render_starters(status: :unprocessable_entity)
+      end
     end
 
     def create
@@ -87,6 +106,12 @@ module Admin
     end
 
     private
+
+    def render_starters(status: :ok)
+      render Admin::NewPagePage.new(
+        starters: PageStarters.all(Current.site), page: @page, text_editor: !Current.site.customer_tier?
+      ), status: status
+    end
 
     def theme_routes_scope
       routes = ThemeRoute.active_for(Current.site)

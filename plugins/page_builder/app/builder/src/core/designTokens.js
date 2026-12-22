@@ -380,6 +380,11 @@ export const ARCHETYPE_CSS = `/* Ink design system — archetype vocabulary (tok
 // is defined here -- the vocabulary test proves there is no class without CSS behind it.
 export const SECTION_CSS = `/* Ink design system — section rhythm (token driven) */
 .ink-canvas-root .ink-arch-nav{position:relative;z-index:5;padding-block:calc(var(--ink-t-gap) * .6);padding-inline:var(--ink-t-gutter);border-bottom:var(--ink-t-border-width) solid var(--ink-t-border);background:var(--ink-t-bg)}
+.ink-canvas-root>.ink-arch-section,.ink-canvas-root>.ink-arch-nav{width:auto;margin-inline:calc(var(--ink-page-gutter) * -1)}
+.ink-canvas-root .ink-arch-nav>.ink-arch-shell{flex-wrap:nowrap}
+.ink-canvas-root .ink-arch-nav .ink-arch-nav-links{width:auto;margin-inline-start:auto;flex-wrap:nowrap}
+.ink-canvas-root .ink-arch-nav .ink-arch-subtitle,.ink-canvas-root .ink-arch-nav .ink-arch-button{flex:none}
+@media(max-width:640px){.ink-canvas-root .ink-arch-nav>.ink-arch-shell{flex-wrap:wrap;justify-content:space-between}.ink-canvas-root .ink-arch-nav .ink-arch-nav-links{order:3;width:100%;margin-inline-start:0;flex-wrap:wrap}}
 .ink-canvas-root .ink-arch-hero{padding-block:calc(var(--ink-t-section-pad) * 1.4)}
 .ink-canvas-root .ink-arch-logos{padding-block:calc(var(--ink-t-section-pad) * .55);background:var(--ink-t-surface)}
 .ink-canvas-root .ink-arch-features{background:var(--ink-t-bg)}

@@ -2,10 +2,10 @@ var BuilderBundle;
 /******/ (() => { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
-/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/apply-style.js":
-/*!************************************************************************************************************************!*\
-  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/apply-style.js ***!
-  \************************************************************************************************************************/
+/***/ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/apply-style.js":
+/*!***************************************************************************************************************!*\
+  !*** ../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/apply-style.js ***!
+  \***************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -36,10 +36,10 @@ function applyStyle(node, options) {
 
 /***/ }),
 
-/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-node.js":
-/*!***********************************************************************************************************************!*\
-  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-node.js ***!
-  \***********************************************************************************************************************/
+/***/ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-node.js":
+/*!**************************************************************************************************************!*\
+  !*** ../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-node.js ***!
+  \**************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -47,10 +47,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   cloneNode: () => (/* binding */ cloneNode)
 /* harmony export */ });
-/* harmony import */ var _clone_pseudos__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./clone-pseudos */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-pseudos.js");
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
-/* harmony import */ var _mimes__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./mimes */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js");
-/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./dataurl */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js");
+/* harmony import */ var _clone_pseudos__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./clone-pseudos */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-pseudos.js");
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
+/* harmony import */ var _mimes__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./mimes */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js");
+/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./dataurl */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js");
 
 
 
@@ -238,10 +238,10 @@ async function cloneNode(node, options, isRoot) {
 
 /***/ }),
 
-/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-pseudos.js":
-/*!**************************************************************************************************************************!*\
-  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-pseudos.js ***!
-  \**************************************************************************************************************************/
+/***/ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-pseudos.js":
+/*!*****************************************************************************************************************!*\
+  !*** ../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-pseudos.js ***!
+  \*****************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -249,7 +249,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   clonePseudoElements: () => (/* binding */ clonePseudoElements)
 /* harmony export */ });
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./util */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./util */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
 
 function formatCSSText(style) {
     const content = style.getPropertyValue('content');
@@ -296,10 +296,10 @@ function clonePseudoElements(nativeNode, clonedNode, options) {
 
 /***/ }),
 
-/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js":
-/*!********************************************************************************************************************!*\
-  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js ***!
-  \********************************************************************************************************************/
+/***/ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js":
+/*!***********************************************************************************************************!*\
+  !*** ../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js ***!
+  \***********************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -389,10 +389,10 @@ async function resourceToDataURL(resourceUrl, contentType, options) {
 
 /***/ }),
 
-/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-images.js":
-/*!*************************************************************************************************************************!*\
-  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-images.js ***!
-  \*************************************************************************************************************************/
+/***/ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-images.js":
+/*!****************************************************************************************************************!*\
+  !*** ../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-images.js ***!
+  \****************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -400,10 +400,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   embedImages: () => (/* binding */ embedImages)
 /* harmony export */ });
-/* harmony import */ var _embed_resources__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./embed-resources */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-resources.js");
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
-/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./dataurl */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js");
-/* harmony import */ var _mimes__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./mimes */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js");
+/* harmony import */ var _embed_resources__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./embed-resources */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-resources.js");
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
+/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./dataurl */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js");
+/* harmony import */ var _mimes__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./mimes */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js");
 
 
 
@@ -480,10 +480,10 @@ async function embedImages(clonedNode, options) {
 
 /***/ }),
 
-/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-resources.js":
-/*!****************************************************************************************************************************!*\
-  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-resources.js ***!
-  \****************************************************************************************************************************/
+/***/ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-resources.js":
+/*!*******************************************************************************************************************!*\
+  !*** ../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-resources.js ***!
+  \*******************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -494,9 +494,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   parseURLs: () => (/* binding */ parseURLs),
 /* harmony export */   shouldEmbed: () => (/* binding */ shouldEmbed)
 /* harmony export */ });
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./util */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
-/* harmony import */ var _mimes__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./mimes */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js");
-/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./dataurl */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js");
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./util */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
+/* harmony import */ var _mimes__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./mimes */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js");
+/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./dataurl */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js");
 
 
 
@@ -566,10 +566,10 @@ async function embedResources(cssText, baseUrl, options) {
 
 /***/ }),
 
-/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-webfonts.js":
-/*!***************************************************************************************************************************!*\
-  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-webfonts.js ***!
-  \***************************************************************************************************************************/
+/***/ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-webfonts.js":
+/*!******************************************************************************************************************!*\
+  !*** ../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-webfonts.js ***!
+  \******************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -578,9 +578,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   embedWebFonts: () => (/* binding */ embedWebFonts),
 /* harmony export */   getWebFontCSS: () => (/* binding */ getWebFontCSS)
 /* harmony export */ });
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./util */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
-/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./dataurl */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js");
-/* harmony import */ var _embed_resources__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./embed-resources */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-resources.js");
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./util */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
+/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./dataurl */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js");
+/* harmony import */ var _embed_resources__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./embed-resources */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-resources.js");
 
 
 
@@ -789,10 +789,10 @@ async function embedWebFonts(clonedNode, options) {
 
 /***/ }),
 
-/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/index.js":
-/*!******************************************************************************************************************!*\
-  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/index.js ***!
-  \******************************************************************************************************************/
+/***/ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/index.js":
+/*!*********************************************************************************************************!*\
+  !*** ../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/index.js ***!
+  \*********************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -806,11 +806,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   toPng: () => (/* binding */ toPng),
 /* harmony export */   toSvg: () => (/* binding */ toSvg)
 /* harmony export */ });
-/* harmony import */ var _clone_node__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./clone-node */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-node.js");
-/* harmony import */ var _embed_images__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./embed-images */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-images.js");
-/* harmony import */ var _apply_style__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./apply-style */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/apply-style.js");
-/* harmony import */ var _embed_webfonts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./embed-webfonts */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-webfonts.js");
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./util */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
+/* harmony import */ var _clone_node__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./clone-node */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-node.js");
+/* harmony import */ var _embed_images__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./embed-images */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-images.js");
+/* harmony import */ var _apply_style__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./apply-style */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/apply-style.js");
+/* harmony import */ var _embed_webfonts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./embed-webfonts */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-webfonts.js");
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./util */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
 
 
 
@@ -874,10 +874,10 @@ async function getFontEmbedCSS(node, options = {}) {
 
 /***/ }),
 
-/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js":
-/*!******************************************************************************************************************!*\
-  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js ***!
-  \******************************************************************************************************************/
+/***/ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js":
+/*!*********************************************************************************************************!*\
+  !*** ../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js ***!
+  \*********************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -912,10 +912,10 @@ function getMimeType(url) {
 
 /***/ }),
 
-/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js":
-/*!*****************************************************************************************************************!*\
-  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js ***!
-  \*****************************************************************************************************************/
+/***/ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js":
+/*!********************************************************************************************************!*\
+  !*** ../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js ***!
+  \********************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -5970,15 +5970,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./motionGroups.js */ "./src/core/motionGroups.js");
 /* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
 /* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
-/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
-/* harmony import */ var _designAudit_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./designAudit.js */ "./src/core/designAudit.js");
-/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
-/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
-/* harmony import */ var _mediaTools_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./mediaTools.js */ "./src/core/mediaTools.js");
-/* harmony import */ var _webTools_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./webTools.js */ "./src/core/webTools.js");
-/* harmony import */ var _reviewTools_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./reviewTools.js */ "./src/core/reviewTools.js");
-/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
-/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _pageStarters_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./pageStarters.js */ "./src/core/pageStarters.js");
+/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
+/* harmony import */ var _designAudit_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./designAudit.js */ "./src/core/designAudit.js");
+/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
+/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
+/* harmony import */ var _mediaTools_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./mediaTools.js */ "./src/core/mediaTools.js");
+/* harmony import */ var _webTools_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./webTools.js */ "./src/core/webTools.js");
+/* harmony import */ var _reviewTools_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./reviewTools.js */ "./src/core/reviewTools.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -5996,6 +5997,7 @@ function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
 
 
 
@@ -6076,7 +6078,7 @@ function createCopilotTools(runtime, builder) {
 
   // The visual reviewer sees pixels, not the store, so it lives beside resolve(): it needs
   // the same path/id targeting every other tool uses to find the layer it should photograph.
-  var review = (0,_reviewTools_js__WEBPACK_IMPORTED_MODULE_12__.createReviewTools)(runtime, builder, resolve);
+  var review = (0,_reviewTools_js__WEBPACK_IMPORTED_MODULE_13__.createReviewTools)(runtime, builder, resolve);
 
   // Behaviour is part of the design, so read_design reports it: a layer's motion, its group
   // membership, sticky pinning, states and interactions are all visible without running anything.
@@ -6147,7 +6149,7 @@ function createCopilotTools(runtime, builder) {
     // Legacy and shelved types stay registered (existing pages keep rendering, tools can still
     // target them by id), but they are not vocabulary the AI should compose new work from.
     runtime.elements.list().filter(function (definition) {
-      return !definition.internal && !definition.legacy && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isElementHidden)(definition.type);
+      return !definition.internal && !definition.legacy && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.isElementHidden)(definition.type);
     }).forEach(function (definition) {
       var category = definition.category || 'Other';
       var compact = compactDefinition(definition);
@@ -6280,7 +6282,7 @@ function createCopilotTools(runtime, builder) {
         }
       },
       components: {
-        onThisSite: (0,_components_js__WEBPACK_IMPORTED_MODULE_14__.listComponents)(runtime.document.data.settings).map(function (entry) {
+        onThisSite: (0,_components_js__WEBPACK_IMPORTED_MODULE_15__.listComponents)(runtime.document.data.settings).map(function (entry) {
           return {
             id: entry.id,
             name: entry.name
@@ -6292,8 +6294,8 @@ function createCopilotTools(runtime, builder) {
         libraries: ['material', 'lucide', 'phosphor'].map(function (library) {
           return {
             library: library,
-            title: (0,_icons_js__WEBPACK_IMPORTED_MODULE_9__.libraryTitle)(library),
-            count: (0,_icons_js__WEBPACK_IMPORTED_MODULE_9__.iconCount)(library)
+            title: (0,_icons_js__WEBPACK_IMPORTED_MODULE_10__.libraryTitle)(library),
+            count: (0,_icons_js__WEBPACK_IMPORTED_MODULE_10__.iconCount)(library)
           };
         }),
         valueShape: 'A bare name is a Material Symbols ligature and must be a real snake_case Material name ("arrow_forward"). Prefix another library as "lucide:eye-off" or "phosphor:eye-slash" to store that vendored icon.',
@@ -6336,25 +6338,25 @@ function createCopilotTools(runtime, builder) {
       },
       media: {
         listTool: 'list_media',
-        listUrl: (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.mediaLibraryUrl)(),
+        listUrl: (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.mediaLibraryUrl)(),
         searchTool: canSearchImages() ? 'search_images' : null,
-        searchKinds: canSearchImages() ? (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.imageProviders)() : [],
+        searchKinds: canSearchImages() ? (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.imageProviders)() : [],
         generateTool: canGenerateImages() ? 'generate_image' : null,
         guidance: mediaGuidance()
       },
       web: {
         fetchTool: canFetchWeb() ? 'fetch_web_page' : null,
         searchTool: canSearchWeb() ? 'web_search' : null,
-        searchProvider: canSearchWeb() ? (0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.webSearchProvider)() : null,
+        searchProvider: canSearchWeb() ? (0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.webSearchProvider)() : null,
         guidance: webGuidance()
       },
       customCode: {
-        allowed: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.customCodeAllowed)(),
-        css: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.customCodeAllowed)(),
-        javascript: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.customCodeAllowed)(),
+        allowed: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.customCodeAllowed)(),
+        css: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.customCodeAllowed)(),
+        javascript: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.customCodeAllowed)(),
         designKitClasses: true,
         maximumCharactersEach: MAX_CUSTOM_CODE_LENGTH,
-        guidance: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.customCodeAllowed)() ? 'Custom CSS/JS is allowed but is the last resort: layerStyles covers most effects and stays editable in the panel.' : 'This site cannot save custom CSS or JavaScript; any call that writes it fails. Build every effect from layerStyles, interactions and motion.'
+        guidance: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.customCodeAllowed)() ? 'Custom CSS/JS is allowed but is the last resort: layerStyles covers most effects and stays editable in the panel.' : 'This site cannot save custom CSS or JavaScript; any call that writes it fails. Build every effect from layerStyles, interactions and motion.'
       },
       shaderFills: {
         presets: _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.map(function (_ref) {
@@ -6402,22 +6404,22 @@ function createCopilotTools(runtime, builder) {
   // Image generation is a configured capability, not a promise: it is advertised (and
   // offered to the model) only while the site names an image model.
   var canFetchWeb = function canFetchWeb() {
-    return (0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.availableWebTools)().some(function (tool) {
+    return (0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.availableWebTools)().some(function (tool) {
       return tool.name === 'fetch_web_page';
     });
   };
   var canSearchWeb = function canSearchWeb() {
-    return (0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.availableWebTools)().some(function (tool) {
+    return (0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.availableWebTools)().some(function (tool) {
       return tool.name === 'web_search';
     });
   };
   var canGenerateImages = function canGenerateImages() {
-    return (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.availableMediaTools)().some(function (tool) {
+    return (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.availableMediaTools)().some(function (tool) {
       return tool.name === 'generate_image';
     });
   };
   var canSearchImages = function canSearchImages() {
-    return (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.availableMediaTools)().some(function (tool) {
+    return (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.availableMediaTools)().some(function (tool) {
       return tool.name === 'search_images';
     });
   };
@@ -6427,7 +6429,7 @@ function createCopilotTools(runtime, builder) {
   var mediaGuidance = function mediaGuidance() {
     var parts = ['Pictures are real files in the site media library. Call list_media first and place a returned url in an Image element settings.src with its alt text; the owner\'s own pictures win.', 'Always set alt. Never hotlink an outside image and never invent a url.'];
     if (canSearchImages()) {
-      var kinds = _toConsumableArray(new Set((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.imageProviders)().map(function (entry) {
+      var kinds = _toConsumableArray(new Set((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.imageProviders)().map(function (entry) {
         return entry.kind;
       }))).join(', ');
       parts.push("When the library has nothing suitable, search_images reaches libraries outside the site (".concat(kinds, ") and files what it finds into that same library, so the returned url is an ordinary media file; carry any credit the result names."));
@@ -6446,7 +6448,7 @@ function createCopilotTools(runtime, builder) {
   var webGuidance = function webGuidance() {
     var parts = [];
     if (canSearchWeb()) {
-      var provider = (0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.webSearchProvider)();
+      var provider = (0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.webSearchProvider)();
       parts.push("web_search looks up pages on the open web".concat(provider ? " (via ".concat(provider, ")") : '', " and returns titles, links and snippets; use it for facts, positioning and vocabulary you would otherwise have to invent."));
     }
     if (canFetchWeb()) {
@@ -6459,10 +6461,10 @@ function createCopilotTools(runtime, builder) {
     }
     return parts.join(' ');
   };
-  var countSpec = _elementSpec_js__WEBPACK_IMPORTED_MODULE_6__.specNodeCount;
+  var countSpec = _elementSpec_js__WEBPACK_IMPORTED_MODULE_7__.specNodeCount;
   var materialize = function materialize(spec) {
     var parent = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
-    return (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_6__.materializeSpec)(runtime, spec, parent);
+    return (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_7__.materializeSpec)(runtime, spec, parent);
   };
 
   // The AI writes CSS, and in CSS `display: flex` with no direction is a row. The builder's own
@@ -6519,14 +6521,14 @@ function createCopilotTools(runtime, builder) {
     var problems = [];
     var _hiddenElementProblems = function hiddenElementProblems(spec, path) {
       if (!spec || _typeof(spec) !== 'object' || Array.isArray(spec)) return;
-      if (typeof spec.type === 'string' && (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isElementHidden)(spec.type)) problems.push("".concat(path, " uses \"").concat(spec.type, "\", which is not available on this site"));
+      if (typeof spec.type === 'string' && (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.isElementHidden)(spec.type)) problems.push("".concat(path, " uses \"").concat(spec.type, "\", which is not available on this site"));
       if (Array.isArray(spec.children)) spec.children.forEach(function (child, index) {
         return _hiddenElementProblems(child, "".concat(path, ".children[").concat(index, "]"));
       });
     };
     specs.forEach(function (spec, index) {
       var path = "".concat(label === 'replace_page' ? 'children' : 'tree', "[").concat(index, "]");
-      (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_6__.specProblems)(runtime, spec, path, null, problems);
+      (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_7__.specProblems)(runtime, spec, path, null, problems);
       _hiddenElementProblems(spec, path);
     });
     if (!problems.length) return null;
@@ -6547,8 +6549,8 @@ function createCopilotTools(runtime, builder) {
           key = _ref6[0],
           value = _ref6[1];
         if (!value || _typeof(value) !== 'object' || Array.isArray(value)) return;
-        var shape = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.shapeOf)(value);
-        if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.isUnsupportedValue)(value)) warnings.push("styles.".concat(where, ".").concat(key, " = ").concat((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.previewValue)(value), " is not a value the builder can compile; use a CSS string or a documented record."));else if (shape === 'size' && !Object.hasOwn(value, 'size')) warnings.push("styles.".concat(where, ".").concat(key, ": normalized { value, unit } to the canonical { size, unit }."));
+        var shape = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_9__.shapeOf)(value);
+        if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_9__.isUnsupportedValue)(value)) warnings.push("styles.".concat(where, ".").concat(key, " = ").concat((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_9__.previewValue)(value), " is not a value the builder can compile; use a CSS string or a documented record."));else if (shape === 'size' && !Object.hasOwn(value, 'size')) warnings.push("styles.".concat(where, ".").concat(key, ": normalized { value, unit } to the canonical { size, unit }."));
       });
     };
     Object.entries(styles || {}).forEach(function (_ref7) {
@@ -6598,7 +6600,7 @@ function createCopilotTools(runtime, builder) {
   var validateCustomCode = function validateCustomCode(value, label) {
     var text = String(value || '');
     var current = label === 'CSS' ? builder.customCode.getCss() : builder.customCode.getJs();
-    if (text.trim() && text !== current && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.customCodeAllowed)()) {
+    if (text.trim() && text !== current && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.customCodeAllowed)()) {
       throw new TypeError("This site cannot save custom ".concat(label, ". Style layers with node styles instead (get_capabilities.layerStyles lists gradients, blur, shapes, fades, grid placement and theme colours), and use set_interactions / motion for behaviour."));
     }
     if (text.length > MAX_CUSTOM_CODE_LENGTH) throw new RangeError("".concat(label, " exceeds ").concat(MAX_CUSTOM_CODE_LENGTH, " characters."));
@@ -6624,7 +6626,11 @@ function createCopilotTools(runtime, builder) {
       }
     });
   };
+
+  // `build` is how specs become layers: a model's tree is refused retired elements, while the section
+  // archetypes, which are ours and still made of some of them, go through as they are.
   var replacePage = function replacePage(args) {
+    var build = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : materializeAi;
     if (!Array.isArray(args.children) || !args.children.length) throw new TypeError('replace_page requires a non-empty children array; the existing page was preserved. Send the complete tree in one call, or build the page section by section with append_tree when it is too large for one payload.');
     var specs = args.children;
     var broken = specRejection(specs, 'replace_page');
@@ -6634,7 +6640,7 @@ function createCopilotTools(runtime, builder) {
     }, 0);
     if (nodeCount > MAX_TREE_NODES) throw new RangeError("Page has ".concat(nodeCount, " nodes; maximum is ").concat(MAX_TREE_NODES, "."));
     var children = specs.map(function (spec) {
-      return materializeAi(spec);
+      return build(spec);
     });
     var before = {
       store: runtime.serialize(),
@@ -6784,7 +6790,7 @@ function createCopilotTools(runtime, builder) {
     var requested = Array.isArray(sections) ? sections : [];
     requested.forEach(function (entry) {
       var name = typeof entry === 'string' ? entry : entry === null || entry === void 0 ? void 0 : entry.name;
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
     });
   };
   var composeLandingPage = function composeLandingPage(args) {
@@ -6801,7 +6807,7 @@ function createCopilotTools(runtime, builder) {
         designTokens: tokens
       },
       children: composed.children
-    });
+    }, materialize);
   };
   var composeArchetypePage = function composeArchetypePage(args) {
     assertVisibleSections(args.sections);
@@ -6818,7 +6824,7 @@ function createCopilotTools(runtime, builder) {
       },
       children: composed.children,
       customJs: args.customJs == null ? undefined : args.customJs
-    });
+    }, materialize);
     return _objectSpread(_objectSpread({}, result), {}, {
       sections: composed.children.map(function (child) {
         return child.settings.role || child.type;
@@ -6826,10 +6832,40 @@ function createCopilotTools(runtime, builder) {
       tokens: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.describeTokens)(tokens)
     });
   };
+
+  // A new page's starting design (see pageStarters.js). Only ever fills an empty page.
+  var startPage = function startPage(name) {
+    var _window$inkBuilderCli;
+    if (runtime.document.data.children.length) return false;
+    // Without a site design of its own the page gets a stronger type scale than the neutral default,
+    // so the hero reads as a headline. A site that has set its brand keeps its own scale.
+    var live = liveTokens();
+    var neutral = live.typography.scale === _designTokens_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_TOKENS.typography.scale;
+    var tokens = neutral ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.normalizeTokens)(_objectSpread(_objectSpread({}, live), {}, {
+      typography: _objectSpread(_objectSpread({}, live.typography), {}, {
+        scale: 1.36,
+        headingTracking: -0.035
+      })
+    })) : live;
+    var children = (0,_pageStarters_js__WEBPACK_IMPORTED_MODULE_6__.composeStarter)(name, {
+      composePage: _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.composePage,
+      tokens: tokens,
+      convertForm: Boolean((_window$inkBuilderCli = window.inkBuilderClientConfig) === null || _window$inkBuilderCli === void 0 || (_window$inkBuilderCli = _window$inkBuilderCli.convert) === null || _window$inkBuilderCli === void 0 ? void 0 : _window$inkBuilderCli.enabled)
+    });
+    if (!children) return false;
+    replacePage({
+      settings: {
+        backgroundColor: tokens.colors.background,
+        designTokens: tokens
+      },
+      children: children
+    }, materialize);
+    return true;
+  };
   var composeSection = function composeSection(args) {
     var _parent$children2;
     var name = args.archetype || args.name;
-    if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
+    if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
     if (!(0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.archetype)(name)) throw new TypeError("Unknown archetype \"".concat(name, "\". Call list_archetypes first."));
     var tokens = args.tokens ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.normalizeTokens)(args.tokens) : liveTokens();
     var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.buildSection)(name, {
@@ -7048,7 +7084,7 @@ function createCopilotTools(runtime, builder) {
     });
     // The store-level rules read the same data the compiler does, so "it renders" and "it means
     // what the design says" are checked by one pass instead of by eye.
-    var storeIssues = (0,_designAudit_js__WEBPACK_IMPORTED_MODULE_7__.auditStore)({
+    var storeIssues = (0,_designAudit_js__WEBPACK_IMPORTED_MODULE_8__.auditStore)({
       nodes: allNodes,
       cssText: stylesheetText(),
       diagnostics: ((_runtime$styles = runtime.styles) === null || _runtime$styles === void 0 ? void 0 : _runtime$styles.diagnostics) || []
@@ -7152,18 +7188,18 @@ function createCopilotTools(runtime, builder) {
         case 'search_icons':
           return asJson({
             query: args.query,
-            results: (0,_icons_js__WEBPACK_IMPORTED_MODULE_9__.searchIcons)(args.query, Number(args.limit) || 24)
+            results: (0,_icons_js__WEBPACK_IMPORTED_MODULE_10__.searchIcons)(args.query, Number(args.limit) || 24)
           });
         case 'fetch_web_page':
-          return settle((0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.fetchWebPage)(args));
+          return settle((0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.fetchWebPage)(args));
         case 'web_search':
-          return settle((0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.webSearch)(args));
+          return settle((0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.webSearch)(args));
         case 'list_media':
-          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.listMedia)(args));
+          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.listMedia)(args));
         case 'search_images':
-          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.searchImages)(args));
+          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.searchImages)(args));
         case 'generate_image':
-          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.generateImage)(args));
+          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.generateImage)(args));
         case 'compose_landing_page':
           return asJson(composeLandingPage(args));
         case 'compose_page':
@@ -7211,7 +7247,7 @@ function createCopilotTools(runtime, builder) {
               ok: false,
               error: "\"".concat(args.type, "\" is retired; build it from frames, text and layer styles.")
             });
-            if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isElementHidden)(args.type)) return "\"".concat(args.type, "\" is not available on this site");
+            if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.isElementHidden)(args.type)) return "\"".concat(args.type, "\" is not available on this site");
             if (target && !runtime.elements.get(target.node.type).acceptsChildren) return 'target cannot contain children';
             var node = runtime.insert(args.type, {
               parentId: (target === null || target === void 0 ? void 0 : target.node.id) || null,
@@ -8275,10 +8311,11 @@ function createCopilotTools(runtime, builder) {
     context: context,
     index: index,
     resolve: resolve,
+    startPage: startPage,
     MUTATING_TOOLS: MUTATING_TOOLS,
     resetReviewBudget: review.resetReviewBudget,
     get TOOLS() {
-      return TOOLS.concat(review.available() ? [review.tool] : []).concat((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.availableMediaTools)()).concat((0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.availableWebTools)());
+      return TOOLS.concat(review.available() ? [review.tool] : []).concat((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.availableMediaTools)()).concat((0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.availableWebTools)());
     },
     isMutation: function isMutation(name) {
       return MUTATING_TOOLS.has(name);
@@ -24476,7 +24513,7 @@ var ARCHETYPE_CSS = "/* Ink design system \u2014 archetype vocabulary (token dri
 // Section modifiers: one hook per archetype, so a composed page reads as a rhythm (background,
 // density, padding) rather than a uniform stack of boxes. Every section class an archetype emits
 // is defined here -- the vocabulary test proves there is no class without CSS behind it.
-var SECTION_CSS = "/* Ink design system \u2014 section rhythm (token driven) */\n.ink-canvas-root .ink-arch-nav{position:relative;z-index:5;padding-block:calc(var(--ink-t-gap) * .6);padding-inline:var(--ink-t-gutter);border-bottom:var(--ink-t-border-width) solid var(--ink-t-border);background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-hero{padding-block:calc(var(--ink-t-section-pad) * 1.4)}\n.ink-canvas-root .ink-arch-logos{padding-block:calc(var(--ink-t-section-pad) * .55);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-features{background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-stats{padding-block:calc(var(--ink-t-section-pad) * .6)}\n.ink-canvas-root .ink-arch-gallery{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-testimonials{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-pricing{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-faq-list{display:flex;flex-direction:column;gap:0;width:100%;max-width:880px;border-top:var(--ink-t-border-width) solid var(--ink-t-border)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-item{background:transparent;color:var(--ink-t-text);border-radius:0;border-bottom:var(--ink-t-border-width) solid var(--ink-t-border)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-question{padding:calc(var(--ink-t-gap) * .9) 0;gap:var(--ink-t-gap);color:inherit;font-family:var(--ink-t-heading-font)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-title{font-size:var(--ink-t-h5);font-weight:var(--ink-t-heading-weight);letter-spacing:var(--ink-t-heading-tracking);line-height:1.35}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-glyph{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:999px;border:var(--ink-t-border-width) solid var(--ink-t-border);font-size:1.1rem;color:var(--ink-t-muted)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-item.is-open .ink-el-timeline-glyph{color:var(--ink-t-accent);border-color:var(--ink-t-accent)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-content{padding:0 48px calc(var(--ink-t-gap) * .9) 0;color:var(--ink-t-muted);font-size:var(--ink-t-base);line-height:var(--ink-t-line);max-width:var(--ink-t-text-width)}\n.ink-canvas-root .ink-arch-team{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-blog-list{background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-blog-post{padding-block:calc(var(--ink-t-section-pad) * .8);background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-profile{padding-block:calc(var(--ink-t-section-pad) * .8)}\n.ink-canvas-root .ink-arch-cta{padding-block:calc(var(--ink-t-section-pad) * 1.2);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-contact{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-footer{padding-block:calc(var(--ink-t-section-pad) * .5);padding-inline:var(--ink-t-gutter);border-top:var(--ink-t-border-width) solid var(--ink-t-border);background:var(--ink-t-surface)}";
+var SECTION_CSS = "/* Ink design system \u2014 section rhythm (token driven) */\n.ink-canvas-root .ink-arch-nav{position:relative;z-index:5;padding-block:calc(var(--ink-t-gap) * .6);padding-inline:var(--ink-t-gutter);border-bottom:var(--ink-t-border-width) solid var(--ink-t-border);background:var(--ink-t-bg)}\n.ink-canvas-root>.ink-arch-section,.ink-canvas-root>.ink-arch-nav{width:auto;margin-inline:calc(var(--ink-page-gutter) * -1)}\n.ink-canvas-root .ink-arch-nav>.ink-arch-shell{flex-wrap:nowrap}\n.ink-canvas-root .ink-arch-nav .ink-arch-nav-links{width:auto;margin-inline-start:auto;flex-wrap:nowrap}\n.ink-canvas-root .ink-arch-nav .ink-arch-subtitle,.ink-canvas-root .ink-arch-nav .ink-arch-button{flex:none}\n@media(max-width:640px){.ink-canvas-root .ink-arch-nav>.ink-arch-shell{flex-wrap:wrap;justify-content:space-between}.ink-canvas-root .ink-arch-nav .ink-arch-nav-links{order:3;width:100%;margin-inline-start:0;flex-wrap:wrap}}\n.ink-canvas-root .ink-arch-hero{padding-block:calc(var(--ink-t-section-pad) * 1.4)}\n.ink-canvas-root .ink-arch-logos{padding-block:calc(var(--ink-t-section-pad) * .55);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-features{background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-stats{padding-block:calc(var(--ink-t-section-pad) * .6)}\n.ink-canvas-root .ink-arch-gallery{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-testimonials{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-pricing{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-faq-list{display:flex;flex-direction:column;gap:0;width:100%;max-width:880px;border-top:var(--ink-t-border-width) solid var(--ink-t-border)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-item{background:transparent;color:var(--ink-t-text);border-radius:0;border-bottom:var(--ink-t-border-width) solid var(--ink-t-border)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-question{padding:calc(var(--ink-t-gap) * .9) 0;gap:var(--ink-t-gap);color:inherit;font-family:var(--ink-t-heading-font)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-title{font-size:var(--ink-t-h5);font-weight:var(--ink-t-heading-weight);letter-spacing:var(--ink-t-heading-tracking);line-height:1.35}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-glyph{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:999px;border:var(--ink-t-border-width) solid var(--ink-t-border);font-size:1.1rem;color:var(--ink-t-muted)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-item.is-open .ink-el-timeline-glyph{color:var(--ink-t-accent);border-color:var(--ink-t-accent)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-content{padding:0 48px calc(var(--ink-t-gap) * .9) 0;color:var(--ink-t-muted);font-size:var(--ink-t-base);line-height:var(--ink-t-line);max-width:var(--ink-t-text-width)}\n.ink-canvas-root .ink-arch-team{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-blog-list{background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-blog-post{padding-block:calc(var(--ink-t-section-pad) * .8);background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-profile{padding-block:calc(var(--ink-t-section-pad) * .8)}\n.ink-canvas-root .ink-arch-cta{padding-block:calc(var(--ink-t-section-pad) * 1.2);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-contact{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-footer{padding-block:calc(var(--ink-t-section-pad) * .5);padding-inline:var(--ink-t-gutter);border-top:var(--ink-t-border-width) solid var(--ink-t-border);background:var(--ink-t-surface)}";
 
 // Component states: behaviour that is pure CSS, so it survives Design, Preview and published
 // output with no script -- the monthly/yearly price switch reads a `data-ink-state` on its own
@@ -33781,6 +33818,411 @@ function groupOrchestrates(group, child) {
 
 /***/ }),
 
+/***/ "./src/core/pageStarters.js":
+/*!**********************************!*\
+  !*** ./src/core/pageStarters.js ***!
+  \**********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PAGE_STARTERS: () => (/* binding */ PAGE_STARTERS),
+/* harmony export */   composeStarter: () => (/* binding */ composeStarter),
+/* harmony export */   isPageStarter: () => (/* binding */ isPageStarter)
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+// Page starters: the designs behind "New page". Each is a list of section archetypes with copy that
+// tells the author what to write, so a new page opens as a real layout instead of an empty canvas.
+// Labels, descriptions and thumbnails live in app/services/page_starters.rb under the same keys.
+
+var nav = function nav(cta) {
+  return {
+    name: 'nav',
+    content: {
+      nav: {
+        links: [{
+          text: 'Benefits',
+          url: '#benefits'
+        }, {
+          text: 'Questions',
+          url: '#questions'
+        }],
+        cta: cta
+      }
+    }
+  };
+};
+var siteNav = {
+  name: 'nav',
+  content: {
+    nav: {
+      links: [{
+        text: 'Home',
+        url: '/'
+      }],
+      cta: {
+        label: 'Get in touch',
+        url: '#contact'
+      }
+    }
+  }
+};
+var benefits = function benefits(title, lede, features) {
+  var variant = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'cards';
+  return {
+    name: 'features',
+    variant: variant,
+    id: 'benefits',
+    content: {
+      eyebrow: 'Benefits',
+      featureTitle: title,
+      featureLede: lede,
+      features: features
+    }
+  };
+};
+var questions = function questions(faq) {
+  return {
+    name: 'faq',
+    id: 'questions',
+    content: {
+      faqTitle: 'Questions people ask',
+      faq: faq
+    }
+  };
+};
+var SECOND_ACTION = {
+  label: 'See the benefits',
+  url: '#benefits'
+};
+var THREE_BENEFITS = [{
+  title: 'The first benefit',
+  body: 'Name the result people get, then say in one sentence how it happens.'
+}, {
+  title: 'The second benefit',
+  body: 'Pick something different from the first. Concrete details beat big words.'
+}, {
+  title: 'The third benefit',
+  body: 'Answer the doubt that stops most people from saying yes.'
+}];
+var PAGE_STARTERS = {
+  landing: [nav({
+    label: 'Get started',
+    url: '#start'
+  }), {
+    name: 'hero',
+    variant: 'split',
+    content: {
+      eyebrow: 'Who this is for',
+      title: 'Say what people get, in one line',
+      lede: 'Add a sentence or two on how it works and why it matters to them.',
+      cta: {
+        label: 'Get started',
+        url: '#start'
+      },
+      secondary: SECOND_ACTION
+    }
+  }, benefits('Three reasons to choose you', 'Lead with the one that matters most to your customer.', THREE_BENEFITS), {
+    name: 'testimonials',
+    content: {
+      testimonialTitle: 'What customers say'
+    }
+  }, questions([{
+    question: 'What happens after I sign up?',
+    answer: 'Walk them through the first step, so there are no surprises.'
+  }, {
+    question: 'How much does it cost?',
+    answer: 'Be direct. If it depends, say what it depends on.'
+  }, {
+    question: 'Who can I talk to?',
+    answer: 'Give a name, an email address or a phone number.'
+  }]), {
+    name: 'cta',
+    id: 'start',
+    content: {
+      ctaTitle: 'Ready when you are',
+      ctaLede: 'Repeat the promise from the top of the page, then ask once.',
+      cta: {
+        label: 'Get started',
+        url: '#start'
+      },
+      secondary: SECOND_ACTION
+    }
+  }],
+  lead: [{
+    name: 'hero',
+    variant: 'centered',
+    form: true,
+    id: 'start',
+    content: {
+      eyebrow: 'Free guide',
+      title: 'Name the thing they will get',
+      lede: 'Say what is inside and how quickly it helps. The form below sends every sign-up to Convert.',
+      secondary: SECOND_ACTION
+    }
+  }, benefits('What is inside', 'Three things they will know or have by the end.', THREE_BENEFITS)],
+  sales: [nav({
+    label: 'See pricing',
+    url: '#pricing'
+  }), {
+    name: 'hero',
+    variant: 'centered',
+    content: {
+      eyebrow: 'Your product',
+      title: 'The problem you solve, in their words',
+      lede: 'Describe life after buying. Keep it specific and believable.',
+      cta: {
+        label: 'See pricing',
+        url: '#pricing'
+      },
+      secondary: SECOND_ACTION
+    }
+  }, benefits('Why it is worth it', 'Connect each feature to what it changes for the buyer.', THREE_BENEFITS, 'bento'), {
+    name: 'pricing',
+    id: 'pricing',
+    content: {
+      plans: [{
+        name: 'Basic',
+        monthly: '$0',
+        yearly: '$0',
+        note: 'Who this plan suits.',
+        features: ['What is included', 'Another item'],
+        cta: {
+          label: 'Choose Basic',
+          url: '#'
+        }
+      }, {
+        name: 'Standard',
+        monthly: '$0',
+        yearly: '$0',
+        note: 'The one most people should pick.',
+        features: ['Everything in Basic', 'The main upgrade', 'Another item'],
+        cta: {
+          label: 'Choose Standard',
+          url: '#'
+        },
+        featured: true
+      }, {
+        name: 'Premium',
+        monthly: '$0',
+        yearly: '$0',
+        note: 'For people who need more.',
+        features: ['Everything in Standard', 'The extra help'],
+        cta: {
+          label: 'Choose Premium',
+          url: '#'
+        }
+      }]
+    }
+  }, questions([{
+    question: 'Can I get a refund?',
+    answer: 'State your policy in plain words.'
+  }, {
+    question: 'How soon does it start?',
+    answer: 'Say what happens in the first day or week.'
+  }, {
+    question: 'Is it right for me?',
+    answer: 'Say who it suits, and who it does not.'
+  }])],
+  event: [{
+    name: 'hero',
+    variant: 'centered',
+    form: true,
+    id: 'join',
+    content: {
+      eyebrow: 'Day, date and time',
+      title: 'Name your event',
+      lede: 'Say what people will learn or do, how long it takes, and where it happens.',
+      cta: {
+        label: 'Save my place',
+        url: '#join'
+      },
+      secondary: SECOND_ACTION
+    }
+  }, benefits('What we will cover', 'Three takeaways, so people know it is worth their time.', THREE_BENEFITS), questions([{
+    question: 'Will there be a recording?',
+    answer: 'Tell people whether they can watch it later.'
+  }, {
+    question: 'How do I join?',
+    answer: 'Explain when the link or the directions arrive.'
+  }])],
+  thanks: [{
+    name: 'hero',
+    variant: 'centered',
+    content: {
+      eyebrow: 'You are in',
+      title: 'Thank you',
+      lede: 'Tell people what happens next and when. If you are sending an email, say who it comes from.',
+      cta: {
+        label: 'Back to the site',
+        url: '/'
+      },
+      secondary: {
+        label: 'What happens next',
+        url: '#benefits'
+      }
+    }
+  }, _objectSpread({}, benefits('What happens next', 'Set expectations while you have their attention.', [{
+    title: 'Check your inbox',
+    body: 'Say what you sent and how long it takes to arrive.'
+  }, {
+    title: 'Add us to your contacts',
+    body: 'Give the address your emails come from.'
+  }, {
+    title: 'While you wait',
+    body: 'Point to one useful thing to read or watch.'
+  }]))],
+  about: [siteNav, {
+    name: 'hero',
+    variant: 'split',
+    content: {
+      eyebrow: 'About us',
+      title: 'Why you started, in one line',
+      lede: 'Tell the short version: what you noticed, what you built and who it helps.',
+      cta: {
+        label: 'Get in touch',
+        url: '#contact'
+      },
+      secondary: {
+        label: 'What we believe',
+        url: '#benefits'
+      }
+    }
+  }, benefits('What we believe', 'Three principles you would defend, even when it costs you.', [{
+    title: 'A principle',
+    body: 'Say what it means in practice, with an example.'
+  }, {
+    title: 'Another principle',
+    body: 'Avoid words every company uses.'
+  }, {
+    title: 'One more',
+    body: 'Choose something customers can actually notice.'
+  }]), {
+    name: 'team',
+    id: 'team',
+    content: {}
+  }, {
+    name: 'cta',
+    id: 'contact',
+    content: {
+      ctaTitle: 'Come and say hello',
+      ctaLede: 'Tell people the best way to reach you.',
+      cta: {
+        label: 'Email us',
+        url: 'mailto:'
+      },
+      secondary: {
+        label: 'Meet the team',
+        url: '#team'
+      }
+    }
+  }],
+  contact: [siteNav, {
+    name: 'hero',
+    variant: 'centered',
+    form: true,
+    id: 'contact',
+    content: {
+      eyebrow: 'Contact',
+      title: 'Talk to us',
+      lede: 'Say who replies and how long it usually takes.',
+      cta: {
+        label: 'Email us',
+        url: 'mailto:'
+      },
+      secondary: {
+        label: 'Other ways to reach us',
+        url: '#benefits'
+      }
+    }
+  }, benefits('Other ways to reach us', 'Keep the ones you use and delete the rest.', [{
+    title: 'Phone',
+    body: 'Your number, and the hours someone answers.'
+  }, {
+    title: 'Visit',
+    body: 'Your address, and anything helpful about getting there.'
+  }, {
+    title: 'Social',
+    body: 'The account you check most often.'
+  }]), questions([{
+    question: 'How fast will you reply?',
+    answer: 'Give an honest time.'
+  }, {
+    question: 'Where can I get help with an order?',
+    answer: 'Send people to the right place first time.'
+  }])]
+};
+var isPageStarter = function isPageStarter(name) {
+  return Object.prototype.hasOwnProperty.call(PAGE_STARTERS, name);
+};
+var _findByClass = function findByClass(spec, name) {
+  var _spec$settings;
+  if (String((spec === null || spec === void 0 || (_spec$settings = spec.settings) === null || _spec$settings === void 0 ? void 0 : _spec$settings.cssClasses) || '').split(' ').includes(name)) return spec;
+  var _iterator = _createForOfIteratorHelper((spec === null || spec === void 0 ? void 0 : spec.children) || []),
+    _step;
+  try {
+    for (_iterator.s(); !(_step = _iterator.n()).done;) {
+      var child = _step.value;
+      var found = _findByClass(child, name);
+      if (found) return found;
+    }
+  } catch (err) {
+    _iterator.e(err);
+  } finally {
+    _iterator.f();
+  }
+  return null;
+};
+
+// Returns the section specs for a starter. `convertForm` swaps the hero's buttons for a Convert form;
+// without Convert the buttons stay, because a form that goes nowhere is worse than none.
+function composeStarter(name) {
+  var _ref = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+    composePage = _ref.composePage,
+    tokens = _ref.tokens,
+    _ref$convertForm = _ref.convertForm,
+    convertForm = _ref$convertForm === void 0 ? false : _ref$convertForm;
+  if (!isPageStarter(name)) return null;
+  var sections = PAGE_STARTERS[name];
+  var _composePage = composePage(sections, {
+      tokens: tokens
+    }),
+    children = _composePage.children;
+  children.forEach(function (child, index) {
+    var section = sections[index];
+    if (section.id) child.settings.cssId = section.id;
+    // A landscape frame: the portrait one pushes the rest of an unfinished page below the fold.
+    var media = section.name === 'hero' && _findByClass(child, 'ink-arch-media--portrait');
+    if (media) media.settings.cssClasses = 'ink-arch-media';
+    if (!section.form || !convertForm) return;
+    var stack = _findByClass(child, 'ink-arch-stack');
+    if (!stack) return;
+    stack.children = stack.children.filter(function (entry) {
+      return entry.settings.cssClasses !== 'ink-arch-row';
+    });
+    stack.children.push({
+      type: 'convert-form',
+      settings: {
+        form_id: '',
+        layout: 'stacked',
+        button_text: ''
+      }
+    });
+  });
+  return children;
+}
+
+/***/ }),
+
 /***/ "./src/core/pageTransitions.js":
 /*!*************************************!*\
   !*** ./src/core/pageTransitions.js ***!
@@ -33954,7 +34396,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   createReviewTools: () => (/* binding */ createReviewTools),
 /* harmony export */   visualReviewUrl: () => (/* binding */ visualReviewUrl)
 /* harmony export */ });
-/* harmony import */ var html_to_image__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! html-to-image */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/index.js");
+/* harmony import */ var html_to_image__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! html-to-image */ "../../../../../../inkwell/plugins/page_builder/app/builder/node_modules/html-to-image/es/index.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -34507,7 +34949,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 // Layers the section vocabulary styles completely start with an empty base bucket, so the element's
 // generic defaults (a Container's column flex and 10px padding, a Button's dark fill and padding)
 // never sit on top of `.ink-arch-*` and fight it.
-var VOCABULARY_STYLED = new Set(['container', 'button', 'heading', 'paragraph', 'link']);
+var VOCABULARY_STYLED = new Set(['section', 'container', 'button', 'heading', 'paragraph', 'link']);
 var node = function node(type) {
   var settings = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
   var children = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : [];

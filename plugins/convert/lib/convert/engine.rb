@@ -58,6 +58,14 @@ module Convert
           "hiddenElements" => %w[query-loop post-content]
         )
       end
+      # Only Convert sites have somewhere to send a sign-up form.
+      Inkwell::Hooks.on_filter(:page_starters, source: plugin_slug) do |starters, site:|
+        link = site.respond_to?(:convert_site_link) ? site.convert_site_link : nil
+        next starters unless link&.active?
+
+        lead = { key: "lead", label: "Lead capture", description: "One offer and a Convert form to collect sign-ups.", shape: %w[center form cards], group: "campaign" }
+        starters.flat_map { |starter| starter[:key] == "landing" ? [ starter, lead ] : [ starter ] }
+      end
       Inkwell::Hooks.on_filter(:starter_home_document, source: plugin_slug) do |document, site:|
         document || Convert::PublicPages.starter_home(site)
       end

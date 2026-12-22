@@ -4,6 +4,7 @@ module PageBuilder
     before_action :require_admin_access!
     before_action :set_record, except: %i[index upload_asset workspace_pages workspace_captures workspace_capture import_workspace_capture]
     layout :resolve_layout
+    helper_method :builder_return_path, :builder_return_label
 
     # Builder.js uploads via a raw FormData fetch (no Rails CSRF header) from an already
     # authenticated admin session — skip token verification for this one action.
@@ -30,6 +31,20 @@ module PageBuilder
       @saved_store = {} unless @saved_store["version"] == 2
       @html_design = false
     end
+
+    # The back button returns to where the page was opened from: a funnel, or the Pages list.
+    def builder_return_path
+      from = params[:from].to_s
+      from.match?(%r{\A/plugins/funnels/\d+\z}) ? from : "/admin/pages"
+    end
+    private :builder_return_path
+
+    def builder_return_label
+      return "Back to the funnel" if builder_return_path.start_with?("/plugins/funnels")
+
+      @record.is_a?(Page) ? "Back to Pages" : "Back to the post"
+    end
+    private :builder_return_label
 
     def preview
       @record.content = @record.editing_blocks.deep_dup if @record.respond_to?(:editing_blocks)

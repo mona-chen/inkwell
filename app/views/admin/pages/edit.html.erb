@@ -1,4 +1,4 @@
-<% if !@page.new_record? && @page.builder_canvas?(@page.editing_blocks.presence || @page.content_blocks) %>
+<% if !@page.new_record? && (@page.builder_canvas?(@page.editing_blocks.presence || @page.content_blocks) || (params[:editor] != "text" && @page.blank_canvas? && PageStarters.available?)) %>
   <%= render Admin::PageDetails.new(page: @page) %>
 <% else %>
 <% if @page.errors.any? %>

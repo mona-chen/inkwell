@@ -139,6 +139,11 @@ class Page < ApplicationRecord
     blocks.present? && blocks.all? { |block| block["type"] == "page_builder" }
   end
 
+  # Nothing on it yet, in the draft or live: the Builder is the right place to open it.
+  def blank_canvas?
+    editing_blocks.blank? && content_blocks.blank?
+  end
+
   # True when the builder page asked for page transitions. The canvas layout then repeats the
   # opt-in in <head>: the browser decides whether the arriving page takes part before its first
   # paint, and the builder's own stylesheet sits in the body, which can be too late.

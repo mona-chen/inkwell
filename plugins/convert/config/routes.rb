@@ -8,6 +8,7 @@ Convert::Engine.routes.draw do
     put "sites/:site_id/entitlements" => "sites#update_entitlements", as: :site_entitlements
     put "sites/:site_id/status" => "sites#update_status", as: :site_status
     post "sites/:site_id/rotate" => "sites#rotate", as: :site_rotate
+    post "sites/:site_id/pages" => "pages#index", as: :site_pages
     post "sites/:site_id/funnels" => "funnels#index", as: :site_funnels
   end
 end

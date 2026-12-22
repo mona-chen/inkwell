@@ -195,8 +195,15 @@ RSpec.describe "Convert SSO", type: :request do
     expect(response).to redirect_to("/admin/pages/12/edit?tab=design")
   end
 
+  it "opens a page in the Builder, or a funnel, directly" do
+    [ "/builder/page/12", "/plugins/funnels", "/plugins/funnels/3" ].each do |target|
+      sso_get(sso_token(link, site: site, overrides: { "return_to" => target }))
+      expect(response).to redirect_to(target)
+    end
+  end
+
   it "falls back to /admin for open-redirect attempts" do
-    [ "https://evil.test/admin", "//evil.test/admin", "/\\evil.test", "/administer", "javascript:alert(1)", " /admin" ].each do |target|
+    [ "https://evil.test/admin", "//evil.test/admin", "/\\evil.test", "/administer", "javascript:alert(1)", " /admin", "/builder/save", "/builder/page/1/../../x", "/plugins/other", "/admin/../users" ].each do |target|
       token = sso_token(link, site: site, overrides: { "return_to" => target })
       sso_get(token)
       expect(response).to redirect_to("/admin"), "expected #{target.inspect} to fall back to /admin"

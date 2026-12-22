@@ -85,7 +85,7 @@ module Admin
     end
 
     def render_page_row(page)
-      builder = page.builder_canvas?(page.editing_blocks.presence || page.content_blocks)
+      builder = opens_in_builder?(page)
       tr(data: { content_row: true }) do
         td(class: "is-check") do
           input(type: "checkbox", name: "ids[]", value: page.id, form: "bulk-content-form", aria: { label: "Select #{page.title}" }, data: { bulk_selection_target: "item", action: "change->bulk-selection#refresh" })
@@ -110,25 +110,30 @@ module Admin
         end
         td(class: "is-muted") { "#{helpers.time_ago_in_words(page.updated_at)} ago" }
         td(class: "is-actions") do
-          render RowMenu.new(id: "page-#{page.id}", label: "Actions for #{page.title}") do |menu|
-            menu.link("Open in Builder", builder_path(page), icon: :layout_template) if builder || page.content_blocks.empty?
-            menu.link(builder ? "Page settings" : "Edit", edit_admin_page_path(page), icon: (builder ? :settings_2 : :pencil))
-            menu.link("View on site", page.url, icon: :external_link, target: "_blank") if page.status == "published"
-            menu.separator
-            if page.status == "trashed"
-              menu.action("Restore as draft", "/admin/pages/bulk", icon: :undo_2, params: { bulk_action: "restore", "ids[]": page.id, status: @status })
-              menu.action("Delete permanently", "/admin/pages/bulk", icon: :trash_2, danger: true, confirm: "Delete “#{page.title}” permanently? This cannot be undone.", params: { bulk_action: "delete", "ids[]": page.id, status: @status })
-            else
-              menu.action("Move to trash", admin_page_path(page), method: :delete, icon: :trash_2, danger: true, confirm: "Move “#{page.title}” to trash?")
+          div(class: "np-row-actions") do
+            render Button.new("Edit", href: (builder ? builder_path(page) : edit_admin_page_path(page)), variant: :ghost, size: :sm, aria: { label: "Edit #{page.title}" }) unless page.status == "trashed"
+            render RowMenu.new(id: "page-#{page.id}", label: "Actions for #{page.title}") do |menu|
+              menu.link(builder ? "Edit in Builder" : "Edit", builder ? builder_path(page) : edit_admin_page_path(page), icon: :pencil)
+              menu.link("Page settings", edit_admin_page_path(page), icon: :settings_2) if builder
+              menu.link("View on site", page.url, icon: :external_link, target: "_blank") if page.status == "published"
+              menu.separator
+              if page.status == "trashed"
+                menu.action("Restore as draft", "/admin/pages/bulk", icon: :undo_2, params: { bulk_action: "restore", "ids[]": page.id, status: @status })
+                menu.action("Delete permanently", "/admin/pages/bulk", icon: :trash_2, danger: true, confirm: "Delete “#{page.title}” permanently? This cannot be undone.", params: { bulk_action: "delete", "ids[]": page.id, status: @status })
+              else
+                menu.action("Move to trash", admin_page_path(page), method: :delete, icon: :trash_2, danger: true, confirm: "Move “#{page.title}” to trash?")
+              end
             end
           end
         end
       end
     end
 
-    def builder_path(page)
-      "/builder/page/#{page.id}"
+    def opens_in_builder?(page)
+      PageStarters.builder_page?(page)
     end
+
+    def builder_path(page) = PageStarters.builder_path(page)
 
     def render_theme_route_list
       div(class: "mt-6") do
@@ -154,7 +159,7 @@ module Admin
     def render_empty
       render EmptyState.new(
         title: @q.present? ? "No results for “#{@q}”" : (empty_status_title || "No pages yet"),
-        description: @q.present? ? "Try a different search or clear the filters." : "Pages are for timeless content — about, contact, terms.",
+        description: @q.present? ? "Try a different search or clear the filters." : "Start from a ready-made page and make it yours in the Builder.",
         icon: :file_text
       ) do |state|
         state.action(Button.new("Create a page", href: new_admin_page_path, variant: :primary, icon: :plus)) unless @q.present? || @status == "trashed"
