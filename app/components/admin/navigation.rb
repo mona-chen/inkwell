@@ -12,8 +12,8 @@ module Admin
         groups: nav_items,
         brand_title: @experience.brand_title,
         brand_sub: @experience.brand_sub,
-        brand: (@experience.ruut? ? -> { render_platform_brand } : nil),
-        after_nav: (@experience.help_links.present? ? -> { render_help_links } : nil),
+        brand: -> { render_workspace_brand },
+        after_nav: (help_links.present? ? -> { render_help_links } : nil),
         footer: -> { render_user_footer }
       )
     end
@@ -27,13 +27,9 @@ module Admin
         end
     end
 
-    def overview_label
-      @experience.ruut? ? "Home" : "Overview"
-    end
+    def overview_label = "Home"
 
-    def overview_icon
-      @experience.ruut? ? :layout_dashboard : :home
-    end
+    def overview_icon = :layout_dashboard
 
     def nav_item(item)
       children = Array(item[:children]).map { |child| nav_item(child) }
@@ -57,21 +53,24 @@ module Admin
       @groups.any? { |(_label, items)| items.any? { |item| item[:path] == path } }
     end
 
-    # Ruut platform header: the same workspace identity block Convert shows at the top of its
-    # sidebar, with the way back to the rest of the platform directly beneath it.
-    def render_platform_brand
+    # The workspace identity block at the top of the sidebar, the same one Convert shows: the
+    # site's mark, its name and a quiet second line. A platform (Ruut) supplies its own mark,
+    # plan line and the way back to the rest of the platform beneath it.
+    def render_workspace_brand
+      title = @experience.ruut? ? @experience.brand_title : (@current_site&.name.presence || @experience.brand_title)
+      sub = @experience.ruut? ? @experience.brand_sub : workspace_sub
       div(class: "platform-workspace") do
-        a(href: @experience.brand_href, class: "platform-workspace-link", title: "Open #{@experience.brand_title} in Convert") do
-          span(class: "platform-workspace-mark", aria: { hidden: true }) do
+        a(href: @experience.brand_href, class: "platform-workspace-link", title: title) do
+          span(class: "platform-workspace-mark#{" is-initials" if @experience.brand_mark.blank?}", aria: { hidden: true }) do
             if @experience.brand_mark.present?
               raw(safe(@experience.brand_mark))
             else
-              render Ink::Icon.new(:layout_dashboard, size: :sm)
+              plain initials(title)
             end
           end
           span(class: "platform-workspace-copy") do
-            strong { @experience.brand_title }
-            small { @experience.brand_sub }
+            strong { title }
+            small { sub }
           end
         end
         if (back = @experience.back_link)
@@ -83,10 +82,29 @@ module Admin
       end
     end
 
+    def workspace_sub
+      host = @current_site&.domain.to_s.sub(/:\d+\z/, "")
+      [@experience.brand_title, host.presence].compact.join(" · ")
+    end
+
+    def initials(text)
+      text.to_s.split.map { |part| part[0] }.first(2).join.upcase.presence || "I"
+    end
+
+    def help_links
+      return @experience.help_links if @experience.help_links.present?
+
+      [
+        { label: "View site", href: "/", icon: :external_link, external: true },
+        { label: "Documentation", href: "/docs", icon: :book_open },
+        { label: "API reference", href: "/docs/api", icon: :code }
+      ]
+    end
+
     def render_help_links
-      div(class: "platform-help-links") do
-        @experience.help_links.each do |link|
-          a(href: link[:href], class: "platform-help-link", target: (link[:external] ? "_blank" : nil), rel: (link[:external] ? "noopener" : nil)) do
+      div(class: "platform-help-links", data: { label: @experience.help_links_label }) do
+        help_links.each do |link|
+          a(href: link[:href], class: "platform-help-link#{" is-external" if link[:external]}", target: (link[:external] ? "_blank" : nil), rel: (link[:external] ? "noopener" : nil)) do
             render Ink::Icon.new(link[:icon] || :circle_help, size: :sm)
             span { link[:label] }
           end
@@ -101,12 +119,13 @@ module Admin
         end
         div(class: "min-w-0 flex-1") do
           div(class: "truncate text-xs font-semibold text-sidebar-foreground") { @user&.name || "Admin" }
-          div(class: "mt-0.5 truncate text-[11px] text-sidebar-foreground/42") { @experience.ruut? ? user_role_label : (@current_site&.name || "Inkwell") }
+          div(class: "mt-0.5 truncate text-[11px] text-sidebar-foreground/42") { user_role_label }
         end
       end
     end
 
     def user_role_label
+      return @user.role.name.to_s.tr("_", " ").capitalize if !@experience.ruut? && @user.respond_to?(:role) && @user.role
       return "Owner" if @user&.can?(:manage_site)
 
       "Editor"

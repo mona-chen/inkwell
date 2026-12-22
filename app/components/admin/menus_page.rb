@@ -12,10 +12,7 @@ module Admin
     def view_template
       render Toolbar.new do |toolbar|
         toolbar.leading do
-          render ToolbarTitle.new(
-            title: "Navigation",
-            subtitle: "Manage your site’s header and footer links"
-          )
+          render ToolbarTitle.new(title: "Site design", subtitle: "Templates, shared parts, and your frontend theme.")
         end
       end
 

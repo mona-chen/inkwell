@@ -54,10 +54,11 @@ module Convert
         brand_mark: CONVERT_MARK,
         back_link: { label: "Back to Convert", href: "#{convert}/pages" },
         help_links: [
-          { label: "Forms", href: "#{convert}/forms", icon: :clipboard_list },
-          { label: "Automations", href: "#{convert}/automations", icon: :workflow },
-          { label: "Contacts", href: "#{convert}/contact_lists", icon: :users }
+          { label: "Forms", href: "#{convert}/forms", icon: :clipboard_list, external: true },
+          { label: "Automations", href: "#{convert}/automations", icon: :workflow, external: true },
+          { label: "Contacts", href: "#{convert}/contact_lists", icon: :users, external: true }
         ],
+        help_links_label: "In Convert",
         hidden_paths: HIDDEN_PATHS,
         nav_hidden_paths: NAV_HIDDEN_PATHS,
         hidden_create_items: [ "New post" ],

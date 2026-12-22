@@ -16,19 +16,22 @@ module Admin
 
     def view_template
       div(class: "admin-pages workspace-list", data: { controller: "bulk-selection" }) do
-      render Toolbar.new do |toolbar|
-        toolbar.leading do
-          render ToolbarTitle.new(
-            title: "Pages",
-            subtitle: "#{pluralize(@pages.total_count + @theme_routes.size, "page")}"
-          )
+        render PageHeader.new(
+          title: "Pages",
+          count: tab_count(nil),
+          description: platform? ? "Landing pages and funnels for your campaigns. Every form and visit flows into Convert." : "Standalone pages for your site: home, about, contact, landing pages."
+        ) do |header|
+          header.actions do
+            render Button.new("View site", href: "/", variant: :default, icon: :external_link, target: "_blank")
+            render Button.new("New page", href: new_admin_page_path, variant: :primary, icon: :plus)
+          end
         end
-        toolbar.trailing do
-          render Button.new("New page", href: new_admin_page_path, variant: :primary, icon: :plus)
-        end
-      end
 
-      render_filters
+        render Tabs.new(label: "Page status", items: STATUSES.map { |(label, value)|
+          { label: label, href: admin_pages_path(status: value, q: @q.presence), active: @status == value, count: tab_count(value) }
+        })
+
+        render TableToolbar.new(url: admin_pages_path, q: @q, placeholder: "Search pages", hidden: { status: @status })
 
         if @pages.empty? && @theme_routes.empty?
           render_empty
@@ -41,129 +44,108 @@ module Admin
 
     private
 
-    def render_filters
-      div(class: "mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between") do
-        div(class: "flex flex-wrap items-center gap-1 rounded-lg border border-border bg-muted/40 p-1") do
-          STATUSES.each do |(label, value)|
-            current = @status == value || (value.nil? && @status.nil?)
-            a(
-              href: admin_pages_path(status: value, q: @q),
-              class: "rounded-md px-3 py-1.5 text-sm font-medium transition-colors #{current ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}"
-            ) { label }
-          end
-        end
+    def platform?
+      Current.site.respond_to?(:convert_site_link) && Current.site.convert_site_link.present?
+    end
 
-        form_with(url: admin_pages_path, method: :get, class: "sm:w-64") do |f|
-          f.hidden_field :status, value: @status if @status.present?
-          div(class: "relative") do
-            span(class: "pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground") do
-              render Icon.new(:search, size: :sm)
-            end
-            f.search_field :q,
-              value: @q,
-              placeholder: "Search pages…",
-              class: "w-full rounded-lg border border-border bg-background py-1.5 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20"
-          end
-        end
-      end
+    def counts
+      @counts ||= Current.site.pages.where(template_for: nil).group(:status).count
+    end
+
+    def tab_count(value)
+      value.nil? ? counts.values.sum - counts.fetch("trashed", 0) : counts.fetch(value, 0)
+    end
+
+    def homepage_id
+      @homepage_id ||= (Current.site.setting("page_on_front").presence if Current.site.setting("show_on_front") == "page").to_s
     end
 
     def render_page_list
-      render BulkActions.new(kind: "pages", status: @status, q: @q)
-      div(class: "overflow-hidden rounded-xl bg-card shadow-xs ring-1 ring-border/60") do
-        ul(class: "divide-y divide-border") do
-          @pages.each { |page| render_page_row(page) }
+      div(class: "ink-table-card") do
+        div(class: "ink-table-scroll") do
+          table(class: "ink-table") do
+            thead do
+              tr do
+                th(class: "is-check") do
+                  input(type: "checkbox", aria: { label: "Select all pages on this page" }, data: { bulk_selection_target: "all", action: "change->bulk-selection#toggleAll" })
+                end
+                th { "Page" }
+                th { "Status" }
+                th { "Made with" }
+                th { "Updated" }
+                th(class: "is-actions") { span(class: "sr-only") { "Actions" } }
+              end
+            end
+            tbody { @pages.each { |page| render_page_row(page) } }
+          end
         end
       end
+      render BulkActions.new(kind: "pages", status: @status, q: @q)
       render ContentPagination.new(collection: @pages, kind: "pages", status: @status, q: @q)
     end
 
-    def render_theme_route_list
-      div(class: "mt-6 overflow-hidden rounded-xl bg-card shadow-xs ring-1 ring-border/60") do
-        div(class: "flex items-center justify-between gap-3 border-b border-border px-5 py-3") do
-          h3(class: "text-sm font-semibold text-foreground") { "Theme pages" }
-          span(class: "text-xs text-muted-foreground") { "#{@theme_routes.size} route#{'s' unless @theme_routes.size == 1}" }
-        end
-        ul(class: "divide-y divide-border") do
-          @theme_routes.each { |route| render_theme_route_row(route) }
-        end
-      end
-    end
-
-    def render_theme_route_row(route)
-      li(class: "group flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-muted/40", data: { theme_route_row: true }) do
-        div(class: "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary") do
-          render Icon.new(:file_text, size: :sm)
-        end
-        div(class: "min-w-0 flex-1") do
-          div(class: "flex items-center gap-2") do
-            a(href: edit_admin_theme_route_path(route), class: "truncate text-[15px] font-semibold text-foreground transition-colors group-hover:text-primary") { route.display_title }
-            render Badge.new("Theme", color: :info, size: :xs)
-            render Badge.new(route.status, color: route.published? ? :success : :neutral, size: :xs)
-          end
-          div(class: "mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground") do
-            code(class: "font-mono") { route.path }
-            span(class: "text-muted-foreground/40") { "·" }
-            span { route.route_key }
-            span(class: "text-muted-foreground/40") { "·" }
-            span { relative_time(route.updated_at) }
-          end
-        end
-        div(class: "shrink-0") do
-          render Dropdown.new(placement: :bottom_end) do |menu|
-            menu.trigger(size: :sm, label: "Actions for #{route.display_title}") do
-              render Icon.new(:ellipsis, size: :sm)
-            end
-            menu.item("Edit SEO", href: edit_admin_theme_route_path(route), icon: :pencil)
-            menu.item("Preview", href: preview_admin_theme_route_path(route), icon: :external_link, target: "_blank")
-          end
-        end
-      end
-    end
-
     def render_page_row(page)
-      li(class: "group flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-muted/40", data: { content_row: true }) do
-        input(type: "checkbox", name: "ids[]", value: page.id, form: "bulk-content-form", aria: { label: "Select #{page.title}" }, data: { bulk_selection_target: "item", action: "change->bulk-selection#refresh" })
-        div(class: "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary") do
-          render Icon.new(:file_text, size: :sm)
+      builder = page.builder_canvas?(page.editing_blocks.presence || page.content_blocks)
+      tr(data: { content_row: true }) do
+        td(class: "is-check") do
+          input(type: "checkbox", name: "ids[]", value: page.id, form: "bulk-content-form", aria: { label: "Select #{page.title}" }, data: { bulk_selection_target: "item", action: "change->bulk-selection#refresh" })
         end
-        div(class: "min-w-0 flex-1") do
-          div(class: "flex items-center gap-2") do
-            a(
-              href: edit_admin_page_path(page),
-              class: "truncate text-[15px] font-semibold text-foreground transition-colors group-hover:text-primary"
-            ) { page.title }
-            render Badge.new(page.status, color: page.status == "published" ? :success : :neutral, size: :xs)
-            if page.live_render_mode == "original_import"
-              render Badge.new("original live", color: :info, size: :xs)
-            elsif page.status == "published"
-              render Badge.new("native live", color: :neutral, size: :xs)
-            end
-          end
-          div(class: "mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground") do
-            span { "by #{page.author&.name || "unknown"}" }
-            span(class: "text-muted-foreground/40") { "·" }
-            span { relative_time(page.updated_at) }
-            span(class: "text-muted-foreground/40") { "·" }
-            span { page.template }
+        td do
+          render NameCell.new(
+            title: page.title,
+            href: builder ? builder_path(page) : edit_admin_page_path(page),
+            subtitle: (homepage_id == page.id.to_s ? "Homepage · /" : page.url),
+            icon: (homepage_id == page.id.to_s ? :house : (builder ? :layout_template : :file_text))
+          )
+        end
+        td do
+          render StatusBadge.new(page.status)
+        end
+        td(class: "is-muted") do
+          if page.live_render_mode == "original_import"
+            plain "Imported original"
+          else
+            plain(builder ? "Builder" : "Editor")
           end
         end
-
-        div(class: "shrink-0") do
-          render Dropdown.new(placement: :bottom_end) do |menu|
-            menu.trigger(size: :sm, label: "Actions for #{page.title}") do
-              render Icon.new(:ellipsis, size: :sm)
-            end
-            menu.item("Edit", href: edit_admin_page_path(page), icon: :pencil)
-            menu.item("View", href: page_path(page), icon: :external_link, target: "_blank")
+        td(class: "is-muted") { "#{helpers.time_ago_in_words(page.updated_at)} ago" }
+        td(class: "is-actions") do
+          render RowMenu.new(id: "page-#{page.id}", label: "Actions for #{page.title}") do |menu|
+            menu.link("Open in Builder", builder_path(page), icon: :layout_template) if builder || page.content_blocks.empty?
+            menu.link(builder ? "Page settings" : "Edit", edit_admin_page_path(page), icon: (builder ? :settings_2 : :pencil))
+            menu.link("View on site", page.url, icon: :external_link, target: "_blank") if page.status == "published"
             menu.separator
-            menu.item(
-              "Move to trash",
-              href: admin_page_path(page),
-              icon: :trash_2,
-              variant: :destructive,
-              data: { turbo_method: :delete, turbo_confirm: "Move #{page.title} to trash?" }
-            )
+            if page.status == "trashed"
+              menu.action("Restore as draft", "/admin/pages/bulk", icon: :undo_2, params: { bulk_action: "restore", "ids[]": page.id, status: @status })
+              menu.action("Delete permanently", "/admin/pages/bulk", icon: :trash_2, danger: true, confirm: "Delete “#{page.title}” permanently? This cannot be undone.", params: { bulk_action: "delete", "ids[]": page.id, status: @status })
+            else
+              menu.action("Move to trash", admin_page_path(page), method: :delete, icon: :trash_2, danger: true, confirm: "Move “#{page.title}” to trash?")
+            end
+          end
+        end
+      end
+    end
+
+    def builder_path(page)
+      "/builder/page/#{page.id}"
+    end
+
+    def render_theme_route_list
+      div(class: "mt-6") do
+        render Panel.new(title: "Theme pages", description: "Pages your theme provides. You can edit their SEO details.", flush: true) do
+          @theme_routes.each do |route|
+            div(class: "ink-list-row", data: { theme_route_row: true }) do
+              div(class: "ink-list-row__body") do
+                render NameCell.new(title: route.display_title, href: edit_admin_theme_route_path(route), subtitle: route.path, icon: :panels_top_left)
+              end
+              div(class: "ink-list-row__end") do
+                render StatusBadge.new(route.published? ? "published" : route.status)
+                render RowMenu.new(id: "route-#{route.id}", label: "Actions for #{route.display_title}") do |menu|
+                  menu.link("Edit SEO", edit_admin_theme_route_path(route), icon: :pencil)
+                  menu.link("Preview", preview_admin_theme_route_path(route), icon: :external_link, target: "_blank")
+                end
+              end
+            end
           end
         end
       end
@@ -173,11 +155,9 @@ module Admin
       render EmptyState.new(
         title: @q.present? ? "No results for “#{@q}”" : (empty_status_title || "No pages yet"),
         description: @q.present? ? "Try a different search or clear the filters." : "Pages are for timeless content — about, contact, terms.",
-        level: 3
+        icon: :file_text
       ) do |state|
-        unless @q.present?
-          state.action(Button.new("Write your first page", href: new_admin_page_path, icon: :plus))
-        end
+        state.action(Button.new("Create a page", href: new_admin_page_path, variant: :primary, icon: :plus)) unless @q.present? || @status == "trashed"
       end
     end
 
@@ -185,6 +165,7 @@ module Admin
       case @status
       when "published" then "No published pages"
       when "draft" then "No drafts"
+      when "trashed" then "Trash is empty"
       end
     end
 

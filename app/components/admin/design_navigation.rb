@@ -5,16 +5,11 @@ module Admin
     end
 
     def view_template
-      nav(class: "design-tabs", aria: { label: "Site design" }) do
-        [ ["Overview", "/admin/design", "overview"], ["Templates", "/admin/templates", "templates"],
-          ["Header & footer", "/admin/design?section=parts", "parts"], ["Styles", "/admin/design?section=styles", "styles"],
-          ["Navigation", "/admin/menus", "navigation"], ["Widgets", "/admin/widgets", "widgets"],
-          ["Theme packages", "/admin/themes", "themes"] ].each do |label, path, key|
-          next if experience&.hidden_path?(path)
-
-          a(href: path, aria: @current == key ? { current: "page" } : {}) { label }
-        end
-      end
+      items = [ ["Overview", "/admin/design", "overview"], ["Templates", "/admin/templates", "templates"],
+        ["Header & footer", "/admin/design?section=parts", "parts"], ["Styles", "/admin/design?section=styles", "styles"],
+        ["Navigation", "/admin/menus", "navigation"], ["Widgets", "/admin/widgets", "widgets"],
+        ["Themes", "/admin/themes", "themes"] ].reject { |(_label, path, _key)| experience&.hidden_path?(path) }
+      render Tabs.new(label: "Site design", items: items.map { |(label, path, key)| { label: label, href: path, active: @current == key } })
     end
 
     private

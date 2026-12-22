@@ -9,7 +9,7 @@ module Admin
     end
 
     def view_template
-      html lang: "en", data: { theme: "light", platform: @experience.platform } do
+      html lang: "en", data: { theme: "light", platform: @experience.platform, admin: true } do
         head do
           meta charset: "utf-8"
           meta name: "viewport", content: "width=device-width,initial-scale=1"
@@ -20,6 +20,7 @@ module Admin
           stylesheet_link_tag "ink", "data-turbo-track": "reload"
           stylesheet_link_tag "tailwind", "data-turbo-track": "reload"
           stylesheet_link_tag "application", "data-turbo-track": "reload"
+          stylesheet_link_tag "ink_admin", "data-turbo-track": "reload"
           stylesheet_link_tag "platform_ruut", "data-turbo-track": "reload" if @experience.ruut?
           Array(Inkwell::Hooks.filter(:admin_stylesheet_tags, [])).each do |css|
             style { raw(safe(css.to_s)) }
@@ -36,7 +37,11 @@ module Admin
               render Topbar.new(title: @title, user: @user, current_site: @current_site, experience: @experience)
             end
             shell.main do
-              yield
+              if (settings_path = plugin_settings_path)
+                render SettingsFrame.new(current: settings_path, site: @current_site, user: @user, experience: @experience) { yield }
+              else
+                yield
+              end
             end
           end
         end
@@ -44,6 +49,13 @@ module Admin
     end
 
     private
+
+    def plugin_settings_path
+      return unless @user && @current_site
+      SettingsNavigation.plugin_path_for(helpers.request.path, site: @current_site, user: @user, experience: @experience)
+    rescue StandardError
+      nil
+    end
 
     # Applies the saved theme before the browser paints. The toggle itself lives in
     # app/javascript/controllers/appearance_controller.js, but Stimulus only connects after

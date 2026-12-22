@@ -26,12 +26,9 @@ module Admin
     end
 
     def view_template
-      render Toolbar.new do |toolbar|
-        toolbar.leading do
-          render ToolbarTitle.new(title: @section == "agents" ? "AI agents" : "Settings", subtitle: SECTIONS.fetch(@section).fetch(:subtitle))
-        end
+      render PageHeader.new(title: "Settings", description: "Your site, the services it connects to, and housekeeping.") do |header|
         if form_section?
-          toolbar.trailing do
+          header.actions do
             render Button.new(
               "Save changes",
               variant: :primary,
@@ -46,15 +43,11 @@ module Admin
         end
       end
 
-      render SettingsLayout.new(id: "site-settings") do |layout|
+      render SettingsLayout.new(id: "site-settings", title: nil) do |layout|
         layout.navigation(label: "Settings sections") do |navigation|
-          visible_sections.each do |key, item|
-            navigation.item(
-              item.fetch(:label),
-              href: admin_settings_path(section: key),
-              icon: item.fetch(:icon),
-              current: key == @section
-            )
+          SettingsNavigation.groups(site: @site, user: helpers.current_user, experience: experience, sections: visible_sections).each do |(label, items)|
+            navigation.group(label)
+            items.each { |item| navigation.item(item[:label], href: item[:href], icon: item[:icon], current: item[:key] == @section) }
           end
         end
         layout.content { render_active_section }

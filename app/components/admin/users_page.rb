@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Admin
-  # User row management: every account on the site, with inline role editing and
-  # deactivate/reactivate. New accounts are invited from the side card.
+  # Everyone who can sign in to this site. Per-person actions (change role, deactivate,
+  # delete) live in each row's menu; adding someone opens a dialog.
   class UsersPage < ApplicationComponent
     def initialize(users:, roles:, current_user:, site: nil)
       @users = users
@@ -12,107 +12,109 @@ module Admin
     end
 
     def view_template
-      render Toolbar.new do |toolbar|
-        toolbar.leading do
-          render ToolbarTitle.new(title: "Users", subtitle: "Manage who can sign in and what they can do")
-        end
+      render PageHeader.new(title: "Users", count: @users.size, description: "People who can sign in to this site and what each of them can do.") do |header|
+        header.actions { render DialogTrigger.new("Add user", dialog: "new-user-dialog", icon: :user_plus) }
       end
 
-      Grid(cols: "1 lg:3", gap: 6) do
-        div(class: "lg:col-span-2") do
-          render Card.new do |card|
-            card.title { "Accounts" }
-            card.body do
-              if @users.empty?
-                div(class: "py-8 text-center text-sm text-muted-foreground") { "No users yet — add your first account." }
-              else
-                ul(class: "divide-y divide-border") do
-                  @users.each { |user| render_user_row(user) }
+      if @users.empty?
+        render EmptyState.new(title: "No users yet", description: "Add the first person who should be able to sign in.", icon: :users)
+      else
+        div(class: "ink-table-card") do
+          div(class: "ink-table-scroll") do
+            table(class: "ink-table") do
+              thead do
+                tr do
+                  th { "Name" }
+                  th { "Role" }
+                  th { "Status" }
+                  th(class: "is-num") { "Posts" }
+                  th { "Joined" }
+                  th(class: "is-actions") { span(class: "sr-only") { "Actions" } }
                 end
               end
-            end
-          end
-        end
-
-        div(class: "lg:col-span-1") do
-          render Card.new do |card|
-            card.title { "Create account" }
-            card.body do
-              form_with(url: admin_users_path, method: :post, class: "space-y-3") do |f|
-                div do
-                  f.label :name, "Name", class: "mb-1 block text-xs font-medium text-muted-foreground"
-                  f.text_field :name, required: true, class: input_class, autofocus: true
-                end
-                div do
-                  f.label :email, "Email", class: "mb-1 block text-xs font-medium text-muted-foreground"
-                  f.email_field :email, required: true, class: input_class
-                end
-                div do
-                  f.label :password, "Password", class: "mb-1 block text-xs font-medium text-muted-foreground"
-                  f.password_field :password, required: true, class: input_class
-                end
-                div do
-                  f.label :role_id, "Role", class: "mb-1 block text-xs font-medium text-muted-foreground"
-                  f.select :role_id, @roles.map { |r| [ r.name.titleize, r.id ] }, {}, class: input_class
-                end
-                p(class: "text-[11px] leading-4 text-muted-foreground") { "Share the temporary password securely; the user can reset it after signing in." }
-                f.submit "Create account", class: "inline-flex h-8 w-full items-center justify-center rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90 cursor-pointer"
-              end
+              tbody { @users.each { |user| render_row(user) } }
             end
           end
         end
       end
+
+      render_new_user_dialog
     end
 
     private
 
-    def input_class
-      "h-9 w-full rounded-lg border border-border bg-background px-3 text-[13px] text-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20"
+    def post_counts
+      @post_counts ||= @site.posts.where(author_id: @users.map(&:id)).group(:author_id).count
     end
 
-    def render_user_row(user)
-      li(class: "py-3") do
-        form_with(url: admin_user_path(user), method: :patch, class: "flex items-center gap-3") do |f|
-          div(class: "min-w-0 flex-1") do
-            div(class: "flex items-center gap-2") do
-              span(class: "truncate text-sm font-medium text-foreground") { user.name }
-              status_badge(user)
-            end
-            div(class: "truncate text-xs text-muted-foreground") do
-              posts_count = @site ? @site.posts.where(author: user).count : user.posts.count
-              "#{user.email} · #{posts_count} posts · joined #{user.created_at.strftime("%b %Y")}"
-            end
-          end
-
-          f.select :role_id,
-            @roles.map { |r| [ r.name.titleize, r.id ] },
-            { selected: user.role_id },
-            class: "rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:border-ring focus:outline-none"
-
-          f.submit "Save", class: "rounded-md border border-border px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
-
-          a(href: admin_profile_path(author: user == @current_user ? nil : user.to_param), class: "rounded-md px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground") { "Profile" }
-
-          if user.deactivated?
-            render ButtonTo.new("Reactivate", href: reactivate_admin_user_path(user), method: :post, variant: :ghost, size: :xs)
-          else
-            render ButtonTo.new("Deactivate", href: deactivate_admin_user_path(user), method: :post, variant: :ghost, size: :xs,
-              data: { turbo_confirm: "Deactivate #{user.name}? They won't be able to sign in." })
-          end
-
-          unless user == @current_user
-            render ButtonTo.new("Delete", href: admin_user_path(user), method: :delete, variant: :ghost, size: :xs,
-              data: { turbo_confirm: "Permanently delete #{user.name}? Their posts keep their content." })
-          end
+    def render_row(user)
+      tr do
+        td do
+          render NameCell.new(
+            title: "#{user.name}#{" (you)" if user == @current_user}",
+            href: admin_profile_path(author: user == @current_user ? nil : user.to_param),
+            subtitle: user.email,
+            initials: user.name.to_s.split.map { |w| w[0] }.first(2).join.upcase
+          )
         end
+        td(class: "is-muted") { user.role&.name.to_s.titleize.presence || "—" }
+        td { render StatusBadge.new(user.deactivated? ? "deactivated" : "active") }
+        td(class: "is-num is-muted") { post_counts.fetch(user.id, 0).to_s }
+        td(class: "is-muted") { user.created_at.strftime("%b %-d, %Y") }
+        td(class: "is-actions") { render_menu(user) }
       end
     end
 
-    def status_badge(user)
-      if user.deactivated?
-        span(class: "rounded-full bg-destructive/10 px-2 py-0.5 text-[10px] font-medium text-destructive") { "Deactivated" }
-      else
-        span(class: "rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-medium text-success") { "Active" }
+    def render_menu(user)
+      render RowMenu.new(id: "user-#{user.id}", label: "Actions for #{user.name}") do |menu|
+        menu.link("View profile", admin_profile_path(author: user == @current_user ? nil : user.to_param), icon: :user)
+        next if user == @current_user
+
+        assignable_roles.reject { |role| role.id == user.role_id }.each do |role|
+          menu.action("Make #{role.name.titleize.downcase.then { |n| %w[a e i o u].include?(n[0]) ? "an #{n}" : "a #{n}" }}", admin_user_path(user), method: :patch, icon: :shield, params: { role_id: role.id })
+        end
+        menu.separator
+        if user.deactivated?
+          menu.action("Reactivate", reactivate_admin_user_path(user), icon: :user_check)
+        else
+          menu.action("Deactivate", deactivate_admin_user_path(user), icon: :user_x, confirm: "Deactivate #{user.name}? They won't be able to sign in.")
+        end
+        menu.action("Delete", admin_user_path(user), method: :delete, icon: :trash_2, danger: true, confirm: "Permanently delete #{user.name}? Their posts keep their content.")
+      end
+    end
+
+    def assignable_roles
+      @assignable_roles ||= @current_user.admin? ? @roles : @roles.reject { |role| role.name == "admin" }
+    end
+
+    def render_new_user_dialog
+      render Dialog.new(id: "new-user-dialog", title: "Add user", description: "They can sign in straight away with the temporary password you set.") do
+        form_with(url: admin_users_path, method: :post, class: "ink-dialog__form") do |f|
+          div(class: "ink-fields") do
+            div(class: "ink-field") do
+              f.label :name, "Name", class: "ink-label"
+              f.text_field :name, required: true, autocomplete: "off"
+            end
+            div(class: "ink-field") do
+              f.label :email, "Email", class: "ink-label"
+              f.email_field :email, required: true, autocomplete: "off"
+            end
+            div(class: "ink-fields ink-fields--2") do
+              div(class: "ink-field") do
+                f.label :password, "Temporary password", class: "ink-label"
+                f.password_field :password, required: true, autocomplete: "new-password"
+              end
+              div(class: "ink-field") do
+                f.label :role_id, "Role", class: "ink-label"
+                f.select :role_id, assignable_roles.map { |r| [r.name.titleize, r.id] }, { selected: assignable_roles.find { |r| r.name == "editor" }&.id }
+              end
+            end
+          end
+          div(class: "ink-dialog__footer") do
+            render Button.new("Cancel", variant: :default, data: { action: "ink-dialog#close" })
+            render Button.new("Add user", type: :submit, variant: :primary)
+          end
+        end
       end
     end
   end

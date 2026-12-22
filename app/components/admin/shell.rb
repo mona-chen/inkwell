@@ -34,7 +34,8 @@ module Admin
           { label: "Posts", path: "/admin/posts", icon: "document-text" },
           { label: "Pages", path: "/admin/pages", icon: "document" },
           { label: "Media", path: "/admin/media", icon: "photo" },
-          { label: "Comments", path: "/admin/comments", icon: "chat-bubble-left" }
+          { label: "Comments", path: "/admin/comments", icon: "chat-bubble-left" },
+          { label: "Import website", path: "/admin/website_imports", icon: "globe", capability: :raw_html_server }
         ]
       },
       {
@@ -44,24 +45,11 @@ module Admin
         ]
       },
       {
-        label: "Tools",
-        items: [
-          { label: "Import website", path: "/admin/website_imports", icon: "globe", capability: :raw_html_server }
-        ]
-      },
-      {
         label: "Administration",
         items: [
           { label: "Users", path: "/admin/users", icon: "users" },
           { label: "Settings", path: "/admin/settings", icon: "cog-6-tooth" },
           { label: "Plugins", path: "/admin/plugins", icon: "puzzle-piece", capability: :plugin_management }
-        ]
-      },
-      {
-        label: "Help",
-        items: [
-          { label: "Documentation", path: "/docs", icon: "document" },
-          { label: "API reference", path: "/docs/api", icon: "code" }
         ]
       }
     ].freeze
@@ -111,6 +99,9 @@ module Admin
       end
 
       Inkwell::PluginManager.admin_nav_items.each do |nav|
+        # Integrations (Copilot, Image sources, Webhooks…) are settings: they live in the
+        # Settings side nav, not the main sidebar.
+        next if Admin::SettingsNavigation::PLUGIN_SECTIONS.include?(nav[:section].to_s)
         item = build_nav_item(nav, user: user, pending_count: pending_count, site: site)
         next unless item
 

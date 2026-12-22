@@ -13,7 +13,7 @@ module Admin
       div(
         id: dom_id(@item),
         data: { controller: "media-item" },
-        class: "group relative aspect-square overflow-hidden rounded-xl border border-border bg-muted shadow-sm transition-all hover:shadow-md"
+        class: "ink-media-tile group relative aspect-square overflow-hidden"
       ) do
         render_preview
         render_provenance_badge

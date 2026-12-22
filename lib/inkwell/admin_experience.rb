@@ -23,7 +23,8 @@ module Inkwell
       brand_href: "/admin",
       brand_mark: nil,            # trusted HTML for the brand mark; nil keeps the pen icon
       back_link: nil,             # { label:, href: } shown above navigation
-      help_links: [],             # [{ label:, href:, icon: }] in the sidebar footer
+      help_links: [],             # [{ label:, href:, icon:, external: }] in the sidebar footer
+      help_links_label: "Help",   # heading above those links
       hidden_paths: [],           # admin paths this experience never shows or serves
       nav_hidden_paths: [],       # paths still served but left out of the sidebar
       hidden_create_items: [],    # labels removed from the topbar "New" menu

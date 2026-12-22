@@ -32,10 +32,10 @@ RSpec.describe "Media library", type: :request do
     expect(response.body).to include("media_item_#{item.id}")
   end
 
-  it "renders the media page with the sidebar upload zone" do
+  it "renders the media page with the header upload button" do
     get "/admin/media"
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Media library")
+    expect(response.body).to include("ink-media-grid")
     expect(response.body).to include("Upload")
   end
 

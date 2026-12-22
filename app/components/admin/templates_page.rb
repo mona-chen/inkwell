@@ -7,7 +7,7 @@ module Admin
 
     def view_template
       render Toolbar.new do |bar|
-        bar.leading { render ToolbarTitle.new(title: "Templates", subtitle: "Design how posts, archives, and author pages appear.") }
+        bar.leading { render ToolbarTitle.new(title: "Site design", subtitle: "Templates, shared parts, and your frontend theme.") }
       end
       render DesignNavigation.new(current: "templates")
       div(class: "design-note") { "The theme default stays live until you publish a template. Save keeps template edits as a working draft. Reset restores the theme default and keeps your design as a draft page." }

@@ -1,4 +1,6 @@
 module Ink
+  # Older screens build their header from Toolbar + ToolbarTitle. Both now draw the same
+  # header as Ink::PageHeader, so every screen shares one title, description and actions row.
   class Toolbar < Component
     def initialize(&block)
       @leading = nil
@@ -11,9 +13,9 @@ module Ink
 
     def view_template(&block)
       (@block || block)&.call(self)
-      div(class: "mb-5 flex min-h-10 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between", data: { ink: "toolbar" }) do
-        div(class: "min-w-0") { @leading&.call }
-        div(class: "flex shrink-0 flex-wrap items-center gap-2") { @trailing&.call }
+      header(class: "ink-page-header", data: { ink: "toolbar" }) do
+        div(class: "ink-page-header__copy") { @leading&.call }
+        div(class: "ink-page-header__actions") { @trailing&.call } if @trailing
       end
     end
   end

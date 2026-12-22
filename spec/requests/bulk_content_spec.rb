@@ -92,7 +92,7 @@ RSpec.describe "Bulk content actions", type: :request do
     original = page("Original", original_import_url: "https://source.test/", original_import_html: "<main>Captured original</main>", draft_content: [{ type: "paragraph", data: { text: "Native working copy" } }])
     saved_content, saved_draft = original.content.deep_dup, original.draft_content.deep_dup
     get "/admin/pages"
-    expect(response.body).to include('value="publish_original"', 'ink-select-chevron')
+    expect(response.body).to include('value="publish_original"', 'ink-bulkbar')
     post "/admin/pages/bulk", params: { ids: [original.id], bulk_action: "publish_original" }
     expect(response).to have_http_status(:see_other)
     expect(original.reload.status).to eq("published")

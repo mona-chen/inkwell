@@ -6,12 +6,8 @@ module Ink
     end
 
     def view_template
-      div(class: "min-w-0") do
-        h1(class: "text-xl font-semibold tracking-[-0.035em] text-foreground") { @title }
-        if @subtitle
-          p(class: "mt-0.5 text-xs leading-5 text-muted-foreground") { @subtitle }
-        end
-      end
+      div(class: "ink-page-header__title-row") { h1(class: "ink-page-title") { @title } }
+      p(class: "ink-page-header__description") { @subtitle } if @subtitle.present?
     end
   end
 end

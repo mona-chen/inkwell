@@ -10,21 +10,19 @@ module Admin
 
     def view_template
       div(class: "theme-hub") do
-        header(class: "theme-hub-heading") do
-          div do
-            h1 { "Themes" }
-            p { "Manage your site’s appearance and its deployments." }
-          end
+        render PageHeader.new(title: "Site design", description: "Templates, shared parts, and your frontend theme.") do |header|
           if Current.user&.admin? && (Current.site.nil? || Current.site.capability?(:theme_install))
-            render Button.new("Add theme", href: admin_themes_path(tab: "add"), variant: :primary, size: :sm, icon: :plus)
+            header.actions { render Button.new("Add theme", href: admin_themes_path(tab: "add"), variant: :primary, icon: :plus) }
           end
         end
         render DesignNavigation.new(current: "themes")
-        nav(class: "theme-hub-tabs", aria: { label: "Theme management" }) do
-          [["installed", "Installed"], ["add", "Add theme"], ["github", "GitHub connection"]].each do |key, label|
-            next if key != "installed" && !Current.user&.admin?
-            next if key != "installed" && Current.site && !Current.site.capability?(:theme_install)
-            a(href: admin_themes_path(tab: key), aria: { current: @tab == key ? "page" : nil }) { label }
+        div(class: "ink-subnav") do
+          nav(class: "ink-segmented", aria: { label: "Theme management" }) do
+            [["installed", "Installed"], ["add", "Add theme"], ["github", "GitHub connection"]].each do |key, label|
+              next if key != "installed" && !Current.user&.admin?
+              next if key != "installed" && Current.site && !Current.site.capability?(:theme_install)
+              a(href: admin_themes_path(tab: key), class: ("is-active" if @tab == key), aria: { current: @tab == key ? "page" : nil }) { label }
+            end
           end
         end
         if !Current.user&.admin? || @tab == "installed"
@@ -272,8 +270,7 @@ module Admin
       render Toolbar.new do |toolbar|
         toolbar.leading do
           div do
-            h1(class: "text-2xl font-bold tracking-tight") { "Theme preview" }
-            p(class: "text-sm text-muted-foreground mt-1") { "#{@slug.titleize} · Theme defaults preview. Your published template assignments stay unchanged." }
+            render ToolbarTitle.new(title: "Theme preview", subtitle: "#{@slug.titleize} · Theme defaults preview. Your published template assignments stay unchanged.")
           end
         end
         toolbar.trailing do

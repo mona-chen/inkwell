@@ -2,112 +2,137 @@
 
 module Admin
   class PostsPage < ApplicationComponent
-    STATUSES = [["All", nil], ["Published", "published"], ["Draft", "draft"], ["Scheduled", "scheduled"], ["Trash", "trashed"]].freeze
+    STATUSES = [["All", nil], ["Published", "published"], ["Drafts", "draft"], ["Scheduled", "scheduled"], ["Trash", "trashed"]].freeze
 
-    def initialize(posts:, status: nil, q: nil, pagy: nil)
+    def initialize(posts:, status: nil, q: nil, pagy: nil, category: nil)
       @posts = posts
       @status = status
       @q = q
       @pagy = pagy
+      @category = category
     end
 
     def view_template
       div(class: "workspace-list", data: { controller: "bulk-selection" }) do
-        render_header
-        render_filters
+        render PageHeader.new(
+          title: "Posts",
+          count: counts.values.sum - counts.fetch("trashed", 0),
+          description: "Write, schedule and publish articles for your blog."
+        ) do |header|
+          header.actions { render Button.new("New post", href: new_admin_post_path, variant: :primary, icon: :plus) }
+        end
+
+        render Tabs.new(label: "Post status", items: STATUSES.map { |(label, value)|
+          { label: label, href: admin_posts_path(status: value, q: @q.presence), active: @status == value, count: tab_count(value) }
+        })
+
+        render TableToolbar.new(url: admin_posts_path, q: @q, placeholder: "Search posts", hidden: { status: @status }, filters: category_filter)
+
         if @posts.empty?
           render_empty
         else
-          render_post_list
+          render_table
+          render BulkActions.new(kind: "posts", status: @status, q: @q)
+          render ContentPagination.new(collection: @posts, kind: "posts", status: @status, q: @q)
         end
       end
     end
 
     private
 
-    def render_header
-      render Toolbar.new do |toolbar|
-        toolbar.leading do
-          render ToolbarTitle.new(
-            title: "Posts",
-            subtitle: "#{pluralize(@posts.total_count, "post")}"
+    def counts
+      @counts ||= Current.site.posts.group(:status).count
+    end
+
+    def tab_count(value)
+      value.nil? ? counts.values.sum - counts.fetch("trashed", 0) : counts.fetch(value, 0)
+    end
+
+    def category_filter
+      categories = Current.site.terms.categories.order(:name).pluck(:name, :slug)
+      return [] if categories.empty?
+      [{ name: "category", label: "Category", selected: @category, options: [["All categories", ""], *categories] }]
+    end
+
+    def render_table
+      div(class: "ink-table-card") do
+        div(class: "ink-table-scroll") do
+          table(class: "ink-table") do
+            thead do
+              tr do
+                th(class: "is-check") do
+                  input(type: "checkbox", aria: { label: "Select all posts on this page" }, data: { bulk_selection_target: "all", action: "change->bulk-selection#toggleAll" })
+                end
+                th { "Post" }
+                th { "Status" }
+                th { "Category" }
+                th { "Updated" }
+                th(class: "is-actions") { span(class: "sr-only") { "Actions" } }
+              end
+            end
+            tbody do
+              @posts.each { |post| render_row(post) }
+            end
+          end
+        end
+      end
+    end
+
+    def render_row(post)
+      tr(data: { content_row: true }) do
+        td(class: "is-check") do
+          input(type: "checkbox", name: "ids[]", value: post.id, form: "bulk-content-form", aria: { label: "Select #{post.title}" }, data: { bulk_selection_target: "item", action: "change->bulk-selection#refresh" })
+        end
+        td do
+          render NameCell.new(
+            title: post.title,
+            href: edit_admin_post_path(post),
+            subtitle: "by #{post.author&.name || "Unknown"}",
+            icon: :file_text,
+            image: cover_url(post)
           )
         end
-        toolbar.trailing do
-          render Button.new("New post", href: new_admin_post_path, variant: :primary, icon: :plus)
+        td { render StatusBadge.new(post.status) }
+        td(class: "is-muted") { post.categories.map(&:name).first(2).join(", ").presence || "—" }
+        td(class: "is-muted") { time_label(post) }
+        td(class: "is-actions") { render_menu(post) }
+      end
+    end
+
+    def render_menu(post)
+      render RowMenu.new(id: "post-#{post.id}", label: "Actions for #{post.title}") do |menu|
+        menu.link("Edit", edit_admin_post_path(post), icon: :pencil)
+        menu.link("View on site", post.url, icon: :external_link, target: "_blank") if post.status == "published" && post.respond_to?(:url)
+        menu.link("Revisions", admin_post_revisions_path(post), icon: :history)
+        menu.separator
+        if post.status == "trashed"
+          menu.action("Restore as draft", "/admin/posts/bulk", icon: :undo_2, params: { bulk_action: "restore", "ids[]": post.id, status: @status })
+          menu.action("Delete permanently", "/admin/posts/bulk", icon: :trash_2, danger: true, confirm: "Delete “#{post.title}” permanently? This cannot be undone.", params: { bulk_action: "delete", "ids[]": post.id, status: @status })
+        else
+          menu.action("Move to trash", admin_post_path(post), method: :delete, icon: :trash_2, danger: true)
         end
       end
     end
 
-    def render_filters
-      div(class: "mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between") do
-        div(class: "flex flex-wrap items-center gap-1 rounded-lg border border-border bg-muted/40 p-1") do
-          STATUSES.each do |(label, value)|
-            current = @status == value || (value.nil? && @status.nil?)
-            a(
-              href: admin_posts_path(status: value, q: @q),
-              class: "rounded-md px-3 py-1.5 text-sm font-medium transition-colors #{current ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}"
-            ) { label }
-          end
-        end
-
-        form_with(url: admin_posts_path, method: :get, class: "sm:w-64") do |f|
-          f.hidden_field :status, value: @status if @status.present?
-          div(class: "relative") do
-            span(class: "pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground") do
-              render Icon.new(:search, size: :sm)
-            end
-            f.search_field :q,
-              value: @q,
-              placeholder: "Search posts…",
-              class: "w-full rounded-lg border border-border bg-background py-1.5 pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20"
-          end
-        end
-      end
+    def cover_url(post)
+      return unless post.respond_to?(:featured_image) && post.featured_image.respond_to?(:url)
+      post.featured_image.url
+    rescue StandardError
+      nil
     end
 
-    def render_post_list
-      render BulkActions.new(kind: "posts", status: @status, q: @q)
-      div(class: "overflow-hidden rounded-xl bg-card shadow-xs ring-1 ring-border/60") do
-        @posts.each { |post| render_post_row(post) }
-      end
-      render ContentPagination.new(collection: @posts, kind: "posts", status: @status, q: @q)
-    end
-
-    def render_post_row(post)
-      div(class: "group flex items-center gap-4 border-b border-border/60 px-5 py-3.5 last:border-b-0 transition-colors hover:bg-muted/40", data: { content_row: true }) do
-        input(type: "checkbox", name: "ids[]", value: post.id, form: "bulk-content-form", aria: { label: "Select #{post.title}" }, data: { bulk_selection_target: "item", action: "change->bulk-selection#refresh" })
-        div(class: "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors") do
-          render Icon.new(:file_text, size: :sm)
-        end
-        div(class: "min-w-0 flex-1") do
-          a(href: edit_admin_post_path(post), class: "block truncate text-sm font-medium text-foreground hover:text-primary") { post.title }
-          div(class: "mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground") do
-            span { "by #{post.author&.name || "unknown"}" }
-            span(class: "opacity-30") { "·" }
-            span { relative_time(post.updated_at) }
-            if post.categories.any?
-              span(class: "opacity-30") { "·" }
-              span { post.categories.map(&:name).join(", ") }
-            end
-          end
-        end
-        render status_badge(post.status)
-        span(class: "shrink-0 text-muted-foreground/30 transition-all group-hover:translate-x-0.5 group-hover:text-muted-foreground") do
-          render Icon.new(:chevron_right, size: :sm)
-        end
-      end
+    def time_label(post)
+      return "Scheduled #{post.published_at.strftime("%b %-d, %H:%M")}" if post.status == "scheduled" && post.published_at
+      "#{helpers.time_ago_in_words(post.updated_at)} ago"
     end
 
     def render_empty
       render EmptyState.new(
-        title: @q.present? ? "No results for \"#{@q}\"" : (empty_status_title || "No posts yet"),
+        title: @q.present? ? "No posts match “#{@q}”" : (empty_status_title || "No posts yet"),
         description: @q.present? ? "Try a different search or clear the filters." : "Write your first post and publish it to the world.",
-        level: 3
+        icon: :file_text
       ) do |state|
-        unless @q.present?
-          state.action(Button.new("Write your first post", href: new_admin_post_path, icon: :plus))
-        end
+        state.action(Button.new("Write a post", href: new_admin_post_path, variant: :primary, icon: :plus)) unless @q.present? || @status == "trashed"
       end
     end
 
@@ -118,30 +143,6 @@ module Admin
       when "scheduled" then "Nothing scheduled"
       when "trashed" then "Trash is empty"
       end
-    end
-
-    def relative_time(t)
-      distance = Time.current - t
-      case distance
-      when 0...60 then "just now"
-      when 60...3600 then "#{(distance / 60).to_i}m ago"
-      when 3600...86_400 then "#{(distance / 3600).to_i}h ago"
-      when 86_400...(7 * 86_400) then "#{(distance / 86_400).to_i}d ago"
-      else t.strftime("%b %-d, %Y")
-      end
-    end
-
-    def status_color(status)
-      case status
-      when "published" then :success
-      when "scheduled" then :info
-      when "trashed" then :neutral
-      else :warning
-      end
-    end
-
-    def status_badge(status)
-      Badge.new(status, color: status_color(status), size: :xs)
     end
   end
 end

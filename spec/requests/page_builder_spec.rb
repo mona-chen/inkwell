@@ -179,7 +179,7 @@ RSpec.describe "Page builder ↔ block editor", type: :request do
     expect(html).not_to include("builder")
   end
 
-  it "styles the Ink Builder block preview in the classic editor with the design system + page tokens" do
+  it "opens a page designed in the Builder on its details screen with a live preview" do
     site = Site.create!(name: "S", domain: "s.test")
     role = Role.create!(name: "admin")
     user = User.create!(name: "A", email: "a@example.com", password: "password123", site: site, role: role)
@@ -196,9 +196,11 @@ RSpec.describe "Page builder ↔ block editor", type: :request do
     get "/admin/pages/#{page.id}/edit"
 
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("ink-design-kit.css") # the builder's design vocabulary is linked so the sandboxed preview renders styled
-    expect(response.body).to include("--cp-accent: #5e6ad2")
-    expect(response.body).to include("cp-title")
+    # A whole-Builder page has no block content to edit here: its details screen links back
+    # into the Builder and previews the real rendered page instead of the classic editor.
+    expect(response.body).to include("Open in Builder")
+    expect(response.body).to include("/builder/page/#{page.id}/preview")
+    expect(response.body).not_to include("block-editor")
   end
 
   it "exposes the saved body so the builder canvas can show an existing HTML-only design" do

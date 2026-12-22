@@ -12,8 +12,8 @@ RSpec.describe "Admin user management", type: :request do
   it "lists users with roles and deactivate controls" do
     get admin_users_path
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Accounts")
-    expect(response.body).to include("Create account")
+    expect(response.body).to include("ink-table")
+    expect(response.body).to include("Add user")
     expect(response.body).to include('name="role_id"')
   end
 

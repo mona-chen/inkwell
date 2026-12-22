@@ -28,6 +28,16 @@ class ApplicationComponent < Ink::Component
   Alert            = Ink::Alert
   DangerZone       = Ink::DangerZone
   Grid             = Ink::Grid
+  PageHeader       = Ink::PageHeader
+  Tabs             = Ink::Tabs
+  TableToolbar     = Ink::TableToolbar
+  NameCell         = Ink::NameCell
+  StatusBadge      = Ink::StatusBadge
+  RowMenu          = Ink::RowMenu
+  Section          = Ink::Section
+  Panel            = Ink::Panel
+  Dialog           = Ink::Dialog
+  DialogTrigger    = Ink::DialogTrigger
   Flex             = Ink::Flex
   Pagination       = Ink::Pagination
   DataSection      = Ink::DataSection

@@ -1,15 +1,20 @@
 import { Controller } from "@hotwired/stimulus"
 
+// Row selection for content lists. The bulk bar stays hidden until something is selected.
 export default class extends Controller {
-  static targets = ["all", "item", "count", "submit", "action"]
+  static targets = ["all", "item", "count", "submit", "action", "bar"]
   connect() { this.refresh() }
   toggleAll() { this.itemTargets.forEach(item => { item.checked = this.allTarget.checked }); this.refresh() }
+  clear() { this.itemTargets.forEach(item => { item.checked = false }); this.refresh() }
   refresh() {
     const count = this.itemTargets.filter(item => item.checked).length
-    this.countTarget.textContent = count ? `${count} selected on this page` : "Select items to take action"
-    this.allTarget.checked = count > 0 && count === this.itemTargets.length
-    this.allTarget.indeterminate = count > 0 && count < this.itemTargets.length
-    this.submitTarget.disabled = count === 0
+    if (this.hasCountTarget) this.countTarget.textContent = `${count} selected`
+    if (this.hasAllTarget) {
+      this.allTarget.checked = count > 0 && count === this.itemTargets.length
+      this.allTarget.indeterminate = count > 0 && count < this.itemTargets.length
+    }
+    if (this.hasSubmitTarget) this.submitTarget.disabled = count === 0
+    if (this.hasBarTarget) this.barTarget.hidden = count === 0
     this.itemTargets.forEach(item => item.closest("[data-content-row]")?.classList.toggle("is-selected", item.checked))
   }
   confirm(event) {

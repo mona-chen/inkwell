@@ -26,7 +26,8 @@ module Admin
     end
 
     def update
-      attrs = { name: params[:name] }
+      attrs = {}
+      attrs[:name] = params[:name] if params[:name].present?
       attrs[:role_id] = safe_role_id(params[:role_id]) if params[:role_id].present?
       attrs[:password] = params[:password] if params[:password].present?
       if @user.update(attrs)

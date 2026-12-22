@@ -12,8 +12,11 @@ module Admin
                  @posts.where.not(status: "trashed")
       end
       @posts = @posts.where("title ILIKE ?", "%#{params[:q]}%") if params[:q].present?
-      @posts = @posts.order(updated_at: :desc).page(params[:page])
-      render Admin::PostsPage.new(posts: @posts, status: params[:status], q: params[:q])
+      if params[:category].present?
+        @posts = @posts.where(id: PostTerm.joins(:term).where(termable_type: "Post", terms: { site_id: Current.site.id, taxonomy: "category", slug: params[:category] }).select(:termable_id))
+      end
+      @posts = @posts.includes(:terms).order(updated_at: :desc).page(params[:page])
+      render Admin::PostsPage.new(posts: @posts, status: params[:status], q: params[:q], category: params[:category])
     end
 
     def new
