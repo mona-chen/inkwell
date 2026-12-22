@@ -10,6 +10,7 @@ import { listArchetypes } from './sectionArchetypes.js';
 import { SECTION_ICONS } from './editorIcons.js';
 import { THEME_PRESETS, applyDesignTokens, presetTokens, tokenVariables } from './designTokens.js';
 import { isArchetypeHidden, isElementHidden } from './clientConfig.js';
+import { layerName } from './layerNames.js';
 
 const labelFor = (option) => typeof option === 'object' ? option.label : String(option).replace(/-/g, ' ');
 const valueFor = (option) => typeof option === 'object' ? option.value : option;
@@ -28,12 +29,13 @@ const SECTION_GROUPS = [
     { key: 'component', label: 'Component' },
     { key: 'interaction', label: 'Interaction' },
     { key: 'motion', label: 'Motion' },
+    { key: 'data', label: 'Data' },
     { key: 'advanced', label: 'Advanced' },
 ];
 const SECTION_GROUP_ORDER = SECTION_GROUPS.map((group) => group.key);
 const SECTION_GROUP_OF = {
     Layout: 'layout', Container: 'layout', Frame: 'layout', Grid: 'layout', Spacing: 'layout',
-    Positioning: 'layout', Position: 'layout', 'Flex item': 'layout', Sizing: 'layout',
+    Positioning: 'layout', Position: 'layout', 'Flex item': 'layout', 'Grid item': 'layout', Sizing: 'layout',
     Alignment: 'layout', Overflow: 'layout', 'Image sizing': 'layout',
     Typography: 'typography', Text: 'typography', Heading: 'typography', Title: 'typography',
     Caption: 'typography', Font: 'typography', 'Text shadow': 'typography',
@@ -50,13 +52,14 @@ const SECTION_GROUP_OF = {
     // section follows its tab instead of pushing a link's colour into the behaviour group.
     Interaction: 'interaction', Anchor: 'interaction', Actions: 'interaction',
     Motion: 'motion', Animation: 'motion', 'Exit animation': 'motion', Sticky: 'motion',
+    Data: 'data',
 };
 // Anything an element type invents for itself (a counter's Numbers, a map's Tiles) stays next to
 // the content it describes instead of being pushed into a generic bucket.
 const GROUP_FOR_TAB = { content: 'content', style: 'appearance', advanced: 'advanced' };
 // Only the groups an author reaches for constantly start expanded; everything else is one row.
 const OPEN_GROUPS = {
-    all: ['content', 'layout', 'appearance'],
+    all: ['content', 'layout', 'typography', 'appearance'],
     content: ['content'],
     style: ['layout', 'appearance'],
     advanced: ['advanced'],
@@ -482,11 +485,11 @@ export default class PanelManager {
         wrapper.innerHTML = `<div class="ink-v2-element-title"><button type="button" data-back aria-label="Back to elements"><span class="material-symbols-rounded">arrow_back</span></button><span class="ink-v2-edit-label">Edit</span><strong>${definition.title}${titleSuffix}</strong></div><div class="ink-v2-control-tabs"></div><div class="ink-v2-controls"></div>`;
         wrapper.querySelector('[data-back]').addEventListener('click', () => { this.runtime.selection.clear(); if (window.sidebarTabManager) window.sidebarTabManager.openTab(document.querySelector('[data-tab="widgets"]')); const main = this.runtime.panel; if (main) { main.route = 'elements'; main.render(); } });
         const identity = document.createElement('div'); identity.className = 'ink-inspector-identity';
-        const name = document.createElement('input'); name.type = 'text'; name.value = node.settings.label || node.settings.importedAttributes?.['data-framer-name'] || definition.title; name.setAttribute('aria-label', 'Layer name');
+        const name = document.createElement('input'); name.type = 'text'; name.value = layerName(node, definition); name.setAttribute('aria-label', 'Layer name');
         name.addEventListener('change', () => this.runtime.update(node.id, { settings: { label: name.value.trim() || definition.title } }, 'Rename layer'));
         const path = document.createElement('nav'); path.className = 'ink-inspector-path'; path.setAttribute('aria-label', 'Selection ancestors');
         const ancestors = this.runtime.document.pathTo(node.id).slice(0, -1);
-        const labelOf = (ancestor) => ancestor.settings.label || ancestor.settings.importedAttributes?.['data-framer-name'] || this.runtime.elements.get(ancestor.type).title;
+        const labelOf = (ancestor) => layerName(ancestor, this.runtime.elements.get(ancestor.type));
         const crumb = (label, onClick) => {
             const button = document.createElement('button'); button.type = 'button'; button.textContent = label; button.title = label;
             button.addEventListener('click', onClick); return button;
@@ -615,6 +618,9 @@ export default class PanelManager {
             tabControls = tabControls.map((control) => {
                 let section = control.section;
                 if (['Container', 'Frame'].includes(section)) section = 'Layout';
+                // Binding a field to live data is a deliberate, occasional step; it waits in its own
+                // closed group instead of sitting under every heading's text.
+                if (control.type === 'data-binding') section = 'Data';
                 if (control.target === 'styles') {
                     if (['min-width', 'max-width', 'min-height', 'max-height', 'aspect-ratio'].includes(control.name)) section = 'Constraints';
                     if (['opacity', 'border-radius'].includes(control.name)) section = 'Appearance';
@@ -685,7 +691,10 @@ export default class PanelManager {
         });
         // Groups read in a fixed order — layout before appearance before motion — whichever section
         // an element definition happens to declare first.
-        groupNodes.sort((a, b) => SECTION_GROUP_ORDER.indexOf(a.dataset.group) - SECTION_GROUP_ORDER.indexOf(b.dataset.group)).forEach((group) => controlsHost.appendChild(group));
+        // Text layers are edited for their type first: Typography follows Content, ahead of Layout.
+        const textLayer = ['heading', 'paragraph', 'text', 'rich-text', 'button', 'link', 'text-editor'].includes(node.type);
+        const groupOrder = textLayer ? ['content', 'typography', ...SECTION_GROUP_ORDER.filter((key) => !['content', 'typography'].includes(key))] : SECTION_GROUP_ORDER;
+        groupNodes.sort((a, b) => groupOrder.indexOf(a.dataset.group) - groupOrder.indexOf(b.dataset.group)).forEach((group) => controlsHost.appendChild(group));
         controlsHost.appendChild(empty);
         applyFilter();
         return wrapper;
@@ -1006,7 +1015,7 @@ export default class PanelManager {
             toggle.addEventListener('click', (event) => { event.preventDefault(); event.stopPropagation(); this.toggleNavigatorCollapse(node.id); }); row.appendChild(toggle);
             const button = document.createElement('button'); button.type = 'button'; button.dataset.inkNavigatorId = node.id; button.draggable = true; button.tabIndex = 0;
             const elementIcon = renderIcon(document, `lucide:${lucideName(definition.icon)}`, 'ink-v2-navigator-icon');
-            const elementLabel = document.createElement('span'); elementLabel.dataset.inkNavigatorLabel = ''; elementLabel.textContent = node.settings.label || node.settings.importedAttributes?.['data-framer-name'] || node.settings.text || definition.title; elementLabel.title = elementLabel.textContent; button.title = elementLabel.textContent;
+            const elementLabel = document.createElement('span'); elementLabel.dataset.inkNavigatorLabel = ''; elementLabel.textContent = layerName(node, definition); elementLabel.title = elementLabel.textContent; button.title = elementLabel.textContent;
             button.append(elementIcon, elementLabel);
             if (node.id === this.runtime.selection.selectedId) button.classList.add('is-active');
             if (node.settings.hidden) button.classList.add('is-hidden');
@@ -1073,7 +1082,7 @@ export default class PanelManager {
     renameNavigatorNode(node, button) {
         const label = button.querySelector('[data-ink-navigator-label]');
         const definition = this.runtime.elements.get(node.type);
-        const input = document.createElement('input'); input.type = 'text'; input.value = node.settings.label || node.settings.importedAttributes?.['data-framer-name'] || node.settings.text || definition.title; label.replaceWith(input); input.focus(); input.select();
+        const input = document.createElement('input'); input.type = 'text'; input.value = layerName(node, definition); label.replaceWith(input); input.focus(); input.select();
         const commit = () => this.runtime.update(node.id, { settings: { label: input.value.trim() } }, 'Rename element');
         input.addEventListener('blur', commit, { once: true });
         input.addEventListener('keydown', (key) => { if (key.key === 'Enter') input.blur(); if (key.key === 'Escape') this.render(); });

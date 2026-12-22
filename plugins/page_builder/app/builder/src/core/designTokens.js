@@ -363,7 +363,8 @@ export const ARCHETYPE_CSS = `/* Ink design system — archetype vocabulary (tok
 .ink-canvas-root .ink-arch-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px calc(var(--ink-t-gap) * .85);border:var(--ink-t-border-width) solid transparent;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-accent);color:var(--ink-t-accent-contrast);font:600 var(--ink-t-base)/1 var(--ink-t-font);text-decoration:none}
 .ink-canvas-root .ink-arch-button--ghost{background:transparent;color:var(--ink-t-text);border-color:var(--ink-t-border)}
 .ink-canvas-root .ink-arch-price{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h2);font-weight:var(--ink-t-heading-weight);line-height:1}
-.ink-canvas-root .ink-arch-stat{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1}
+.ink-canvas-root .ink-arch-stat{margin:0;align-items:flex-start;text-align:left;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1}
+.ink-canvas-root .ink-arch-stat .ink-el-counter-number,.ink-canvas-root .ink-arch-stat .ink-el-counter-title{justify-content:flex-start;text-align:left}
 .ink-canvas-root .ink-arch-quote{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);line-height:1.4}
 .ink-canvas-root .ink-arch-nav-links{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .75);align-items:center}
 .ink-canvas-root .ink-arch-nav-link{color:var(--ink-t-text);font:500 var(--ink-t-small)/1 var(--ink-t-font);text-decoration:none}

@@ -8,6 +8,7 @@ const text = (domDocument, tag, className, value) => {
     return element;
 };
 import { renderIcon } from './icons.js';
+import { setImageSource } from './placeholders.js';
 
 function renderShapeDivider(domDocument, side, settings = {}) {
     const value = settings[`shapeDivider${side[0].toUpperCase()}${side.slice(1)}`];
@@ -478,7 +479,7 @@ export default function registerInkFoundationElements(registry) {
             { tab: 'advanced', section: 'Custom attributes', name: 'cssClasses', type: 'text', label: 'CSS classes' },
         ],
         render: ({ domDocument }, node) => {
-            const image = domDocument.createElement('img'); image.className = 'ink-el-image'; image.src = node.settings.src || ''; image.alt = node.settings.alt || '';
+            const image = domDocument.createElement('img'); image.className = 'ink-el-image'; setImageSource(image, node.settings.src); image.alt = node.settings.alt || '';
             if (node.settings.cssId) image.id = node.settings.cssId;
             if (node.settings.cssClasses) image.classList.add(...String(node.settings.cssClasses).trim().split(/\s+/));
             const link = node.settings.link && typeof node.settings.link === 'object' ? node.settings.link.url : node.settings.link;

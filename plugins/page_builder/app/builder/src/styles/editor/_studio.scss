@@ -329,3 +329,14 @@ body:has([data-tab="copilot"].active) #copilotButton { color: var(--ink-editor-a
 .ink-v2-section-group { border-top-color: color-mix(in srgb, var(--ink-editor-border) 55%, transparent); }
 .ink-v2-section-group > summary { background: color-mix(in srgb, var(--ink-editor-text) 2%, transparent); }
 .ink-inspector-identity, .ink-inspector-filter { border-bottom-color: color-mix(in srgb, var(--ink-editor-border) 60%, transparent); }
+
+// Inline rows read like a design tool's inspector: a muted one-line label, a bright value. The
+// per-breakpoint switcher shrinks to a 16px glyph so short labels ("Z-index", "Overflow") never wrap.
+.ink-v2-control:is([data-control-type="text"],[data-control-type="number"],[data-control-type="select"],[data-control-type="url"],[data-control-type="size"],[data-control-type="choose"],[data-control-type="switch"],[data-control-type="color"]) {
+  grid-template-columns: 84px minmax(0,1fr);
+  > label { color: var(--ink-editor-muted); white-space: nowrap; gap: 4px; }
+  > label > .ink-v2-responsive-switcher { width: 16px; min-width: 16px; max-width: 16px; flex-basis: 16px; }
+  > label > .ink-v2-responsive-switcher .ink-v2-responsive-trigger { width: 16px; height: 16px; }
+}
+.ink-canvas-selection-size { opacity: 0; transition: opacity .12s ease; }
+.ink-canvas-chrome.is-resizing .ink-canvas-selection-size { opacity: 1; }

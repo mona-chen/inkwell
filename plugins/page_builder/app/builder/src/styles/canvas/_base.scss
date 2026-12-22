@@ -154,3 +154,8 @@
   .ink-el-columns.is-25-50-25 > .ink-el-column { flex: 1 1 100% !important; }
   .ink-el-columns > .ink-el-column { flex: 1 1 100% !important; }
 }
+
+// An image slot waiting for a picture keeps its proportions and reads as a placeholder.
+img.is-placeholder { display: block; max-width: 100%; height: auto; object-fit: cover; background: #eef0f3; }
+.ink-el-box-media { display: block; width: 100%; height: auto; object-fit: cover; }
+.ink-el-avatar.is-placeholder { width: 40px; height: 40px; border-radius: 999px; }

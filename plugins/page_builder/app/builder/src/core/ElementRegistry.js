@@ -13,6 +13,23 @@ const INTERACTION_CONTROLS = [
 // Class and ID are element attributes, not a per-type feature: any layer can carry them, so custom
 // CSS, anchor links, and interactions can target a container exactly as they target a heading. The
 // renderer already applies both to every node; this is the missing way to author them.
+// Layer properties every element has in a design tool, so a page can reach Framer-level layouts
+// without custom CSS: place a layer across grid tracks, align it inside its cell, frost what is
+// behind it, blend it, clamp or balance its text, and let clicks pass through decoration.
+const TEXT_TYPES = new Set(['heading', 'paragraph', 'text', 'rich-text', 'button', 'link', 'text-editor']);
+const LAYER_CONTROLS = [
+    { tab: 'advanced', target: 'styles', section: 'Grid item', name: 'grid-column', type: 'text', label: 'Columns', placeholder: 'span 2', responsive: true },
+    { tab: 'advanced', target: 'styles', section: 'Grid item', name: 'grid-row', type: 'text', label: 'Rows', placeholder: 'span 1', responsive: true },
+    { tab: 'advanced', target: 'styles', section: 'Grid item', name: 'justify-self', type: 'choose', label: 'Align in cell', options: [{ value: 'start', label: 'Start' }, { value: 'center', label: 'Center' }, { value: 'end', label: 'End' }, { value: 'stretch', label: 'Fill' }], responsive: true },
+    { tab: 'style', target: 'styles', section: 'Effects', name: 'backdrop-blur', type: 'size', label: 'Background blur', units: ['px'], states: ['base', 'hover'] },
+    { tab: 'style', target: 'styles', section: 'Effects', name: 'mix-blend-mode', type: 'select', label: 'Blend mode', options: ['normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn', 'soft-light', 'difference', 'exclusion', 'luminosity'] },
+    { tab: 'advanced', target: 'styles', section: 'Interaction', name: 'pointer-events', type: 'choose', label: 'Clicks', options: [{ value: 'auto', label: 'Receive' }, { value: 'none', label: 'Pass through' }] },
+];
+const TEXT_LAYER_CONTROLS = [
+    { tab: 'style', target: 'styles', section: 'Typography', name: 'line-clamp', type: 'number', label: 'Max lines', responsive: true },
+    { tab: 'style', target: 'styles', section: 'Typography', name: 'text-wrap', type: 'choose', label: 'Wrap', options: [{ value: 'wrap', label: 'Normal' }, { value: 'balance', label: 'Balance' }, { value: 'pretty', label: 'Pretty' }, { value: 'nowrap', label: 'None' }], responsive: true },
+];
+
 const IDENTITY_CONTROLS = [
     { tab: 'advanced', target: 'settings', section: 'Custom attributes', name: 'cssId', type: 'text', label: 'CSS ID' },
     { tab: 'advanced', target: 'settings', section: 'Custom attributes', name: 'cssClasses', type: 'text', label: 'CSS classes', description: 'Space-separated classes. Custom CSS and interactions can target them.' },
@@ -38,6 +55,8 @@ export default class ElementRegistry {    constructor() { this.definitions = new
         if (definition.interactive !== false && !definition.internal) controls.push(...INTERACTION_CONTROLS);
         if (!definition.internal) {
             const declaredNames = new Set(controls.map((control) => control.name));
+            const layer = [...LAYER_CONTROLS, ...(TEXT_TYPES.has(definition.type) ? TEXT_LAYER_CONTROLS : [])];
+            if (definition.layerControls !== false) layer.forEach((control) => { if (!declaredNames.has(control.name)) { controls.push(control); declaredNames.add(control.name); } });
             IDENTITY_CONTROLS.forEach((control) => { if (!declaredNames.has(control.name)) controls.push(control); });
         }
         this.definitions.set(definition.type, Object.freeze({

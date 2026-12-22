@@ -2409,6 +2409,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ CanvasChromeManager)
 /* harmony export */ });
 /* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
+/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -2425,6 +2426,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 
 
 // Screen-space labels and actions remain legible at every zoom. Resize / rotate gestures
@@ -2512,8 +2514,7 @@ var CanvasChromeManager = /*#__PURE__*/function () {
   }, {
     key: "render",
     value: function render() {
-      var _this2 = this,
-        _node$settings$import;
+      var _this2 = this;
       var selected = _toConsumableArray(this.runtime.selection.selectedIds).map(function (id) {
         var _this2$runtime$canvas;
         return {
@@ -2552,7 +2553,7 @@ var CanvasChromeManager = /*#__PURE__*/function () {
         height = (bottom - top) * scale;
       this.host.style.cssText = "left:".concat(x, "px;top:").concat(y, "px;width:").concat(width, "px;height:").concat(height, "px");
       var node = selected.at(-1).node;
-      this.label.textContent = selected.length > 1 ? "".concat(selected.length, " layers") : node.settings.label || ((_node$settings$import = node.settings.importedAttributes) === null || _node$settings$import === void 0 ? void 0 : _node$settings$import['data-framer-name']) || this.runtime.elements.get(node.type).title;
+      this.label.textContent = selected.length > 1 ? "".concat(selected.length, " layers") : (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_1__.layerName)(node, this.runtime.elements.get(node.type));
       this.size.textContent = "".concat(Math.round(right - left), " \xD7 ").concat(Math.round(bottom - top));
       this.actions.querySelector('[data-selection-action="parent"]').disabled = !this.runtime.document.parentOf(node.id);
       this.actions.querySelector('[data-selection-action="duplicate"]').disabled = selected.length > 1 || node.settings.locked;
@@ -2562,6 +2563,8 @@ var CanvasChromeManager = /*#__PURE__*/function () {
       });
       this.actions.hidden = selected.length > 1 || width < 260;
       this.host.classList.toggle('is-multiple', selected.length > 1);
+      // The size readout is feedback for a resize, not a permanent label over the next layer's content.
+      this.host.classList.toggle('is-resizing', this.builder.iframeDoc.body.classList.contains('ink-is-resizing'));
     }
   }, {
     key: "destroy",
@@ -10623,6 +10626,111 @@ var INTERACTION_CONTROLS = [{
 // Class and ID are element attributes, not a per-type feature: any layer can carry them, so custom
 // CSS, anchor links, and interactions can target a container exactly as they target a heading. The
 // renderer already applies both to every node; this is the missing way to author them.
+// Layer properties every element has in a design tool, so a page can reach Framer-level layouts
+// without custom CSS: place a layer across grid tracks, align it inside its cell, frost what is
+// behind it, blend it, clamp or balance its text, and let clicks pass through decoration.
+var TEXT_TYPES = new Set(['heading', 'paragraph', 'text', 'rich-text', 'button', 'link', 'text-editor']);
+var LAYER_CONTROLS = [{
+  tab: 'advanced',
+  target: 'styles',
+  section: 'Grid item',
+  name: 'grid-column',
+  type: 'text',
+  label: 'Columns',
+  placeholder: 'span 2',
+  responsive: true
+}, {
+  tab: 'advanced',
+  target: 'styles',
+  section: 'Grid item',
+  name: 'grid-row',
+  type: 'text',
+  label: 'Rows',
+  placeholder: 'span 1',
+  responsive: true
+}, {
+  tab: 'advanced',
+  target: 'styles',
+  section: 'Grid item',
+  name: 'justify-self',
+  type: 'choose',
+  label: 'Align in cell',
+  options: [{
+    value: 'start',
+    label: 'Start'
+  }, {
+    value: 'center',
+    label: 'Center'
+  }, {
+    value: 'end',
+    label: 'End'
+  }, {
+    value: 'stretch',
+    label: 'Fill'
+  }],
+  responsive: true
+}, {
+  tab: 'style',
+  target: 'styles',
+  section: 'Effects',
+  name: 'backdrop-blur',
+  type: 'size',
+  label: 'Background blur',
+  units: ['px'],
+  states: ['base', 'hover']
+}, {
+  tab: 'style',
+  target: 'styles',
+  section: 'Effects',
+  name: 'mix-blend-mode',
+  type: 'select',
+  label: 'Blend mode',
+  options: ['normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn', 'soft-light', 'difference', 'exclusion', 'luminosity']
+}, {
+  tab: 'advanced',
+  target: 'styles',
+  section: 'Interaction',
+  name: 'pointer-events',
+  type: 'choose',
+  label: 'Clicks',
+  options: [{
+    value: 'auto',
+    label: 'Receive'
+  }, {
+    value: 'none',
+    label: 'Pass through'
+  }]
+}];
+var TEXT_LAYER_CONTROLS = [{
+  tab: 'style',
+  target: 'styles',
+  section: 'Typography',
+  name: 'line-clamp',
+  type: 'number',
+  label: 'Max lines',
+  responsive: true
+}, {
+  tab: 'style',
+  target: 'styles',
+  section: 'Typography',
+  name: 'text-wrap',
+  type: 'choose',
+  label: 'Wrap',
+  options: [{
+    value: 'wrap',
+    label: 'Normal'
+  }, {
+    value: 'balance',
+    label: 'Balance'
+  }, {
+    value: 'pretty',
+    label: 'Pretty'
+  }, {
+    value: 'nowrap',
+    label: 'None'
+  }],
+  responsive: true
+}];
 var IDENTITY_CONTROLS = [{
   tab: 'advanced',
   target: 'settings',
@@ -10675,6 +10783,13 @@ var ElementRegistry = /*#__PURE__*/function () {
         var declaredNames = new Set(controls.map(function (control) {
           return control.name;
         }));
+        var layer = [].concat(LAYER_CONTROLS, _toConsumableArray(TEXT_TYPES.has(definition.type) ? TEXT_LAYER_CONTROLS : []));
+        if (definition.layerControls !== false) layer.forEach(function (control) {
+          if (!declaredNames.has(control.name)) {
+            controls.push(control);
+            declaredNames.add(control.name);
+          }
+        });
         IDENTITY_CONTROLS.forEach(function (control) {
           if (!declaredNames.has(control.name)) controls.push(control);
         });
@@ -10820,12 +10935,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ FinderManager)
 /* harmony export */ });
 /* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 
 var FinderManager = /*#__PURE__*/function () {
   function FinderManager(runtime) {
@@ -10931,7 +11048,7 @@ var FinderManager = /*#__PURE__*/function () {
       var matches = [];
       var _visit = function visit(node) {
         var definition = _this2.runtime.elements.get(node.type);
-        if ("".concat(node.settings.label || node.settings.text || definition.title, " ").concat(definition.title).toLowerCase().includes(query)) matches.push({
+        if ("".concat((0,_layerNames_js__WEBPACK_IMPORTED_MODULE_1__.layerName)(node, definition), " ").concat(definition.title).toLowerCase().includes(query)) matches.push({
           node: node,
           definition: definition
         });
@@ -10945,7 +11062,7 @@ var FinderManager = /*#__PURE__*/function () {
             definition = _ref.definition;
           var button = document.createElement('button');
           button.type = 'button';
-          button.innerHTML = "<span class=\"material-symbols-rounded\">".concat(definition.icon, "</span><span><strong>").concat(node.settings.label || node.settings.text || definition.title, "</strong><small>").concat(definition.title, "</small></span>");
+          button.innerHTML = "<span class=\"material-symbols-rounded\">".concat(definition.icon, "</span><span><strong>").concat((0,_layerNames_js__WEBPACK_IMPORTED_MODULE_1__.layerName)(node, definition), "</strong><small>").concat(definition.title, "</small></span>");
           button.addEventListener('click', function () {
             var _this2$runtime$canvas;
             _this2.runtime.selection.select(node.id);
@@ -11372,6 +11489,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
 /* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
 /* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -11391,6 +11509,7 @@ function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Sym
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+
 
 
 
@@ -11442,6 +11561,9 @@ var SECTION_GROUPS = [{
   key: 'motion',
   label: 'Motion'
 }, {
+  key: 'data',
+  label: 'Data'
+}, {
   key: 'advanced',
   label: 'Advanced'
 }];
@@ -11457,6 +11579,7 @@ var SECTION_GROUP_OF = {
   Positioning: 'layout',
   Position: 'layout',
   'Flex item': 'layout',
+  'Grid item': 'layout',
   Sizing: 'layout',
   Alignment: 'layout',
   Overflow: 'layout',
@@ -11506,7 +11629,8 @@ var SECTION_GROUP_OF = {
   Motion: 'motion',
   Animation: 'motion',
   'Exit animation': 'motion',
-  Sticky: 'motion'
+  Sticky: 'motion',
+  Data: 'data'
 };
 // Anything an element type invents for itself (a counter's Numbers, a map's Tiles) stays next to
 // the content it describes instead of being pushed into a generic bucket.
@@ -11517,7 +11641,7 @@ var GROUP_FOR_TAB = {
 };
 // Only the groups an author reaches for constantly start expanded; everything else is one row.
 var OPEN_GROUPS = {
-  all: ['content', 'layout', 'appearance'],
+  all: ['content', 'layout', 'typography', 'appearance'],
   content: ['content'],
   style: ['layout', 'appearance'],
   advanced: ['advanced']
@@ -12267,8 +12391,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderSettings",
     value: function renderSettings() {
-      var _this6 = this,
-        _node$settings$import;
+      var _this6 = this;
       var node = this.runtime.document.get(this.runtime.selection.selectedId);
       if (!node) {
         var _empty = document.createElement('div');
@@ -12299,7 +12422,7 @@ var PanelManager = /*#__PURE__*/function () {
       identity.className = 'ink-inspector-identity';
       var name = document.createElement('input');
       name.type = 'text';
-      name.value = node.settings.label || ((_node$settings$import = node.settings.importedAttributes) === null || _node$settings$import === void 0 ? void 0 : _node$settings$import['data-framer-name']) || definition.title;
+      name.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_11__.layerName)(node, definition);
       name.setAttribute('aria-label', 'Layer name');
       name.addEventListener('change', function () {
         return _this6.runtime.update(node.id, {
@@ -12313,8 +12436,7 @@ var PanelManager = /*#__PURE__*/function () {
       path.setAttribute('aria-label', 'Selection ancestors');
       var ancestors = this.runtime.document.pathTo(node.id).slice(0, -1);
       var labelOf = function labelOf(ancestor) {
-        var _ancestor$settings$im;
-        return ancestor.settings.label || ((_ancestor$settings$im = ancestor.settings.importedAttributes) === null || _ancestor$settings$im === void 0 ? void 0 : _ancestor$settings$im['data-framer-name']) || _this6.runtime.elements.get(ancestor.type).title;
+        return (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_11__.layerName)(ancestor, _this6.runtime.elements.get(ancestor.type));
       };
       var crumb = function crumb(label, onClick) {
         var button = document.createElement('button');
@@ -12583,6 +12705,9 @@ var PanelManager = /*#__PURE__*/function () {
         tabControls = tabControls.map(function (control) {
           var section = control.section;
           if (['Container', 'Frame'].includes(section)) section = 'Layout';
+          // Binding a field to live data is a deliberate, occasional step; it waits in its own
+          // closed group instead of sitting under every heading's text.
+          if (control.type === 'data-binding') section = 'Data';
           if (control.target === 'styles') {
             if (['min-width', 'max-width', 'min-height', 'max-height', 'aspect-ratio'].includes(control.name)) section = 'Constraints';
             if (['opacity', 'border-radius'].includes(control.name)) section = 'Appearance';
@@ -12677,8 +12802,13 @@ var PanelManager = /*#__PURE__*/function () {
       });
       // Groups read in a fixed order — layout before appearance before motion — whichever section
       // an element definition happens to declare first.
+      // Text layers are edited for their type first: Typography follows Content, ahead of Layout.
+      var textLayer = ['heading', 'paragraph', 'text', 'rich-text', 'button', 'link', 'text-editor'].includes(node.type);
+      var groupOrder = textLayer ? ['content', 'typography'].concat(_toConsumableArray(SECTION_GROUP_ORDER.filter(function (key) {
+        return !['content', 'typography'].includes(key);
+      }))) : SECTION_GROUP_ORDER;
       groupNodes.sort(function (a, b) {
-        return SECTION_GROUP_ORDER.indexOf(a.dataset.group) - SECTION_GROUP_ORDER.indexOf(b.dataset.group);
+        return groupOrder.indexOf(a.dataset.group) - groupOrder.indexOf(b.dataset.group);
       }).forEach(function (group) {
         return controlsHost.appendChild(group);
       });
@@ -13238,7 +13368,7 @@ var PanelManager = /*#__PURE__*/function () {
       wrapper.className = 'ink-v2-navigator';
       var list = document.createElement('ul');
       var _renderNode = function renderNode(node) {
-        var _node$children, _node$children2, _node$children3, _node$children4, _node$settings$import2, _node$children5;
+        var _node$children, _node$children2, _node$children3, _node$children4, _node$children5;
         var item = document.createElement('li');
         item.dataset.inkNavigatorItem = node.id;
         var row = document.createElement('div');
@@ -13266,7 +13396,7 @@ var PanelManager = /*#__PURE__*/function () {
         var elementIcon = (0,_icons_js__WEBPACK_IMPORTED_MODULE_5__.renderIcon)(document, "lucide:".concat((0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_6__.lucideName)(definition.icon)), 'ink-v2-navigator-icon');
         var elementLabel = document.createElement('span');
         elementLabel.dataset.inkNavigatorLabel = '';
-        elementLabel.textContent = node.settings.label || ((_node$settings$import2 = node.settings.importedAttributes) === null || _node$settings$import2 === void 0 ? void 0 : _node$settings$import2['data-framer-name']) || node.settings.text || definition.title;
+        elementLabel.textContent = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_11__.layerName)(node, definition);
         elementLabel.title = elementLabel.textContent;
         button.title = elementLabel.textContent;
         button.append(elementIcon, elementLabel);
@@ -13412,13 +13542,12 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renameNavigatorNode",
     value: function renameNavigatorNode(node, button) {
-      var _node$settings$import3,
-        _this16 = this;
+      var _this16 = this;
       var label = button.querySelector('[data-ink-navigator-label]');
       var definition = this.runtime.elements.get(node.type);
       var input = document.createElement('input');
       input.type = 'text';
-      input.value = node.settings.label || ((_node$settings$import3 = node.settings.importedAttributes) === null || _node$settings$import3 === void 0 ? void 0 : _node$settings$import3['data-framer-name']) || node.settings.text || definition.title;
+      input.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_11__.layerName)(node, definition);
       label.replaceWith(input);
       input.focus();
       input.select();
@@ -14440,7 +14569,6 @@ function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLim
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
@@ -14449,6 +14577,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 
 
 
@@ -14470,6 +14599,34 @@ var DEVICE_WIDTHS = {
 };
 
 
+var blurValue = function blurValue(value) {
+  var size = value && _typeof(value) === 'object' ? Number(value.size) : Number.parseFloat(value);
+  return Number.isFinite(size) && size > 0 ? "blur(".concat(size, "px)") : 'none';
+};
+// Layer properties that compile to more than one declaration (see ElementRegistry LAYER_CONTROLS).
+// An element's own styleMap entry for the same name still wins.
+var LAYER_STYLE_MAP = {
+  'backdrop-blur': function backdropBlur(value) {
+    return {
+      'backdrop-filter': blurValue(value),
+      '-webkit-backdrop-filter': blurValue(value)
+    };
+  },
+  'line-clamp': function lineClamp(value) {
+    var lines = Math.round(Number(value));
+    if (!Number.isFinite(lines) || lines <= 0) return {
+      '-webkit-line-clamp': 'unset',
+      overflow: 'visible'
+    };
+    return {
+      display: '-webkit-box',
+      '-webkit-box-orient': 'vertical',
+      '-webkit-line-clamp': String(lines),
+      'line-clamp': String(lines),
+      overflow: 'hidden'
+    };
+  }
+};
 
 
 var StyleEngine = /*#__PURE__*/function () {
@@ -14647,7 +14804,7 @@ var StyleEngine = /*#__PURE__*/function () {
               key = _ref7[0],
               value = _ref7[1];
             if (value === undefined || value === null || value === '') return;
-            var descriptor = map[key] || {};
+            var descriptor = map[key] || LAYER_STYLE_MAP[key] || {};
             var control = meta.get(key) || {};
             var suffix = descriptor.selector;
             if (suffix === undefined) {
@@ -21760,7 +21917,7 @@ function tokenVariables(raw) {
 // The archetype component vocabulary. Every class an archetype emits is defined here, once, from
 // tokens -- so a section and the design system can never drift apart, and a human restyling the
 // page edits a token rather than a one-off rule.
-var ARCHETYPE_CSS = "/* Ink design system \u2014 archetype vocabulary (token driven) */\n.ink-canvas-root .ink-arch-section{position:relative;padding-block:var(--ink-t-section-pad);padding-inline:var(--ink-t-gutter)}\n.ink-canvas-root .ink-arch-shell{width:100%;max-width:var(--ink-t-content);margin-inline:auto;display:flex;flex-direction:column;gap:var(--ink-t-gap)}\n.ink-canvas-root .ink-arch-stack{display:flex;flex-direction:column;gap:calc(var(--ink-t-gap) * .66)}\n.ink-canvas-root .ink-arch-row{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .66);align-items:center}\n.ink-canvas-root .ink-arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--ink-t-gap) * .9)}\n.ink-canvas-root .ink-arch-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}\n.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}\n.ink-canvas-root .ink-arch-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}\n.ink-canvas-root .ink-arch-eyebrow{margin:0;color:var(--ink-t-muted);font:700 var(--ink-t-micro)/1.4 var(--ink-t-font);letter-spacing:.14em;text-transform:uppercase}\n.ink-canvas-root .ink-arch-display{margin:0;max-width:18ch;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h1);font-weight:var(--ink-t-heading-weight);line-height:1.02;letter-spacing:var(--ink-t-heading-tracking);text-wrap:balance}\n.ink-canvas-root .ink-arch-title{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1.12;letter-spacing:var(--ink-t-heading-tracking)}\n.ink-canvas-root .ink-arch-subtitle{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);font-weight:var(--ink-t-heading-weight);line-height:1.25}\n.ink-canvas-root .ink-arch-lede{margin:0;max-width:var(--ink-t-text-width);color:var(--ink-t-text);font-size:var(--ink-t-h5);line-height:1.55}\n.ink-canvas-root .ink-arch-body{margin:0;color:var(--ink-t-muted);font-size:var(--ink-t-base);line-height:var(--ink-t-line)}\n.ink-canvas-root .ink-arch-card{padding:calc(var(--ink-t-gap) * 1.1);border:var(--ink-t-border-width) solid var(--ink-t-border);border-radius:var(--ink-t-radius);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-card--plain{border-color:transparent;background:transparent;padding:0}\n.ink-canvas-root .ink-arch-media{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-media--wide{aspect-ratio:16/9}\n.ink-canvas-root .ink-arch-media--portrait{aspect-ratio:3/4}\n.ink-canvas-root .ink-arch-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px calc(var(--ink-t-gap) * .85);border:var(--ink-t-border-width) solid transparent;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-accent);color:var(--ink-t-accent-contrast);font:600 var(--ink-t-base)/1 var(--ink-t-font);text-decoration:none}\n.ink-canvas-root .ink-arch-button--ghost{background:transparent;color:var(--ink-t-text);border-color:var(--ink-t-border)}\n.ink-canvas-root .ink-arch-price{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h2);font-weight:var(--ink-t-heading-weight);line-height:1}\n.ink-canvas-root .ink-arch-stat{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1}\n.ink-canvas-root .ink-arch-quote{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);line-height:1.4}\n.ink-canvas-root .ink-arch-nav-links{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .75);align-items:center}\n.ink-canvas-root .ink-arch-nav-link{color:var(--ink-t-text);font:500 var(--ink-t-small)/1 var(--ink-t-font);text-decoration:none}\n.ink-canvas-root .ink-arch-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:var(--ink-t-border-width) solid var(--ink-t-border);color:var(--ink-t-muted);font:600 var(--ink-t-micro)/1 var(--ink-t-font);letter-spacing:.06em;text-transform:uppercase}\n\n.ink-canvas-root .ink-arch-divider{margin:0;border:0;border-top:var(--ink-t-border-width) solid var(--ink-t-border)}\n@media(max-width:991px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}.ink-canvas-root .ink-arch-split{grid-template-columns:minmax(0,1fr)}}\n@media(max-width:640px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--2,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:minmax(0,1fr)}.ink-canvas-root .ink-arch-display{font-size:var(--ink-t-h2)}}";
+var ARCHETYPE_CSS = "/* Ink design system \u2014 archetype vocabulary (token driven) */\n.ink-canvas-root .ink-arch-section{position:relative;padding-block:var(--ink-t-section-pad);padding-inline:var(--ink-t-gutter)}\n.ink-canvas-root .ink-arch-shell{width:100%;max-width:var(--ink-t-content);margin-inline:auto;display:flex;flex-direction:column;gap:var(--ink-t-gap)}\n.ink-canvas-root .ink-arch-stack{display:flex;flex-direction:column;gap:calc(var(--ink-t-gap) * .66)}\n.ink-canvas-root .ink-arch-row{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .66);align-items:center}\n.ink-canvas-root .ink-arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--ink-t-gap) * .9)}\n.ink-canvas-root .ink-arch-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}\n.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}\n.ink-canvas-root .ink-arch-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}\n.ink-canvas-root .ink-arch-eyebrow{margin:0;color:var(--ink-t-muted);font:700 var(--ink-t-micro)/1.4 var(--ink-t-font);letter-spacing:.14em;text-transform:uppercase}\n.ink-canvas-root .ink-arch-display{margin:0;max-width:18ch;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h1);font-weight:var(--ink-t-heading-weight);line-height:1.02;letter-spacing:var(--ink-t-heading-tracking);text-wrap:balance}\n.ink-canvas-root .ink-arch-title{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1.12;letter-spacing:var(--ink-t-heading-tracking)}\n.ink-canvas-root .ink-arch-subtitle{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);font-weight:var(--ink-t-heading-weight);line-height:1.25}\n.ink-canvas-root .ink-arch-lede{margin:0;max-width:var(--ink-t-text-width);color:var(--ink-t-text);font-size:var(--ink-t-h5);line-height:1.55}\n.ink-canvas-root .ink-arch-body{margin:0;color:var(--ink-t-muted);font-size:var(--ink-t-base);line-height:var(--ink-t-line)}\n.ink-canvas-root .ink-arch-card{padding:calc(var(--ink-t-gap) * 1.1);border:var(--ink-t-border-width) solid var(--ink-t-border);border-radius:var(--ink-t-radius);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-card--plain{border-color:transparent;background:transparent;padding:0}\n.ink-canvas-root .ink-arch-media{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-media--wide{aspect-ratio:16/9}\n.ink-canvas-root .ink-arch-media--portrait{aspect-ratio:3/4}\n.ink-canvas-root .ink-arch-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px calc(var(--ink-t-gap) * .85);border:var(--ink-t-border-width) solid transparent;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-accent);color:var(--ink-t-accent-contrast);font:600 var(--ink-t-base)/1 var(--ink-t-font);text-decoration:none}\n.ink-canvas-root .ink-arch-button--ghost{background:transparent;color:var(--ink-t-text);border-color:var(--ink-t-border)}\n.ink-canvas-root .ink-arch-price{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h2);font-weight:var(--ink-t-heading-weight);line-height:1}\n.ink-canvas-root .ink-arch-stat{margin:0;align-items:flex-start;text-align:left;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1}\n.ink-canvas-root .ink-arch-stat .ink-el-counter-number,.ink-canvas-root .ink-arch-stat .ink-el-counter-title{justify-content:flex-start;text-align:left}\n.ink-canvas-root .ink-arch-quote{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);line-height:1.4}\n.ink-canvas-root .ink-arch-nav-links{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .75);align-items:center}\n.ink-canvas-root .ink-arch-nav-link{color:var(--ink-t-text);font:500 var(--ink-t-small)/1 var(--ink-t-font);text-decoration:none}\n.ink-canvas-root .ink-arch-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:var(--ink-t-border-width) solid var(--ink-t-border);color:var(--ink-t-muted);font:600 var(--ink-t-micro)/1 var(--ink-t-font);letter-spacing:.06em;text-transform:uppercase}\n\n.ink-canvas-root .ink-arch-divider{margin:0;border:0;border-top:var(--ink-t-border-width) solid var(--ink-t-border)}\n@media(max-width:991px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}.ink-canvas-root .ink-arch-split{grid-template-columns:minmax(0,1fr)}}\n@media(max-width:640px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--2,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:minmax(0,1fr)}.ink-canvas-root .ink-arch-display{font-size:var(--ink-t-h2)}}";
 
 // Section modifiers: one hook per archetype, so a composed page reads as a rhythm (background,
 // density, padding) rather than a uniform stack of boxes. Every section class an archetype emits
@@ -23315,12 +23472,96 @@ function iconValue(library, name) {
 }
 
 // Render an icon into a DOM element: Material = font glyph span, Phosphor/Lucide = inline SVG.
+// Material ligatures only draw when the icon font loads; without it a published page shows the word
+// ("star", "check"). The names elements actually use map onto the vendored Lucide set and render as
+// inline SVG, which needs no font, inherits colour and sizes with the text.
+var MATERIAL_TO_LUCIDE = {
+  check: 'check',
+  check_circle: 'circle-check',
+  star_outline: 'star',
+  star_border: 'star',
+  done: 'check',
+  star: 'star',
+  star_half: 'star-half',
+  grade: 'star',
+  arrow_forward: 'arrow-right',
+  arrow_back: 'arrow-left',
+  arrow_upward: 'arrow-up',
+  arrow_downward: 'arrow-down',
+  chevron_left: 'chevron-left',
+  chevron_right: 'chevron-right',
+  expand_more: 'chevron-down',
+  expand_less: 'chevron-up',
+  close: 'x',
+  add: 'plus',
+  remove: 'minus',
+  menu: 'menu',
+  search: 'search',
+  home: 'house',
+  settings: 'settings',
+  mail: 'mail',
+  email: 'mail',
+  alternate_email: 'at-sign',
+  phone: 'phone',
+  call: 'phone',
+  location_on: 'map-pin',
+  place: 'map-pin',
+  "public": 'globe',
+  language: 'globe',
+  auto_awesome: 'sparkles',
+  favorite: 'heart',
+  bolt: 'zap',
+  flash_on: 'zap',
+  shield: 'shield',
+  security: 'shield-check',
+  group: 'users',
+  people: 'users',
+  person: 'user',
+  rocket_launch: 'rocket',
+  lightbulb: 'lightbulb',
+  calendar_today: 'calendar',
+  event: 'calendar',
+  schedule: 'clock',
+  access_time: 'clock',
+  download: 'download',
+  open_in_new: 'external-link',
+  link: 'link',
+  info: 'info',
+  warning: 'triangle-alert',
+  error: 'circle-alert',
+  play_arrow: 'play',
+  pause: 'pause',
+  format_quote: 'quote',
+  chat: 'message-circle',
+  send: 'send',
+  lock: 'lock',
+  trending_up: 'trending-up',
+  insights: 'chart-line',
+  bar_chart: 'chart-column',
+  verified: 'badge-check',
+  support_agent: 'headset',
+  payments: 'credit-card',
+  shopping_cart: 'shopping-cart',
+  code: 'code',
+  cloud: 'cloud',
+  thumb_up: 'thumbs-up',
+  edit: 'pencil',
+  "delete": 'trash-2',
+  share: 'share-2',
+  visibility: 'eye',
+  bookmark: 'bookmark'
+};
 function renderIcon(domDocument, value) {
-  var _meta$data;
+  var _LIBRARIES$lucide$dat, _meta$data;
   var className = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
-  var _resolveIcon = resolveIcon(value),
-    library = _resolveIcon.library,
-    name = _resolveIcon.name;
+  var resolved = resolveIcon(value);
+  var lucideName = resolved.library === 'material' ? MATERIAL_TO_LUCIDE[resolved.name || 'star'] : null;
+  var _ref2 = lucideName && (_LIBRARIES$lucide$dat = LIBRARIES.lucide.data) !== null && _LIBRARIES$lucide$dat !== void 0 && _LIBRARIES$lucide$dat[lucideName] ? {
+      library: 'lucide',
+      name: lucideName
+    } : resolved,
+    library = _ref2.library,
+    name = _ref2.name;
   if (library === 'material') {
     var span = domDocument.createElement('span');
     span.className = "material-symbols-rounded ".concat(className).trim();
@@ -23359,6 +23600,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
 /* harmony import */ var _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./inkFoundationElements.js */ "./src/core/inkFoundationElements.js");
+/* harmony import */ var _placeholders_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./placeholders.js */ "./src/core/placeholders.js");
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
@@ -23383,6 +23625,7 @@ var make = function make(document, tag) {
   if (text != null) node.textContent = text;
   return node;
 };
+
 
 
 var icon = function icon(document, name) {
@@ -23690,6 +23933,21 @@ var structureChoices = Object.entries(STRUCTURE_PRESETS).map(function (_ref) {
     label: label
   };
 });
+
+// An empty gallery or carousel shows three placeholder slots, so it keeps its shape on the canvas
+// instead of collapsing to nothing until images are picked.
+var galleryItems = function galleryItems(node) {
+  return Array.isArray(node.settings.images) && node.settings.images.length ? node.settings.images : [{
+    url: '',
+    alt: ''
+  }, {
+    url: '',
+    alt: ''
+  }, {
+    url: '',
+    alt: ''
+  }];
+};
 function register(registry, definition) {
   registry.register(_objectSpread({
     category: 'General',
@@ -25252,7 +25510,7 @@ function registerInkElements(registry) {
       selectors: {
         root: '&',
         icon: '.ink-el-icon',
-        media: 'img',
+        media: '.ink-el-box-media',
         title: '.ink-el-box-title',
         description: '.ink-el-box-desc',
         link: '.ink-el-box-link'
@@ -25287,7 +25545,7 @@ function registerInkElements(registry) {
         name: 'url',
         type: 'url',
         label: 'Link'
-      }, {
+      }], _toConsumableArray(type === 'icon-box' ? [{
         tab: 'style',
         target: 'styles',
         section: 'Icon',
@@ -25305,7 +25563,42 @@ function registerInkElements(registry) {
         units: ['px', 'rem'],
         responsive: true,
         part: 'icon'
+      }] : [{
+        tab: 'style',
+        target: 'styles',
+        section: 'Image',
+        name: 'media-radius',
+        type: 'size',
+        label: 'Corner radius',
+        units: ['px', '%', 'rem'],
+        property: 'border-radius',
+        part: 'media'
       }, {
+        tab: 'style',
+        target: 'styles',
+        section: 'Image',
+        name: 'media-aspect-ratio',
+        type: 'select',
+        label: 'Aspect ratio',
+        options: [{
+          value: '',
+          label: 'Original'
+        }, {
+          value: '1 / 1',
+          label: 'Square'
+        }, {
+          value: '4 / 3',
+          label: '4:3'
+        }, {
+          value: '3 / 2',
+          label: '3:2'
+        }, {
+          value: '16 / 9',
+          label: '16:9'
+        }],
+        property: 'aspect-ratio',
+        part: 'media'
+      }]), [{
         tab: 'style',
         target: 'styles',
         section: 'Title',
@@ -25334,8 +25627,8 @@ function registerInkElements(registry) {
           var link = make(domDocument, 'a', 'ink-el-box-link');
           link.href = targetUrl;
           if (type === 'icon-box') link.append(icon(domDocument, node.settings.icon, 'ink-el-icon'));else {
-            var image = make(domDocument, 'img');
-            image.src = node.settings.image || '';
+            var image = make(domDocument, 'img', 'ink-el-box-media');
+            (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_2__.setImageSource)(image, node.settings.image);
             image.alt = node.settings.title || '';
             link.append(image);
           }
@@ -25343,8 +25636,8 @@ function registerInkElements(registry) {
           root.append(link);
         } else {
           if (type === 'icon-box') root.append(icon(domDocument, node.settings.icon, 'ink-el-icon'));else {
-            var _image = make(domDocument, 'img');
-            _image.src = node.settings.image || '';
+            var _image = make(domDocument, 'img', 'ink-el-box-media');
+            (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_2__.setImageSource)(_image, node.settings.image);
             _image.alt = node.settings.title || '';
             root.append(_image);
           }
@@ -25419,9 +25712,9 @@ function registerInkElements(registry) {
         if (itemUrl) {
           var link = make(domDocument, 'a');
           link.href = itemUrl;
-          link.append(icon(domDocument, item.icon), textEl);
+          link.append(icon(domDocument, item.icon, 'ink-el-icon'), textEl);
           li.appendChild(link);
-        } else li.append(icon(domDocument, item.icon), textEl);
+        } else li.append(icon(domDocument, item.icon, 'ink-el-icon'), textEl);
         root.append(li);
       });
       return root;
@@ -25712,7 +26005,7 @@ function registerInkElements(registry) {
       root.append(make(domDocument, 'blockquote', '', node.settings.quote));
       var caption = make(domDocument, 'figcaption');
       var avatar = make(domDocument, 'img', 'ink-el-avatar');
-      avatar.src = node.settings.avatar || '';
+      (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_2__.setImageSource)(avatar, node.settings.avatar, (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_2__.avatarPlaceholder)(node.settings.name));
       avatar.alt = node.settings.name || '';
       var copy = make(domDocument, 'div');
       copy.append(make(domDocument, 'div', 'ink-el-testimonial-name', node.settings.name), make(domDocument, 'div', 'ink-el-testimonial-role', node.settings.role));
@@ -26349,9 +26642,9 @@ function registerInkElements(registry) {
       var domDocument = _ref48.domDocument;
       var root = make(domDocument, 'div', 'ink-el-gallery');
       root.dataset.lightbox = node.settings.lightbox === false ? 'false' : 'true';
-      (node.settings.images || []).forEach(function (item) {
+      galleryItems(node).forEach(function (item) {
         var image = make(domDocument, 'img');
-        image.src = typeof item === 'string' ? item : item.url;
+        (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_2__.setImageSource)(image, typeof item === 'string' ? item : item.url);
         image.alt = item.alt || '';
         image.loading = 'lazy';
         root.append(image);
@@ -26417,10 +26710,10 @@ function registerInkElements(registry) {
       root.dataset.loop = node.settings.loop ? 'true' : 'false';
       root.dataset.interval = String(node.settings.interval || 4000);
       var track = make(domDocument, 'div', 'ink-el-carousel-track');
-      (node.settings.images || []).forEach(function (item) {
+      galleryItems(node).forEach(function (item) {
         var slide = make(domDocument, 'div', 'ink-el-carousel-slide');
         var image = make(domDocument, 'img');
-        image.src = typeof item === 'string' ? item : item.url;
+        (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_2__.setImageSource)(image, typeof item === 'string' ? item : item.url);
         image.alt = item.alt || '';
         image.loading = 'lazy';
         image.draggable = false;
@@ -26622,6 +26915,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _elementorShapes_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./elementorShapes.js */ "./src/core/elementorShapes.js");
 /* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
 /* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
+/* harmony import */ var _placeholders_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./placeholders.js */ "./src/core/placeholders.js");
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -26642,6 +26936,7 @@ var text = function text(domDocument, tag, className, value) {
   element.textContent = value;
   return element;
 };
+
 
 function renderShapeDivider(domDocument, side) {
   var _shape$querySelector;
@@ -28625,7 +28920,7 @@ function registerInkFoundationElements(registry) {
       var domDocument = _ref8.domDocument;
       var image = domDocument.createElement('img');
       image.className = 'ink-el-image';
-      image.src = node.settings.src || '';
+      (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_3__.setImageSource)(image, node.settings.src);
       image.alt = node.settings.alt || '';
       if (node.settings.cssId) image.id = node.settings.cssId;
       if (node.settings.cssClasses) (_image$classList = image.classList).add.apply(_image$classList, _toConsumableArray(String(node.settings.cssClasses).trim().split(/\s+/)));
@@ -29689,6 +29984,128 @@ var INTERACTION_RUNTIME = String.raw(_templateObject || (_templateObject = _tagg
 
 /***/ }),
 
+/***/ "./src/core/layerNames.js":
+/*!********************************!*\
+  !*** ./src/core/layerNames.js ***!
+  \********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   layerName: () => (/* binding */ layerName)
+/* harmony export */ });
+function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+// What a layer is called in the Layers tree, the breadcrumb and the panel header. Framer names a
+// layer by what it is ("Hero", "Card", "Row"), never by its implementation ("Container"), so an
+// author can find their way around a composed page without opening every node.
+var ROLE_NAMES = {
+  hero: 'Hero',
+  nav: 'Navigation',
+  features: 'Features',
+  testimonials: 'Testimonials',
+  pricing: 'Pricing',
+  faq: 'FAQ',
+  cta: 'Call to action',
+  footer: 'Footer',
+  blog: 'Blog',
+  contact: 'Contact',
+  stats: 'Stats',
+  team: 'Team',
+  gallery: 'Gallery',
+  logos: 'Logos'
+};
+var CLASS_NAMES = {
+  shell: 'Content',
+  split: 'Split',
+  stack: 'Stack',
+  row: 'Row',
+  grid: 'Grid',
+  'grid--4': 'Grid',
+  card: 'Card',
+  'nav-links': 'Links',
+  'faq-list': 'Questions',
+  stats: 'Stats',
+  stat: 'Stat',
+  price: 'Plan',
+  plans: 'Plans',
+  'price-toggle': 'Billing switch',
+  quote: 'Quote',
+  person: 'Person',
+  links: 'Links',
+  columns: 'Columns',
+  media: 'Media',
+  eyebrow: 'Eyebrow',
+  lede: 'Lede',
+  title: 'Title',
+  subtitle: 'Subtitle',
+  body: 'Body',
+  button: 'Button'
+};
+var TEXT_TYPES = new Set(['heading', 'paragraph', 'text', 'button', 'link', 'rich-text']);
+var SKIP_CLASSES = new Set(['section']);
+var plainText = function plainText(value) {
+  return String(value || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+};
+var titleCase = function titleCase(value) {
+  return value.replace(/-+/g, ' ').replace(/^\w/, function (letter) {
+    return letter.toUpperCase();
+  });
+};
+function archetypeName(node) {
+  var _node$settings;
+  var classes = String(((_node$settings = node.settings) === null || _node$settings === void 0 ? void 0 : _node$settings.cssClasses) || '').split(/\s+/).map(function (name) {
+    var _name$match;
+    return (_name$match = name.match(/^ink-arch-([a-z][a-z0-9-]*)$/)) === null || _name$match === void 0 ? void 0 : _name$match[1];
+  }).filter(function (name) {
+    return name && !SKIP_CLASSES.has(name) && !/^\d|^[a-z0-9]{8,}$/.test(name) && !/-\d+$/.test(name);
+  });
+  var _iterator = _createForOfIteratorHelper(classes),
+    _step;
+  try {
+    for (_iterator.s(); !(_step = _iterator.n()).done;) {
+      var name = _step.value;
+      if (CLASS_NAMES[name]) return CLASS_NAMES[name];
+      if (ROLE_NAMES[name]) return ROLE_NAMES[name];
+    }
+  } catch (err) {
+    _iterator.e(err);
+  } finally {
+    _iterator.f();
+  }
+  var modifier = classes.find(function (name) {
+    return !name.includes('--');
+  });
+  return modifier ? titleCase(modifier) : '';
+}
+function layoutName(node) {
+  var _node$styles;
+  var base = ((_node$styles = node.styles) === null || _node$styles === void 0 || (_node$styles = _node$styles.desktop) === null || _node$styles === void 0 ? void 0 : _node$styles.base) || {};
+  if (base.display === 'grid') return 'Grid';
+  if (base.display === 'flex') return base['flex-direction'] === 'row' ? 'Row' : 'Stack';
+  return '';
+}
+function layerName(node, definition) {
+  var _settings$importedAtt;
+  var settings = (node === null || node === void 0 ? void 0 : node.settings) || {};
+  if (settings.label) return settings.label;
+  var imported = (_settings$importedAtt = settings.importedAttributes) === null || _settings$importedAtt === void 0 ? void 0 : _settings$importedAtt['data-framer-name'];
+  if (imported) return imported;
+  if (TEXT_TYPES.has(node.type)) {
+    var text = plainText(settings.text || settings.title);
+    if (text) return text.length > 40 ? "".concat(text.slice(0, 40), "\u2026") : text;
+  }
+  if (settings.role && ROLE_NAMES[settings.role]) return ROLE_NAMES[settings.role];
+  var fromClass = archetypeName(node);
+  if (fromClass) return fromClass;
+  if (['container', 'frame', 'div'].includes(node.type)) return layoutName(node) || (definition === null || definition === void 0 ? void 0 : definition.title) || 'Frame';
+  return (definition === null || definition === void 0 ? void 0 : definition.title) || node.type;
+}
+
+/***/ }),
+
 /***/ "./src/core/mediaTools.js":
 /*!********************************!*\
   !*** ./src/core/mediaTools.js ***!
@@ -30284,6 +30701,54 @@ function groupOrchestrates(group, child) {
   var _child$settings3;
   if (!group || group.trigger === 'inherit') return false;
   return Boolean(child === null || child === void 0 || (_child$settings3 = child.settings) === null || _child$settings3 === void 0 ? void 0 : _child$settings3.motion);
+}
+
+/***/ }),
+
+/***/ "./src/core/placeholders.js":
+/*!**********************************!*\
+  !*** ./src/core/placeholders.js ***!
+  \**********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   IMAGE_PLACEHOLDER: () => (/* binding */ IMAGE_PLACEHOLDER),
+/* harmony export */   SQUARE_PLACEHOLDER: () => (/* binding */ SQUARE_PLACEHOLDER),
+/* harmony export */   avatarPlaceholder: () => (/* binding */ avatarPlaceholder),
+/* harmony export */   setImageSource: () => (/* binding */ setImageSource)
+/* harmony export */ });
+// What an image slot shows before the author picks a picture. A real <img> with a neutral,
+// self-contained SVG keeps every image control (radius, fit, aspect, width) working and gives the
+// slot its intended proportions, where an empty `src` drew a broken-image icon or collapsed to 0px.
+var svg = function svg(width, height, body) {
+  return "data:image/svg+xml;utf8,".concat(encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"".concat(width, "\" height=\"").concat(height, "\" viewBox=\"0 0 ").concat(width, " ").concat(height, "\"><rect width=\"").concat(width, "\" height=\"").concat(height, "\" fill=\"#eef0f3\"/>").concat(body, "</svg>")));
+};
+var glyph = function glyph(cx, cy, s) {
+  return "<g transform=\"translate(".concat(cx - 12 * s, " ").concat(cy - 12 * s, ") scale(").concat(s, ")\" fill=\"none\" stroke=\"#a3a9b3\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21\"/></g>");
+};
+var IMAGE_PLACEHOLDER = svg(640, 420, glyph(320, 210, 2));
+var SQUARE_PLACEHOLDER = svg(600, 600, glyph(300, 300, 2.5));
+function avatarPlaceholder(name) {
+  var initials = String(name || '').trim().split(/\s+/).slice(0, 2).map(function (part) {
+    return part[0] || '';
+  }).join('').toUpperCase() || '·';
+  return "data:image/svg+xml;utf8,".concat(encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect width=\"96\" height=\"96\" rx=\"48\" fill=\"#e4e7ec\"/><text x=\"48\" y=\"58\" text-anchor=\"middle\" font-family=\"Inter,system-ui,sans-serif\" font-size=\"32\" font-weight=\"600\" fill=\"#667085\">".concat(initials.replace(/[<&>]/g, ''), "</text></svg>")));
+}
+
+// Fill an <img> with the author's picture, or the placeholder (and mark it, so the canvas and the
+// published page can treat it as an empty slot).
+function setImageSource(image, src) {
+  var placeholder = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : IMAGE_PLACEHOLDER;
+  if (src) {
+    image.src = src;
+    return image;
+  }
+  image.src = placeholder;
+  image.classList.add('is-placeholder');
+  image.dataset.inkPlaceholder = '';
+  return image;
 }
 
 /***/ }),
@@ -32940,7 +33405,7 @@ module.exports = ".ink-magic-aurora-text {\n  display: flex;\n  align-items: bas
 /***/ ((module) => {
 
 "use strict";
-module.exports = ".ink-icon-svg {\n  width: 1em;\n  height: 1em;\n  flex: none;\n  vertical-align: middle;\n}\n\n.ink-element[data-ink-kind=container] {\n  position: relative;\n}\n\n.ink-layer {\n  position: relative;\n  min-width: 0;\n  isolation: isolate;\n}\n\n.ink-layer::before {\n  content: \"\";\n  position: absolute;\n  z-index: -1;\n  inset: 0;\n  border-radius: inherit;\n  pointer-events: none;\n  transition: opacity var(--ink-overlay-transition, 0s) ease, filter var(--ink-overlay-transition, 0s) ease, background-color var(--ink-overlay-transition, 0s) ease, background-image var(--ink-overlay-transition, 0s) ease;\n}\n\n.ink-layer.is-boxed {\n  padding-left: max(var(--ink-pad-l, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n  padding-right: max(var(--ink-pad-r, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n}\n\n.ink-el-stage {\n  position: sticky;\n  top: 0;\n  width: 100%;\n  min-height: 100vh;\n  display: inherit;\n  flex-direction: inherit;\n  flex-wrap: inherit;\n  justify-content: inherit;\n  align-items: inherit;\n  align-content: inherit;\n  gap: inherit;\n  grid-template-columns: inherit;\n  grid-template-rows: inherit;\n  grid-auto-flow: inherit;\n  justify-items: inherit;\n}\n\n.ink-el-frame {\n  min-width: 0;\n}\n\n.ink-el-group {\n  display: contents;\n}\n\n.ink-el-section {\n  width: 100%;\n  display: flex;\n  flex-direction: column;\n}\n\n.ink-el-container {\n  display: flex;\n  width: 100%;\n  flex-direction: column;\n  transition: background-color var(--ink-background-transition, 0s) ease, background-image var(--ink-background-transition, 0s) ease, border-color var(--ink-border-transition, 0s) ease, border-width var(--ink-border-transition, 0s) ease, border-radius var(--ink-border-transition, 0s) ease, box-shadow var(--ink-border-transition, 0s) ease;\n}\n\n.ink-el-container > *, .ink-el-section > * {\n  min-width: 0;\n  max-width: 100%;\n}\n\n.ink-el-background-media {\n  position: absolute;\n  z-index: -2;\n  inset: 0;\n  overflow: hidden;\n  border-radius: inherit;\n  background-position: center;\n  background-size: cover;\n  pointer-events: none;\n}\n\n.ink-el-background-video video {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.ink-el-background-video iframe {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 177.78vh;\n  min-width: 100%;\n  height: 56.25vw;\n  min-height: 100%;\n  border: 0;\n  transform: translate(-50%, -50%);\n}\n\n.ink-el-background-slide {\n  position: absolute;\n  inset: -1px;\n  opacity: 0;\n  overflow: hidden;\n  transition: opacity var(--ink-slide-transition, 500ms) ease, transform var(--ink-slide-transition, 500ms) ease;\n}\n\n.ink-el-background-slide > img {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n.ink-el-background-slide.is-active {\n  z-index: 1;\n  opacity: 1;\n  transform: translate(0);\n}\n\n.ink-el-background-slideshow.is-slide_right .ink-el-background-slide {\n  transform: translateX(-8%);\n}\n\n.ink-el-background-slideshow.is-slide_left .ink-el-background-slide {\n  transform: translateX(8%);\n}\n\n.ink-el-background-slideshow.is-slide_up .ink-el-background-slide {\n  transform: translateY(8%);\n}\n\n.ink-el-background-slideshow.is-slide_down .ink-el-background-slide {\n  transform: translateY(-8%);\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns {\n  animation-duration: var(--ink-slide-duration, 5000ms);\n  animation-timing-function: ease-in-out;\n  animation-fill-mode: both;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-in {\n  animation-name: ink-ken-burns-in;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-out {\n  animation-name: ink-ken-burns-out;\n}\n\n@keyframes ink-ken-burns-in {\n  from {\n    transform: scale(1);\n  }\n  to {\n    transform: scale(1.15);\n  }\n}\n@keyframes ink-ken-burns-out {\n  from {\n    transform: scale(1.15);\n  }\n  to {\n    transform: scale(1);\n  }\n}\n.ink-el-shape-divider {\n  position: absolute;\n  z-index: -1;\n  left: 0;\n  width: 100%;\n  overflow: hidden;\n  line-height: 0;\n  pointer-events: none;\n}\n\n.ink-el-shape-divider-top {\n  top: 0;\n}\n\n.ink-el-shape-divider-bottom {\n  bottom: 0;\n}\n\n.ink-el-shape-divider svg {\n  position: relative;\n  left: 50%;\n  display: block;\n  width: var(--ink-shape-width, 100%);\n  height: var(--ink-shape-height, 100px);\n  transform: translateX(-50%);\n  fill: var(--ink-shape-color, #fff);\n}\n\n.ink-el-shape-divider-top svg {\n  transform: translateX(-50%) rotate(180deg);\n}\n\n.ink-el-shape-divider.is-flipped svg {\n  transform: translateX(-50%) rotateY(180deg);\n}\n\n.ink-el-shape-divider-top.is-flipped svg {\n  transform: translateX(-50%) rotate(180deg) rotateY(180deg);\n}\n\n.ink-el-shape-divider.is-front {\n  z-index: 3;\n}\n\n.ink-el-columns {\n  display: flex;\n  flex-wrap: nowrap;\n  width: 100%;\n  gap: var(--ink-column-gap, 20px);\n}\n\n.ink-el-column {\n  display: flex;\n  min-width: 0;\n  flex: 1 1 0%;\n  flex-direction: column;\n}\n\n.ink-el-columns.is-50-50 > .ink-el-column {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-33-33-33 > .ink-el-column {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-25-25-25-25 > .ink-el-column {\n  flex: 1 1 25%;\n}\n\n.ink-el-columns.is-20-20-20-20-20 > .ink-el-column {\n  flex: 1 1 20%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:first-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:last-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:first-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:last-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:first-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:last-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:nth-child(2) {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:not(:nth-child(2)) {\n  flex: 1 1 25%;\n}\n\n@media (max-width: 767px) {\n  .ink-el-background-video.is-desktop-only {\n    display: none;\n  }\n  .ink-el-columns {\n    flex-wrap: wrap;\n  }\n  .ink-el-columns.is-50-50 > .ink-el-column,\n  .ink-el-columns.is-33-33-33 > .ink-el-column,\n  .ink-el-columns.is-25-25-25-25 > .ink-el-column,\n  .ink-el-columns.is-20-20-20-20-20 > .ink-el-column,\n  .ink-el-columns.is-60-40 > .ink-el-column,\n  .ink-el-columns.is-40-60 > .ink-el-column,\n  .ink-el-columns.is-66-34 > .ink-el-column,\n  .ink-el-columns.is-34-66 > .ink-el-column,\n  .ink-el-columns.is-33-67 > .ink-el-column,\n  .ink-el-columns.is-25-50-25 > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n  .ink-el-columns > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n}\n.ink-el-heading, .ink-el-heading a {\n  line-height: 1.2;\n  padding: 0;\n  margin: 0;\n}\n\n.ink-el-heading.ink-size-small {\n  font-size: 15px;\n}\n\n.ink-el-heading.ink-size-medium {\n  font-size: 19px;\n}\n\n.ink-el-heading.ink-size-large {\n  font-size: 29px;\n}\n\n.ink-el-heading.ink-size-xl {\n  font-size: 39px;\n}\n\n.ink-el-heading.ink-size-xxl {\n  font-size: 59px;\n}\n\n.ink-el-paragraph {\n  margin: 0;\n}\n\n.ink-el-paragraph p {\n  margin: 0 0 1em;\n}\n\n.ink-el-paragraph p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor {\n  line-height: 1.6;\n}\n\n.ink-el-text-editor p:first-child {\n  margin-top: 0;\n}\n\n.ink-el-text-editor p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor :where(ul, ol),\n.ink-el-unordered-list,\n.ink-el-ordered-list {\n  margin: 0 0 1em;\n  padding-inline-start: 1.5em;\n}\n\n.ink-el-text-editor ul,\n.ink-el-unordered-list {\n  list-style: disc outside;\n}\n\n.ink-el-text-editor ol,\n.ink-el-ordered-list {\n  list-style: decimal outside;\n}\n\n.ink-el-text-editor li,\n.ink-el-list-item {\n  display: list-item;\n  padding-inline-start: 0.2em;\n}\n\n.ink-el-text-editor :where(ul, ol) :where(ul, ol) {\n  margin-block: 0.35em;\n}\n\n.ink-el-divider {\n  width: 100%;\n  max-width: 100%;\n  border: 0;\n  border-top: 1px solid #7a7a7a;\n  height: 1px;\n}\n\n.ink-el-spacer {\n  display: block;\n}\n\n.ink-el-read-more {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.35rem;\n  color: var(--ink-color-primary, #6ec1e4);\n  font-weight: 600;\n  text-decoration: none;\n}\n\n.ink-el-read-more:hover {\n  color: #4054b2;\n}\n\n.ink-el-anchor {\n  display: block;\n  position: relative;\n  top: calc(-1 * var(--anchor-offset, 0px));\n  visibility: hidden;\n}\n\n.ink-el-button {\n  display: inline-flex;\n  width: fit-content;\n  height: fit-content;\n  align-items: flex-end;\n  padding: 0 0 var(--ink-button-depth, 0);\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-decoration: none;\n  cursor: pointer;\n  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;\n}\n\n.ink-el-button-surface {\n  display: inline-flex;\n  width: 100%;\n  min-width: 0;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ink-icon-gap, 8px);\n  overflow: hidden;\n  color: inherit;\n  fill: currentColor;\n  text-align: center;\n  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;\n}\n\n.ink-el-button:hover, .ink-el-button:focus, .ink-el-button:visited {\n  color: inherit;\n}\n\n.ink-el-button:active .ink-el-button-surface {\n  transform: translateY(min(var(--ink-button-depth, 0px), 3px));\n}\n\n.ink-el-button:focus-visible {\n  outline: 2px solid var(--ink-color-primary);\n  outline-offset: 2px;\n}\n\n.ink-el-button.is-align-left, .ink-el-button.is-align-center, .ink-el-button.is-align-right {\n  display: flex;\n  width: fit-content;\n}\n\n.ink-el-button.is-align-left {\n  margin-right: auto;\n}\n\n.ink-el-button.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-button.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-button-icon {\n  display: inline-flex;\n  align-items: center;\n}\n\n.ink-el-button-icon .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-image {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\n.ink-el-image-link {\n  display: block;\n  max-width: 100%;\n}\n\n.ink-el-image-figure {\n  margin: 0;\n  max-width: 100%;\n}\n\n.ink-el-image-figure img {\n  display: block;\n  width: 100%;\n  height: auto;\n}\n\n.ink-el-image-figure figcaption {\n  margin-top: 0.5em;\n  color: #7a7a7a;\n  font-size: 0.9em;\n  text-align: center;\n}\n\n.ink-el-image.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-image.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-icon {\n  display: inline-grid;\n  place-items: center;\n  font-size: 2.5rem;\n  line-height: 1;\n}\n\n.ink-el-icon-box {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n  gap: 0;\n}\n\n.ink-el-icon-box .ink-el-icon {\n  margin-bottom: 15px;\n  color: var(--ink-color-primary, #6ec1e4);\n  font-size: 40px;\n  transition: color 0.3s;\n}\n\n.ink-el-icon-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-icon-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: #7a7a7a;\n  line-height: 1.5;\n}\n\n.ink-el-image-box {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  text-align: left;\n}\n\n.ink-el-image-box > img {\n  width: 100%;\n  margin-bottom: 15px;\n  object-fit: cover;\n}\n\n.ink-el-image-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-image-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: #7a7a7a;\n  line-height: 1.5;\n}\n\n.ink-el-icon-list {\n  display: grid;\n  gap: 0.6rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.ink-el-icon-list li {\n  display: flex;\n  gap: 0.7rem;\n  align-items: center;\n}\n\n.ink-el-icon-list .material-symbols-rounded {\n  flex: none;\n  font-size: 1.2em;\n  color: var(--ink-color-primary, #6ec1e4);\n}\n\n.ink-el-icon-list a {\n  color: inherit;\n  text-decoration: none;\n}\n\n.ink-el-social {\n  display: flex;\n  gap: 0.5rem;\n}\n\n.ink-el-social a {\n  display: grid;\n  width: 40px;\n  height: 40px;\n  place-items: center;\n  border-radius: 50%;\n  background: #54595f;\n  color: #fff;\n  text-decoration: none;\n  transition: background 0.3s;\n}\n\n.ink-el-social a:hover {\n  background: #7a7a7a;\n}\n\n.ink-el-social .material-symbols-rounded {\n  font-size: 20px;\n}\n\n.ink-el-counter {\n  display: flex;\n  justify-content: center;\n  align-items: stretch;\n  flex-direction: column-reverse;\n}\n\n.ink-el-counter-number {\n  display: flex;\n  justify-content: center;\n  font-size: 69px;\n  font-weight: 600;\n  line-height: 1;\n  text-align: center;\n}\n\n.ink-el-counter-title {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 0;\n  padding: 0;\n  font-size: 19px;\n  font-weight: 400;\n  line-height: 2.5;\n  text-align: center;\n}\n\n.ink-el-progress {\n  text-align: left;\n}\n\n.ink-el-progress-track {\n  position: relative;\n  height: 30px;\n  overflow: hidden;\n  border-radius: 2px;\n  background: #e8eaeb;\n}\n\n.ink-el-progress-value {\n  display: flex;\n  height: 100%;\n  align-items: center;\n  background: #818a91;\n  border-radius: 2px;\n  font-size: 11px;\n  line-height: 30px;\n  color: #fff;\n  transition: width 1s ease-in-out;\n}\n\n.ink-el-progress-value span {\n  flex: 1;\n  padding-inline-start: 15px;\n}\n\n.ink-el-progress-value b {\n  padding-inline-end: 15px;\n  font-weight: 400;\n}\n\n.ink-el-rating {\n  display: flex;\n  gap: 0.1em;\n  font-size: 1.5rem;\n  line-height: 1;\n  color: #818a91;\n}\n\n.ink-el-rating .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-rating .is-rated {\n  color: #f0ad4e;\n}\n\n.ink-el-testimonial {\n  display: flex;\n  flex-direction: column;\n  gap: 1rem;\n}\n\n.ink-el-testimonial blockquote {\n  margin: 0;\n  font-size: 1.1rem;\n  line-height: 1.6;\n}\n\n.ink-el-testimonial figcaption {\n  display: flex;\n  gap: 0.75rem;\n  align-items: center;\n}\n\n.ink-el-testimonial img, .ink-el-avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.ink-el-testimonial-name {\n  font-weight: 600;\n}\n\n.ink-el-testimonial-role {\n  color: #7a7a7a;\n  font-size: 0.9rem;\n}\n\n.ink-builder-design .ink-el-query-loop {\n  outline: 1px dashed rgba(127, 127, 127, 0.35);\n  outline-offset: 3px;\n}\n\n.ink-builder-design .ink-el-post-content {\n  display: flex;\n  min-height: 96px;\n  align-items: center;\n  justify-content: center;\n  border: 1px dashed rgba(127, 127, 127, 0.5);\n  border-radius: 8px;\n  color: #8a8a8a;\n  font-size: 12px;\n  font-weight: 500;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n}\n\n.ink-el-tabs-nav {\n  display: flex;\n  gap: 0;\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-tabs-nav button {\n  position: relative;\n  padding: 0.75rem 1rem;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\n\n.ink-el-tabs-nav button.is-active {\n  border-bottom-color: var(--ink-color-primary, #6ec1e4);\n  color: var(--ink-color-primary, #6ec1e4);\n}\n\n.ink-el-tab-panel {\n  padding: 1rem 0;\n  line-height: 1.6;\n}\n\n/* Panel mode: the host only positions designed tab panels, it adds no chrome of its own. */\n.ink-el-tabs-panels {\n  display: block;\n}\n\n.ink-el-tabs-panels > .ink-el-tab-panel {\n  padding: 1rem 0;\n}\n\n.ink-el-tab-panel[hidden] {\n  display: none;\n}\n\n.ink-el-accordion {\n  display: grid;\n}\n\n.ink-el-accordion details {\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-accordion summary {\n  padding: 1rem 0;\n  font-weight: 600;\n  cursor: pointer;\n  list-style: none;\n}\n\n.ink-el-accordion summary::-webkit-details-marker {\n  display: none;\n}\n\n.ink-el-accordion details > div {\n  padding: 0 0 1rem;\n  line-height: 1.6;\n}\n\n.ink-el-timeline-accordion {\n  display: grid;\n  gap: 1rem;\n}\n\n.ink-el-timeline-item {\n  overflow: hidden;\n  border-radius: 1.5rem;\n  background: #111;\n  color: #fff;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-question {\n  display: flex;\n  width: 100%;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 1.35rem 1.5rem;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.ink-el-timeline-copy, .ink-el-timeline-eyebrow, .ink-el-timeline-title {\n  display: block;\n}\n\n.ink-el-timeline-eyebrow {\n  margin-bottom: 0.35rem;\n  color: #a970ff;\n  font-size: 0.75rem;\n  font-weight: 700;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n}\n\n.ink-el-timeline-title {\n  font-size: clamp(1rem, 2vw, 1.35rem);\n}\n\n.ink-el-timeline-glyph {\n  font-size: 1.6rem;\n  font-weight: 300;\n  transition: transform var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-content {\n  padding: 0 1.5rem 1.5rem;\n  color: #aaa;\n  line-height: 1.65;\n}\n\n.ink-el-timeline-item:not(.is-open) > .ink-el-timeline-content {\n  display: none;\n}\n\n.ink-el-timeline-item.is-open .ink-el-timeline-glyph {\n  transform: rotate(45deg);\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item] {\n  overflow: hidden !important;\n  height: auto !important;\n  min-height: 0 !important;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item]:not(.is-open) [data-ink-timeline-content] {\n  display: none !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-question] {\n  cursor: pointer;\n}\n\n.ink-el-alert {\n  display: flex;\n  gap: 0.75rem;\n  padding: 1rem;\n  border: 1px solid color-mix(in srgb, var(--alert-color) 35%, transparent);\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--alert-color) 8%, white);\n}\n\n.ink-el-alert > .material-symbols-rounded {\n  flex: none;\n  color: var(--alert-color);\n}\n\n.ink-el-alert strong, .ink-el-alert span {\n  display: block;\n}\n\n.ink-el-audio {\n  width: 100%;\n}\n\n.ink-el-video {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-map {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-gallery {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 0.75rem;\n}\n\n.ink-el-gallery img {\n  width: 100%;\n  aspect-ratio: 1;\n  object-fit: cover;\n}\n\n.ink-el-gallery[data-lightbox=true] img {\n  cursor: zoom-in;\n}\n\n.ink-el-carousel {\n  position: relative;\n  overflow: hidden;\n}\n\n.ink-el-carousel-track {\n  display: flex;\n  transition: transform 0.45s ease;\n}\n\n.ink-el-carousel-slide {\n  flex: 0 0 100%;\n  min-width: 0;\n}\n\n.ink-el-carousel-slide img {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  object-fit: cover;\n}\n\n.ink-el-carousel-nav {\n  position: absolute;\n  z-index: 2;\n  top: 50%;\n  display: flex;\n  width: 40px;\n  height: 40px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(0, 0, 0, 0.45);\n  color: #fff;\n  cursor: pointer;\n  transform: translateY(-50%);\n  transition: background 0.15s;\n}\n\n.ink-el-carousel-nav:hover {\n  background: rgba(0, 0, 0, 0.65);\n}\n\n.ink-el-carousel-nav:disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n\n.ink-el-carousel-nav.is-prev {\n  left: 10px;\n}\n\n.ink-el-carousel-nav.is-next {\n  right: 10px;\n}\n\n.ink-el-carousel-nav .material-symbols-rounded, .ink-el-carousel-nav .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-carousel-dots {\n  position: absolute;\n  z-index: 2;\n  right: 0;\n  bottom: 10px;\n  left: 0;\n  display: flex;\n  gap: 7px;\n  justify-content: center;\n}\n\n.ink-el-carousel-dot {\n  width: 9px;\n  height: 9px;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.6);\n  cursor: pointer;\n  transition: background 0.15s, transform 0.15s;\n}\n\n.ink-el-carousel-dot.is-active, .ink-el-carousel-dot:hover {\n  background: #fff;\n}\n\n.ink-el-carousel-dot.is-active {\n  transform: scale(1.25);\n}\n\n/* Gallery lightbox (ephemeral overlay created by the widget runtime) */\n.ink-lightbox {\n  position: fixed;\n  inset: 0;\n  z-index: 100000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: rgba(0, 0, 0, 0.92);\n}\n\n.ink-lightbox-image {\n  max-width: 86vw;\n  max-height: 82vh;\n  box-shadow: 0 8px 50px rgba(0, 0, 0, 0.55);\n}\n\n.ink-lightbox-close, .ink-lightbox-prev, .ink-lightbox-next {\n  position: absolute;\n  z-index: 2;\n  display: flex;\n  width: 42px;\n  height: 42px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.15);\n  color: #fff;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.ink-lightbox-close:hover, .ink-lightbox-prev:hover, .ink-lightbox-next:hover {\n  background: rgba(255, 255, 255, 0.3);\n}\n\n.ink-lightbox-close {\n  top: 14px;\n  right: 14px;\n}\n\n.ink-lightbox-prev {\n  top: 50%;\n  left: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox-next {\n  top: 50%;\n  right: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox .material-symbols-rounded, .ink-lightbox .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-plugin {\n  padding: 1rem;\n  border: 1px dashed #a4afb7;\n  background: #f8fafc;\n  color: #54595f;\n  font: 13px ui-monospace, monospace;\n}\n\n@media (max-width: 767px) {\n  .ink-el-gallery {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .ink-el-icon-box, .ink-el-image-box {\n    align-items: center;\n    text-align: center;\n  }\n  .ink-el-image-box > img {\n    width: 100%;\n  }\n}";
+module.exports = ".ink-icon-svg {\n  width: 1em;\n  height: 1em;\n  flex: none;\n  vertical-align: middle;\n}\n\n.ink-element[data-ink-kind=container] {\n  position: relative;\n}\n\n.ink-layer {\n  position: relative;\n  min-width: 0;\n  isolation: isolate;\n}\n\n.ink-layer::before {\n  content: \"\";\n  position: absolute;\n  z-index: -1;\n  inset: 0;\n  border-radius: inherit;\n  pointer-events: none;\n  transition: opacity var(--ink-overlay-transition, 0s) ease, filter var(--ink-overlay-transition, 0s) ease, background-color var(--ink-overlay-transition, 0s) ease, background-image var(--ink-overlay-transition, 0s) ease;\n}\n\n.ink-layer.is-boxed {\n  padding-left: max(var(--ink-pad-l, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n  padding-right: max(var(--ink-pad-r, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n}\n\n.ink-el-stage {\n  position: sticky;\n  top: 0;\n  width: 100%;\n  min-height: 100vh;\n  display: inherit;\n  flex-direction: inherit;\n  flex-wrap: inherit;\n  justify-content: inherit;\n  align-items: inherit;\n  align-content: inherit;\n  gap: inherit;\n  grid-template-columns: inherit;\n  grid-template-rows: inherit;\n  grid-auto-flow: inherit;\n  justify-items: inherit;\n}\n\n.ink-el-frame {\n  min-width: 0;\n}\n\n.ink-el-group {\n  display: contents;\n}\n\n.ink-el-section {\n  width: 100%;\n  display: flex;\n  flex-direction: column;\n}\n\n.ink-el-container {\n  display: flex;\n  width: 100%;\n  flex-direction: column;\n  transition: background-color var(--ink-background-transition, 0s) ease, background-image var(--ink-background-transition, 0s) ease, border-color var(--ink-border-transition, 0s) ease, border-width var(--ink-border-transition, 0s) ease, border-radius var(--ink-border-transition, 0s) ease, box-shadow var(--ink-border-transition, 0s) ease;\n}\n\n.ink-el-container > *, .ink-el-section > * {\n  min-width: 0;\n  max-width: 100%;\n}\n\n.ink-el-background-media {\n  position: absolute;\n  z-index: -2;\n  inset: 0;\n  overflow: hidden;\n  border-radius: inherit;\n  background-position: center;\n  background-size: cover;\n  pointer-events: none;\n}\n\n.ink-el-background-video video {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.ink-el-background-video iframe {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 177.78vh;\n  min-width: 100%;\n  height: 56.25vw;\n  min-height: 100%;\n  border: 0;\n  transform: translate(-50%, -50%);\n}\n\n.ink-el-background-slide {\n  position: absolute;\n  inset: -1px;\n  opacity: 0;\n  overflow: hidden;\n  transition: opacity var(--ink-slide-transition, 500ms) ease, transform var(--ink-slide-transition, 500ms) ease;\n}\n\n.ink-el-background-slide > img {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n.ink-el-background-slide.is-active {\n  z-index: 1;\n  opacity: 1;\n  transform: translate(0);\n}\n\n.ink-el-background-slideshow.is-slide_right .ink-el-background-slide {\n  transform: translateX(-8%);\n}\n\n.ink-el-background-slideshow.is-slide_left .ink-el-background-slide {\n  transform: translateX(8%);\n}\n\n.ink-el-background-slideshow.is-slide_up .ink-el-background-slide {\n  transform: translateY(8%);\n}\n\n.ink-el-background-slideshow.is-slide_down .ink-el-background-slide {\n  transform: translateY(-8%);\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns {\n  animation-duration: var(--ink-slide-duration, 5000ms);\n  animation-timing-function: ease-in-out;\n  animation-fill-mode: both;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-in {\n  animation-name: ink-ken-burns-in;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-out {\n  animation-name: ink-ken-burns-out;\n}\n\n@keyframes ink-ken-burns-in {\n  from {\n    transform: scale(1);\n  }\n  to {\n    transform: scale(1.15);\n  }\n}\n@keyframes ink-ken-burns-out {\n  from {\n    transform: scale(1.15);\n  }\n  to {\n    transform: scale(1);\n  }\n}\n.ink-el-shape-divider {\n  position: absolute;\n  z-index: -1;\n  left: 0;\n  width: 100%;\n  overflow: hidden;\n  line-height: 0;\n  pointer-events: none;\n}\n\n.ink-el-shape-divider-top {\n  top: 0;\n}\n\n.ink-el-shape-divider-bottom {\n  bottom: 0;\n}\n\n.ink-el-shape-divider svg {\n  position: relative;\n  left: 50%;\n  display: block;\n  width: var(--ink-shape-width, 100%);\n  height: var(--ink-shape-height, 100px);\n  transform: translateX(-50%);\n  fill: var(--ink-shape-color, #fff);\n}\n\n.ink-el-shape-divider-top svg {\n  transform: translateX(-50%) rotate(180deg);\n}\n\n.ink-el-shape-divider.is-flipped svg {\n  transform: translateX(-50%) rotateY(180deg);\n}\n\n.ink-el-shape-divider-top.is-flipped svg {\n  transform: translateX(-50%) rotate(180deg) rotateY(180deg);\n}\n\n.ink-el-shape-divider.is-front {\n  z-index: 3;\n}\n\n.ink-el-columns {\n  display: flex;\n  flex-wrap: nowrap;\n  width: 100%;\n  gap: var(--ink-column-gap, 20px);\n}\n\n.ink-el-column {\n  display: flex;\n  min-width: 0;\n  flex: 1 1 0%;\n  flex-direction: column;\n}\n\n.ink-el-columns.is-50-50 > .ink-el-column {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-33-33-33 > .ink-el-column {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-25-25-25-25 > .ink-el-column {\n  flex: 1 1 25%;\n}\n\n.ink-el-columns.is-20-20-20-20-20 > .ink-el-column {\n  flex: 1 1 20%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:first-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:last-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:first-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:last-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:first-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:last-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:nth-child(2) {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:not(:nth-child(2)) {\n  flex: 1 1 25%;\n}\n\n@media (max-width: 767px) {\n  .ink-el-background-video.is-desktop-only {\n    display: none;\n  }\n  .ink-el-columns {\n    flex-wrap: wrap;\n  }\n  .ink-el-columns.is-50-50 > .ink-el-column,\n  .ink-el-columns.is-33-33-33 > .ink-el-column,\n  .ink-el-columns.is-25-25-25-25 > .ink-el-column,\n  .ink-el-columns.is-20-20-20-20-20 > .ink-el-column,\n  .ink-el-columns.is-60-40 > .ink-el-column,\n  .ink-el-columns.is-40-60 > .ink-el-column,\n  .ink-el-columns.is-66-34 > .ink-el-column,\n  .ink-el-columns.is-34-66 > .ink-el-column,\n  .ink-el-columns.is-33-67 > .ink-el-column,\n  .ink-el-columns.is-25-50-25 > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n  .ink-el-columns > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n}\nimg.is-placeholder {\n  display: block;\n  max-width: 100%;\n  height: auto;\n  object-fit: cover;\n  background: #eef0f3;\n}\n\n.ink-el-box-media {\n  display: block;\n  width: 100%;\n  height: auto;\n  object-fit: cover;\n}\n\n.ink-el-avatar.is-placeholder {\n  width: 40px;\n  height: 40px;\n  border-radius: 999px;\n}\n\n.ink-el-heading, .ink-el-heading a {\n  line-height: 1.2;\n  padding: 0;\n  margin: 0;\n}\n\n.ink-el-heading.ink-size-small {\n  font-size: 15px;\n}\n\n.ink-el-heading.ink-size-medium {\n  font-size: 19px;\n}\n\n.ink-el-heading.ink-size-large {\n  font-size: 29px;\n}\n\n.ink-el-heading.ink-size-xl {\n  font-size: 39px;\n}\n\n.ink-el-heading.ink-size-xxl {\n  font-size: 59px;\n}\n\n.ink-el-paragraph {\n  margin: 0;\n}\n\n.ink-el-paragraph p {\n  margin: 0 0 1em;\n}\n\n.ink-el-paragraph p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor {\n  line-height: 1.6;\n}\n\n.ink-el-text-editor p:first-child {\n  margin-top: 0;\n}\n\n.ink-el-text-editor p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor :where(ul, ol),\n.ink-el-unordered-list,\n.ink-el-ordered-list {\n  margin: 0 0 1em;\n  padding-inline-start: 1.5em;\n}\n\n.ink-el-text-editor ul,\n.ink-el-unordered-list {\n  list-style: disc outside;\n}\n\n.ink-el-text-editor ol,\n.ink-el-ordered-list {\n  list-style: decimal outside;\n}\n\n.ink-el-text-editor li,\n.ink-el-list-item {\n  display: list-item;\n  padding-inline-start: 0.2em;\n}\n\n.ink-el-text-editor :where(ul, ol) :where(ul, ol) {\n  margin-block: 0.35em;\n}\n\n.ink-el-divider {\n  width: 100%;\n  max-width: 100%;\n  border: 0;\n  border-top: 1px solid #7a7a7a;\n  height: 1px;\n}\n\n.ink-el-spacer {\n  display: block;\n}\n\n.ink-el-read-more {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.35rem;\n  color: var(--ink-color-primary, #6ec1e4);\n  font-weight: 600;\n  text-decoration: none;\n}\n\n.ink-el-read-more:hover {\n  color: #4054b2;\n}\n\n.ink-el-anchor {\n  display: block;\n  position: relative;\n  top: calc(-1 * var(--anchor-offset, 0px));\n  visibility: hidden;\n}\n\n.ink-el-button {\n  display: inline-flex;\n  width: fit-content;\n  height: fit-content;\n  align-items: flex-end;\n  padding: 0 0 var(--ink-button-depth, 0);\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-decoration: none;\n  cursor: pointer;\n  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;\n}\n\n.ink-el-button-surface {\n  display: inline-flex;\n  width: 100%;\n  min-width: 0;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ink-icon-gap, 8px);\n  overflow: hidden;\n  color: inherit;\n  fill: currentColor;\n  text-align: center;\n  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;\n}\n\n.ink-el-button:hover, .ink-el-button:focus, .ink-el-button:visited {\n  color: inherit;\n}\n\n.ink-el-button:active .ink-el-button-surface {\n  transform: translateY(min(var(--ink-button-depth, 0px), 3px));\n}\n\n.ink-el-button:focus-visible {\n  outline: 2px solid var(--ink-color-primary);\n  outline-offset: 2px;\n}\n\n.ink-el-button.is-align-left, .ink-el-button.is-align-center, .ink-el-button.is-align-right {\n  display: flex;\n  width: fit-content;\n}\n\n.ink-el-button.is-align-left {\n  margin-right: auto;\n}\n\n.ink-el-button.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-button.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-button-icon {\n  display: inline-flex;\n  align-items: center;\n}\n\n.ink-el-button-icon .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-image {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\n.ink-el-image-link {\n  display: block;\n  max-width: 100%;\n}\n\n.ink-el-image-figure {\n  margin: 0;\n  max-width: 100%;\n}\n\n.ink-el-image-figure img {\n  display: block;\n  width: 100%;\n  height: auto;\n}\n\n.ink-el-image-figure figcaption {\n  margin-top: 0.5em;\n  color: #7a7a7a;\n  font-size: 0.9em;\n  text-align: center;\n}\n\n.ink-el-image.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-image.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-icon {\n  display: inline-grid;\n  place-items: center;\n  font-size: 2.5rem;\n  line-height: 1;\n}\n\n.ink-el-icon-box {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n  gap: 0;\n}\n\n.ink-el-icon-box .ink-el-icon {\n  margin-bottom: 15px;\n  color: var(--ink-color-primary, #6ec1e4);\n  font-size: 40px;\n  transition: color 0.3s;\n}\n\n.ink-el-icon-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-icon-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: #7a7a7a;\n  line-height: 1.5;\n}\n\n.ink-el-image-box {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  text-align: left;\n}\n\n.ink-el-image-box > img {\n  width: 100%;\n  margin-bottom: 15px;\n  object-fit: cover;\n}\n\n.ink-el-image-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-image-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: #7a7a7a;\n  line-height: 1.5;\n}\n\n.ink-el-icon-list {\n  display: grid;\n  gap: 0.6rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.ink-el-icon-list li {\n  display: flex;\n  gap: 0.7rem;\n  align-items: center;\n}\n\n.ink-el-icon-list .material-symbols-rounded {\n  flex: none;\n  font-size: 1.2em;\n  color: var(--ink-color-primary, #6ec1e4);\n}\n\n.ink-el-icon-list a {\n  color: inherit;\n  text-decoration: none;\n}\n\n.ink-el-social {\n  display: flex;\n  gap: 0.5rem;\n}\n\n.ink-el-social a {\n  display: grid;\n  width: 40px;\n  height: 40px;\n  place-items: center;\n  border-radius: 50%;\n  background: #54595f;\n  color: #fff;\n  text-decoration: none;\n  transition: background 0.3s;\n}\n\n.ink-el-social a:hover {\n  background: #7a7a7a;\n}\n\n.ink-el-social .material-symbols-rounded {\n  font-size: 20px;\n}\n\n.ink-el-counter {\n  display: flex;\n  justify-content: center;\n  align-items: stretch;\n  flex-direction: column-reverse;\n}\n\n.ink-el-counter-number {\n  display: flex;\n  justify-content: center;\n  font-size: 69px;\n  font-weight: 600;\n  line-height: 1;\n  text-align: center;\n}\n\n.ink-el-counter-title {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 0;\n  padding: 0;\n  font-size: 19px;\n  font-weight: 400;\n  line-height: 2.5;\n  text-align: center;\n}\n\n.ink-el-progress {\n  text-align: left;\n}\n\n.ink-el-progress-track {\n  position: relative;\n  height: 30px;\n  overflow: hidden;\n  border-radius: 2px;\n  background: #e8eaeb;\n}\n\n.ink-el-progress-value {\n  display: flex;\n  height: 100%;\n  align-items: center;\n  background: #818a91;\n  border-radius: 2px;\n  font-size: 11px;\n  line-height: 30px;\n  color: #fff;\n  transition: width 1s ease-in-out;\n}\n\n.ink-el-progress-value span {\n  flex: 1;\n  padding-inline-start: 15px;\n}\n\n.ink-el-progress-value b {\n  padding-inline-end: 15px;\n  font-weight: 400;\n}\n\n.ink-el-rating {\n  display: flex;\n  gap: 0.1em;\n  font-size: 1.5rem;\n  line-height: 1;\n  color: #818a91;\n}\n\n.ink-el-rating .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-rating .is-rated {\n  color: #f0ad4e;\n}\n\n.ink-el-testimonial {\n  display: flex;\n  flex-direction: column;\n  gap: 1rem;\n}\n\n.ink-el-testimonial blockquote {\n  margin: 0;\n  font-size: 1.1rem;\n  line-height: 1.6;\n}\n\n.ink-el-testimonial figcaption {\n  display: flex;\n  gap: 0.75rem;\n  align-items: center;\n}\n\n.ink-el-testimonial img, .ink-el-avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.ink-el-testimonial-name {\n  font-weight: 600;\n}\n\n.ink-el-testimonial-role {\n  color: #7a7a7a;\n  font-size: 0.9rem;\n}\n\n.ink-builder-design .ink-el-query-loop {\n  outline: 1px dashed rgba(127, 127, 127, 0.35);\n  outline-offset: 3px;\n}\n\n.ink-builder-design .ink-el-post-content {\n  display: flex;\n  min-height: 96px;\n  align-items: center;\n  justify-content: center;\n  border: 1px dashed rgba(127, 127, 127, 0.5);\n  border-radius: 8px;\n  color: #8a8a8a;\n  font-size: 12px;\n  font-weight: 500;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n}\n\n.ink-el-tabs-nav {\n  display: flex;\n  gap: 0;\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-tabs-nav button {\n  position: relative;\n  padding: 0.75rem 1rem;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\n\n.ink-el-tabs-nav button.is-active {\n  border-bottom-color: var(--ink-color-primary, #6ec1e4);\n  color: var(--ink-color-primary, #6ec1e4);\n}\n\n.ink-el-tab-panel {\n  padding: 1rem 0;\n  line-height: 1.6;\n}\n\n/* Panel mode: the host only positions designed tab panels, it adds no chrome of its own. */\n.ink-el-tabs-panels {\n  display: block;\n}\n\n.ink-el-tabs-panels > .ink-el-tab-panel {\n  padding: 1rem 0;\n}\n\n.ink-el-tab-panel[hidden] {\n  display: none;\n}\n\n.ink-el-accordion {\n  display: grid;\n}\n\n.ink-el-accordion details {\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-accordion summary {\n  padding: 1rem 0;\n  font-weight: 600;\n  cursor: pointer;\n  list-style: none;\n}\n\n.ink-el-accordion summary::-webkit-details-marker {\n  display: none;\n}\n\n.ink-el-accordion details > div {\n  padding: 0 0 1rem;\n  line-height: 1.6;\n}\n\n.ink-el-timeline-accordion {\n  display: grid;\n  gap: 1rem;\n}\n\n.ink-el-timeline-item {\n  overflow: hidden;\n  border-radius: 1.5rem;\n  background: #111;\n  color: #fff;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-question {\n  display: flex;\n  width: 100%;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 1.35rem 1.5rem;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.ink-el-timeline-copy, .ink-el-timeline-eyebrow, .ink-el-timeline-title {\n  display: block;\n}\n\n.ink-el-timeline-eyebrow {\n  margin-bottom: 0.35rem;\n  color: #a970ff;\n  font-size: 0.75rem;\n  font-weight: 700;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n}\n\n.ink-el-timeline-title {\n  font-size: clamp(1rem, 2vw, 1.35rem);\n}\n\n.ink-el-timeline-glyph {\n  font-size: 1.6rem;\n  font-weight: 300;\n  transition: transform var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-content {\n  padding: 0 1.5rem 1.5rem;\n  color: #aaa;\n  line-height: 1.65;\n}\n\n.ink-el-timeline-item:not(.is-open) > .ink-el-timeline-content {\n  display: none;\n}\n\n.ink-el-timeline-item.is-open .ink-el-timeline-glyph {\n  transform: rotate(45deg);\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item] {\n  overflow: hidden !important;\n  height: auto !important;\n  min-height: 0 !important;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item]:not(.is-open) [data-ink-timeline-content] {\n  display: none !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-question] {\n  cursor: pointer;\n}\n\n.ink-el-alert {\n  display: flex;\n  gap: 0.75rem;\n  padding: 1rem;\n  border: 1px solid color-mix(in srgb, var(--alert-color) 35%, transparent);\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--alert-color) 8%, white);\n}\n\n.ink-el-alert > .material-symbols-rounded {\n  flex: none;\n  color: var(--alert-color);\n}\n\n.ink-el-alert strong, .ink-el-alert span {\n  display: block;\n}\n\n.ink-el-audio {\n  width: 100%;\n}\n\n.ink-el-video {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-map {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-gallery {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 0.75rem;\n}\n\n.ink-el-gallery img {\n  width: 100%;\n  aspect-ratio: 1;\n  object-fit: cover;\n}\n\n.ink-el-gallery[data-lightbox=true] img {\n  cursor: zoom-in;\n}\n\n.ink-el-carousel {\n  position: relative;\n  overflow: hidden;\n}\n\n.ink-el-carousel-track {\n  display: flex;\n  transition: transform 0.45s ease;\n}\n\n.ink-el-carousel-slide {\n  flex: 0 0 100%;\n  min-width: 0;\n}\n\n.ink-el-carousel-slide img {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  object-fit: cover;\n}\n\n.ink-el-carousel-nav {\n  position: absolute;\n  z-index: 2;\n  top: 50%;\n  display: flex;\n  width: 40px;\n  height: 40px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(0, 0, 0, 0.45);\n  color: #fff;\n  cursor: pointer;\n  transform: translateY(-50%);\n  transition: background 0.15s;\n}\n\n.ink-el-carousel-nav:hover {\n  background: rgba(0, 0, 0, 0.65);\n}\n\n.ink-el-carousel-nav:disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n\n.ink-el-carousel-nav.is-prev {\n  left: 10px;\n}\n\n.ink-el-carousel-nav.is-next {\n  right: 10px;\n}\n\n.ink-el-carousel-nav .material-symbols-rounded, .ink-el-carousel-nav .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-carousel-dots {\n  position: absolute;\n  z-index: 2;\n  right: 0;\n  bottom: 10px;\n  left: 0;\n  display: flex;\n  gap: 7px;\n  justify-content: center;\n}\n\n.ink-el-carousel-dot {\n  width: 9px;\n  height: 9px;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.6);\n  cursor: pointer;\n  transition: background 0.15s, transform 0.15s;\n}\n\n.ink-el-carousel-dot.is-active, .ink-el-carousel-dot:hover {\n  background: #fff;\n}\n\n.ink-el-carousel-dot.is-active {\n  transform: scale(1.25);\n}\n\n/* Gallery lightbox (ephemeral overlay created by the widget runtime) */\n.ink-lightbox {\n  position: fixed;\n  inset: 0;\n  z-index: 100000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: rgba(0, 0, 0, 0.92);\n}\n\n.ink-lightbox-image {\n  max-width: 86vw;\n  max-height: 82vh;\n  box-shadow: 0 8px 50px rgba(0, 0, 0, 0.55);\n}\n\n.ink-lightbox-close, .ink-lightbox-prev, .ink-lightbox-next {\n  position: absolute;\n  z-index: 2;\n  display: flex;\n  width: 42px;\n  height: 42px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.15);\n  color: #fff;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.ink-lightbox-close:hover, .ink-lightbox-prev:hover, .ink-lightbox-next:hover {\n  background: rgba(255, 255, 255, 0.3);\n}\n\n.ink-lightbox-close {\n  top: 14px;\n  right: 14px;\n}\n\n.ink-lightbox-prev {\n  top: 50%;\n  left: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox-next {\n  top: 50%;\n  right: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox .material-symbols-rounded, .ink-lightbox .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-plugin {\n  padding: 1rem;\n  border: 1px dashed #a4afb7;\n  background: #f8fafc;\n  color: #54595f;\n  font: 13px ui-monospace, monospace;\n}\n\n@media (max-width: 767px) {\n  .ink-el-gallery {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .ink-el-icon-box, .ink-el-image-box {\n    align-items: center;\n    text-align: center;\n  }\n  .ink-el-image-box > img {\n    width: 100%;\n  }\n}";
 
 /***/ }),
 

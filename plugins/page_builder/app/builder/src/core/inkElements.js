@@ -3,6 +3,7 @@ const make = (document, tag, className = '', text = null) => {
 };
 import { renderIcon } from './icons.js';
 import { boxedLayerStyleMap, renderShell } from './inkFoundationElements.js';
+import { avatarPlaceholder, setImageSource } from './placeholders.js';
 const icon = (document, name, className = '') => renderIcon(document, name, className);
 const url = (value) => typeof value === 'object' ? value.url : value;
 
@@ -63,6 +64,10 @@ const STRUCTURE_PRESETS = {
     '33,67': '2 columns · 33/67',
 };
 const structureChoices = Object.entries(STRUCTURE_PRESETS).map(([value, label]) => ({ value, label }));
+
+// An empty gallery or carousel shows three placeholder slots, so it keeps its shape on the canvas
+// instead of collapsing to nothing until images are picked.
+const galleryItems = (node) => (Array.isArray(node.settings.images) && node.settings.images.length ? node.settings.images : [{ url: '', alt: '' }, { url: '', alt: '' }, { url: '', alt: '' }]);
 
 function register(registry, definition) { registry.register({ category: 'General', controls: [], defaults: { settings: {}, styles: { base: {} } }, ...definition }); }
 
@@ -461,14 +466,20 @@ export default function registerInkElements(registry) {
         title: type === 'icon-box' ? 'Icon Box' : 'Image Box',
         icon: type === 'icon-box' ? 'featured_play_list' : 'image',
         defaults: { settings: { title: 'Feature title', description: 'A short description that explains this feature.', icon: 'auto_awesome', image: '', url: '' }, styles: { base: {} } },
-        selectors: { root: '&', icon: '.ink-el-icon', media: 'img', title: '.ink-el-box-title', description: '.ink-el-box-desc', link: '.ink-el-box-link' },
+        selectors: { root: '&', icon: '.ink-el-icon', media: '.ink-el-box-media', title: '.ink-el-box-title', description: '.ink-el-box-desc', link: '.ink-el-box-link' },
         controls: [
             ...(type === 'icon-box' ? [{ tab: 'content', section: 'Content', name: 'icon', type: 'icon', label: 'Icon' }] : [{ tab: 'content', section: 'Content', name: 'image', type: 'media', label: 'Image' }]),
             { tab: 'content', section: 'Content', name: 'title', type: 'text', label: 'Title' },
             { tab: 'content', section: 'Content', name: 'description', type: 'textarea', label: 'Description' },
             { tab: 'content', section: 'Content', name: 'url', type: 'url', label: 'Link' },
-            { tab: 'style', target: 'styles', section: 'Icon', name: 'color', type: 'color', label: 'Icon color', part: 'icon' },
-            { tab: 'style', target: 'styles', section: 'Icon', name: 'font-size', type: 'size', label: 'Icon size', units: ['px', 'rem'], responsive: true, part: 'icon' },
+            // Each box styles the visual it actually draws: an icon box its glyph, an image box its picture.
+            ...(type === 'icon-box' ? [
+                { tab: 'style', target: 'styles', section: 'Icon', name: 'color', type: 'color', label: 'Icon color', part: 'icon' },
+                { tab: 'style', target: 'styles', section: 'Icon', name: 'font-size', type: 'size', label: 'Icon size', units: ['px', 'rem'], responsive: true, part: 'icon' },
+            ] : [
+                { tab: 'style', target: 'styles', section: 'Image', name: 'media-radius', type: 'size', label: 'Corner radius', units: ['px', '%', 'rem'], property: 'border-radius', part: 'media' },
+                { tab: 'style', target: 'styles', section: 'Image', name: 'media-aspect-ratio', type: 'select', label: 'Aspect ratio', options: [{ value: '', label: 'Original' }, { value: '1 / 1', label: 'Square' }, { value: '4 / 3', label: '4:3' }, { value: '3 / 2', label: '3:2' }, { value: '16 / 9', label: '16:9' }], property: 'aspect-ratio', part: 'media' },
+            ]),
             { tab: 'style', target: 'styles', section: 'Title', name: 'title-color', type: 'color', label: 'Title color', property: 'color', part: 'title' },
             { tab: 'style', target: 'styles', section: 'Description', name: 'description-color', type: 'color', label: 'Description color', property: 'color', part: 'description' },
             ...spacing,
@@ -481,11 +492,11 @@ export default function registerInkElements(registry) {
             if (targetUrl) {
                 const link = make(domDocument, 'a', 'ink-el-box-link'); link.href = targetUrl;
                 if (type === 'icon-box') link.append(icon(domDocument, node.settings.icon, 'ink-el-icon'));
-                else { const image = make(domDocument, 'img'); image.src = node.settings.image || ''; image.alt = node.settings.title || ''; link.append(image); }
+                else { const image = make(domDocument, 'img', 'ink-el-box-media'); setImageSource(image, node.settings.image); image.alt = node.settings.title || ''; link.append(image); }
                 link.append(content); root.append(link);
             } else {
                 if (type === 'icon-box') root.append(icon(domDocument, node.settings.icon, 'ink-el-icon'));
-                else { const image = make(domDocument, 'img'); image.src = node.settings.image || ''; image.alt = node.settings.title || ''; root.append(image); }
+                else { const image = make(domDocument, 'img', 'ink-el-box-media'); setImageSource(image, node.settings.image); image.alt = node.settings.title || ''; root.append(image); }
                 root.append(content);
             }
             return root;
@@ -509,8 +520,8 @@ export default function registerInkElements(registry) {
                 const li = make(domDocument, 'li');
                 const textEl = make(domDocument, 'span', 'ink-el-icon-list-text', item.text);
                 const itemUrl = url(item.url);
-                if (itemUrl) { const link = make(domDocument, 'a'); link.href = itemUrl; link.append(icon(domDocument, item.icon), textEl); li.appendChild(link); }
-                else li.append(icon(domDocument, item.icon), textEl);
+                if (itemUrl) { const link = make(domDocument, 'a'); link.href = itemUrl; link.append(icon(domDocument, item.icon, 'ink-el-icon'), textEl); li.appendChild(link); }
+                else li.append(icon(domDocument, item.icon, 'ink-el-icon'), textEl);
                 root.append(li);
             });
             return root;
@@ -604,7 +615,7 @@ export default function registerInkElements(registry) {
             const root = make(domDocument, 'figure', 'ink-el-testimonial');
             root.append(make(domDocument, 'blockquote', '', node.settings.quote));
             const caption = make(domDocument, 'figcaption');
-            const avatar = make(domDocument, 'img', 'ink-el-avatar'); avatar.src = node.settings.avatar || ''; avatar.alt = node.settings.name || '';
+            const avatar = make(domDocument, 'img', 'ink-el-avatar'); setImageSource(avatar, node.settings.avatar, avatarPlaceholder(node.settings.name)); avatar.alt = node.settings.name || '';
             const copy = make(domDocument, 'div');
             copy.append(make(domDocument, 'div', 'ink-el-testimonial-name', node.settings.name), make(domDocument, 'div', 'ink-el-testimonial-role', node.settings.role));
             caption.append(avatar, copy); root.append(caption); return root;
@@ -846,7 +857,7 @@ export default function registerInkElements(registry) {
         render: ({ domDocument }, node) => {
             const root = make(domDocument, 'div', 'ink-el-gallery');
             root.dataset.lightbox = node.settings.lightbox === false ? 'false' : 'true';
-            (node.settings.images || []).forEach((item) => { const image = make(domDocument, 'img'); image.src = typeof item === 'string' ? item : item.url; image.alt = item.alt || ''; image.loading = 'lazy'; root.append(image); });
+            galleryItems(node).forEach((item) => { const image = make(domDocument, 'img'); setImageSource(image, typeof item === 'string' ? item : item.url); image.alt = item.alt || ''; image.loading = 'lazy'; root.append(image); });
             return root;
         },
     });
@@ -867,9 +878,9 @@ export default function registerInkElements(registry) {
             root.dataset.loop = node.settings.loop ? 'true' : 'false';
             root.dataset.interval = String(node.settings.interval || 4000);
             const track = make(domDocument, 'div', 'ink-el-carousel-track');
-            (node.settings.images || []).forEach((item) => {
+            galleryItems(node).forEach((item) => {
                 const slide = make(domDocument, 'div', 'ink-el-carousel-slide');
-                const image = make(domDocument, 'img'); image.src = typeof item === 'string' ? item : item.url; image.alt = item.alt || ''; image.loading = 'lazy'; image.draggable = false;
+                const image = make(domDocument, 'img'); setImageSource(image, typeof item === 'string' ? item : item.url); image.alt = item.alt || ''; image.loading = 'lazy'; image.draggable = false;
                 slide.appendChild(image); track.appendChild(slide);
             });
             root.appendChild(track);

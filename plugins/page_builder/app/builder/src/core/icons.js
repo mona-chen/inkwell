@@ -96,8 +96,29 @@ export function iconValue(library, name) {
 }
 
 // Render an icon into a DOM element: Material = font glyph span, Phosphor/Lucide = inline SVG.
+// Material ligatures only draw when the icon font loads; without it a published page shows the word
+// ("star", "check"). The names elements actually use map onto the vendored Lucide set and render as
+// inline SVG, which needs no font, inherits colour and sizes with the text.
+const MATERIAL_TO_LUCIDE = {
+    check: 'check', check_circle: 'circle-check', star_outline: 'star', star_border: 'star', done: 'check', star: 'star', star_half: 'star-half', grade: 'star',
+    arrow_forward: 'arrow-right', arrow_back: 'arrow-left', arrow_upward: 'arrow-up', arrow_downward: 'arrow-down',
+    chevron_left: 'chevron-left', chevron_right: 'chevron-right', expand_more: 'chevron-down', expand_less: 'chevron-up',
+    close: 'x', add: 'plus', remove: 'minus', menu: 'menu', search: 'search', home: 'house', settings: 'settings',
+    mail: 'mail', email: 'mail', alternate_email: 'at-sign', phone: 'phone', call: 'phone', location_on: 'map-pin', place: 'map-pin', public: 'globe',
+    language: 'globe', auto_awesome: 'sparkles', favorite: 'heart', bolt: 'zap', flash_on: 'zap', shield: 'shield',
+    security: 'shield-check', group: 'users', people: 'users', person: 'user', rocket_launch: 'rocket', lightbulb: 'lightbulb',
+    calendar_today: 'calendar', event: 'calendar', schedule: 'clock', access_time: 'clock', download: 'download',
+    open_in_new: 'external-link', link: 'link', info: 'info', warning: 'triangle-alert', error: 'circle-alert',
+    play_arrow: 'play', pause: 'pause', format_quote: 'quote', chat: 'message-circle', send: 'send', lock: 'lock',
+    trending_up: 'trending-up', insights: 'chart-line', bar_chart: 'chart-column', verified: 'badge-check',
+    support_agent: 'headset', payments: 'credit-card', shopping_cart: 'shopping-cart', code: 'code', cloud: 'cloud',
+    thumb_up: 'thumbs-up', edit: 'pencil', delete: 'trash-2', share: 'share-2', visibility: 'eye', bookmark: 'bookmark',
+};
+
 export function renderIcon(domDocument, value, className = '') {
-    const { library, name } = resolveIcon(value);
+    const resolved = resolveIcon(value);
+    const lucideName = resolved.library === 'material' ? MATERIAL_TO_LUCIDE[resolved.name || 'star'] : null;
+    const { library, name } = lucideName && LIBRARIES.lucide.data?.[lucideName] ? { library: 'lucide', name: lucideName } : resolved;
     if (library === 'material') {
         const span = domDocument.createElement('span');
         span.className = `material-symbols-rounded ${className}`.trim();

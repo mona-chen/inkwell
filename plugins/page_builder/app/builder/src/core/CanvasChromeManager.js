@@ -1,4 +1,5 @@
 import { renderIcon } from './icons.js';
+import { layerName } from './layerNames.js';
 
 // Screen-space labels and actions remain legible at every zoom. Resize / rotate gestures
 // still belong to the runtime's iframe overlays and history, not a second document model.
@@ -40,13 +41,15 @@ export default class CanvasChromeManager {
         const x = iframe.left - stage.left + left * scale, y = iframe.top - stage.top + top * scale, width = (right - left) * scale, height = (bottom - top) * scale;
         this.host.style.cssText = `left:${x}px;top:${y}px;width:${width}px;height:${height}px`;
         const node = selected.at(-1).node;
-        this.label.textContent = selected.length > 1 ? `${selected.length} layers` : node.settings.label || node.settings.importedAttributes?.['data-framer-name'] || this.runtime.elements.get(node.type).title;
+        this.label.textContent = selected.length > 1 ? `${selected.length} layers` : layerName(node, this.runtime.elements.get(node.type));
         this.size.textContent = `${Math.round(right - left)} × ${Math.round(bottom - top)}`;
         this.actions.querySelector('[data-selection-action="parent"]').disabled = !this.runtime.document.parentOf(node.id);
         this.actions.querySelector('[data-selection-action="duplicate"]').disabled = selected.length > 1 || node.settings.locked;
         this.actions.querySelector('[data-selection-action="delete"]').disabled = selected.some(({ node: layer }) => layer.settings.locked);
         this.actions.hidden = selected.length > 1 || width < 260;
         this.host.classList.toggle('is-multiple', selected.length > 1);
+        // The size readout is feedback for a resize, not a permanent label over the next layer's content.
+        this.host.classList.toggle('is-resizing', this.builder.iframeDoc.body.classList.contains('ink-is-resizing'));
     }
     destroy() { cancelAnimationFrame(this.frame); this.observer?.disconnect(); this.builder.iframeDoc.removeEventListener('scroll', this.schedule, true); this.unsubscribers.forEach((off) => off()); this.host?.remove(); }
 }

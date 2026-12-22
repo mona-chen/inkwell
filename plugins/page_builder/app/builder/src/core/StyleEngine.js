@@ -10,6 +10,21 @@ const componentStateSelector = (state) => `[data-ink-state="${stateNameFromKey(s
 const DEVICE_WIDTHS = { desktop: null, tablet: 'tablet', mobile: 'mobile' };
 import { usedFonts, fontImportUrl, customFontFaces } from './fonts.js';
 import { designSystemCss } from './designTokens.js';
+
+const blurValue = (value) => {
+    const size = value && typeof value === 'object' ? Number(value.size) : Number.parseFloat(value);
+    return Number.isFinite(size) && size > 0 ? `blur(${size}px)` : 'none';
+};
+// Layer properties that compile to more than one declaration (see ElementRegistry LAYER_CONTROLS).
+// An element's own styleMap entry for the same name still wins.
+const LAYER_STYLE_MAP = {
+    'backdrop-blur': (value) => ({ 'backdrop-filter': blurValue(value), '-webkit-backdrop-filter': blurValue(value) }),
+    'line-clamp': (value) => {
+        const lines = Math.round(Number(value));
+        if (!Number.isFinite(lines) || lines <= 0) return { '-webkit-line-clamp': 'unset', overflow: 'visible' };
+        return { display: '-webkit-box', '-webkit-box-orient': 'vertical', '-webkit-line-clamp': String(lines), 'line-clamp': String(lines), overflow: 'hidden' };
+    },
+};
 import { DEFAULT_THEME_COLORS, DEFAULT_THEME_TYPOGRAPHY, DEFAULT_THEME_SPACING } from './themeDefaults.js';
 import { isRecord, previewValue, shapeOf, sizeCss, toSize } from './styleValues.js';
 
@@ -127,7 +142,7 @@ export default class StyleEngine {
                 const bySelector = new Map();
                 Object.entries(settings).forEach(([key, value]) => {
                     if (value === undefined || value === null || value === '') return;
-                    const descriptor = map[key] || {};
+                    const descriptor = map[key] || LAYER_STYLE_MAP[key] || {};
                     const control = meta.get(key) || {};
                     let suffix = descriptor.selector;
                     if (suffix === undefined) {
