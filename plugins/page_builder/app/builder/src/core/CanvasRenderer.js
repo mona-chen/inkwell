@@ -3,6 +3,7 @@ import { SHADER_RUNTIME } from './shaderRuntime.js';
 import { SCROLL_MOTION_RUNTIME } from './scrollMotionRuntime.js';
 import { normalizeMotionGroup, effectiveMotion } from './motionGroups.js';
 import { INTERACTION_RUNTIME } from './interactionRuntime.js';
+import { TEXT_REVEAL_RUNTIME, normalizeTextReveal } from './textRevealRuntime.js';
 import { elementStateNames, initialState, normalizeInteractions } from './states.js';
 import { renderIcon } from './icons.js';
 import { previewNode } from './DynamicData.js';
@@ -266,6 +267,8 @@ export default class CanvasRenderer {
         if (motion && ['scroll', 'enter'].includes(motion.trigger)) {
             element.dataset.inkScrollMotion = JSON.stringify(motion);
         }
+        const reveal = normalizeTextReveal(node.settings);
+        if (reveal) element.dataset.inkTextReveal = JSON.stringify(reveal);
         const ownGroup = normalizeMotionGroup(node.settings?.motionGroup);
         if (ownGroup) element.dataset.inkMotionGroup = JSON.stringify(ownGroup);
         // Component state: the variant this element is authored in. It is data, not script, so
@@ -426,7 +429,7 @@ export default class CanvasRenderer {
         const doc = this.root.ownerDocument;
         const script = doc.createElement('script');
         script.dataset.inkWidgetRuntime = '';
-        script.textContent = WIDGET_RUNTIME + SHADER_RUNTIME + SCROLL_MOTION_RUNTIME + INTERACTION_RUNTIME;
+        script.textContent = WIDGET_RUNTIME + SHADER_RUNTIME + SCROLL_MOTION_RUNTIME + INTERACTION_RUNTIME + TEXT_REVEAL_RUNTIME;
         return script;
     }
 

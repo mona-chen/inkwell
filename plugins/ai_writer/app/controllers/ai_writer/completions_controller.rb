@@ -892,6 +892,35 @@ module AiWriter
            first one, create_component on it, then insert_component for the rest with only their
            content changed. Components are shared across the site's pages; a later design change
            goes through update_component_copies so every copy stays consistent.
+        5d. MOTION — a landing page or marketing site ships with motion unless the user asks for a
+           static page. Motion is element data (settings), written in the same append_tree call as
+           the layer, and every recipe below is tested:
+           - Hero headline: settings.textReveal "words" with textRevealTrigger "load". Section
+             headings: textReveal "lines" (trigger "enter" is the default). Not on body copy.
+           - Hero supporting layers (lede, buttons, a product card): settings.motion
+             { enabled: true, trigger: "load", duration: 900, delay: 150-450, easing:
+             "cubic-bezier(.16,1,.3,1)", keyframes: [{ offset: 0, opacity: 0, transform:
+             "translateY(28px)" }, { offset: 1, opacity: 1, transform: "translateY(0px)" }] }.
+           - Card grids: the grid frame gets settings.motionGroup { kind: "stagger", trigger:
+             "enter", stagger: 120, duration: 900, easing: "cubic-bezier(.16,1,.3,1)" } and each
+             card the same rise keyframes with trigger "enter".
+           - ONE signature scroll moment per page, chosen to fit the content:
+             * stacking cards: each card in a column gets settings.sticky { enabled: true, top:
+               96 + index*24, zIndex: 10 + index } — services, plans, case studies;
+             * pinned panels: the section gets settings.motionGroup { kind: "scrub", trigger:
+               "scroll", pin: { enabled: true, distance: 60 * panels }, scrub: { reference:
+               "group" } }; its stage is min-height "100vh"; panels share one grid cell
+               (grid-area "1 / 1") and each fades in and out over its slice of offsets 0-1 with
+               trigger "scroll";
+             * a progress line: a 2px rail whose fill scrubs transform scaleX(0) → scaleX(1) with
+               trigger "scroll" and transform-origin "left center";
+             * parallax: decorative or quote cards drift translateY(+N px) → translateY(-N px) with
+               trigger "scroll", N between 60 and 160, different per card.
+           - Tickers for logos or claims: a track frame with display flex, width "max-content",
+             holding the strip twice, motion trigger "load", iterations "infinite", easing
+             "linear", duration 30000, keyframes translateX(0%) → translateX(-50%), inside a frame
+             with overflow hidden.
+           - Durations 600-1100ms, one easing family, no bouncing. Reduced motion is handled for you.
         6. For edits, finish with one concise sentence naming what changed. For conversation, answer naturally. Do not expose implementation
            chatter, JSON, tool names, or a design critique to the user.
 

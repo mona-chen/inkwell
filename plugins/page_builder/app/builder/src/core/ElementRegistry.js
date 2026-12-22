@@ -30,6 +30,10 @@ const LAYER_CONTROLS = [
 const TEXT_LAYER_CONTROLS = [
     { tab: 'style', target: 'styles', section: 'Typography', name: 'text-fill', type: 'select', label: 'Text fill', options: [{ value: '', label: 'Solid colour' }, { value: 'accent', label: 'Accent gradient' }, { value: 'sunset', label: 'Sunset' }, { value: 'ocean', label: 'Ocean' }, { value: 'aurora', label: 'Aurora' }, { value: 'mono', label: 'Silver' }] },
     { tab: 'style', target: 'styles', section: 'Typography', name: 'line-clamp', type: 'number', label: 'Max lines', responsive: true },
+    { tab: 'advanced', target: 'settings', section: 'Motion', name: 'textReveal', type: 'select', label: 'Text reveal', options: [{ value: '', label: 'None' }, { value: 'words', label: 'Word by word' }, { value: 'lines', label: 'Line by line' }, { value: 'letters', label: 'Letter by letter' }] },
+    { tab: 'advanced', target: 'settings', section: 'Motion', name: 'textRevealTrigger', type: 'choose', label: 'Reveal when', options: [{ value: 'enter', label: 'In view' }, { value: 'load', label: 'Page load' }], condition: { textReveal: '__not_empty__' } },
+    { tab: 'advanced', target: 'settings', section: 'Motion', name: 'textRevealStagger', type: 'number', label: 'Stagger (ms)', condition: { textReveal: '__not_empty__' } },
+    { tab: 'advanced', target: 'settings', section: 'Motion', name: 'textRevealDelay', type: 'number', label: 'Delay (ms)', condition: { textReveal: '__not_empty__' } },
     { tab: 'style', target: 'styles', section: 'Typography', name: 'text-wrap', type: 'choose', label: 'Wrap', options: [{ value: 'wrap', label: 'Normal' }, { value: 'balance', label: 'Balance' }, { value: 'pretty', label: 'Pretty' }, { value: 'nowrap', label: 'None' }], responsive: true },
 ];
 

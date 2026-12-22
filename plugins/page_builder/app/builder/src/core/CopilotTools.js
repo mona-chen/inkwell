@@ -147,6 +147,7 @@ export function createCopilotTools(runtime, builder) {
                     'mask-fade': ['bottom', 'top', 'sides', 'edges', 'radial'],
                     'backdrop-blur': '{ size: 16, unit: "px" } — frosted glass over what is behind the layer',
                     'line-clamp': 'number of lines before text is cut with an ellipsis',
+                    textReveal: 'a SETTING on headings and paragraphs, not a style: "words" | "lines" | "letters", with textRevealTrigger "enter" (default) or "load", optional textRevealStagger and textRevealDelay in ms',
                     'text-wrap': ['balance', 'pretty', 'nowrap'],
                     'grid-column': 'e.g. "span 2" or "1 / -1" inside a grid parent', 'grid-row': 'e.g. "span 2"',
                     'justify-self': ['start', 'center', 'end', 'stretch'],

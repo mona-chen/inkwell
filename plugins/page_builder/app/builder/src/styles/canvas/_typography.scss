@@ -47,3 +47,10 @@
 .ink-el-read-more:hover { color: #4054b2; }
 
 .ink-el-anchor { display: block; position: relative; top: calc(-1 * var(--anchor-offset, 0px)); visibility: hidden; }
+
+// Text reveal (see core/textRevealRuntime.js). Each unit rises out of a mask; --i is its order.
+.ink-rv { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.ink-rv-word { display: inline-block; white-space: nowrap; }
+.ink-rv-i { display: inline-block; transform: translateY(105%); opacity: 0; transition: transform .9s cubic-bezier(.16, 1, .3, 1), opacity .6s ease; transition-delay: calc(var(--ink-rv-delay, 0ms) + var(--i, 0) * var(--ink-rv-stagger, 45ms)); }
+.is-revealed .ink-rv-i { transform: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ink-rv-i { transform: none; opacity: 1; transition: none; } }
