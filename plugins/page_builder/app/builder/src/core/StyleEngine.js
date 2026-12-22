@@ -17,7 +17,28 @@ const blurValue = (value) => {
 };
 // Layer properties that compile to more than one declaration (see ElementRegistry LAYER_CONTROLS).
 // An element's own styleMap entry for the same name still wins.
+const CLIP_SHAPES = {
+    circle: 'circle(50% at 50% 50%)', ellipse: 'ellipse(50% 50% at 50% 50%)', pill: 'inset(0 round 9999px)',
+    triangle: 'polygon(50% 0, 100% 100%, 0 100%)', diamond: 'polygon(50% 0, 100% 50%, 50% 100%, 0 50%)',
+    hexagon: 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)', arch: 'inset(0 round 50% 50% 0 0 / 30% 30% 0 0)',
+    slant: 'polygon(0 0, 100% 0, 100% 88%, 0 100%)', ticket: 'polygon(0 0, 100% 0, 100% 40%, 96% 50%, 100% 60%, 100% 100%, 0 100%, 0 60%, 4% 50%, 0 40%)',
+};
+const MASK_FADES = {
+    bottom: 'linear-gradient(to bottom, #000 60%, transparent)', top: 'linear-gradient(to top, #000 60%, transparent)',
+    sides: 'linear-gradient(to right, transparent, #000 15%, #000 85%, transparent)',
+    edges: 'radial-gradient(closest-side, #000 70%, transparent)', radial: 'radial-gradient(circle at 50% 40%, #000 30%, transparent 75%)',
+};
+const TEXT_FILLS = {
+    accent: 'linear-gradient(90deg, var(--ink-t-accent, #6750ff), var(--ink-t-text, #111827))',
+    sunset: 'linear-gradient(90deg, #ff7a18, #ff3d77 55%, #7c3aed)', ocean: 'linear-gradient(90deg, #0ea5e9, #6366f1)',
+    aurora: 'linear-gradient(90deg, #22d3ee, #a78bfa 50%, #f472b6)', mono: 'linear-gradient(180deg, #ffffff, #9ca3af)',
+};
 const LAYER_STYLE_MAP = {
+    'clip-shape': (value) => ({ 'clip-path': CLIP_SHAPES[value] || 'none' }),
+    'mask-fade': (value) => (MASK_FADES[value] ? { 'mask-image': MASK_FADES[value], '-webkit-mask-image': MASK_FADES[value] } : { 'mask-image': 'none', '-webkit-mask-image': 'none' }),
+    'text-fill': (value) => (TEXT_FILLS[value]
+        ? { 'background-image': TEXT_FILLS[value], '-webkit-background-clip': 'text', 'background-clip': 'text', '-webkit-text-fill-color': 'transparent', color: 'transparent' }
+        : { '-webkit-text-fill-color': 'currentcolor' }),
     'backdrop-blur': (value) => ({ 'backdrop-filter': blurValue(value), '-webkit-backdrop-filter': blurValue(value) }),
     'line-clamp': (value) => {
         const lines = Math.round(Number(value));

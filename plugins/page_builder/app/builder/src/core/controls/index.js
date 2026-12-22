@@ -6,6 +6,7 @@ import { SHADER_PRESETS, CUSTOM_SHADER_EXAMPLE, normalizeShader, validateCustomS
 // runtime) — no private PanelManager state.
 
 import { pickMedia, uploadMedia } from '../MediaPicker.js';
+import { tokenVariables, tokensFromPageSettings } from '../designTokens.js';
 import { RichTextAdapter } from '../RichTextAdapter.js';
 import { iconNames, iconCount, iconValue, resolveIcon, renderIcon, libraryTitle } from '../icons.js';
 import { availableFonts } from '../fonts.js';
@@ -544,7 +545,7 @@ export function size(panel, control, node, value, row) {
     const field = numericField({
         value, units: control.units || ['px'], defaultUnit: control.units?.[0] || 'px',
         min: control.min ?? null, max: control.max ?? null, step: control.step ?? 1,
-        ariaLabel: control.label || control.name, placeholder: control.placeholder || '',
+        ariaLabel: control.label || control.name, placeholder: control.placeholder || computedHint(panel, control, node),
         handle: row.querySelector(':scope > label'),
         onLive: (next) => panel.scrubValue(control, node, next, false),
         onCommit: (next) => panel.scrubValue(control, node, next, true),
@@ -1143,7 +1144,7 @@ const projectPalette = (panel, selectedNode) => {
 const rgbToHsv = ({ r, g, b }) => { const rr = r / 255; const gg = g / 255; const bb = b / 255; const max = Math.max(rr, gg, bb); const min = Math.min(rr, gg, bb); const d = max - min; let h = 0; if (d) h = max === rr ? ((gg - bb) / d) % 6 : max === gg ? (bb - rr) / d + 2 : (rr - gg) / d + 4; return { h: (h * 60 + 360) % 360, s: max ? d / max : 0, v: max }; };
 const hsvToRgb = ({ h, s, v, a = 1 }) => { const c = v * s; const x = c * (1 - Math.abs((h / 60) % 2 - 1)); const m = v - c; const parts = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x]; return { r: (parts[0] + m) * 255, g: (parts[1] + m) * 255, b: (parts[2] + m) * 255, a }; };
 
-function openColorStudio(anchor, source, onCommit, palette = INK_COLOR_PALETTE) {
+function openColorStudio(anchor, source, onCommit, palette = INK_COLOR_PALETTE, theme = []) {
     document.querySelector('.ink-v2-color-studio')?.remove();
     let rgba = colorChannels(source); let hsv = { ...rgbToHsv(rgba), a: rgba.a };
     const studio = document.createElement('div'); studio.className = 'ink-v2-color-studio'; studio.setAttribute('role', 'dialog'); studio.setAttribute('aria-label', 'Ink color studio');
@@ -1164,6 +1165,17 @@ function openColorStudio(anchor, source, onCommit, palette = INK_COLOR_PALETTE) 
     hex.addEventListener('change', () => { const next = colorChannels(`#${hex.value.replace('#', '')}`); hsv = { ...rgbToHsv(next), a: Number(alphaNumber.value) / 100 }; sync(); finish(); });
     alphaNumber.addEventListener('change', () => { hsv.a = Number(alphaNumber.value) / 100; sync(); finish(); });
     const paletteHost = studio.querySelector('.ink-v2-color-palette'); [...new Set(palette)].forEach((item) => { const swatch = document.createElement('button'); swatch.type = 'button'; swatch.title = item; swatch.setAttribute('aria-label', `Use ${item}`); swatch.style.setProperty('--swatch', item); swatch.addEventListener('click', () => { rgba = colorChannels(item); hsv = { ...rgbToHsv(rgba), a: rgba.a }; sync(); finish(); }); paletteHost.appendChild(swatch); });
+    if (theme.length) {
+        const themeLabel = document.createElement('label'); themeLabel.className = 'ink-v2-palette-label'; themeLabel.textContent = 'Theme';
+        const themeHost = document.createElement('div'); themeHost.className = 'ink-v2-theme-colors';
+        theme.forEach((item) => {
+            const chip = document.createElement('button'); chip.type = 'button'; chip.style.setProperty('--swatch', item.value); chip.title = `${item.name} · ${item.value}`;
+            chip.innerHTML = `<i></i><span>${item.name}</span>`;
+            chip.addEventListener('click', () => { document.removeEventListener('pointerdown', outside); studio.remove(); onCommit(item.token); });
+            themeHost.appendChild(chip);
+        });
+        studio.querySelector('.ink-v2-color-fields').after(themeLabel, themeHost);
+    }
     const eyeDropper = studio.querySelector('[data-eyedropper]'); eyeDropper.hidden = !window.EyeDropper;
     eyeDropper.addEventListener('click', async () => { try { const result = await new window.EyeDropper().open(); rgba = colorChannels(result.sRGBHex); hsv = { ...rgbToHsv(rgba), a: hsv.a }; sync(); finish(); } catch (_) { /* User cancelled the native picker. */ } });
     studio.querySelector('[data-close]').addEventListener('click', () => { document.removeEventListener('pointerdown', outside); studio.remove(); });
@@ -1171,16 +1183,47 @@ function openColorStudio(anchor, source, onCommit, palette = INK_COLOR_PALETTE) 
     setTimeout(() => document.addEventListener('pointerdown', outside), 0);
 }
 
-function colorTrigger(source, onCommit, palette) {
-    const rgba = colorChannels(source); const button = document.createElement('button'); button.type = 'button'; button.className = 'ink-v2-color-trigger'; button.style.setProperty('--ink-current-color', colorCss(rgba)); button.innerHTML = `<span></span><code>${colorHex(rgba).toUpperCase()}</code><em>${Math.round(rgba.a * 100)}%</em>`; button.addEventListener('click', () => openColorStudio(button, colorCss(rgba), onCommit, palette)); return button;
+function colorTrigger(source, onCommit, palette, theme = []) {
+    const rgba = colorChannels(source); const button = document.createElement('button'); button.type = 'button'; button.className = 'ink-v2-color-trigger'; button.style.setProperty('--ink-current-color', colorCss(rgba)); button.innerHTML = `<span></span><code>${colorHex(rgba).toUpperCase()}</code><em>${Math.round(rgba.a * 100)}%</em>`; button.addEventListener('click', () => openColorStudio(button, colorCss(rgba), onCommit, palette, theme)); return button;
+}
+
+// A size or number field shows what the layer renders with now, so an empty field never reads
+// as "zero" or "unset" while the canvas shows a value from the theme or a parent.
+function computedHint(panel, control, node) {
+    const shown = panel.computedValue?.(control, node) || '';
+    if (!shown || ['normal', 'auto', 'none', '0px'].includes(shown)) return '';
+    const px = /^(-?\d+(?:\.\d+)?)px$/.exec(shown);
+    return px ? String(Math.round(Number(px[1]) * 100) / 100) : shown;
+}
+
+const THEME_COLOR_NAMES = [['accent', 'Accent'], ['text', 'Text'], ['muted', 'Muted'], ['bg', 'Background'], ['surface', 'Surface'], ['border', 'Border'], ['accent-contrast', 'On accent']];
+
+// Theme colours the page's design system defines. Picking one stores `var(--ink-t-…)`, so the
+// layer follows the theme when it changes, the way Framer's colour styles do.
+function themeColors(panel) {
+    const variables = tokenVariables(tokensFromPageSettings(panel.runtime.document.data.settings || {}));
+    return THEME_COLOR_NAMES.map(([key, name]) => ({ name, token: `var(--ink-t-${key})`, value: variables[`--ink-t-${key}`] })).filter((item) => item.value);
 }
 
 export function color(panel, control, node, value, row) {
     const globals = panel.runtime.document.data.settings.theme?.colors || {};
-    const resolved = /^var\(--ink-color-([^)]+)\)$/.exec(String(value || ''));
-    const current = resolved ? globals[resolved[1]] || '#000000' : value || '#000000';
+    const theme = themeColors(panel);
+    const raw = String(value || '');
+    const legacy = /^var\(--ink-color-([^)]+)\)$/.exec(raw);
+    const token = theme.find((item) => item.token === raw.replace(/\s+/g, ''));
+    const inherited = !raw ? panel.computedValue?.(control, node) || '' : '';
+    const current = token ? token.value : legacy ? globals[legacy[1]] || '#000000' : raw || inherited || '#000000';
     const palette = [...projectPalette(panel, node), ...Object.values(globals), ...INK_COLOR_PALETTE];
-    const wrapper = document.createElement('div'); wrapper.className = 'ink-v2-color-control'; wrapper.appendChild(colorTrigger(current, (next) => panel.setValue(control, node, next), palette)); row.appendChild(wrapper); return row;
+    const wrapper = document.createElement('div'); wrapper.className = 'ink-v2-color-control';
+    const trigger = colorTrigger(current, (next) => panel.setValue(control, node, next), palette, theme);
+    if (token) { trigger.classList.add('is-token'); trigger.querySelector('code').textContent = token.name; trigger.querySelector('em').textContent = 'Theme'; }
+    else if (!raw) { trigger.classList.add('is-inherited'); trigger.querySelector('em').textContent = 'Auto'; trigger.title = 'Not set on this layer: this is the colour it inherits'; }
+    wrapper.appendChild(trigger);
+    if (raw) {
+        const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'ink-v2-color-clear'; clear.title = 'Remove this colour'; clear.setAttribute('aria-label', `Clear ${control.label || 'colour'}`); clear.textContent = '×';
+        clear.addEventListener('click', () => panel.setValue(control, node, '')); wrapper.appendChild(clear);
+    }
+    row.appendChild(wrapper); return row;
 }
 
 export function cssFilters(panel, control, node, value, row) {

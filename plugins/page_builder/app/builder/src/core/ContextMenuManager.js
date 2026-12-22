@@ -47,12 +47,15 @@ export default class ContextMenuManager {
             ['paste-styles', 'format_color_fill', 'Paste styles'], ['reset-styles', 'restart_alt', 'Reset styles'],
             ...(canFrame ? [['frame', 'crop', 'Frame selected layers'], ['group', 'group', 'Group selected layers']] : []),
             ...(node?.type === 'frame' && node.settings?.frameSelection ? [['unframe', 'ungroup', 'Unframe']] : []),
+            ...(this.runtime.componentOf?.(id)
+                ? [['push-component', 'sync', 'Update all copies'], ['reset-component', 'history', 'Reset to component'], ['detach-component', 'link_off', 'Detach from component']]
+                : node ? [['create-component', 'widgets', 'Create component']] : []),
             ['delete', 'delete', 'Delete'],
         ];
         actions.forEach(([action, icon, label]) => {
             const button = this.document.createElement('button'); button.type = 'button'; button.dataset.action = action;
             button.disabled = (action === 'paste' && !this.runtime.clipboard) || (action === 'paste-styles' && !this.runtime.styleClipboard);
-            const glyph = ({ edit: '✎', content_copy: '⧉', content_paste: '▣', control_point_duplicate: '⊕', format_paint: '◩', format_color_fill: '◪', restart_alt: '↶', delete: '×' })[icon] || '•';
+            const glyph = ({ edit: '✎', content_copy: '⧉', content_paste: '▣', control_point_duplicate: '⊕', format_paint: '◩', format_color_fill: '◪', restart_alt: '↶', delete: '×', sync: '⟳', history: '↺', link_off: '⌁', widgets: '◇' })[icon] || '•';
             button.innerHTML = `<span aria-hidden="true">${glyph}</span><span>${label}</span>`;
             button.addEventListener('click', () => { this.runtime.performElementAction(action, id); this.close(); }); menu.appendChild(button);
         });

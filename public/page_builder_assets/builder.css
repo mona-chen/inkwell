@@ -1713,6 +1713,68 @@ body {
   display: none !important;
 }
 
+.ink-inspector-component {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin-top: 8px;
+  padding: 6px;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 6px;
+  background: rgba(124, 92, 255, 0.08);
+}
+
+.ink-inspector-component:empty {
+  display: none;
+}
+
+.ink-inspector-component.is-plain {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.ink-inspector-component-name {
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow: hidden;
+  color: #c4b5fd;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ink-inspector-component-name::before {
+  content: "◇";
+  margin-right: 5px;
+}
+
+.ink-inspector-component button {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--ink-editor-border);
+  border-radius: 5px;
+  background: var(--ink-editor-surface);
+  color: var(--ink-editor-text);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ink-inspector-component button:hover {
+  border-color: var(--ink-editor-accent-bright);
+}
+
+.ink-inspector-component.is-plain button {
+  color: var(--ink-editor-muted);
+  background: transparent;
+}
+
+.ink-v2-navigator-row button.is-component, .ink-v2-navigator-row button.is-component .ink-v2-navigator-icon {
+  color: #c4b5fd;
+}
+
 .ink-v2-states {
   display: grid;
   grid-template-columns: repeat(var(--ink-state-count, 2), 1fr);
@@ -4731,6 +4793,97 @@ body.ink-is-scrubbing {
 .ink-v2-primary-field input, .ink-v2-primary-field textarea {
   min-height: 28px;
   font-size: 12px;
+}
+
+.ink-v2-color-control {
+  display: flex;
+  min-width: 0;
+  gap: 4px;
+  align-items: center;
+}
+
+.ink-v2-color-control > .ink-v2-color-trigger {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ink-v2-color-trigger.is-inherited code, .ink-v2-color-trigger.is-inherited em {
+  color: var(--ink-editor-faint);
+}
+
+.ink-v2-color-trigger.is-inherited > span {
+  opacity: 0.55;
+}
+
+.ink-v2-color-trigger.is-token code {
+  color: var(--ink-editor-text);
+  font-family: var(--ink-editor-font);
+}
+
+.ink-v2-color-trigger.is-token em {
+  color: var(--ink-editor-accent-bright);
+  font-style: normal;
+}
+
+.ink-v2-color-clear {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-editor-faint);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.ink-v2-color-clear:hover {
+  background: var(--ink-editor-surface);
+  color: var(--ink-editor-text);
+}
+
+.ink-v2-theme-colors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0 12px 8px;
+}
+
+.ink-v2-theme-colors button {
+  display: flex;
+  min-width: 0;
+  gap: 6px;
+  align-items: center;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--ink-editor-border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-editor-text);
+  font-size: 11px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ink-v2-theme-colors button:hover {
+  border-color: var(--ink-editor-accent-bright);
+}
+
+.ink-v2-theme-colors i {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.ink-v2-theme-colors span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ink-structure-window {

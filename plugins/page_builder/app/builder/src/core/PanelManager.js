@@ -11,6 +11,9 @@ import { SECTION_ICONS } from './editorIcons.js';
 import { THEME_PRESETS, applyDesignTokens, presetTokens, tokenVariables } from './designTokens.js';
 import { isArchetypeHidden, isElementHidden } from './clientConfig.js';
 import { layerName } from './layerNames.js';
+import { instancesOf, listComponents } from './components.js';
+
+const instancesCount = (document, componentId) => instancesOf(document, componentId).length;
 
 const labelFor = (option) => typeof option === 'object' ? option.label : String(option).replace(/-/g, ' ');
 const valueFor = (option) => typeof option === 'object' ? option.value : option;
@@ -377,6 +380,7 @@ export default class PanelManager {
         const groups = document.createElement('div');
         const draw = (query = '') => {
             groups.replaceChildren();
+            this.renderComponentLibrary(groups, query);
             this.renderSectionLibrary(groups, query);
             const definitions = this.runtime.elements.list().filter((definition) => !definition.internal && !definition.legacy && !isElementHidden(definition.type) && `${definition.title} ${definition.keywords.join(' ')}`.toLowerCase().includes(query.toLowerCase()));
             const categorized = Map.groupBy ? Map.groupBy(definitions, (definition) => definition.category) : definitions.reduce((map, definition) => map.set(definition.category, [...(map.get(definition.category) || []), definition]), new Map());
@@ -406,6 +410,52 @@ export default class PanelManager {
     // Named, editable sections — the same archetype vocabulary the Copilot composes with. Placed
     // first because a page is built from sections, then from elements inside them; a click or a
     // drop both go through the runtime's `archetype:insert` event.
+    // Component status for the selected layer: a copy shows which component it belongs to and how
+    // to share or drop its changes; any other layer can become a component.
+    renderComponentBar(node) {
+        const bar = document.createElement('div'); bar.className = 'ink-inspector-component';
+        const root = this.runtime.componentOf(node.id);
+        const button = (label, title, action) => { const item = document.createElement('button'); item.type = 'button'; item.textContent = label; item.title = title; item.addEventListener('click', () => this.runtime.performElementAction(action, node.id)); return item; };
+        if (!root) {
+            if (['header', 'footer'].includes(node.type)) return bar;
+            bar.classList.add('is-plain');
+            bar.append(button('Create component', 'Reuse this layer anywhere on the page and update every copy at once', 'create-component'));
+            return bar;
+        }
+        const entry = this.runtime.document.data.settings.components?.[root.settings.componentId];
+        const copies = entry ? this.runtime.document.data.children && instancesCount(this.runtime.document, entry.id) : 0;
+        const badge = document.createElement('span'); badge.className = 'ink-inspector-component-name';
+        badge.textContent = `${entry?.name || 'Component'}${copies > 1 ? ` · ${copies} copies` : ''}`;
+        bar.append(badge,
+            button('Update all', 'Apply this copy’s design to the component and every copy (each keeps its own text and images)', 'push-component'),
+            button('Reset', 'Drop this copy’s design changes', 'reset-component'),
+            button('Detach', 'Turn this copy back into ordinary layers', 'detach-component'));
+        return bar;
+    }
+
+    renderComponentLibrary(host, query = '') {
+        const search = String(query || '').toLowerCase();
+        const entries = listComponents(this.runtime.document.data.settings).filter((entry) => !search || `${entry.name} component`.toLowerCase().includes(search));
+        if (!entries.length) return;
+        const section = document.createElement('details'); section.className = 'ink-v2-library-section ink-v2-library-components'; section.open = true;
+        section.innerHTML = '<summary><strong>Components</strong><span class="material-symbols-rounded">expand_more</span></summary><div class="ink-v2-library-grid"></div>';
+        const grid = section.querySelector('.ink-v2-library-grid');
+        entries.forEach((entry) => {
+            const item = document.createElement('button'); item.type = 'button'; item.className = 'ink-v2-library-item ink-v2-library-item--component';
+            item.innerHTML = `<span class="material-symbols-rounded" aria-hidden="true">widgets</span><span></span>`;
+            item.lastElementChild.textContent = entry.name; item.title = `Add a copy of ${entry.name}`;
+            item.addEventListener('click', () => {
+                const selected = this.runtime.selection.selectedId ? this.runtime.document.get(this.runtime.selection.selectedId) : null;
+                const parent = selected && this.runtime.document.parentOf(selected.id);
+                const siblings = parent ? parent.children : this.runtime.document.data.children;
+                const target = selected ? { parentId: parent?.id || null, index: siblings.findIndex((child) => child.id === selected.id) + 1 } : {};
+                this.runtime.insertComponent(entry.id, target);
+            });
+            grid.appendChild(item);
+        });
+        host.appendChild(section);
+    }
+
     renderSectionLibrary(host, query = '') {
         const search = String(query || '').toLowerCase();
         const entries = listArchetypes().filter((entry) => !search
@@ -512,7 +562,7 @@ export default class PanelManager {
         } else {
             ancestors.forEach((ancestor) => path.append('›', crumb(labelOf(ancestor), () => this.runtime.selection.select(ancestor.id))));
         }
-        identity.append(name, path); wrapper.querySelector('.ink-v2-element-title').replaceWith(identity);
+        identity.append(name, path, this.renderComponentBar(node)); wrapper.querySelector('.ink-v2-element-title').replaceWith(identity);
         // One state selector for the whole inspector. A "Normal" dropdown repeated under every
         // section read as form noise; the author picks the state once and every state-aware section
         // below follows it.
@@ -726,6 +776,22 @@ export default class PanelManager {
     previewComponentState(node, state) {
         if (!node || !this.runtime?.events) return;
         this.runtime.events.emit('element:preview-state', { id: node.id, state: state && state.startsWith('state:') ? state : null });
+    }
+
+    // The value a style control's layer actually renders with when it stores none of its own:
+    // inherited, from the theme, or from the element's defaults. Shown as a hint, never written.
+    computedValue(control, node) {
+        if (control.target !== 'styles') return '';
+        const element = this.runtime.canvas?.instances?.get(node.id)?.element;
+        if (!element?.ownerDocument?.defaultView) return '';
+        const definition = this.runtime.elements.get(node.type);
+        const selector = control.part && control.part !== 'root' ? definition.selectors?.[control.part] : null;
+        let target = element;
+        if (selector && selector !== '&') { try { target = element.matches(selector) ? element : element.querySelector(selector); } catch (_) { target = null; } }
+        if (!target) return '';
+        const property = control.property || control.name;
+        if (property.startsWith('__') || !/^[a-z-]+$/.test(property)) return '';
+        return element.ownerDocument.defaultView.getComputedStyle(target).getPropertyValue(property).trim();
     }
 
     currentValue(control, node) {
@@ -979,7 +1045,8 @@ export default class PanelManager {
         } else {
             input = document.createElement('input');
             input.type = control.type === 'color' ? 'color' : control.type === 'number' ? 'number' : control.type === 'url' ? 'url' : control.type === 'date-time' ? 'datetime-local' : 'text';
-            input.value = value !== '' && value !== undefined && value !== null ? value : (control.default ?? (control.type === 'color' ? '#000000' : ''));
+            input.value = value !== '' && value !== undefined && value !== null ? value : (control.default ?? '');
+            if (input.value === '' && control.type !== 'color') { const shown = this.computedValue(control, node); if (shown && shown !== 'normal' && shown !== 'auto') input.placeholder = shown; }
         }
         const commit = () => {
             let next = input.value;
@@ -1017,6 +1084,7 @@ export default class PanelManager {
             const elementIcon = renderIcon(document, `lucide:${lucideName(definition.icon)}`, 'ink-v2-navigator-icon');
             const elementLabel = document.createElement('span'); elementLabel.dataset.inkNavigatorLabel = ''; elementLabel.textContent = layerName(node, definition); elementLabel.title = elementLabel.textContent; button.title = elementLabel.textContent;
             button.append(elementIcon, elementLabel);
+            if (node.settings.componentId) button.classList.add('is-component');
             if (node.id === this.runtime.selection.selectedId) button.classList.add('is-active');
             if (node.settings.hidden) button.classList.add('is-hidden');
             if (node.settings.locked) button.classList.add('is-locked');

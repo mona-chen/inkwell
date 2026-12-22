@@ -5108,6 +5108,8 @@ var ContextMenuManager = /*#__PURE__*/function () {
     key: "onContextMenu",
     value: function onContextMenu(event) {
       var _node$settings,
+        _this$runtime$compone,
+        _this$runtime,
         _this = this;
       var element = event.target.closest('[data-ink-element-id]');
       if (!element) return;
@@ -5123,7 +5125,7 @@ var ContextMenuManager = /*#__PURE__*/function () {
       var menu = this.document.createElement('div');
       menu.className = 'ink-editor-context-menu';
       menu.dataset.inkEditorOnly = '';
-      var actions = [['edit', 'edit', 'Edit'], ['copy', 'content_copy', 'Copy'], ['paste', 'content_paste', 'Paste'], ['duplicate', 'control_point_duplicate', 'Duplicate'], ['copy-styles', 'format_paint', 'Copy styles'], ['paste-styles', 'format_color_fill', 'Paste styles'], ['reset-styles', 'restart_alt', 'Reset styles']].concat(_toConsumableArray(canFrame ? [['frame', 'crop', 'Frame selected layers'], ['group', 'group', 'Group selected layers']] : []), _toConsumableArray((node === null || node === void 0 ? void 0 : node.type) === 'frame' && (_node$settings = node.settings) !== null && _node$settings !== void 0 && _node$settings.frameSelection ? [['unframe', 'ungroup', 'Unframe']] : []), [['delete', 'delete', 'Delete']]);
+      var actions = [['edit', 'edit', 'Edit'], ['copy', 'content_copy', 'Copy'], ['paste', 'content_paste', 'Paste'], ['duplicate', 'control_point_duplicate', 'Duplicate'], ['copy-styles', 'format_paint', 'Copy styles'], ['paste-styles', 'format_color_fill', 'Paste styles'], ['reset-styles', 'restart_alt', 'Reset styles']].concat(_toConsumableArray(canFrame ? [['frame', 'crop', 'Frame selected layers'], ['group', 'group', 'Group selected layers']] : []), _toConsumableArray((node === null || node === void 0 ? void 0 : node.type) === 'frame' && (_node$settings = node.settings) !== null && _node$settings !== void 0 && _node$settings.frameSelection ? [['unframe', 'ungroup', 'Unframe']] : []), _toConsumableArray((_this$runtime$compone = (_this$runtime = this.runtime).componentOf) !== null && _this$runtime$compone !== void 0 && _this$runtime$compone.call(_this$runtime, id) ? [['push-component', 'sync', 'Update all copies'], ['reset-component', 'history', 'Reset to component'], ['detach-component', 'link_off', 'Detach from component']] : node ? [['create-component', 'widgets', 'Create component']] : []), [['delete', 'delete', 'Delete']]);
       actions.forEach(function (_ref2) {
         var _ref3 = _slicedToArray(_ref2, 3),
           action = _ref3[0],
@@ -5141,7 +5143,11 @@ var ContextMenuManager = /*#__PURE__*/function () {
           format_paint: '◩',
           format_color_fill: '◪',
           restart_alt: '↶',
-          "delete": '×'
+          "delete": '×',
+          sync: '⟳',
+          history: '↺',
+          link_off: '⌁',
+          widgets: '◇'
         }[icon] || '•';
         button.innerHTML = "<span aria-hidden=\"true\">".concat(glyph, "</span><span>").concat(label, "</span>");
         button.addEventListener('click', function () {
@@ -9635,6 +9641,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./ContextMenuManager.js */ "./src/core/ContextMenuManager.js");
 /* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
 /* harmony import */ var _childHost_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./childHost.js */ "./src/core/childHost.js");
+/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
@@ -9651,6 +9659,8 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
+
 
 
 
@@ -10464,9 +10474,151 @@ var EditorRuntime = /*#__PURE__*/function () {
       this.selection.select(copy.id);
       return copy;
     }
+
+    // ---- Components (see components.js) -------------------------------------------------------
+    // Every component operation rewrites more than one layer, so each is one snapshot history step.
+  }, {
+    key: "snapshotStep",
+    value: function snapshotStep(label, mutate) {
+      var _this16 = this;
+      var before = this.serialize();
+      var after = null;
+      this.history.execute({
+        label: label,
+        "do": function _do() {
+          if (after) {
+            _this16.document.replace(after);
+            return;
+          }
+          mutate();
+          after = _this16.serialize();
+          _this16.document.replace(after);
+        },
+        undo: function undo() {
+          return _this16.document.replace(before);
+        }
+      });
+    }
+  }, {
+    key: "componentOf",
+    value: function componentOf(id) {
+      return (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.componentRootOf)(this.document, id);
+    }
+  }, {
+    key: "createComponent",
+    value: function createComponent() {
+      var _this17 = this;
+      var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.selection.selectedId;
+      var name = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+      var node = this.document.get(id);
+      if (!node || this.componentOf(id)) return null;
+      var componentId = "cmp_".concat(Math.random().toString(36).slice(2, 10));
+      var label = name || (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_19__.layerName)(node, this.elements.get(node.type));
+      this.snapshotStep("Create component \u201C".concat(label, "\u201D"), function () {
+        var live = _this17.document.get(id);
+        var keyedRoot = (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.keyed)(live);
+        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.designFrom)(keyedRoot);
+        design.settings = _objectSpread(_objectSpread({}, design.settings), {}, {
+          label: label
+        });
+        delete design.settings.componentId;
+        var components = _objectSpread(_objectSpread({}, _this17.document.data.settings.components || {}), {}, _defineProperty({}, componentId, {
+          id: componentId,
+          name: label,
+          tree: design
+        }));
+        _this17.document.data.settings = _objectSpread(_objectSpread({}, _this17.document.data.settings), {}, {
+          components: components
+        });
+        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.instantiate)(design, componentId, keyedRoot));
+      });
+      return componentId;
+    }
+  }, {
+    key: "insertComponent",
+    value: function insertComponent(componentId) {
+      var _this$document$data$s,
+        _this18 = this;
+      var target = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+      var entry = (_this$document$data$s = this.document.data.settings.components) === null || _this$document$data$s === void 0 ? void 0 : _this$document$data$s[componentId];
+      if (!entry) return null;
+      var node = (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.instantiate)(entry.tree, componentId);
+      this.history.execute({
+        label: "Add ".concat(entry.name),
+        "do": function _do() {
+          return _this18.document.insert(node, target);
+        },
+        undo: function undo() {
+          return _this18.document.remove(node.id);
+        }
+      });
+      this.selection.select(node.id);
+      return node;
+    }
+
+    // Push this copy's design to the component and every other copy; each copy keeps its content.
+  }, {
+    key: "pushComponent",
+    value: function pushComponent() {
+      var _this$document$data$s2,
+        _this19 = this;
+      var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.selection.selectedId;
+      var root = this.componentOf(id);
+      if (!root) return false;
+      var componentId = root.settings.componentId;
+      var entry = (_this$document$data$s2 = this.document.data.settings.components) === null || _this$document$data$s2 === void 0 ? void 0 : _this$document$data$s2[componentId];
+      if (!entry) return false;
+      this.snapshotStep("Update all \u201C".concat(entry.name, "\u201D"), function () {
+        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.designFrom)((0,_components_js__WEBPACK_IMPORTED_MODULE_20__.keyed)(_this19.document.get(root.id)));
+        delete design.settings.componentId;
+        _this19.document.data.settings = _objectSpread(_objectSpread({}, _this19.document.data.settings), {}, {
+          components: _objectSpread(_objectSpread({}, _this19.document.data.settings.components), {}, _defineProperty({}, componentId, _objectSpread(_objectSpread({}, entry), {}, {
+            tree: design
+          })))
+        });
+        (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.instancesOf)(_this19.document, componentId).forEach(function (copy) {
+          return Object.assign(copy, (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.instantiate)(design, componentId, copy));
+        });
+      });
+      return true;
+    }
+
+    // Drop this copy's design changes; its content stays.
+  }, {
+    key: "resetComponent",
+    value: function resetComponent() {
+      var _this$document$data$s3,
+        _this20 = this;
+      var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.selection.selectedId;
+      var root = this.componentOf(id);
+      var entry = root && ((_this$document$data$s3 = this.document.data.settings.components) === null || _this$document$data$s3 === void 0 ? void 0 : _this$document$data$s3[root.settings.componentId]);
+      if (!entry) return false;
+      this.snapshotStep("Reset \u201C".concat(entry.name, "\u201D"), function () {
+        var live = _this20.document.get(root.id);
+        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.instantiate)(entry.tree, entry.id, live));
+      });
+      return true;
+    }
+  }, {
+    key: "detachComponent",
+    value: function detachComponent() {
+      var _this21 = this;
+      var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.selection.selectedId;
+      var root = this.componentOf(id);
+      if (!root) return false;
+      this.snapshotStep('Detach from component', function () {
+        var live = _this21.document.get(root.id);
+        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.detached)(live));
+      });
+      return true;
+    }
   }, {
     key: "performElementAction",
     value: function performElementAction(action, id) {
+      if (action === 'create-component') this.createComponent(id);
+      if (action === 'push-component') this.pushComponent(id);
+      if (action === 'reset-component') this.resetComponent(id);
+      if (action === 'detach-component') this.detachComponent(id);
       if (action === 'edit') this.selection.select(id);
       if (action === 'add') {
         this.selection.select(id);
@@ -10491,16 +10643,16 @@ var EditorRuntime = /*#__PURE__*/function () {
   }, {
     key: "insertSection",
     value: function insertSection() {
-      var _this16 = this;
+      var _this22 = this;
       var structure = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '50,50';
       var section = this.create('section');
       this.history.execute({
         label: 'Add section',
         "do": function _do() {
-          return _this16.document.insert(section, {});
+          return _this22.document.insert(section, {});
         },
         undo: function undo() {
-          return _this16.document.remove(section.id);
+          return _this22.document.remove(section.id);
         }
       });
       var columns = this.create('columns', {
@@ -10508,18 +10660,18 @@ var EditorRuntime = /*#__PURE__*/function () {
           structure: structure
         },
         children: String(structure).split(',').map(function () {
-          return _this16.create('column');
+          return _this22.create('column');
         })
       });
       this.history.execute({
         label: 'Add columns',
         "do": function _do() {
-          return _this16.document.insert(columns, {
+          return _this22.document.insert(columns, {
             parentId: section.id
           });
         },
         undo: function undo() {
-          return _this16.document.remove(columns.id);
+          return _this22.document.remove(columns.id);
         }
       });
       this.selection.select(section.id);
@@ -10530,7 +10682,7 @@ var EditorRuntime = /*#__PURE__*/function () {
   }, {
     key: "insertStructureAt",
     value: function insertStructureAt(parentId) {
-      var _this17 = this;
+      var _this23 = this;
       var structure = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '50,50';
       if (!parentId) return this.insertSection(structure);
       var parent = this.document.get(parentId);
@@ -10540,20 +10692,20 @@ var EditorRuntime = /*#__PURE__*/function () {
           structure: structure
         },
         children: String(structure).split(',').map(function () {
-          return _this17.create('column');
+          return _this23.create('column');
         })
       });
       this.history.execute({
         label: 'Add columns',
         "do": function _do() {
           var _parent$children;
-          return _this17.document.insert(columns, {
+          return _this23.document.insert(columns, {
             parentId: parentId,
             index: ((_parent$children = parent.children) === null || _parent$children === void 0 ? void 0 : _parent$children.length) || 0
           });
         },
         undo: function undo() {
-          return _this17.document.remove(columns.id);
+          return _this23.document.remove(columns.id);
         }
       });
       this.selection.select(columns.id);
@@ -10687,6 +10839,70 @@ var LAYER_CONTROLS = [{
   label: 'Blend mode',
   options: ['normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn', 'soft-light', 'difference', 'exclusion', 'luminosity']
 }, {
+  tab: 'style',
+  target: 'styles',
+  section: 'Effects',
+  name: 'clip-shape',
+  type: 'select',
+  label: 'Shape',
+  options: [{
+    value: '',
+    label: 'Rectangle'
+  }, {
+    value: 'circle',
+    label: 'Circle'
+  }, {
+    value: 'ellipse',
+    label: 'Ellipse'
+  }, {
+    value: 'pill',
+    label: 'Pill'
+  }, {
+    value: 'triangle',
+    label: 'Triangle'
+  }, {
+    value: 'diamond',
+    label: 'Diamond'
+  }, {
+    value: 'hexagon',
+    label: 'Hexagon'
+  }, {
+    value: 'arch',
+    label: 'Arch'
+  }, {
+    value: 'slant',
+    label: 'Slanted edge'
+  }, {
+    value: 'ticket',
+    label: 'Ticket'
+  }]
+}, {
+  tab: 'style',
+  target: 'styles',
+  section: 'Effects',
+  name: 'mask-fade',
+  type: 'select',
+  label: 'Fade',
+  options: [{
+    value: '',
+    label: 'None'
+  }, {
+    value: 'bottom',
+    label: 'Fade out bottom'
+  }, {
+    value: 'top',
+    label: 'Fade out top'
+  }, {
+    value: 'sides',
+    label: 'Fade out sides'
+  }, {
+    value: 'edges',
+    label: 'Fade out edges'
+  }, {
+    value: 'radial',
+    label: 'Spotlight'
+  }]
+}, {
   tab: 'advanced',
   target: 'styles',
   section: 'Interaction',
@@ -10702,6 +10918,32 @@ var LAYER_CONTROLS = [{
   }]
 }];
 var TEXT_LAYER_CONTROLS = [{
+  tab: 'style',
+  target: 'styles',
+  section: 'Typography',
+  name: 'text-fill',
+  type: 'select',
+  label: 'Text fill',
+  options: [{
+    value: '',
+    label: 'Solid colour'
+  }, {
+    value: 'accent',
+    label: 'Accent gradient'
+  }, {
+    value: 'sunset',
+    label: 'Sunset'
+  }, {
+    value: 'ocean',
+    label: 'Ocean'
+  }, {
+    value: 'aurora',
+    label: 'Aurora'
+  }, {
+    value: 'mono',
+    label: 'Silver'
+  }]
+}, {
   tab: 'style',
   target: 'styles',
   section: 'Typography',
@@ -11490,6 +11732,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
 /* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
 /* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -11522,6 +11765,10 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 
 
 
+
+var instancesCount = function instancesCount(document, componentId) {
+  return (0,_components_js__WEBPACK_IMPORTED_MODULE_12__.instancesOf)(document, componentId).length;
+};
 var labelFor = function labelFor(option) {
   return _typeof(option) === 'object' ? option.label : String(option).replace(/-/g, ' ');
 };
@@ -12253,6 +12500,7 @@ var PanelManager = /*#__PURE__*/function () {
       var draw = function draw() {
         var query = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
         groups.replaceChildren();
+        _this4.renderComponentLibrary(groups, query);
         _this4.renderSectionLibrary(groups, query);
         var definitions = _this4.runtime.elements.list().filter(function (definition) {
           return !definition.internal && !definition.legacy && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_10__.isElementHidden)(definition.type) && "".concat(definition.title, " ").concat(definition.keywords.join(' ')).toLowerCase().includes(query.toLowerCase());
@@ -12300,10 +12548,82 @@ var PanelManager = /*#__PURE__*/function () {
     // Named, editable sections — the same archetype vocabulary the Copilot composes with. Placed
     // first because a page is built from sections, then from elements inside them; a click or a
     // drop both go through the runtime's `archetype:insert` event.
+    // Component status for the selected layer: a copy shows which component it belongs to and how
+    // to share or drop its changes; any other layer can become a component.
+  }, {
+    key: "renderComponentBar",
+    value: function renderComponentBar(node) {
+      var _this5 = this,
+        _this$runtime$documen;
+      var bar = document.createElement('div');
+      bar.className = 'ink-inspector-component';
+      var root = this.runtime.componentOf(node.id);
+      var button = function button(label, title, action) {
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.textContent = label;
+        item.title = title;
+        item.addEventListener('click', function () {
+          return _this5.runtime.performElementAction(action, node.id);
+        });
+        return item;
+      };
+      if (!root) {
+        if (['header', 'footer'].includes(node.type)) return bar;
+        bar.classList.add('is-plain');
+        bar.append(button('Create component', 'Reuse this layer anywhere on the page and update every copy at once', 'create-component'));
+        return bar;
+      }
+      var entry = (_this$runtime$documen = this.runtime.document.data.settings.components) === null || _this$runtime$documen === void 0 ? void 0 : _this$runtime$documen[root.settings.componentId];
+      var copies = entry ? this.runtime.document.data.children && instancesCount(this.runtime.document, entry.id) : 0;
+      var badge = document.createElement('span');
+      badge.className = 'ink-inspector-component-name';
+      badge.textContent = "".concat((entry === null || entry === void 0 ? void 0 : entry.name) || 'Component').concat(copies > 1 ? " \xB7 ".concat(copies, " copies") : '');
+      bar.append(badge, button('Update all', 'Apply this copy’s design to the component and every copy (each keeps its own text and images)', 'push-component'), button('Reset', 'Drop this copy’s design changes', 'reset-component'), button('Detach', 'Turn this copy back into ordinary layers', 'detach-component'));
+      return bar;
+    }
+  }, {
+    key: "renderComponentLibrary",
+    value: function renderComponentLibrary(host) {
+      var _this6 = this;
+      var query = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+      var search = String(query || '').toLowerCase();
+      var entries = (0,_components_js__WEBPACK_IMPORTED_MODULE_12__.listComponents)(this.runtime.document.data.settings).filter(function (entry) {
+        return !search || "".concat(entry.name, " component").toLowerCase().includes(search);
+      });
+      if (!entries.length) return;
+      var section = document.createElement('details');
+      section.className = 'ink-v2-library-section ink-v2-library-components';
+      section.open = true;
+      section.innerHTML = '<summary><strong>Components</strong><span class="material-symbols-rounded">expand_more</span></summary><div class="ink-v2-library-grid"></div>';
+      var grid = section.querySelector('.ink-v2-library-grid');
+      entries.forEach(function (entry) {
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'ink-v2-library-item ink-v2-library-item--component';
+        item.innerHTML = "<span class=\"material-symbols-rounded\" aria-hidden=\"true\">widgets</span><span></span>";
+        item.lastElementChild.textContent = entry.name;
+        item.title = "Add a copy of ".concat(entry.name);
+        item.addEventListener('click', function () {
+          var selected = _this6.runtime.selection.selectedId ? _this6.runtime.document.get(_this6.runtime.selection.selectedId) : null;
+          var parent = selected && _this6.runtime.document.parentOf(selected.id);
+          var siblings = parent ? parent.children : _this6.runtime.document.data.children;
+          var target = selected ? {
+            parentId: (parent === null || parent === void 0 ? void 0 : parent.id) || null,
+            index: siblings.findIndex(function (child) {
+              return child.id === selected.id;
+            }) + 1
+          } : {};
+          _this6.runtime.insertComponent(entry.id, target);
+        });
+        grid.appendChild(item);
+      });
+      host.appendChild(section);
+    }
   }, {
     key: "renderSectionLibrary",
     value: function renderSectionLibrary(host) {
-      var _this5 = this;
+      var _this7 = this;
       var query = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
       var search = String(query || '').toLowerCase();
       var entries = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_8__.listArchetypes)().filter(function (entry) {
@@ -12325,7 +12645,7 @@ var PanelManager = /*#__PURE__*/function () {
         item.title = "".concat(entry.label, " \u2014 ").concat(entry.description);
         item.innerHTML = "<span class=\"material-symbols-rounded\">".concat(_editorIcons_js__WEBPACK_IMPORTED_MODULE_6__.SECTION_ICONS[entry.category] || 'view_quilt', "</span><span>").concat(entry.label, "</span>");
         item.addEventListener('click', function () {
-          return _this5.insertArchetype(entry.name, entry.variants[0]);
+          return _this7.insertArchetype(entry.name, entry.variants[0]);
         });
         grid.appendChild(item);
       });
@@ -12391,7 +12711,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderSettings",
     value: function renderSettings() {
-      var _this6 = this;
+      var _this8 = this;
       var node = this.runtime.document.get(this.runtime.selection.selectedId);
       if (!node) {
         var _empty = document.createElement('div');
@@ -12399,7 +12719,7 @@ var PanelManager = /*#__PURE__*/function () {
         _empty.innerHTML = '<span class="material-symbols-rounded">touch_app</span><h2>Make it yours</h2><p>Select a layer to adjust its layout, appearance, and behavior. Double-click text to write directly on the canvas.</p><button type="button" data-start="frame">Draw a frame <kbd>F</kbd></button><button type="button" data-start="heading">Add text <kbd>T</kbd></button><button type="button" data-start="elements">Explore elements <kbd>I</kbd></button>';
         _empty.querySelectorAll('[data-start]').forEach(function (button) {
           return button.addEventListener('click', function () {
-            if (button.dataset.start === 'elements') _this6.runtime.events.emit('library:open', {});else _this6.runtime.panel.insertDefinition(button.dataset.start);
+            if (button.dataset.start === 'elements') _this8.runtime.events.emit('library:open', {});else _this8.runtime.panel.insertDefinition(button.dataset.start);
           });
         });
         return _empty;
@@ -12410,9 +12730,9 @@ var PanelManager = /*#__PURE__*/function () {
       var wrapper = document.createElement('div');
       wrapper.innerHTML = "<div class=\"ink-v2-element-title\"><button type=\"button\" data-back aria-label=\"Back to elements\"><span class=\"material-symbols-rounded\">arrow_back</span></button><span class=\"ink-v2-edit-label\">Edit</span><strong>".concat(definition.title).concat(titleSuffix, "</strong></div><div class=\"ink-v2-control-tabs\"></div><div class=\"ink-v2-controls\"></div>");
       wrapper.querySelector('[data-back]').addEventListener('click', function () {
-        _this6.runtime.selection.clear();
+        _this8.runtime.selection.clear();
         if (window.sidebarTabManager) window.sidebarTabManager.openTab(document.querySelector('[data-tab="widgets"]'));
-        var main = _this6.runtime.panel;
+        var main = _this8.runtime.panel;
         if (main) {
           main.route = 'elements';
           main.render();
@@ -12425,7 +12745,7 @@ var PanelManager = /*#__PURE__*/function () {
       name.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_11__.layerName)(node, definition);
       name.setAttribute('aria-label', 'Layer name');
       name.addEventListener('change', function () {
-        return _this6.runtime.update(node.id, {
+        return _this8.runtime.update(node.id, {
           settings: {
             label: name.value.trim() || definition.title
           }
@@ -12436,7 +12756,7 @@ var PanelManager = /*#__PURE__*/function () {
       path.setAttribute('aria-label', 'Selection ancestors');
       var ancestors = this.runtime.document.pathTo(node.id).slice(0, -1);
       var labelOf = function labelOf(ancestor) {
-        return (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_11__.layerName)(ancestor, _this6.runtime.elements.get(ancestor.type));
+        return (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_11__.layerName)(ancestor, _this8.runtime.elements.get(ancestor.type));
       };
       var crumb = function crumb(label, onClick) {
         var button = document.createElement('button');
@@ -12447,7 +12767,7 @@ var PanelManager = /*#__PURE__*/function () {
         return button;
       };
       path.appendChild(crumb('Page', function () {
-        return _this6.runtime.selection.clear();
+        return _this8.runtime.selection.clear();
       }));
       // A deep tree rendered a row of equally-truncated crumbs that read as noise. Keep the root and
       // the branch the selection actually lives in, and fold the middle behind an ellipsis the
@@ -12456,12 +12776,12 @@ var PanelManager = /*#__PURE__*/function () {
       var folded = !unfolded && ancestors.length > 3;
       if (folded) {
         path.append('›', crumb(labelOf(ancestors[0]), function () {
-          return _this6.runtime.selection.select(ancestors[0].id);
+          return _this8.runtime.selection.select(ancestors[0].id);
         }));
         var hiddenCount = ancestors.length - 3;
         var more = crumb('…', function () {
-          _this6.pathExpandedFor = node.id;
-          _this6.render();
+          _this8.pathExpandedFor = node.id;
+          _this8.render();
         });
         more.classList.add('ink-inspector-path-more');
         more.title = "Show ".concat(hiddenCount, " hidden level").concat(hiddenCount === 1 ? '' : 's');
@@ -12469,17 +12789,17 @@ var PanelManager = /*#__PURE__*/function () {
         path.append('›', more);
         ancestors.slice(-2).forEach(function (ancestor) {
           return path.append('›', crumb(labelOf(ancestor), function () {
-            return _this6.runtime.selection.select(ancestor.id);
+            return _this8.runtime.selection.select(ancestor.id);
           }));
         });
       } else {
         ancestors.forEach(function (ancestor) {
           return path.append('›', crumb(labelOf(ancestor), function () {
-            return _this6.runtime.selection.select(ancestor.id);
+            return _this8.runtime.selection.select(ancestor.id);
           }));
         });
       }
-      identity.append(name, path);
+      identity.append(name, path, this.renderComponentBar(node));
       wrapper.querySelector('.ink-v2-element-title').replaceWith(identity);
       // One state selector for the whole inspector. A "Normal" dropdown repeated under every
       // section read as form noise; the author picks the state once and every state-aware section
@@ -12488,7 +12808,7 @@ var PanelManager = /*#__PURE__*/function () {
         return (0,_states_js__WEBPACK_IMPORTED_MODULE_2__.stateKey)(name);
       });
       var stateAware = _toConsumableArray(new Set([].concat(_toConsumableArray(definition.controls.filter(function (control) {
-        return (_this6.activeTab === 'all' || control.tab === _this6.activeTab) && control.states;
+        return (_this8.activeTab === 'all' || control.tab === _this8.activeTab) && control.states;
       }).flatMap(function (control) {
         return Array.isArray(control.states) ? control.states : ['base', 'hover'];
       })), _toConsumableArray(declaredStates))));
@@ -12517,9 +12837,9 @@ var PanelManager = /*#__PURE__*/function () {
         });
         select.value = this.activeState;
         select.addEventListener('change', function () {
-          _this6.activeState = select.value;
-          _this6.previewComponentState(node, select.value);
-          _this6.render();
+          _this8.activeState = select.value;
+          _this8.previewComponentState(node, select.value);
+          _this8.render();
         });
         bar.append(caption, select);
         identity.appendChild(bar);
@@ -12554,7 +12874,7 @@ var PanelManager = /*#__PURE__*/function () {
           button.textContent = label;
           button.setAttribute('aria-pressed', String(active === label));
           button.addEventListener('click', function () {
-            return _this6.runtime.update(node.id, {
+            return _this8.runtime.update(node.id, {
               styles: _defineProperty({}, device, {
                 base: patch
               })
@@ -12586,11 +12906,11 @@ var PanelManager = /*#__PURE__*/function () {
         }, definition.tabIcons || {});
         var button = document.createElement('button');
         button.type = 'button';
-        button.className = tab === _this6.activeTab ? 'is-active' : '';
+        button.className = tab === _this8.activeTab ? 'is-active' : '';
         button.innerHTML = "<span class=\"material-symbols-rounded\" aria-hidden=\"true\">".concat(icons[tab], "</span><span>").concat(labels[tab], "</span>");
         button.addEventListener('click', function () {
-          _this6.activeTab = tab;
-          _this6.render();
+          _this8.activeTab = tab;
+          _this8.render();
         });
         tabs.appendChild(button);
       });
@@ -12628,7 +12948,7 @@ var PanelManager = /*#__PURE__*/function () {
       };
       var applyFilter = function applyFilter() {
         var query = searchInput.value.trim().toLowerCase();
-        _this6.controlFilter = query;
+        _this8.controlFilter = query;
         var shown = 0;
         rows.forEach(function (entry) {
           var match = !query || entry.text.includes(query);
@@ -12651,7 +12971,7 @@ var PanelManager = /*#__PURE__*/function () {
         });
         searchCount.textContent = query ? "".concat(shown, " of ").concat(rows.length) : '';
         var elsewhere = query && !shown ? ['content', 'style', 'advanced'].filter(function (tab) {
-          return tab !== _this6.activeTab && definition.controls.some(function (candidate) {
+          return tab !== _this8.activeTab && definition.controls.some(function (candidate) {
             return candidate.tab === tab && matchText(candidate).includes(query);
           });
         }) : [];
@@ -12671,7 +12991,7 @@ var PanelManager = /*#__PURE__*/function () {
       var sections = new Map();
       var groups = new Map();
       var tabControls = definition.controls.filter(function (control) {
-        return (_this6.activeTab === 'all' || control.tab === _this6.activeTab) && _this6.controlIsActive(control, node);
+        return (_this8.activeTab === 'all' || control.tab === _this8.activeTab) && _this8.controlIsActive(control, node);
       });
       if (['all', 'style'].includes(this.activeTab) && node.type !== 'shader' && !tabControls.some(function (control) {
         return control.type === 'background';
@@ -12754,10 +13074,10 @@ var PanelManager = /*#__PURE__*/function () {
               return entry.key === groupKey;
             })) === null || _SECTION_GROUPS$find === void 0 ? void 0 : _SECTION_GROUPS$find.label) || 'Properties';
             group.innerHTML = "<summary><span>".concat(_groupLabel, "</span><span class=\"ink-v2-section-chevron\" aria-hidden=\"true\">\u2304</span></summary><div class=\"ink-v2-section-list\"></div>");
-            var store = "".concat(node.type, ":").concat(_this6.activeTab, ":").concat(groupKey);
-            group.open = _this6.openGroups.has(store) ? _this6.openGroups.get(store) : (OPEN_GROUPS[_this6.activeTab] || OPEN_GROUPS.all).includes(groupKey);
+            var store = "".concat(node.type, ":").concat(_this8.activeTab, ":").concat(groupKey);
+            group.open = _this8.openGroups.has(store) ? _this8.openGroups.get(store) : (OPEN_GROUPS[_this8.activeTab] || OPEN_GROUPS.all).includes(groupKey);
             group.addEventListener('toggle', function () {
-              if (group.isConnected) _this6.openGroups.set(store, group.open);
+              if (group.isConnected) _this8.openGroups.set(store, group.open);
             });
             groups.set(groupKey, group);
             groupNodes.push(group);
@@ -12778,10 +13098,10 @@ var PanelManager = /*#__PURE__*/function () {
           if (redundant) _section.dataset.redundant = '1';
           // The group carries the collapse decision, so a section opens with it and only
           // remembers its own toggle once the author closes it deliberately.
-          var key = "".concat(node.type, ":").concat(_this6.activeTab, ":").concat(sectionKey);
-          _section.open = redundant ? true : _this6.openSections.has(key) ? _this6.openSections.get(key) : true;
+          var key = "".concat(node.type, ":").concat(_this8.activeTab, ":").concat(sectionKey);
+          _section.open = redundant ? true : _this8.openSections.has(key) ? _this8.openSections.get(key) : true;
           _section.addEventListener('toggle', function () {
-            if (_section.isConnected) _this6.openSections.set(key, _section.open);
+            if (_section.isConnected) _this8.openSections.set(key, _section.open);
           });
           sections.set(sectionKey, _section);
           groups.get(groupKey).querySelector('.ink-v2-section-list').appendChild(_section);
@@ -12790,8 +13110,8 @@ var PanelManager = /*#__PURE__*/function () {
         // State-capable controls follow the inspector's one state selector, as long as the
         // element actually declares the state being previewed.
         var stateList = Array.isArray(control.states) ? control.states : ['base', 'hover'];
-        var state = control.states ? [].concat(_toConsumableArray(stateList), _toConsumableArray(declaredStates)).includes(_this6.activeState) ? _this6.activeState : 'base' : control.state;
-        var controlRow = _this6.renderControl(state ? _objectSpread(_objectSpread({}, control), {}, {
+        var state = control.states ? [].concat(_toConsumableArray(stateList), _toConsumableArray(declaredStates)).includes(_this8.activeState) ? _this8.activeState : 'base' : control.state;
+        var controlRow = _this8.renderControl(state ? _objectSpread(_objectSpread({}, control), {}, {
           state: state
         }) : control, node);
         rows.push({
@@ -12819,7 +13139,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "controlIsActive",
     value: function controlIsActive(control, node) {
-      var _this7 = this;
+      var _this9 = this;
       if (!control.condition) return true;
       var test = function test(conditions) {
         return Object.entries(conditions).every(function (_ref19) {
@@ -12827,7 +13147,7 @@ var PanelManager = /*#__PURE__*/function () {
           var _ref20 = _slicedToArray(_ref19, 2),
             name = _ref20[0],
             expected = _ref20[1];
-          var device = _this7.runtime.responsive.device;
+          var device = _this9.runtime.responsive.device;
           var styles = _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, node.styles.base), (_node$styles$desktop2 = node.styles.desktop) === null || _node$styles$desktop2 === void 0 ? void 0 : _node$styles$desktop2.base), device !== 'desktop' ? (_node$styles$tablet2 = node.styles.tablet) === null || _node$styles$tablet2 === void 0 ? void 0 : _node$styles$tablet2.base : {}), device === 'mobile' ? (_node$styles$mobile2 = node.styles.mobile) === null || _node$styles$mobile2 === void 0 ? void 0 : _node$styles$mobile2.base : {});
           // `children` is a structural predicate, not a style value: controls can show or hide
           // based on whether the element holds child elements (e.g. Tabs switches from its text
@@ -12858,6 +13178,31 @@ var PanelManager = /*#__PURE__*/function () {
         state: state && state.startsWith('state:') ? state : null
       });
     }
+
+    // The value a style control's layer actually renders with when it stores none of its own:
+    // inherited, from the theme, or from the element's defaults. Shown as a hint, never written.
+  }, {
+    key: "computedValue",
+    value: function computedValue(control, node) {
+      var _this$runtime$canvas, _element$ownerDocumen, _definition$selectors;
+      if (control.target !== 'styles') return '';
+      var element = (_this$runtime$canvas = this.runtime.canvas) === null || _this$runtime$canvas === void 0 || (_this$runtime$canvas = _this$runtime$canvas.instances) === null || _this$runtime$canvas === void 0 || (_this$runtime$canvas = _this$runtime$canvas.get(node.id)) === null || _this$runtime$canvas === void 0 ? void 0 : _this$runtime$canvas.element;
+      if (!(element !== null && element !== void 0 && (_element$ownerDocumen = element.ownerDocument) !== null && _element$ownerDocumen !== void 0 && _element$ownerDocumen.defaultView)) return '';
+      var definition = this.runtime.elements.get(node.type);
+      var selector = control.part && control.part !== 'root' ? (_definition$selectors = definition.selectors) === null || _definition$selectors === void 0 ? void 0 : _definition$selectors[control.part] : null;
+      var target = element;
+      if (selector && selector !== '&') {
+        try {
+          target = element.matches(selector) ? element : element.querySelector(selector);
+        } catch (_) {
+          target = null;
+        }
+      }
+      if (!target) return '';
+      var property = control.property || control.name;
+      if (property.startsWith('__') || !/^[a-z-]+$/.test(property)) return '';
+      return element.ownerDocument.defaultView.getComputedStyle(target).getPropertyValue(property).trim();
+    }
   }, {
     key: "currentValue",
     value: function currentValue(control, node) {
@@ -12884,7 +13229,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "setValue",
     value: function setValue(control, node, value) {
-      var _this8 = this;
+      var _this10 = this;
       var live = this.runtime.document.get(node.id);
       if (!live) return;
       // Batch edit: when multiple elements are selected, apply to all that share
@@ -12892,19 +13237,19 @@ var PanelManager = /*#__PURE__*/function () {
       // to a heading).
       var ids = _toConsumableArray(this.runtime.selection.selectedIds);
       var targets = ids.length > 1 ? ids.map(function (id) {
-        return _this8.runtime.document.get(id);
+        return _this10.runtime.document.get(id);
       }).filter(function (n) {
         return n && n.type === node.type;
       }) : [node];
       targets.forEach(function (target) {
         if (control.target === 'settings' || control.target !== 'styles' && control.tab === 'content') {
-          _this8.runtime.update(target.id, {
+          _this10.runtime.update(target.id, {
             settings: _defineProperty({}, control.name, value)
           }, "Change ".concat(control.label));
         } else {
-          var device = _this8.runtime.responsive.device;
+          var device = _this10.runtime.responsive.device;
           var location = (0,_StyleValueModel_js__WEBPACK_IMPORTED_MODULE_1__.resolveLocation)(control, device);
-          _this8.runtime.update(target.id, {
+          _this10.runtime.update(target.id, {
             styles: _defineProperty({}, location.device, _defineProperty({}, location.state, _defineProperty({}, control.name, value)))
           }, "Change ".concat(control.label));
         }
@@ -12916,20 +13261,20 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "mixedValueFor",
     value: function mixedValueFor(control, node) {
-      var _this9 = this,
+      var _this11 = this,
         _this$currentValue;
       var ids = _toConsumableArray(this.runtime.selection.selectedIds);
       if (ids.length < 2) return false;
       var targets = ids.map(function (id) {
-        return _this9.runtime.document.get(id);
+        return _this11.runtime.document.get(id);
       }).filter(function (candidate) {
         return candidate && candidate.type === node.type;
       });
       if (targets.length < 2) return false;
       var first = JSON.stringify((_this$currentValue = this.currentValue(control, targets[0])) !== null && _this$currentValue !== void 0 ? _this$currentValue : null);
       return targets.some(function (target) {
-        var _this9$currentValue;
-        return JSON.stringify((_this9$currentValue = _this9.currentValue(control, target)) !== null && _this9$currentValue !== void 0 ? _this9$currentValue : null) !== first;
+        var _this11$currentValue;
+        return JSON.stringify((_this11$currentValue = _this11.currentValue(control, target)) !== null && _this11$currentValue !== void 0 ? _this11$currentValue : null) !== first;
       });
     }
 
@@ -12937,15 +13282,15 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "resetSection",
     value: function resetSection(control, node) {
-      var _this10 = this;
+      var _this12 = this;
       var definition = this.runtime.elements.get(node.type);
       var siblings = definition.controls.filter(function (candidate) {
-        return candidate.section === control.section && (_this10.activeTab === 'all' || candidate.tab === _this10.activeTab);
+        return candidate.section === control.section && (_this12.activeTab === 'all' || candidate.tab === _this12.activeTab);
       });
       this.runtime.history.begin("Reset ".concat(control.section || 'settings'));
       siblings.forEach(function (candidate) {
         var _candidate$default;
-        return _this10.setValue(candidate, node, (_candidate$default = candidate["default"]) !== null && _candidate$default !== void 0 ? _candidate$default : '');
+        return _this12.setValue(candidate, node, (_candidate$default = candidate["default"]) !== null && _candidate$default !== void 0 ? _candidate$default : '');
       });
       this.runtime.history.commit();
       this.render();
@@ -12957,7 +13302,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "attachControlMenu",
     value: function attachControlMenu(row, control, node) {
-      var _this11 = this;
+      var _this13 = this;
       var trigger = document.createElement('button');
       trigger.type = 'button';
       trigger.className = 'ink-v2-control-menu-trigger';
@@ -12993,25 +13338,25 @@ var PanelManager = /*#__PURE__*/function () {
           });
           menu.appendChild(button);
         };
-        var copied = _this11.controlClipboard && _this11.controlClipboard.name === control.name ? _this11.controlClipboard : null;
+        var copied = _this13.controlClipboard && _this13.controlClipboard.name === control.name ? _this13.controlClipboard : null;
         entry('Copy value', function () {
-          _this11.controlClipboard = {
+          _this13.controlClipboard = {
             name: control.name,
-            value: structuredClone(_this11.currentValue(control, node))
+            value: structuredClone(_this13.currentValue(control, node))
           };
         });
         entry('Paste value', function () {
-          return _this11.setValue(control, node, structuredClone(copied.value));
+          return _this13.setValue(control, node, structuredClone(copied.value));
         }, {
           disabled: !copied
         });
         entry('Reset to default', function () {
           var _control$default;
-          _this11.setValue(control, node, (_control$default = control["default"]) !== null && _control$default !== void 0 ? _control$default : '');
-          _this11.render();
+          _this13.setValue(control, node, (_control$default = control["default"]) !== null && _control$default !== void 0 ? _control$default : '');
+          _this13.render();
         });
         entry("Reset ".concat(control.section || 'section'), function () {
-          return _this11.resetSection(control, node);
+          return _this13.resetSection(control, node);
         });
         menu.hidden = false;
         trigger.setAttribute('aria-expanded', 'true');
@@ -13072,7 +13417,7 @@ var PanelManager = /*#__PURE__*/function () {
     key: "renderResponsiveSwitcher",
     value: function renderResponsiveSwitcher(control, node) {
       var _node$styles,
-        _this12 = this;
+        _this14 = this;
       var device = this.runtime.responsive.device;
       var icons = {
         desktop: 'desktop_windows',
@@ -13103,9 +13448,9 @@ var PanelManager = /*#__PURE__*/function () {
         button.setAttribute('role', 'menuitem');
         button.innerHTML = "<span class=\"material-symbols-rounded\">".concat(icons[name], "</span><span>").concat(name[0].toUpperCase() + name.slice(1), "</span>");
         button.addEventListener('click', function () {
-          _this12.setDevice(name);
+          _this14.setDevice(name);
           holder.classList.remove('is-open');
-          _this12.render();
+          _this14.render();
         });
         popover.appendChild(button);
       });
@@ -13214,7 +13559,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderControl",
     value: function renderControl(control, node) {
-      var _this13 = this;
+      var _this15 = this;
       var row = document.createElement('div');
       row.className = 'ink-v2-control';
       // Stable identifier so render() can restore focus to the same control after a live edit.
@@ -13289,7 +13634,7 @@ var PanelManager = /*#__PURE__*/function () {
           button.setAttribute('role', 'radio');
           button.setAttribute('aria-checked', value === valueFor(option) ? 'true' : 'false');
           button.addEventListener('click', function () {
-            return _this13.setValue(control, node, valueFor(option));
+            return _this15.setValue(control, node, valueFor(option));
           });
           input.appendChild(button);
         });
@@ -13313,7 +13658,7 @@ var PanelManager = /*#__PURE__*/function () {
         unit.value = (value === null || value === void 0 ? void 0 : value.unit) || ((_control$units = control.units) === null || _control$units === void 0 ? void 0 : _control$units[0]) || 'px';
         input.append(number, unit);
         var _commit = function _commit() {
-          return _this13.setValue(control, node, number.value === '' ? '' : {
+          return _this15.setValue(control, node, number.value === '' ? '' : {
             size: Number(number.value),
             unit: unit.value
           });
@@ -13332,11 +13677,15 @@ var PanelManager = /*#__PURE__*/function () {
         var _control$default3;
         input = document.createElement('input');
         input.type = control.type === 'color' ? 'color' : control.type === 'number' ? 'number' : control.type === 'url' ? 'url' : control.type === 'date-time' ? 'datetime-local' : 'text';
-        input.value = value !== '' && value !== undefined && value !== null ? value : (_control$default3 = control["default"]) !== null && _control$default3 !== void 0 ? _control$default3 : control.type === 'color' ? '#000000' : '';
+        input.value = value !== '' && value !== undefined && value !== null ? value : (_control$default3 = control["default"]) !== null && _control$default3 !== void 0 ? _control$default3 : '';
+        if (input.value === '' && control.type !== 'color') {
+          var shown = this.computedValue(control, node);
+          if (shown && shown !== 'normal' && shown !== 'auto') input.placeholder = shown;
+        }
       }
       var commit = function commit() {
         var next = input.value;
-        _this13.setValue(control, node, next);
+        _this15.setValue(control, node, next);
       };
       input.addEventListener('change', commit);
       input.addEventListener('blur', commit);
@@ -13354,7 +13703,7 @@ var PanelManager = /*#__PURE__*/function () {
         reset.title = 'Inherit from wider device';
         reset.innerHTML = '<span class="material-symbols-rounded">restart_alt</span>';
         reset.addEventListener('click', function () {
-          return _this13.setValue(control, node, '');
+          return _this15.setValue(control, node, '');
         });
         row.appendChild(reset);
       }
@@ -13363,7 +13712,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderNavigator",
     value: function renderNavigator() {
-      var _this14 = this;
+      var _this16 = this;
       var wrapper = document.createElement('div');
       wrapper.className = 'ink-v2-navigator';
       var list = document.createElement('ul');
@@ -13374,18 +13723,18 @@ var PanelManager = /*#__PURE__*/function () {
         var row = document.createElement('div');
         row.className = 'ink-v2-navigator-row';
         row.setAttribute('role', 'treeitem');
-        if ((_node$children = node.children) !== null && _node$children !== void 0 && _node$children.length) row.setAttribute('aria-expanded', _this14.expandedNodes.has(node.id) ? 'true' : 'false');
-        var definition = _this14.runtime.elements.get(node.type);
+        if ((_node$children = node.children) !== null && _node$children !== void 0 && _node$children.length) row.setAttribute('aria-expanded', _this16.expandedNodes.has(node.id) ? 'true' : 'false');
+        var definition = _this16.runtime.elements.get(node.type);
         var toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'ink-v2-navigator-toggle';
-        toggle.textContent = (_node$children2 = node.children) !== null && _node$children2 !== void 0 && _node$children2.length ? _this14.expandedNodes.has(node.id) ? '⌄' : '›' : '';
+        toggle.textContent = (_node$children2 = node.children) !== null && _node$children2 !== void 0 && _node$children2.length ? _this16.expandedNodes.has(node.id) ? '⌄' : '›' : '';
         toggle.disabled = !((_node$children3 = node.children) !== null && _node$children3 !== void 0 && _node$children3.length);
         toggle.setAttribute('aria-label', (_node$children4 = node.children) !== null && _node$children4 !== void 0 && _node$children4.length ? 'Toggle children' : '');
         toggle.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          _this14.toggleNavigatorCollapse(node.id);
+          _this16.toggleNavigatorCollapse(node.id);
         });
         row.appendChild(toggle);
         var button = document.createElement('button');
@@ -13400,30 +13749,31 @@ var PanelManager = /*#__PURE__*/function () {
         elementLabel.title = elementLabel.textContent;
         button.title = elementLabel.textContent;
         button.append(elementIcon, elementLabel);
-        if (node.id === _this14.runtime.selection.selectedId) button.classList.add('is-active');
+        if (node.settings.componentId) button.classList.add('is-component');
+        if (node.id === _this16.runtime.selection.selectedId) button.classList.add('is-active');
         if (node.settings.hidden) button.classList.add('is-hidden');
         if (node.settings.locked) button.classList.add('is-locked');
         button.addEventListener('click', function (event) {
-          _this14.runtime.selection.select(node.id, {
+          _this16.runtime.selection.select(node.id, {
             additive: event.shiftKey || event.metaKey || event.ctrlKey
           });
-          _this14.route = 'navigator';
-          _this14.render();
-          _this14.scrollCanvasTo(node.id);
+          _this16.route = 'navigator';
+          _this16.render();
+          _this16.scrollCanvasTo(node.id);
         });
         button.addEventListener('pointerenter', function () {
-          return _this14.runtime.selection.hover(node.id);
+          return _this16.runtime.selection.hover(node.id);
         });
         button.addEventListener('pointerleave', function () {
-          return _this14.runtime.selection.hover(null);
+          return _this16.runtime.selection.hover(null);
         });
         button.addEventListener('dblclick', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          _this14.renameNavigatorNode(node, button);
+          _this16.renameNavigatorNode(node, button);
         });
         button.addEventListener('dragstart', function () {
-          _this14.navigatorDragId = node.id;
+          _this16.navigatorDragId = node.id;
         });
         row.appendChild(button);
         var tools = document.createElement('span');
@@ -13437,7 +13787,7 @@ var PanelManager = /*#__PURE__*/function () {
         visibility.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          _this14.runtime.update(node.id, {
+          _this16.runtime.update(node.id, {
             settings: {
               hidden: !node.settings.hidden
             }
@@ -13453,7 +13803,7 @@ var PanelManager = /*#__PURE__*/function () {
         lock.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          _this14.runtime.update(node.id, {
+          _this16.runtime.update(node.id, {
             settings: {
               locked: !node.settings.locked
             }
@@ -13462,25 +13812,25 @@ var PanelManager = /*#__PURE__*/function () {
         tools.appendChild(lock);
         row.appendChild(tools);
         row.addEventListener('dragover', function (event) {
-          return _this14.navigatorDragOver(event, row, node);
+          return _this16.navigatorDragOver(event, row, node);
         });
         row.addEventListener('dragleave', function () {
           row.classList.remove('is-drop-target');
           delete row.dataset.inkNavDrop;
         });
         row.addEventListener('drop', function (event) {
-          return _this14.navigatorDrop(event, row, node);
+          return _this16.navigatorDrop(event, row, node);
         });
         row.addEventListener('contextmenu', function (event) {
           event.preventDefault();
           event.stopPropagation();
           // Preserve an existing multi-selection when opening its context menu so the
           // user can group those layers just like in a design tool.
-          if (!_this14.runtime.selection.selectedIds.has(node.id)) _this14.runtime.selection.select(node.id);
-          _this14.openNavigatorMenu(event, node, button);
+          if (!_this16.runtime.selection.selectedIds.has(node.id)) _this16.runtime.selection.select(node.id);
+          _this16.openNavigatorMenu(event, node, button);
         });
         item.appendChild(row);
-        if ((_node$children5 = node.children) !== null && _node$children5 !== void 0 && _node$children5.length && _this14.expandedNodes.has(node.id)) {
+        if ((_node$children5 = node.children) !== null && _node$children5 !== void 0 && _node$children5.length && _this16.expandedNodes.has(node.id)) {
           var children = document.createElement('ul');
           node.children.forEach(function (child) {
             return children.appendChild(_renderNode(child));
@@ -13495,7 +13845,7 @@ var PanelManager = /*#__PURE__*/function () {
       wrapper.appendChild(list);
       wrapper.setAttribute('role', 'tree');
       wrapper.addEventListener('keydown', function (event) {
-        return _this14.navigatorKeydown(event, wrapper);
+        return _this16.navigatorKeydown(event, wrapper);
       });
       return wrapper;
     }
@@ -13509,12 +13859,12 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "revealNavigatorSelection",
     value: function revealNavigatorSelection() {
-      var _this15 = this;
+      var _this17 = this;
       var selectedId = this.runtime.selection.selectedId;
       if (!selectedId) return;
       var path = this.runtime.document.pathTo(selectedId) || [];
       path.slice(0, -1).forEach(function (ancestor) {
-        return _this15.expandedNodes.add(ancestor.id);
+        return _this17.expandedNodes.add(ancestor.id);
       });
       this.persistNavigatorExpansion();
     }
@@ -13542,7 +13892,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renameNavigatorNode",
     value: function renameNavigatorNode(node, button) {
-      var _this16 = this;
+      var _this18 = this;
       var label = button.querySelector('[data-ink-navigator-label]');
       var definition = this.runtime.elements.get(node.type);
       var input = document.createElement('input');
@@ -13552,7 +13902,7 @@ var PanelManager = /*#__PURE__*/function () {
       input.focus();
       input.select();
       var commit = function commit() {
-        return _this16.runtime.update(node.id, {
+        return _this18.runtime.update(node.id, {
           settings: {
             label: input.value.trim()
           }
@@ -13563,7 +13913,7 @@ var PanelManager = /*#__PURE__*/function () {
       });
       input.addEventListener('keydown', function (key) {
         if (key.key === 'Enter') input.blur();
-        if (key.key === 'Escape') _this16.render();
+        if (key.key === 'Escape') _this18.render();
       });
     }
   }, {
@@ -13616,7 +13966,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "openNavigatorMenu",
     value: function openNavigatorMenu(event, node, button) {
-      var _this17 = this,
+      var _this19 = this,
         _node$settings2,
         _node$settings3;
       this.closeNavigatorMenu();
@@ -13626,25 +13976,25 @@ var PanelManager = /*#__PURE__*/function () {
       var selectedIds = _toConsumableArray(this.runtime.selection.selectedIds);
       var canGroup = this.runtime.canGroupSelection(selectedIds);
       var actions = [['edit', 'edit', 'Edit', function () {
-        return _this17.runtime.selection.select(node.id);
+        return _this19.runtime.selection.select(node.id);
       }]].concat(_toConsumableArray(canGroup ? [['frame', 'crop', 'Frame selected layers', function () {
-        return _this17.runtime.frameSelection(selectedIds);
+        return _this19.runtime.frameSelection(selectedIds);
       }]] : []), _toConsumableArray(node.type === 'frame' && (_node$settings2 = node.settings) !== null && _node$settings2 !== void 0 && _node$settings2.frameSelection ? [['unframe', 'ungroup', 'Unframe', function () {
-        return _this17.runtime.unframe(node.id);
+        return _this19.runtime.unframe(node.id);
       }]] : []), _toConsumableArray(canGroup ? [['group', 'group', 'Group selected layers', function () {
-        return _this17.runtime.groupSelection(selectedIds);
+        return _this19.runtime.groupSelection(selectedIds);
       }]] : []), _toConsumableArray(node.type === 'group' && (_node$settings3 = node.settings) !== null && _node$settings3 !== void 0 && _node$settings3.grouping ? [['ungroup', 'ungroup', 'Ungroup', function () {
-        return _this17.runtime.ungroup(node.id);
+        return _this19.runtime.ungroup(node.id);
       }]] : []), [['duplicate', 'content_copy', 'Duplicate', function () {
-        return _this17.runtime.duplicate(node.id);
+        return _this19.runtime.duplicate(node.id);
       }], ['copy', 'content_copy', 'Copy', function () {
-        return _this17.runtime.copy(node.id);
+        return _this19.runtime.copy(node.id);
       }], ['paste', 'content_paste', 'Paste', function () {
-        return _this17.runtime.paste(node.id);
+        return _this19.runtime.paste(node.id);
       }], ['rename', 'edit_note', 'Rename', function () {
-        return _this17.renameNavigatorNode(node, button);
+        return _this19.renameNavigatorNode(node, button);
       }], ['delete', 'delete', 'Delete', function () {
-        return _this17.runtime.remove(node.id);
+        return _this19.runtime.remove(node.id);
       }]]);
       actions.forEach(function (_ref22) {
         var _ref23 = _slicedToArray(_ref22, 4),
@@ -13661,7 +14011,7 @@ var PanelManager = /*#__PURE__*/function () {
         item.append(actionIcon, actionLabel);
         item.addEventListener('click', function () {
           run();
-          _this17.closeNavigatorMenu();
+          _this19.closeNavigatorMenu();
         });
         menu.appendChild(item);
       });
@@ -14605,7 +14955,57 @@ var blurValue = function blurValue(value) {
 };
 // Layer properties that compile to more than one declaration (see ElementRegistry LAYER_CONTROLS).
 // An element's own styleMap entry for the same name still wins.
+var CLIP_SHAPES = {
+  circle: 'circle(50% at 50% 50%)',
+  ellipse: 'ellipse(50% 50% at 50% 50%)',
+  pill: 'inset(0 round 9999px)',
+  triangle: 'polygon(50% 0, 100% 100%, 0 100%)',
+  diamond: 'polygon(50% 0, 100% 50%, 50% 100%, 0 50%)',
+  hexagon: 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)',
+  arch: 'inset(0 round 50% 50% 0 0 / 30% 30% 0 0)',
+  slant: 'polygon(0 0, 100% 0, 100% 88%, 0 100%)',
+  ticket: 'polygon(0 0, 100% 0, 100% 40%, 96% 50%, 100% 60%, 100% 100%, 0 100%, 0 60%, 4% 50%, 0 40%)'
+};
+var MASK_FADES = {
+  bottom: 'linear-gradient(to bottom, #000 60%, transparent)',
+  top: 'linear-gradient(to top, #000 60%, transparent)',
+  sides: 'linear-gradient(to right, transparent, #000 15%, #000 85%, transparent)',
+  edges: 'radial-gradient(closest-side, #000 70%, transparent)',
+  radial: 'radial-gradient(circle at 50% 40%, #000 30%, transparent 75%)'
+};
+var TEXT_FILLS = {
+  accent: 'linear-gradient(90deg, var(--ink-t-accent, #6750ff), var(--ink-t-text, #111827))',
+  sunset: 'linear-gradient(90deg, #ff7a18, #ff3d77 55%, #7c3aed)',
+  ocean: 'linear-gradient(90deg, #0ea5e9, #6366f1)',
+  aurora: 'linear-gradient(90deg, #22d3ee, #a78bfa 50%, #f472b6)',
+  mono: 'linear-gradient(180deg, #ffffff, #9ca3af)'
+};
 var LAYER_STYLE_MAP = {
+  'clip-shape': function clipShape(value) {
+    return {
+      'clip-path': CLIP_SHAPES[value] || 'none'
+    };
+  },
+  'mask-fade': function maskFade(value) {
+    return MASK_FADES[value] ? {
+      'mask-image': MASK_FADES[value],
+      '-webkit-mask-image': MASK_FADES[value]
+    } : {
+      'mask-image': 'none',
+      '-webkit-mask-image': 'none'
+    };
+  },
+  'text-fill': function textFill(value) {
+    return TEXT_FILLS[value] ? {
+      'background-image': TEXT_FILLS[value],
+      '-webkit-background-clip': 'text',
+      'background-clip': 'text',
+      '-webkit-text-fill-color': 'transparent',
+      color: 'transparent'
+    } : {
+      '-webkit-text-fill-color': 'currentcolor'
+    };
+  },
   'backdrop-blur': function backdropBlur(value) {
     return {
       'backdrop-filter': blurValue(value),
@@ -15791,6 +16191,149 @@ function isElementHidden(type) {
 
 /***/ }),
 
+/***/ "./src/core/components.js":
+/*!********************************!*\
+  !*** ./src/core/components.js ***!
+  \********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   CONTENT_FIELDS: () => (/* binding */ CONTENT_FIELDS),
+/* harmony export */   componentRootOf: () => (/* binding */ componentRootOf),
+/* harmony export */   designFrom: () => (/* binding */ designFrom),
+/* harmony export */   detached: () => (/* binding */ detached),
+/* harmony export */   instancesOf: () => (/* binding */ instancesOf),
+/* harmony export */   instantiate: () => (/* binding */ instantiate),
+/* harmony export */   keyed: () => (/* binding */ keyed),
+/* harmony export */   listComponents: () => (/* binding */ listComponents)
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+var _excluded = ["id"];
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
+function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+// Reusable components, the way Framer and Figma have them: turn a layer into a component, place
+// copies of it anywhere on the page, and push a design change to every copy at once. Each copy
+// keeps its own words, pictures and links (its overrides) when the shared design changes.
+//
+// A component's main design lives in the page settings (`settings.components[id].tree`). Copies are
+// ordinary layers in the document, so they render, export and publish like everything else: the
+// root of a copy carries `settings.componentId`, and every layer in it a stable `componentKey` that
+// lines the copy up with the main design.
+
+// Settings that hold a copy's content rather than its design. These survive a push.
+var CONTENT_FIELDS = ['text', 'title', 'description', 'src', 'image', 'alt', 'url', 'link', 'label', 'avatar', 'name', 'role', 'number', 'prefix', 'suffix', 'caption', 'quote', 'items', 'images', 'icon', 'poster', 'html', 'placeholder', 'value'];
+var shortKey = function shortKey() {
+  return Math.random().toString(36).slice(2, 10);
+};
+var _walk = function walk(node, visit) {
+  visit(node);
+  (node.children || []).forEach(function (child) {
+    return _walk(child, visit);
+  });
+};
+function componentRootOf(document, id) {
+  return _toConsumableArray(document.pathTo(id)).reverse().find(function (node) {
+    var _node$settings;
+    return (_node$settings = node.settings) === null || _node$settings === void 0 ? void 0 : _node$settings.componentId;
+  }) || null;
+}
+function listComponents() {
+  var settings = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+  return Object.values(settings.components || {}).filter(function (entry) {
+    return entry && entry.tree;
+  });
+}
+
+// The main design is a copy with its content kept (the first copy's words become the defaults for
+// new copies) and its ids dropped: ids belong to placed layers, keys to the design.
+function designFrom(root) {
+  var _strip = function strip(node) {
+    var _structuredClone = structuredClone(node),
+      id = _structuredClone.id,
+      rest = _objectWithoutProperties(_structuredClone, _excluded);
+    return _objectSpread(_objectSpread({}, rest), node.children ? {
+      children: node.children.map(_strip)
+    } : {});
+  };
+  return _strip(root);
+}
+
+// Key every layer of a subtree that has no key yet. Returns the keyed clone.
+function keyed(root) {
+  var copy = structuredClone(root);
+  _walk(copy, function (node) {
+    node.settings = _objectSpread({}, node.settings || {});
+    if (!node.settings.componentKey) node.settings.componentKey = shortKey();
+  });
+  return copy;
+}
+
+// Build a placed copy from the main design. With `previous` (an existing copy), layers whose key
+// matches keep their id and their content, so selection, comments and overrides survive.
+function instantiate(design, componentId) {
+  var previous = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
+  var before = new Map();
+  if (previous) _walk(previous, function (node) {
+    var _node$settings2;
+    if ((_node$settings2 = node.settings) !== null && _node$settings2 !== void 0 && _node$settings2.componentKey) before.set(node.settings.componentKey, node);
+  });
+  var _build = function build(node, isRoot) {
+    var _node$settings3, _old$settings;
+    var old = before.get((_node$settings3 = node.settings) === null || _node$settings3 === void 0 ? void 0 : _node$settings3.componentKey);
+    var settings = _objectSpread({}, structuredClone(node.settings || {}));
+    if (old) CONTENT_FIELDS.forEach(function (field) {
+      if (field in (old.settings || {})) settings[field] = structuredClone(old.settings[field]);
+    });
+    if (isRoot) settings.componentId = componentId;else delete settings.componentId;
+    if (isRoot && old !== null && old !== void 0 && (_old$settings = old.settings) !== null && _old$settings !== void 0 && _old$settings.label) settings.label = old.settings.label;
+    return _objectSpread(_objectSpread({}, structuredClone(node)), {}, {
+      id: (old === null || old === void 0 ? void 0 : old.id) || crypto.randomUUID(),
+      settings: settings
+    }, node.children ? {
+      children: node.children.map(function (child) {
+        return _build(child, false);
+      })
+    } : {});
+  };
+  return _build(design, true);
+}
+function detached(root) {
+  var copy = structuredClone(root);
+  _walk(copy, function (node) {
+    if (node.settings) {
+      delete node.settings.componentId;
+      delete node.settings.componentKey;
+    }
+  });
+  return copy;
+}
+function instancesOf(document, componentId) {
+  var found = [];
+  var _visit = function visit(nodes) {
+    return nodes.forEach(function (node) {
+      var _node$settings4;
+      if (((_node$settings4 = node.settings) === null || _node$settings4 === void 0 ? void 0 : _node$settings4.componentId) === componentId) found.push(node);else _visit(node.children || []);
+    });
+  };
+  _visit(document.data.children);
+  return found;
+}
+
+/***/ }),
+
 /***/ "./src/core/controls/index.js":
 /*!************************************!*\
   !*** ./src/core/controls/index.js ***!
@@ -15847,15 +16390,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../shaderPresets.js */ "./src/core/shaderPresets.js");
 /* harmony import */ var _MediaPicker_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../MediaPicker.js */ "./src/core/MediaPicker.js");
-/* harmony import */ var _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../RichTextAdapter.js */ "./src/core/RichTextAdapter.js");
-/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../icons.js */ "./src/core/icons.js");
-/* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../fonts.js */ "./src/core/fonts.js");
-/* harmony import */ var _elementorShapes_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../elementorShapes.js */ "./src/core/elementorShapes.js");
-/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../states.js */ "./src/core/states.js");
-/* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../motionGroups.js */ "./src/core/motionGroups.js");
-/* harmony import */ var _valueInput_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../valueInput.js */ "./src/core/valueInput.js");
-/* harmony import */ var _easing_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../easing.js */ "./src/core/easing.js");
-/* harmony import */ var _gridTracks_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../gridTracks.js */ "./src/core/gridTracks.js");
+/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../RichTextAdapter.js */ "./src/core/RichTextAdapter.js");
+/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../icons.js */ "./src/core/icons.js");
+/* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../fonts.js */ "./src/core/fonts.js");
+/* harmony import */ var _elementorShapes_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../elementorShapes.js */ "./src/core/elementorShapes.js");
+/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../states.js */ "./src/core/states.js");
+/* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../motionGroups.js */ "./src/core/motionGroups.js");
+/* harmony import */ var _valueInput_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../valueInput.js */ "./src/core/valueInput.js");
+/* harmony import */ var _easing_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../easing.js */ "./src/core/easing.js");
+/* harmony import */ var _gridTracks_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../gridTracks.js */ "./src/core/gridTracks.js");
 var _excluded = ["offset"];
 function _toArray(r) { return _arrayWithHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableRest(); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
@@ -15885,6 +16429,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 // PanelManager stays thin: renderControl() delegates here via the ControlRegistry.
 // Each renderer uses only the panel context (setValue/currentValue/renderControl/
 // runtime) — no private PanelManager state.
+
 
 
 
@@ -16076,7 +16621,7 @@ function numericField() {
       if (onSet) onSet('');else if (onCommit) onCommit('');
       return;
     }
-    var parsed = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_8__.parseValueInput)(text, {
+    var parsed = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_9__.parseValueInput)(text, {
       current: numeric(),
       units: unitList || [defaultUnit],
       defaultUnit: defaultUnit
@@ -16088,7 +16633,7 @@ function numericField() {
       });
       return;
     }
-    var bounded = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_8__.clampValue)(parsed.size, {
+    var bounded = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_9__.clampValue)(parsed.size, {
       min: min,
       max: max
     });
@@ -16124,7 +16669,7 @@ function numericField() {
     }
     if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
     event.preventDefault();
-    var next = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_8__.stepValue)(numeric(), {
+    var next = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_9__.stepValue)(numeric(), {
       step: step,
       direction: event.key === 'ArrowUp' ? 1 : -1,
       shift: event.shiftKey,
@@ -16156,7 +16701,7 @@ function numericField() {
       var startValue = numeric();
       var moved = false;
       var composeFrom = function composeFrom(clientX, modifiers) {
-        return (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_8__.scrubDelta)(startValue, startX, clientX, {
+        return (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_9__.scrubDelta)(startValue, startX, clientX, {
           step: step,
           shift: modifiers.shift,
           alt: modifiers.alt,
@@ -16231,21 +16776,21 @@ function easingEditor() {
     onDuration = _ref5$onDuration === void 0 ? null : _ref5$onDuration,
     _ref5$ariaLabel = _ref5.ariaLabel,
     ariaLabel = _ref5$ariaLabel === void 0 ? 'Easing' : _ref5$ariaLabel;
-  var parsed = (0,_easing_js__WEBPACK_IMPORTED_MODULE_9__.parseEasing)(value);
+  var parsed = (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.parseEasing)(value);
   var points = _toConsumableArray(parsed.points);
-  var springState = spring && _typeof(spring) === 'object' ? _objectSpread(_objectSpread({}, _easing_js__WEBPACK_IMPORTED_MODULE_9__.SPRING_DEFAULTS), spring) : null;
+  var springState = spring && _typeof(spring) === 'object' ? _objectSpread(_objectSpread({}, _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS), spring) : null;
   var host = document.createElement('div');
   host.className = 'ink-v2-easing';
   var head = document.createElement('div');
   head.className = 'ink-v2-easing-head';
   var preset = document.createElement('select');
   preset.setAttribute('aria-label', ariaLabel);
-  _easing_js__WEBPACK_IMPORTED_MODULE_9__.EASING_PRESETS.forEach(function (entry) {
+  _easing_js__WEBPACK_IMPORTED_MODULE_10__.EASING_PRESETS.forEach(function (entry) {
     return preset.add(new Option(entry.label, entry.id));
   });
   preset.add(new Option('Custom curve', 'custom'));
   var matching = function matching() {
-    return _easing_js__WEBPACK_IMPORTED_MODULE_9__.EASING_PRESETS.find(function (entry) {
+    return _easing_js__WEBPACK_IMPORTED_MODULE_10__.EASING_PRESETS.find(function (entry) {
       return entry.points.every(function (point, index) {
         return Math.abs(point - points[index]) < 0.005;
       });
@@ -16288,11 +16833,11 @@ function easingEditor() {
     chip.className = 'ink-v2-easing-chip';
     chip.textContent = label;
     chip.dataset.easing = id;
-    chip.title = ((_EASING_PRESETS$find = _easing_js__WEBPACK_IMPORTED_MODULE_9__.EASING_PRESETS.find(function (entry) {
+    chip.title = ((_EASING_PRESETS$find = _easing_js__WEBPACK_IMPORTED_MODULE_10__.EASING_PRESETS.find(function (entry) {
       return entry.id === id;
     })) === null || _EASING_PRESETS$find === void 0 ? void 0 : _EASING_PRESETS$find.label) || label;
     chip.addEventListener('click', function () {
-      var entry = _easing_js__WEBPACK_IMPORTED_MODULE_9__.EASING_PRESETS.find(function (candidate) {
+      var entry = _easing_js__WEBPACK_IMPORTED_MODULE_10__.EASING_PRESETS.find(function (candidate) {
         return candidate.id === id;
       });
       if (!entry) return;
@@ -16315,7 +16860,7 @@ function easingEditor() {
   });
   chips.appendChild(customChip);
   var svgNamespace = 'http://www.w3.org/2000/svg';
-  var box = (0,_easing_js__WEBPACK_IMPORTED_MODULE_9__.easingBox)({
+  var box = (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.easingBox)({
     width: 128,
     height: 128,
     padding: 14
@@ -16349,7 +16894,7 @@ function easingEditor() {
   svg.append(grid, stemOne, stemTwo, curve, handleOne, handleTwo, readout);
   var draw = function draw() {
     var _matching2;
-    var drawn = (0,_easing_js__WEBPACK_IMPORTED_MODULE_9__.bezierPath)(points, box);
+    var drawn = (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.bezierPath)(points, box);
     curve.setAttribute('d', drawn.path);
     var _points = points,
       _points2 = _slicedToArray(_points, 4),
@@ -16369,7 +16914,7 @@ function easingEditor() {
     handleOne.setAttribute('cy', box.y(y1));
     handleTwo.setAttribute('cx', box.x(x2));
     handleTwo.setAttribute('cy', box.y(y2));
-    readout.textContent = (0,_easing_js__WEBPACK_IMPORTED_MODULE_9__.easingCss)(points);
+    readout.textContent = (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.easingCss)(points);
     var matched = ((_matching2 = matching()) === null || _matching2 === void 0 ? void 0 : _matching2.id) || 'custom';
     preset.value = matched;
     curveChips.forEach(function (chip) {
@@ -16378,7 +16923,7 @@ function easingEditor() {
   };
   var emit = function emit() {
     return onChange({
-      easing: (0,_easing_js__WEBPACK_IMPORTED_MODULE_9__.easingCss)(points),
+      easing: (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.easingCss)(points),
       spring: springState
     });
   };
@@ -16439,11 +16984,11 @@ function easingEditor() {
       _ref8$commit = _ref8.commit,
       commit = _ref8$commit === void 0 ? false : _ref8$commit;
     springState = {
-      stiffness: Number(springFields.stiffness.value) || _easing_js__WEBPACK_IMPORTED_MODULE_9__.SPRING_DEFAULTS.stiffness,
-      damping: Number(springFields.damping.value) || _easing_js__WEBPACK_IMPORTED_MODULE_9__.SPRING_DEFAULTS.damping,
-      mass: Number(springFields.mass.value) || _easing_js__WEBPACK_IMPORTED_MODULE_9__.SPRING_DEFAULTS.mass
+      stiffness: Number(springFields.stiffness.value) || _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS.stiffness,
+      damping: Number(springFields.damping.value) || _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS.damping,
+      mass: Number(springFields.mass.value) || _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS.mass
     };
-    points = (0,_easing_js__WEBPACK_IMPORTED_MODULE_9__.springToBezier)(springState);
+    points = (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.springToBezier)(springState);
     draw();
     if (commit) emit();
   };
@@ -16464,7 +17009,7 @@ function easingEditor() {
     range.min = String(min);
     range.max = String(max);
     range.step = String(step);
-    range.value = String((_springState$name = (_springState = springState) === null || _springState === void 0 ? void 0 : _springState[name]) !== null && _springState$name !== void 0 ? _springState$name : _easing_js__WEBPACK_IMPORTED_MODULE_9__.SPRING_DEFAULTS[name]);
+    range.value = String((_springState$name = (_springState = springState) === null || _springState === void 0 ? void 0 : _springState[name]) !== null && _springState$name !== void 0 ? _springState$name : _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS[name]);
     range.setAttribute('aria-label', label);
     var value = document.createElement('output');
     value.textContent = range.value;
@@ -16486,10 +17031,10 @@ function easingEditor() {
   suggest.className = 'ink-v2-action-button';
   suggest.textContent = 'Use recommended';
   var refreshSuggest = function refreshSuggest() {
-    suggest.title = "Sets the duration to about when the spring settles (".concat((0,_easing_js__WEBPACK_IMPORTED_MODULE_9__.springSettleMs)(springState || _easing_js__WEBPACK_IMPORTED_MODULE_9__.SPRING_DEFAULTS), "ms)");
+    suggest.title = "Sets the duration to about when the spring settles (".concat((0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.springSettleMs)(springState || _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS), "ms)");
   };
   suggest.addEventListener('click', function () {
-    if (onDuration) onDuration((0,_easing_js__WEBPACK_IMPORTED_MODULE_9__.springSettleMs)(springState || _easing_js__WEBPACK_IMPORTED_MODULE_9__.SPRING_DEFAULTS));
+    if (onDuration) onDuration((0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.springSettleMs)(springState || _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS));
   });
   refreshSuggest();
   springHost.append(springHint, suggest);
@@ -16554,7 +17099,7 @@ function easingEditor() {
   selectEasingTab(springState ? 'spring' : 'curve');
   body.append(tabs, chips, svg, springHost);
   preset.addEventListener('change', function () {
-    var entry = _easing_js__WEBPACK_IMPORTED_MODULE_9__.EASING_PRESETS.find(function (candidate) {
+    var entry = _easing_js__WEBPACK_IMPORTED_MODULE_10__.EASING_PRESETS.find(function (candidate) {
       return candidate.id === preset.value;
     });
     if (!entry) {
@@ -16591,17 +17136,17 @@ function tracksEditor() {
     value = _ref11.value,
     onChange = _ref11.onChange,
     _ref11$unitOptions = _ref11.unitOptions,
-    unitOptions = _ref11$unitOptions === void 0 ? _gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.TRACK_UNITS : _ref11$unitOptions;
+    unitOptions = _ref11$unitOptions === void 0 ? _gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.TRACK_UNITS : _ref11$unitOptions;
   var host = document.createElement('div');
   host.className = 'ink-v2-tracks';
   var commit = function commit(tracks) {
     return onChange({
       tracks: tracks,
-      css: (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.serializeTracks)(tracks)
+      css: (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.serializeTracks)(tracks)
     });
   };
   var render = function render(raw) {
-    var tracks = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.parseTracks)(raw);
+    var tracks = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.parseTracks)(raw);
     host.replaceChildren();
     var rail = document.createElement('div');
     rail.className = 'ink-v2-tracks-rail';
@@ -16615,7 +17160,7 @@ function tracksEditor() {
       var segment = document.createElement('span');
       segment.className = 'ink-v2-tracks-segment';
       segment.style.flexGrow = String(weights[index] || 1);
-      segment.textContent = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.trackText)(track);
+      segment.textContent = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.trackText)(track);
       rail.appendChild(segment);
     });
     var head = document.createElement('div');
@@ -16635,10 +17180,10 @@ function tracksEditor() {
     var countLabel = document.createElement('span');
     countLabel.textContent = "".concat(tracks.length, " track").concat(tracks.length === 1 ? '' : 's');
     less.addEventListener('click', function () {
-      return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.resizeTracks)(raw, tracks.length - 1));
+      return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.resizeTracks)(raw, tracks.length - 1));
     });
     more.addEventListener('click', function () {
-      return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.resizeTracks)(raw, tracks.length + 1));
+      return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.resizeTracks)(raw, tracks.length + 1));
     });
     count.append(less, countLabel, more);
     var presets = document.createElement('div');
@@ -16652,7 +17197,7 @@ function tracksEditor() {
       button.textContent = label;
       button.setAttribute('aria-label', "".concat(number, " equal tracks"));
       button.addEventListener('click', function () {
-        return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.tracksFromCount)(number));
+        return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.tracksFromCount)(number));
       });
       presets.appendChild(button);
     });
@@ -16663,7 +17208,7 @@ function tracksEditor() {
       auto.textContent = 'Auto-fit cards';
       auto.addEventListener('click', function () {
         return onChange({
-          tracks: (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.parseTracks)('repeat(auto-fit, minmax(220px, 1fr))'),
+          tracks: (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.parseTracks)('repeat(auto-fit, minmax(220px, 1fr))'),
           css: 'repeat(auto-fit, minmax(220px, 1fr))'
         });
       });
@@ -16686,7 +17231,7 @@ function tracksEditor() {
       size.type = 'text';
       size.autocomplete = 'off';
       size.setAttribute('aria-label', "Track ".concat(index + 1, " size"));
-      size.value = track.unit === 'raw' || track.unit === 'minmax' || track.unit === 'fit-content' ? (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.trackText)(track) : Number.isFinite(Number(track.size)) ? String(track.size) : '';
+      size.value = track.unit === 'raw' || track.unit === 'minmax' || track.unit === 'fit-content' ? (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.trackText)(track) : Number.isFinite(Number(track.size)) ? String(track.size) : '';
       size.readOnly = unit.value === 'auto';
       var remove = document.createElement('button');
       remove.type = 'button';
@@ -16694,7 +17239,7 @@ function tracksEditor() {
       remove.setAttribute('aria-label', "Remove track ".concat(index + 1));
       remove.disabled = tracks.length <= 1;
       unit.addEventListener('change', function () {
-        var next = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.parseTracks)(raw);
+        var next = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.parseTracks)(raw);
         var value = Number(size.value);
         next[index] = unit.value === 'auto' ? {
           unit: 'auto'
@@ -16705,16 +17250,16 @@ function tracksEditor() {
         commit(next);
       });
       size.addEventListener('change', function () {
-        var parsed = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_8__.parseValueInput)(size.value, {
+        var parsed = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_9__.parseValueInput)(size.value, {
           current: 1,
           units: unitOptions,
           defaultUnit: unit.value
         });
         if (!parsed) {
-          size.value = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.trackText)(track);
+          size.value = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.trackText)(track);
           return;
         }
-        var next = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.parseTracks)(raw);
+        var next = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.parseTracks)(raw);
         next[index] = typeof parsed.size === 'number' ? {
           unit: parsed.unit || unit.value,
           size: parsed.size
@@ -16724,7 +17269,7 @@ function tracksEditor() {
         commit(next);
       });
       remove.addEventListener('click', function () {
-        return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_10__.parseTracks)(raw).filter(function (_, cursor) {
+        return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.parseTracks)(raw).filter(function (_, cursor) {
           return cursor !== index;
         }));
       });
@@ -16969,7 +17514,7 @@ function size(panel, control, node, value, row) {
     max: (_control$max2 = control.max) !== null && _control$max2 !== void 0 ? _control$max2 : null,
     step: (_control$step2 = control.step) !== null && _control$step2 !== void 0 ? _control$step2 : 1,
     ariaLabel: control.label || control.name,
-    placeholder: control.placeholder || '',
+    placeholder: control.placeholder || computedHint(panel, control, node),
     handle: row.querySelector(':scope > label'),
     onLive: function onLive(next) {
       return panel.scrubValue(control, node, next, false);
@@ -17151,7 +17696,7 @@ function motion(panel, control, node, value, row) {
   // Authored state lives here, so every commit writes one coherent motion object and the easing
   // that reaches the page is always a string the stylesheet accepts.
   var easingState = {
-    easing: (0,_easing_js__WEBPACK_IMPORTED_MODULE_9__.validateEasing)(current.easing) || (0,_easing_js__WEBPACK_IMPORTED_MODULE_9__.easingCss)((0,_easing_js__WEBPACK_IMPORTED_MODULE_9__.parseEasing)(current.easing).points),
+    easing: (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.validateEasing)(current.easing) || (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.easingCss)((0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.parseEasing)(current.easing).points),
     spring: current.spring && _typeof(current.spring) === 'object' ? _objectSpread({}, current.spring) : null
   };
   field('Effect', animation);
@@ -17348,7 +17893,7 @@ function motion(panel, control, node, value, row) {
 // timeline summary so the author sees exactly which layers take part and when each one starts.
 function motionGroup(panel, control, node, value, row) {
   var _group$stagger, _group$duration, _group$scrub, _group$pin, _group$pin$distance, _group$pin2;
-  var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_7__.normalizeMotionGroup)(value);
+  var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.normalizeMotionGroup)(value);
   var wrapper = document.createElement('div');
   wrapper.className = 'ink-v2-motion-group-control';
   var field = function field(labelText, input) {
@@ -17366,13 +17911,13 @@ function motionGroup(panel, control, node, value, row) {
   });
   var enabled = enabledControl.checkbox;
   var kind = document.createElement('select');
-  _motionGroups_js__WEBPACK_IMPORTED_MODULE_7__.MOTION_GROUP_KINDS.forEach(function (name) {
-    return kind.add(new Option(_motionGroups_js__WEBPACK_IMPORTED_MODULE_7__.MOTION_GROUP_KIND_LABELS[name] || name, name));
+  _motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.MOTION_GROUP_KINDS.forEach(function (name) {
+    return kind.add(new Option(_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.MOTION_GROUP_KIND_LABELS[name] || name, name));
   });
   kind.value = (group === null || group === void 0 ? void 0 : group.kind) || 'group';
   var trigger = document.createElement('select');
-  _motionGroups_js__WEBPACK_IMPORTED_MODULE_7__.MOTION_GROUP_TRIGGERS.forEach(function (name) {
-    return trigger.add(new Option(_motionGroups_js__WEBPACK_IMPORTED_MODULE_7__.MOTION_GROUP_TRIGGER_LABELS[name] || name, name));
+  _motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.MOTION_GROUP_TRIGGERS.forEach(function (name) {
+    return trigger.add(new Option(_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.MOTION_GROUP_TRIGGER_LABELS[name] || name, name));
   });
   trigger.value = (group === null || group === void 0 ? void 0 : group.trigger) || 'inherit';
   var stagger = document.createElement('input');
@@ -17452,7 +17997,7 @@ function motionGroup(panel, control, node, value, row) {
       panel.setValue(control, node, null);
       return;
     }
-    panel.setValue(control, node, (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_7__.normalizeMotionGroup)({
+    panel.setValue(control, node, (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.normalizeMotionGroup)({
       kind: kind.value,
       trigger: trigger.value,
       stagger: Number(stagger.value) || 0,
@@ -17471,7 +18016,7 @@ function motionGroup(panel, control, node, value, row) {
   status.className = 'ink-v2-control-description';
   var sync = function sync() {
     scrollOnly();
-    var preview = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_7__.normalizeMotionGroup)({
+    var preview = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.normalizeMotionGroup)({
       kind: kind.value,
       trigger: trigger.value,
       stagger: Number(stagger.value) || 0,
@@ -17485,12 +18030,12 @@ function motionGroup(panel, control, node, value, row) {
         distance: Number(distance.value) || 0
       }
     });
-    var items = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_7__.motionGroupItems)(_objectSpread(_objectSpread({}, node), {}, {
+    var items = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.motionGroupItems)(_objectSpread(_objectSpread({}, node), {}, {
       settings: _objectSpread(_objectSpread({}, node.settings), {}, {
         motionGroup: preview
       })
     }));
-    status.textContent = items.length ? "".concat((0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_7__.describeMotionGroup)(preview), " \u2014 ").concat(items.length, " layer").concat(items.length === 1 ? '' : 's', " (").concat(items.map(function (item) {
+    status.textContent = items.length ? "".concat((0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.describeMotionGroup)(preview), " \u2014 ").concat(items.length, " layer").concat(items.length === 1 ? '' : 's', " (").concat(items.map(function (item) {
       return "".concat(item.delay, "ms");
     }).join(', '), ")") : 'No child layer has keyframes yet. Add Animation to the children, then they play as one timeline.';
   };
@@ -18530,6 +19075,7 @@ var hsvToRgb = function hsvToRgb(_ref39) {
 function openColorStudio(anchor, source, onCommit) {
   var _document$querySelect;
   var palette = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : INK_COLOR_PALETTE;
+  var theme = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : [];
   (_document$querySelect = document.querySelector('.ink-v2-color-studio')) === null || _document$querySelect === void 0 || _document$querySelect.remove();
   var rgba = colorChannels(source);
   var hsv = _objectSpread(_objectSpread({}, rgbToHsv(rgba)), {}, {
@@ -18632,6 +19178,27 @@ function openColorStudio(anchor, source, onCommit) {
     });
     paletteHost.appendChild(swatch);
   });
+  if (theme.length) {
+    var themeLabel = document.createElement('label');
+    themeLabel.className = 'ink-v2-palette-label';
+    themeLabel.textContent = 'Theme';
+    var themeHost = document.createElement('div');
+    themeHost.className = 'ink-v2-theme-colors';
+    theme.forEach(function (item) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.style.setProperty('--swatch', item.value);
+      chip.title = "".concat(item.name, " \xB7 ").concat(item.value);
+      chip.innerHTML = "<i></i><span>".concat(item.name, "</span>");
+      chip.addEventListener('click', function () {
+        document.removeEventListener('pointerdown', _outside);
+        studio.remove();
+        onCommit(item.token);
+      });
+      themeHost.appendChild(chip);
+    });
+    studio.querySelector('.ink-v2-color-fields').after(themeLabel, themeHost);
+  }
   var eyeDropper = studio.querySelector('[data-eyedropper]');
   eyeDropper.hidden = !window.EyeDropper;
   eyeDropper.addEventListener('click', /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -18676,6 +19243,7 @@ function openColorStudio(anchor, source, onCommit) {
   }, 0);
 }
 function colorTrigger(source, onCommit, palette) {
+  var theme = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : [];
   var rgba = colorChannels(source);
   var button = document.createElement('button');
   button.type = 'button';
@@ -18683,21 +19251,78 @@ function colorTrigger(source, onCommit, palette) {
   button.style.setProperty('--ink-current-color', colorCss(rgba));
   button.innerHTML = "<span></span><code>".concat(colorHex(rgba).toUpperCase(), "</code><em>").concat(Math.round(rgba.a * 100), "%</em>");
   button.addEventListener('click', function () {
-    return openColorStudio(button, colorCss(rgba), onCommit, palette);
+    return openColorStudio(button, colorCss(rgba), onCommit, palette, theme);
   });
   return button;
 }
+
+// A size or number field shows what the layer renders with now, so an empty field never reads
+// as "zero" or "unset" while the canvas shows a value from the theme or a parent.
+function computedHint(panel, control, node) {
+  var _panel$computedValue;
+  var shown = ((_panel$computedValue = panel.computedValue) === null || _panel$computedValue === void 0 ? void 0 : _panel$computedValue.call(panel, control, node)) || '';
+  if (!shown || ['normal', 'auto', 'none', '0px'].includes(shown)) return '';
+  var px = /^(-?\d+(?:\.\d+)?)px$/.exec(shown);
+  return px ? String(Math.round(Number(px[1]) * 100) / 100) : shown;
+}
+var THEME_COLOR_NAMES = [['accent', 'Accent'], ['text', 'Text'], ['muted', 'Muted'], ['bg', 'Background'], ['surface', 'Surface'], ['border', 'Border'], ['accent-contrast', 'On accent']];
+
+// Theme colours the page's design system defines. Picking one stores `var(--ink-t-…)`, so the
+// layer follows the theme when it changes, the way Framer's colour styles do.
+function themeColors(panel) {
+  var variables = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_2__.tokenVariables)((0,_designTokens_js__WEBPACK_IMPORTED_MODULE_2__.tokensFromPageSettings)(panel.runtime.document.data.settings || {}));
+  return THEME_COLOR_NAMES.map(function (_ref41) {
+    var _ref42 = _slicedToArray(_ref41, 2),
+      key = _ref42[0],
+      name = _ref42[1];
+    return {
+      name: name,
+      token: "var(--ink-t-".concat(key, ")"),
+      value: variables["--ink-t-".concat(key)]
+    };
+  }).filter(function (item) {
+    return item.value;
+  });
+}
 function color(panel, control, node, value, row) {
-  var _panel$runtime$docume;
+  var _panel$runtime$docume, _panel$computedValue2;
   var globals = ((_panel$runtime$docume = panel.runtime.document.data.settings.theme) === null || _panel$runtime$docume === void 0 ? void 0 : _panel$runtime$docume.colors) || {};
-  var resolved = /^var\(--ink-color-([^)]+)\)$/.exec(String(value || ''));
-  var current = resolved ? globals[resolved[1]] || '#000000' : value || '#000000';
+  var theme = themeColors(panel);
+  var raw = String(value || '');
+  var legacy = /^var\(--ink-color-([^)]+)\)$/.exec(raw);
+  var token = theme.find(function (item) {
+    return item.token === raw.replace(/\s+/g, '');
+  });
+  var inherited = !raw ? ((_panel$computedValue2 = panel.computedValue) === null || _panel$computedValue2 === void 0 ? void 0 : _panel$computedValue2.call(panel, control, node)) || '' : '';
+  var current = token ? token.value : legacy ? globals[legacy[1]] || '#000000' : raw || inherited || '#000000';
   var palette = [].concat(_toConsumableArray(projectPalette(panel, node)), _toConsumableArray(Object.values(globals)), INK_COLOR_PALETTE);
   var wrapper = document.createElement('div');
   wrapper.className = 'ink-v2-color-control';
-  wrapper.appendChild(colorTrigger(current, function (next) {
+  var trigger = colorTrigger(current, function (next) {
     return panel.setValue(control, node, next);
-  }, palette));
+  }, palette, theme);
+  if (token) {
+    trigger.classList.add('is-token');
+    trigger.querySelector('code').textContent = token.name;
+    trigger.querySelector('em').textContent = 'Theme';
+  } else if (!raw) {
+    trigger.classList.add('is-inherited');
+    trigger.querySelector('em').textContent = 'Auto';
+    trigger.title = 'Not set on this layer: this is the colour it inherits';
+  }
+  wrapper.appendChild(trigger);
+  if (raw) {
+    var clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'ink-v2-color-clear';
+    clear.title = 'Remove this colour';
+    clear.setAttribute('aria-label', "Clear ".concat(control.label || 'colour'));
+    clear.textContent = '×';
+    clear.addEventListener('click', function () {
+      return panel.setValue(control, node, '');
+    });
+    wrapper.appendChild(clear);
+  }
   row.appendChild(wrapper);
   return row;
 }
@@ -18714,13 +19339,13 @@ function cssFilters(panel, control, node, value, row) {
   var add = document.createElement('select');
   add.setAttribute('aria-label', 'Add filter');
   add.add(new Option('Add filter…', ''));
-  definitions.filter(function (_ref41) {
-    var _ref42 = _slicedToArray(_ref41, 1),
-      name = _ref42[0];
-    return filters[name] === undefined;
-  }).forEach(function (_ref43) {
+  definitions.filter(function (_ref43) {
     var _ref44 = _slicedToArray(_ref43, 1),
       name = _ref44[0];
+    return filters[name] === undefined;
+  }).forEach(function (_ref45) {
+    var _ref46 = _slicedToArray(_ref45, 1),
+      name = _ref46[0];
     return add.add(new Option(name[0].toUpperCase() + name.slice(1), name));
   });
   add.disabled = add.options.length === 1;
@@ -18728,17 +19353,17 @@ function cssFilters(panel, control, node, value, row) {
     if (add.value) panel.setValue(control, node, _objectSpread(_objectSpread({}, filters), {}, _defineProperty({}, add.value, ['blur', 'hue'].includes(add.value) ? 0 : 100)));
   });
   wrapper.appendChild(add);
-  definitions.filter(function (_ref45) {
-    var _ref46 = _slicedToArray(_ref45, 1),
-      name = _ref46[0];
+  definitions.filter(function (_ref47) {
+    var _ref48 = _slicedToArray(_ref47, 1),
+      name = _ref48[0];
     return filters[name] !== undefined;
-  }).forEach(function (_ref47) {
+  }).forEach(function (_ref49) {
     var _filters$name;
-    var _ref48 = _slicedToArray(_ref47, 4),
-      name = _ref48[0],
-      min = _ref48[1],
-      max = _ref48[2],
-      step = _ref48[3];
+    var _ref50 = _slicedToArray(_ref49, 4),
+      name = _ref50[0],
+      min = _ref50[1],
+      max = _ref50[2],
+      step = _ref50[3];
     var label = document.createElement('label');
     label.textContent = name;
     var input = document.createElement('input');
@@ -19252,10 +19877,10 @@ function url(panel, control, node, value, row) {
   var summary = document.createElement('summary');
   summary.textContent = '⚙';
   options.appendChild(summary);
-  [['isExternal', 'Open in new window'], ['nofollow', 'Add nofollow']].forEach(function (_ref49) {
-    var _ref50 = _slicedToArray(_ref49, 2),
-      name = _ref50[0],
-      text = _ref50[1];
+  [['isExternal', 'Open in new window'], ['nofollow', 'Add nofollow']].forEach(function (_ref51) {
+    var _ref52 = _slicedToArray(_ref51, 2),
+      name = _ref52[0],
+      text = _ref52[1];
     var label = document.createElement('label');
     var checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
@@ -19290,7 +19915,7 @@ function url(panel, control, node, value, row) {
 }
 function icon(panel, control, node, value, row) {
   row.classList.add('ink-v2-icons');
-  var resolved = (0,_icons_js__WEBPACK_IMPORTED_MODULE_3__.resolveIcon)(value);
+  var resolved = (0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.resolveIcon)(value);
   var libraries = ['material', 'phosphor', 'lucide'];
   var tabs = document.createElement('div');
   tabs.className = 'ink-v2-icon-libs';
@@ -19303,7 +19928,7 @@ function icon(panel, control, node, value, row) {
   grid.className = 'ink-v2-icon-grid';
   var draw = function draw() {
     grid.replaceChildren();
-    var all = (0,_icons_js__WEBPACK_IMPORTED_MODULE_3__.iconNames)(active);
+    var all = (0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.iconNames)(active);
     var query = search.value.trim().toLowerCase().replace(/[^a-z0-9]/g, '-');
     var shown = query ? all.filter(function (name) {
       return name.includes(query);
@@ -19319,9 +19944,9 @@ function icon(panel, control, node, value, row) {
       button.title = name;
       button.className = resolved.library === active && resolved.name === name ? 'is-active' : '';
       button.setAttribute('aria-label', name);
-      button.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_3__.renderIcon)(document, (0,_icons_js__WEBPACK_IMPORTED_MODULE_3__.iconValue)(active, name)));
+      button.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.renderIcon)(document, (0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.iconValue)(active, name)));
       button.addEventListener('click', function () {
-        return panel.setValue(control, node, (0,_icons_js__WEBPACK_IMPORTED_MODULE_3__.iconValue)(active, name));
+        return panel.setValue(control, node, (0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.iconValue)(active, name));
       });
       fragment.appendChild(button);
     });
@@ -19330,7 +19955,7 @@ function icon(panel, control, node, value, row) {
   libraries.forEach(function (library) {
     var tab = document.createElement('button');
     tab.type = 'button';
-    tab.textContent = "".concat((0,_icons_js__WEBPACK_IMPORTED_MODULE_3__.libraryTitle)(library), " \xB7 ").concat((0,_icons_js__WEBPACK_IMPORTED_MODULE_3__.iconCount)(library));
+    tab.textContent = "".concat((0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.libraryTitle)(library), " \xB7 ").concat((0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.iconCount)(library));
     tab.className = library === active ? 'is-active' : '';
     tab.addEventListener('click', function () {
       active = library;
@@ -19493,10 +20118,10 @@ function border(panel, control, node, value, row) {
   var legacy = value && _typeof(value) === 'object' ? value : {};
   var current = panel.currentValue(styleControl, node) || legacy.style || '';
   var style = document.createElement('select');
-  [["", 'Default'], ['none', 'None'], ['solid', 'Solid'], ['double', 'Double'], ['dotted', 'Dotted'], ['dashed', 'Dashed'], ['groove', 'Groove']].forEach(function (_ref51) {
-    var _ref52 = _slicedToArray(_ref51, 2),
-      name = _ref52[0],
-      label = _ref52[1];
+  [["", 'Default'], ['none', 'None'], ['solid', 'Solid'], ['double', 'Double'], ['dotted', 'Dotted'], ['dashed', 'Dashed'], ['groove', 'Groove']].forEach(function (_ref53) {
+    var _ref54 = _slicedToArray(_ref53, 2),
+      name = _ref54[0],
+      label = _ref54[1];
     return style.add(new Option(label, name));
   });
   style.value = current;
@@ -19550,10 +20175,10 @@ function repeater(panel, control, node, value, row) {
     summary.innerHTML = "<span>\u22EE\u22EE</span><strong>".concat(item[control.titleField] || item.title || "Item ".concat(index + 1), "</strong>");
     var tools = document.createElement('span');
     tools.className = 'ink-v2-repeater-tools';
-    [['↑', -1], ['↓', 1]].forEach(function (_ref53) {
-      var _ref54 = _slicedToArray(_ref53, 2),
-        label = _ref54[0],
-        direction = _ref54[1];
+    [['↑', -1], ['↓', 1]].forEach(function (_ref55) {
+      var _ref56 = _slicedToArray(_ref55, 2),
+        label = _ref56[0],
+        direction = _ref56[1];
       var button = document.createElement('button');
       button.type = 'button';
       button.textContent = label;
@@ -19561,9 +20186,9 @@ function repeater(panel, control, node, value, row) {
       button.addEventListener('click', function (event) {
         event.preventDefault();
         var next = _toConsumableArray(items);
-        var _ref55 = [next[index + direction], next[index]];
-        next[index] = _ref55[0];
-        next[index + direction] = _ref55[1];
+        var _ref57 = [next[index + direction], next[index]];
+        next[index] = _ref57[0];
+        next[index + direction] = _ref57[1];
         update(next);
       });
       tools.appendChild(button);
@@ -19593,7 +20218,7 @@ function repeater(panel, control, node, value, row) {
     var fields = document.createElement('div');
     fields.className = 'ink-v2-repeater-fields';
     (control.fields || []).forEach(function (field) {
-      var _ref56, _item$field$name;
+      var _ref58, _item$field$name;
       var label = document.createElement('label');
       label.textContent = field.label || field.name;
       var input;
@@ -19606,7 +20231,7 @@ function repeater(panel, control, node, value, row) {
         input = document.createElement(field.type === 'textarea' ? 'textarea' : 'input');
         if (input.tagName === 'INPUT') input.type = field.type === 'number' ? 'number' : 'text';
       }
-      input.value = (_ref56 = (_item$field$name = item[field.name]) !== null && _item$field$name !== void 0 ? _item$field$name : field["default"]) !== null && _ref56 !== void 0 ? _ref56 : '';
+      input.value = (_ref58 = (_item$field$name = item[field.name]) !== null && _item$field$name !== void 0 ? _item$field$name : field["default"]) !== null && _ref58 !== void 0 ? _ref58 : '';
       input.addEventListener('change', function () {
         var next = structuredClone(items);
         next[index][field.name] = field.type === 'number' ? Number(input.value) : input.value;
@@ -19691,11 +20316,11 @@ function background(panel, control, node, value, row) {
   choices.setAttribute('aria-label', overlay ? 'Overlay fill type' : 'Fill type');
   var backgroundChoices = [['classic', 'square', 'Solid'], ['gradient', 'blend', 'Gradient'], ['image', 'image', 'Image'], ['pattern', 'grid-2x2', 'Pattern']];
   if (!overlay && (control.state || 'base') === 'base') backgroundChoices.push(['video', 'square-play', 'Video'], ['slideshow', 'images', 'Slideshow'], ['shader', 'waves', 'Shader']);
-  backgroundChoices.forEach(function (_ref57) {
-    var _ref58 = _slicedToArray(_ref57, 3),
-      choiceValue = _ref58[0],
-      iconName = _ref58[1],
-      title = _ref58[2];
+  backgroundChoices.forEach(function (_ref59) {
+    var _ref60 = _slicedToArray(_ref59, 3),
+      choiceValue = _ref60[0],
+      iconName = _ref60[1],
+      title = _ref60[2];
     var button = document.createElement('button');
     button.type = 'button';
     button.title = title;
@@ -19704,7 +20329,7 @@ function background(panel, control, node, value, row) {
     button.setAttribute('aria-checked', mode === choiceValue ? 'true' : 'false');
     button.setAttribute('aria-pressed', mode === choiceValue ? 'true' : 'false');
     button.classList.toggle('is-active', mode === choiceValue);
-    button.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_3__.renderIcon)(document, "lucide:".concat(iconName), 'ink-v2-background-choice-icon'));
+    button.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.renderIcon)(document, "lucide:".concat(iconName), 'ink-v2-background-choice-icon'));
     button.addEventListener('click', function () {
       panel.runtime.history.begin('Change fill type');
       try {
@@ -19804,11 +20429,11 @@ function background(panel, control, node, value, row) {
     var patterns = [['Dots', 'radial-gradient(circle, #81818a 1px, transparent 1px)', '12px 12px'], ['Lines', 'repeating-linear-gradient(45deg, transparent 0px 9px, #81818a 9px 10px)', 'auto'], ['Grid', 'linear-gradient(#81818a 1px, transparent 1px), linear-gradient(90deg, #81818a 1px, transparent 1px)', '20px 20px'], ['Checker', 'conic-gradient(#81818a 25%, transparent 0% 50%, #81818a 0% 75%, transparent 0%)', '24px 24px']];
     var _gallery = document.createElement('div');
     _gallery.className = 'ink-shader-gallery';
-    patterns.forEach(function (_ref59) {
-      var _ref60 = _slicedToArray(_ref59, 3),
-        title = _ref60[0],
-        image = _ref60[1],
-        size = _ref60[2];
+    patterns.forEach(function (_ref61) {
+      var _ref62 = _slicedToArray(_ref61, 3),
+        title = _ref62[0],
+        image = _ref62[1],
+        size = _ref62[2];
       var button = document.createElement('button');
       button.type = 'button';
       button.textContent = title;
@@ -20016,10 +20641,10 @@ function background(panel, control, node, value, row) {
   if (typeof fillImage === 'string') swatch.style.backgroundImage = fillImage;
   if (typeof fillColor === 'string') swatch.style.backgroundColor = fillColor;
   var name = document.createElement('span');
-  name.textContent = displayedMode === 'shader' ? ((_SHADER_PRESETS$find = _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.find(function (_ref61) {
+  name.textContent = displayedMode === 'shader' ? ((_SHADER_PRESETS$find = _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.find(function (_ref63) {
     var _node$settings$shader2;
-    var _ref62 = _slicedToArray(_ref61, 1),
-      id = _ref62[0];
+    var _ref64 = _slicedToArray(_ref63, 1),
+      id = _ref64[0];
     return id === ((_node$settings$shader2 = node.settings.shaderFill) === null || _node$settings$shader2 === void 0 ? void 0 : _node$settings$shader2.preset);
   })) === null || _SHADER_PRESETS$find === void 0 ? void 0 : _SHADER_PRESETS$find[1]) || 'Custom shader' : displayedMode === 'gradient' ? 'Gradient' : ['video', 'slideshow'].includes(displayedMode) ? displayedMode[0].toUpperCase() + displayedMode.slice(1) : fillImage ? 'Image' : fillColor || 'Add fill…';
   trigger.append(swatch, name);
@@ -20095,13 +20720,13 @@ function renderShaderFill(panel, node, wrapper) {
   var gallery = document.createElement('div');
   gallery.className = 'ink-shader-gallery';
   gallery.setAttribute('aria-label', 'Shader presets');
-  _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.forEach(function (_ref63) {
-    var _ref64 = _slicedToArray(_ref63, 5),
-      id = _ref64[0],
-      title = _ref64[1],
-      a = _ref64[2],
-      b = _ref64[3],
-      c = _ref64[4];
+  _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.forEach(function (_ref65) {
+    var _ref66 = _slicedToArray(_ref65, 5),
+      id = _ref66[0],
+      title = _ref66[1],
+      a = _ref66[2],
+      b = _ref66[3],
+      c = _ref66[4];
     var button = document.createElement('button');
     button.type = 'button';
     button.textContent = title;
@@ -20122,10 +20747,10 @@ function renderShaderFill(panel, node, wrapper) {
   proxy.setValue = function (control, _node, value) {
     return update(_defineProperty({}, control.name, value));
   };
-  [['colorA', 'Base'], ['colorB', 'Primary'], ['colorC', 'Accent']].forEach(function (_ref65) {
-    var _ref66 = _slicedToArray(_ref65, 2),
-      name = _ref66[0],
-      label = _ref66[1];
+  [['colorA', 'Base'], ['colorB', 'Primary'], ['colorC', 'Accent']].forEach(function (_ref67) {
+    var _ref68 = _slicedToArray(_ref67, 2),
+      name = _ref68[0],
+      label = _ref68[1];
     var row = document.createElement('div');
     row.className = 'ink-v2-control';
     row.append(label);
@@ -20146,13 +20771,13 @@ function renderShaderFill(panel, node, wrapper) {
   });
   animate.append(check, 'Animate');
   wrapper.appendChild(animate);
-  [['speed', 'Speed', 0, 2, .05], ['intensity', 'Intensity', 0, 1, .01], ['grain', 'Grain', 0, .3, .01]].forEach(function (_ref67) {
-    var _ref68 = _slicedToArray(_ref67, 5),
-      name = _ref68[0],
-      label = _ref68[1],
-      min = _ref68[2],
-      max = _ref68[3],
-      step = _ref68[4];
+  [['speed', 'Speed', 0, 2, .05], ['intensity', 'Intensity', 0, 1, .01], ['grain', 'Grain', 0, .3, .01]].forEach(function (_ref69) {
+    var _ref70 = _slicedToArray(_ref69, 5),
+      name = _ref70[0],
+      label = _ref70[1],
+      min = _ref70[2],
+      max = _ref70[3],
+      step = _ref70[4];
     var row = document.createElement('label');
     row.className = 'ink-shader-number';
     row.append(label);
@@ -20252,10 +20877,10 @@ function shapeDivider(panel, control, node, value, row) {
   };
   var type = document.createElement('select');
   type.add(new Option('None', ''));
-  Object.entries(_elementorShapes_js__WEBPACK_IMPORTED_MODULE_5__.ELEMENTOR_SHAPES).forEach(function (_ref69) {
-    var _ref70 = _slicedToArray(_ref69, 2),
-      key = _ref70[0],
-      shape = _ref70[1];
+  Object.entries(_elementorShapes_js__WEBPACK_IMPORTED_MODULE_6__.ELEMENTOR_SHAPES).forEach(function (_ref71) {
+    var _ref72 = _slicedToArray(_ref71, 2),
+      key = _ref72[0],
+      shape = _ref72[1];
     return type.add(new Option(shape.title, key));
   });
   type.value = dividerValue.type || '';
@@ -20266,7 +20891,7 @@ function shapeDivider(panel, control, node, value, row) {
   });
   field('Type', type);
   if (dividerValue.type) {
-    var shapeMeta = _elementorShapes_js__WEBPACK_IMPORTED_MODULE_5__.ELEMENTOR_SHAPES[dividerValue.type] || {};
+    var shapeMeta = _elementorShapes_js__WEBPACK_IMPORTED_MODULE_6__.ELEMENTOR_SHAPES[dividerValue.type] || {};
     var colorInput = document.createElement('input');
     colorInput.type = 'color';
     colorInput.value = /^#[0-9a-f]{6}$/i.test(dividerValue.color || '') ? dividerValue.color : '#ffffff';
@@ -20276,15 +20901,15 @@ function shapeDivider(panel, control, node, value, row) {
       });
     });
     field('Color', colorInput);
-    [].concat(_toConsumableArray(shapeMeta.heightOnly ? [] : [['Width', 'width', 100, 300, 100, '%']]), [['Height', 'height', 0, 500, 100, 'px']]).forEach(function (_ref71) {
+    [].concat(_toConsumableArray(shapeMeta.heightOnly ? [] : [['Width', 'width', 100, 300, 100, '%']]), [['Height', 'height', 0, 500, 100, 'px']]).forEach(function (_ref73) {
       var _dividerValue$key;
-      var _ref72 = _slicedToArray(_ref71, 6),
-        labelText = _ref72[0],
-        key = _ref72[1],
-        min = _ref72[2],
-        max = _ref72[3],
-        fallback = _ref72[4],
-        unit = _ref72[5];
+      var _ref74 = _slicedToArray(_ref73, 6),
+        labelText = _ref74[0],
+        key = _ref74[1],
+        min = _ref74[2],
+        max = _ref74[3],
+        fallback = _ref74[4],
+        unit = _ref74[5];
       var group = document.createElement('div');
       group.className = 'ink-v2-shape-range';
       var range = document.createElement('input');
@@ -20316,10 +20941,10 @@ function shapeDivider(panel, control, node, value, row) {
       group.append(range, number, suffix);
       field(labelText, group);
     });
-    [].concat(_toConsumableArray(shapeMeta.flip ? [['Flip', 'flip']] : []), _toConsumableArray(shapeMeta.negative ? [['Invert', 'invert']] : []), [['Bring to Front', 'front']]).forEach(function (_ref73) {
-      var _ref74 = _slicedToArray(_ref73, 2),
-        labelText = _ref74[0],
-        key = _ref74[1];
+    [].concat(_toConsumableArray(shapeMeta.flip ? [['Flip', 'flip']] : []), _toConsumableArray(shapeMeta.negative ? [['Invert', 'invert']] : []), [['Bring to Front', 'front']]).forEach(function (_ref75) {
+      var _ref76 = _slicedToArray(_ref75, 2),
+        labelText = _ref76[0],
+        key = _ref76[1];
       var _switchControl3 = switchControl({
           checked: !!dividerValue[key],
           ariaLabel: labelText
@@ -20356,7 +20981,7 @@ function typography(panel, control, node, value, row) {
     name: 'font-family',
     type: 'font',
     label: 'Font family',
-    options: ['inherit', 'system-ui, sans-serif'].concat(_toConsumableArray((0,_fonts_js__WEBPACK_IMPORTED_MODULE_4__.availableFonts)(panel.runtime.document)))
+    options: ['inherit', 'system-ui, sans-serif'].concat(_toConsumableArray((0,_fonts_js__WEBPACK_IMPORTED_MODULE_5__.availableFonts)(panel.runtime.document)))
   }));
   body.appendChild(sub({
     name: 'font-size',
@@ -20526,7 +21151,7 @@ function wysiwyg(panel, control, node, value, row) {
   wrapper.className = 'ink-v2-wysiwyg';
   var toolbar = document.createElement('div');
   toolbar.className = 'ink-v2-wysiwyg-toolbar';
-  var adapter = new _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_2__.RichTextAdapter();
+  var adapter = new _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_3__.RichTextAdapter();
   var commands = [[0, 'toggleBold', 'B', 'bold', null], [1, 'toggleItalic', 'I', 'italic', null], [2, 'toggleUnderline', 'U', 'underline', null], [3, 'toggleStrike', 'S', 'strike', null], [4, 'toggleBulletList', '• List', 'bulletList', null], [5, 'toggleOrderedList', '1. List', 'orderedList', null], [6, 'setParagraph', '¶', 'paragraph', null], [7, 'toggleHeading', 'H1', 'heading', {
     level: 1
   }], [8, 'toggleHeading', 'H2', 'heading', {
@@ -20535,25 +21160,25 @@ function wysiwyg(panel, control, node, value, row) {
     level: 3
   }], [10, 'toggleBlockquote', '❝', 'blockquote', null], [11, 'toggleCodeBlock', '</>', 'codeBlock', null], [12, 'setHorizontalRule', '—', null, null]];
   var refreshActive = function refreshActive() {
-    commands.forEach(function (_ref75) {
-      var _ref76 = _slicedToArray(_ref75, 5),
-        index = _ref76[0],
-        command = _ref76[1],
-        label = _ref76[2],
-        stateCommand = _ref76[3],
-        arg = _ref76[4];
+    commands.forEach(function (_ref77) {
+      var _ref78 = _slicedToArray(_ref77, 5),
+        index = _ref78[0],
+        command = _ref78[1],
+        label = _ref78[2],
+        stateCommand = _ref78[3],
+        arg = _ref78[4];
       if (!stateCommand) return;
       var button = toolbar.querySelector("[data-cmd=\"".concat(index, "\"]"));
       if (button) button.classList.toggle('is-active', adapter.isActive(stateCommand));
     });
   };
-  commands.forEach(function (_ref77) {
-    var _ref78 = _slicedToArray(_ref77, 5),
-      index = _ref78[0],
-      command = _ref78[1],
-      label = _ref78[2],
-      stateCommand = _ref78[3],
-      arg = _ref78[4];
+  commands.forEach(function (_ref79) {
+    var _ref80 = _slicedToArray(_ref79, 5),
+      index = _ref80[0],
+      command = _ref80[1],
+      label = _ref80[2],
+      stateCommand = _ref80[3],
+      arg = _ref80[4];
     var button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
@@ -20625,10 +21250,10 @@ function dataBinding(panel, control, node, _value, row) {
   var sourceSelect = document.createElement('select');
   sourceSelect.setAttribute('aria-label', 'Data source');
   sourceSelect.add(new Option('Static', ''));
-  Object.entries(sources).forEach(function (_ref79) {
-    var _ref80 = _slicedToArray(_ref79, 2),
-      key = _ref80[0],
-      def = _ref80[1];
+  Object.entries(sources).forEach(function (_ref81) {
+    var _ref82 = _slicedToArray(_ref81, 2),
+      key = _ref82[0],
+      def = _ref82[1];
     return sourceSelect.add(new Option(def.label || key, key));
   });
   sourceSelect.value = currentSource;
@@ -20643,10 +21268,10 @@ function dataBinding(panel, control, node, _value, row) {
       return;
     }
     fieldSelect.add(new Option('Choose field…', ''));
-    Object.entries(def.fields || {}).forEach(function (_ref81) {
-      var _ref82 = _slicedToArray(_ref81, 2),
-        path = _ref82[0],
-        label = _ref82[1];
+    Object.entries(def.fields || {}).forEach(function (_ref83) {
+      var _ref84 = _slicedToArray(_ref83, 2),
+        path = _ref84[0],
+        label = _ref84[1];
       return fieldSelect.add(new Option(label, path));
     });
     fieldSelect.value = currentField;
@@ -20683,7 +21308,7 @@ function dataBinding(panel, control, node, _value, row) {
 // Component states: the named variants an element can be in (e.g. "monthly, yearly"). They feed
 // the state switcher in the panel and compile to [data-ink-state="…"] rules. See states.js.
 function stateNames(panel, control, node, value, row) {
-  var list = (0,_states_js__WEBPACK_IMPORTED_MODULE_6__.normalizeStateList)(value);
+  var list = (0,_states_js__WEBPACK_IMPORTED_MODULE_7__.normalizeStateList)(value);
   var wrapper = document.createElement('div');
   wrapper.className = 'ink-v2-state-names';
   var input = document.createElement('input');
@@ -20692,7 +21317,7 @@ function stateNames(panel, control, node, value, row) {
   input.value = list.join(', ');
   input.setAttribute('aria-label', control.label || 'Component states');
   commitOnFinish(input, function () {
-    return panel.setValue(control, node, (0,_states_js__WEBPACK_IMPORTED_MODULE_6__.normalizeStateList)(input.value));
+    return panel.setValue(control, node, (0,_states_js__WEBPACK_IMPORTED_MODULE_7__.normalizeStateList)(input.value));
   });
   var hint = document.createElement('small');
   hint.className = 'ink-v2-control-description';
@@ -20705,11 +21330,11 @@ function stateNames(panel, control, node, value, row) {
 // Interactions: an event on this element that changes a target. Declarative element data, so it
 // runs in Preview and published pages and is undoable — never hand-written script.
 function interactions(panel, control, node, value, row) {
-  var list = (0,_states_js__WEBPACK_IMPORTED_MODULE_6__.normalizeInteractions)(value);
+  var list = (0,_states_js__WEBPACK_IMPORTED_MODULE_7__.normalizeInteractions)(value);
   var wrapper = document.createElement('div');
   wrapper.className = 'ink-v2-interactions';
   var commit = function commit() {
-    return panel.setValue(control, node, (0,_states_js__WEBPACK_IMPORTED_MODULE_6__.normalizeInteractions)(list));
+    return panel.setValue(control, node, (0,_states_js__WEBPACK_IMPORTED_MODULE_7__.normalizeInteractions)(list));
   };
   var field = function field(labelText, input) {
     var label = document.createElement('label');
@@ -20744,19 +21369,19 @@ function interactions(panel, control, node, value, row) {
     };
     var header = document.createElement('div');
     header.className = 'ink-v2-interaction-head';
-    header.appendChild(field('When', select(_states_js__WEBPACK_IMPORTED_MODULE_6__.INTERACTION_EVENTS, _states_js__WEBPACK_IMPORTED_MODULE_6__.INTERACTION_EVENT_LABELS, record.on, function (next) {
+    header.appendChild(field('When', select(_states_js__WEBPACK_IMPORTED_MODULE_7__.INTERACTION_EVENTS, _states_js__WEBPACK_IMPORTED_MODULE_7__.INTERACTION_EVENT_LABELS, record.on, function (next) {
       return update({
         on: next
       });
     })));
-    header.appendChild(field('Do', select(_states_js__WEBPACK_IMPORTED_MODULE_6__.INTERACTION_ACTIONS, _states_js__WEBPACK_IMPORTED_MODULE_6__.INTERACTION_ACTION_LABELS, record.action, function (next) {
+    header.appendChild(field('Do', select(_states_js__WEBPACK_IMPORTED_MODULE_7__.INTERACTION_ACTIONS, _states_js__WEBPACK_IMPORTED_MODULE_7__.INTERACTION_ACTION_LABELS, record.action, function (next) {
       return update(_objectSpread({
         action: next
       }, ['toggleState', 'setState'].includes(next) && !record.state ? {
         state: 'open'
       } : {}));
     })));
-    header.appendChild(field('Target', select(_states_js__WEBPACK_IMPORTED_MODULE_6__.INTERACTION_TARGETS, _states_js__WEBPACK_IMPORTED_MODULE_6__.INTERACTION_TARGET_LABELS, record.target, function (next) {
+    header.appendChild(field('Target', select(_states_js__WEBPACK_IMPORTED_MODULE_7__.INTERACTION_TARGETS, _states_js__WEBPACK_IMPORTED_MODULE_7__.INTERACTION_TARGET_LABELS, record.target, function (next) {
       return update(_objectSpread({
         target: next
       }, next === 'query' && !record.selector ? {
@@ -20782,7 +21407,7 @@ function interactions(panel, control, node, value, row) {
       state.placeholder = 'open';
       commitOnFinish(state, function () {
         return update({
-          state: (0,_states_js__WEBPACK_IMPORTED_MODULE_6__.normalizeStateName)(state.value)
+          state: (0,_states_js__WEBPACK_IMPORTED_MODULE_7__.normalizeStateName)(state.value)
         });
       });
       detail.appendChild(field('State', state));

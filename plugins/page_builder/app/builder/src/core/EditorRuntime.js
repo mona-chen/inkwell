@@ -17,6 +17,8 @@ import DragDropManager from './DragDropManager.js';
 import ContextMenuManager from './ContextMenuManager.js';
 import { isElementHidden } from './clientConfig.js';
 import { childHostOf } from './childHost.js';
+import { layerName } from './layerNames.js';
+import { componentRootOf, designFrom, detached, instancesOf, instantiate, keyed } from './components.js';
 
 export default class EditorRuntime {
     constructor(data = {}) {
@@ -364,7 +366,84 @@ export default class EditorRuntime {
         this.selection.select(copy.id); return copy;
     }
 
+    // ---- Components (see components.js) -------------------------------------------------------
+    // Every component operation rewrites more than one layer, so each is one snapshot history step.
+    snapshotStep(label, mutate) {
+        const before = this.serialize();
+        let after = null;
+        this.history.execute({
+            label,
+            do: () => { if (after) { this.document.replace(after); return; } mutate(); after = this.serialize(); this.document.replace(after); },
+            undo: () => this.document.replace(before),
+        });
+    }
+
+    componentOf(id) { return componentRootOf(this.document, id); }
+
+    createComponent(id = this.selection.selectedId, name = '') {
+        const node = this.document.get(id);
+        if (!node || this.componentOf(id)) return null;
+        const componentId = `cmp_${Math.random().toString(36).slice(2, 10)}`;
+        const label = name || layerName(node, this.elements.get(node.type));
+        this.snapshotStep(`Create component “${label}”`, () => {
+            const live = this.document.get(id);
+            const keyedRoot = keyed(live);
+            const design = designFrom(keyedRoot);
+            design.settings = { ...design.settings, label };
+            delete design.settings.componentId;
+            const components = { ...(this.document.data.settings.components || {}), [componentId]: { id: componentId, name: label, tree: design } };
+            this.document.data.settings = { ...this.document.data.settings, components };
+            Object.assign(live, instantiate(design, componentId, keyedRoot));
+        });
+        return componentId;
+    }
+
+    insertComponent(componentId, target = {}) {
+        const entry = this.document.data.settings.components?.[componentId];
+        if (!entry) return null;
+        const node = instantiate(entry.tree, componentId);
+        this.history.execute({ label: `Add ${entry.name}`, do: () => this.document.insert(node, target), undo: () => this.document.remove(node.id) });
+        this.selection.select(node.id);
+        return node;
+    }
+
+    // Push this copy's design to the component and every other copy; each copy keeps its content.
+    pushComponent(id = this.selection.selectedId) {
+        const root = this.componentOf(id);
+        if (!root) return false;
+        const componentId = root.settings.componentId;
+        const entry = this.document.data.settings.components?.[componentId];
+        if (!entry) return false;
+        this.snapshotStep(`Update all “${entry.name}”`, () => {
+            const design = designFrom(keyed(this.document.get(root.id)));
+            delete design.settings.componentId;
+            this.document.data.settings = { ...this.document.data.settings, components: { ...this.document.data.settings.components, [componentId]: { ...entry, tree: design } } };
+            instancesOf(this.document, componentId).forEach((copy) => Object.assign(copy, instantiate(design, componentId, copy)));
+        });
+        return true;
+    }
+
+    // Drop this copy's design changes; its content stays.
+    resetComponent(id = this.selection.selectedId) {
+        const root = this.componentOf(id);
+        const entry = root && this.document.data.settings.components?.[root.settings.componentId];
+        if (!entry) return false;
+        this.snapshotStep(`Reset “${entry.name}”`, () => { const live = this.document.get(root.id); Object.assign(live, instantiate(entry.tree, entry.id, live)); });
+        return true;
+    }
+
+    detachComponent(id = this.selection.selectedId) {
+        const root = this.componentOf(id);
+        if (!root) return false;
+        this.snapshotStep('Detach from component', () => { const live = this.document.get(root.id); Object.assign(live, detached(live)); });
+        return true;
+    }
+
     performElementAction(action, id) {
+        if (action === 'create-component') this.createComponent(id);
+        if (action === 'push-component') this.pushComponent(id);
+        if (action === 'reset-component') this.resetComponent(id);
+        if (action === 'detach-component') this.detachComponent(id);
         if (action === 'edit') this.selection.select(id);
         if (action === 'add') { this.selection.select(id); this.events.emit('library:open', { parentId: id }); }
         if (action === 'duplicate') this.duplicate(id);

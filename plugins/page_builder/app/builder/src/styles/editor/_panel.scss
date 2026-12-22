@@ -313,3 +313,14 @@
 
 // Hidden legacy tab bar (kept for the container switcher).
 .builder-sidebar-tabs { display: none !important; }
+
+// Component status under the layer name.
+.ink-inspector-component { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 8px; padding: 6px; border: 1px solid rgba(167, 139, 250, .35); border-radius: 6px; background: rgba(124, 92, 255, .08); }
+.ink-inspector-component:empty { display: none; }
+.ink-inspector-component.is-plain { padding: 0; border: 0; background: transparent; }
+.ink-inspector-component-name { flex: 1 1 100%; min-width: 0; overflow: hidden; color: #c4b5fd; font-size: 11px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.ink-inspector-component-name::before { content: "\25C7"; margin-right: 5px; }
+.ink-inspector-component button { height: 22px; padding: 0 8px; border: 1px solid var(--ink-editor-border); border-radius: 5px; background: var(--ink-editor-surface); color: var(--ink-editor-text); font-size: 11px; cursor: pointer; }
+.ink-inspector-component button:hover { border-color: var(--ink-editor-accent-bright); }
+.ink-inspector-component.is-plain button { color: var(--ink-editor-muted); background: transparent; }
+.ink-v2-navigator-row button.is-component, .ink-v2-navigator-row button.is-component .ink-v2-navigator-icon { color: #c4b5fd; }
