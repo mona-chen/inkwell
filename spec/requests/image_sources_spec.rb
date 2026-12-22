@@ -78,6 +78,50 @@ RSpec.describe "Image Sources plugin", type: :request do
       expect(stored.credit_line).to eq("Kamil Porembiński · CC BY-SA 2.0")
     end
 
+    it "leaves the keyed stock libraries off until the site has a key" do
+      with_current_site do
+        providers = ImageSources::Registry.enabled(site).map(&:provider)
+        expect(providers).not_to include("pexels", "pixabay")
+      end
+    end
+
+    it "files a Pexels photo with its photographer once a key is set" do
+      site.set_setting!("image_sources_pexels_api_key", "pexels-test-key")
+      site.set_setting!("image_sources_providers", "pexels")
+      expect(ImageSources::Http).to receive(:get_json) do |url, headers:|
+        expect(url).to include("api.pexels.com/v1/search", "query=cafe+interior")
+        expect(headers).to eq("Authorization" => "pexels-test-key")
+        { "photos" => [ { "alt" => "A cafe interior", "url" => "https://www.pexels.com/photo/1/", "photographer" => "Ana Ruiz", "photographer_url" => "https://www.pexels.com/@ana",
+                          "src" => { "large2x" => "https://images.pexels.com/1-large2x.jpg", "large" => "https://images.pexels.com/1-large.jpg" } } ] }
+      end
+      stub_download
+
+      get "/plugins/image_sources/search", params: { q: "cafe interior", kind: "photo" }
+
+      item = JSON.parse(response.body)["results"].first
+      expect(item["provider"]).to eq("pexels")
+      expect(item["credit"]).to eq("Ana Ruiz")
+      expect(item["license"]).to eq("Pexels License")
+      expect(MediaItem.last.source_url).to eq("https://images.pexels.com/1-large2x.jpg")
+    end
+
+    it "files a Pixabay photo with its author once a key is set" do
+      site.set_setting!("image_sources_pixabay_api_key", "pixabay-test-key")
+      site.set_setting!("image_sources_providers", "pixabay")
+      expect(ImageSources::Http).to receive(:get_json) do |url|
+        expect(url).to include("pixabay.com/api/", "key=pixabay-test-key", "q=harbour")
+        { "hits" => [ { "tags" => "harbour, boats", "largeImageURL" => "https://pixabay.com/get/1_1280.jpg", "webformatURL" => "https://pixabay.com/get/1_640.jpg", "pageURL" => "https://pixabay.com/photos/1/", "user" => "lena", "user_id" => 42 } ] }
+      end
+      stub_download
+
+      get "/plugins/image_sources/search", params: { q: "harbour", kind: "photo" }
+
+      item = JSON.parse(response.body)["results"].first
+      expect(item["provider"]).to eq("pixabay")
+      expect(item["credit"]).to eq("lena")
+      expect(MediaItem.last.credit_url).to eq("https://pixabay.com/photos/1/")
+    end
+
     it "asks Openverse for commercially usable licences by default, and the whole index once the site opts in" do
       expect(ImageSources::Http).to receive(:get_json) do |url, *|
         expect(url).to include("license_type=commercial")

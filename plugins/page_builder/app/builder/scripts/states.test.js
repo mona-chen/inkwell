@@ -51,3 +51,10 @@ test('interactions have a readable summary for the panel and the model', async (
   assert.match(describeInteraction({ on: 'click', action: 'toggleState', target: 'self', state: 'open' }), /On click → Toggle state open/);
   assert.match(describeInteraction({ on: 'enter', action: 'show', target: 'query', selector: '.panel' }), /\.panel/);
 });
+
+test('a scroll interaction keeps its offset and defaults it to 80px', async () => {
+    const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '../src/core/states.js'), 'utf8');
+    const { normalizeInteraction } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+    assert.deepEqual(normalizeInteraction({ on: 'scroll', action: 'setState', state: 'scrolled', offset: 140 }), { on: 'scroll', action: 'setState', target: 'self', state: 'scrolled', offset: 140 });
+    assert.equal(normalizeInteraction({ on: 'scroll', action: 'setState', state: 'scrolled' }).offset, 80);
+});

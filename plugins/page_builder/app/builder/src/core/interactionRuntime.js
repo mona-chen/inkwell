@@ -125,6 +125,45 @@ export const INTERACTION_RUNTIME = String.raw`(function () {
   scan();
   new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
 
+  // Scroll interactions are levels, not events: past the offset the action holds, above it the
+  // action is undone, so scrolling back to the top restores the authored state.
+  var scrollHosts = [];
+  function collectScroll() {
+    scrollHosts = [];
+    document.querySelectorAll('[data-ink-interactions]').forEach(function (host) {
+      records(host).forEach(function (record) { if (record.on === 'scroll') { var t = resolveTarget(host, record); scrollHosts.push({ host: host, record: record, active: null, initial: t ? t.getAttribute('data-ink-state') : null }); } });
+    });
+    onScroll();
+  }
+  var scrollQueued = false;
+  function onScroll() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(function () {
+      scrollQueued = false;
+      if (paused()) return;
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      scrollHosts.forEach(function (entry) {
+        var past = y > (Number(entry.record.offset) || 0);
+        if (past === entry.active) return;
+        entry.active = past;
+        var target = resolveTarget(entry.host, entry.record);
+        if (!target) return;
+        var r = entry.record;
+        if (r.action === 'setState' || r.action === 'toggleState') {
+          if (past) applyState(target, r.state, false, r.exclusive === true);
+          else if (target.getAttribute('data-ink-state') === r.state) { if (entry.initial && entry.initial !== r.state) applyState(target, entry.initial, false, false); else applyState(target, r.state, true, false); }
+        } else if (r.action === 'toggleClass') target.classList.toggle(r.className, past);
+        else if (r.action === 'show') setHidden(target, !past);
+        else if (r.action === 'hide') setHidden(target, past);
+      });
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  var collectTimer = null;
+  new MutationObserver(function () { clearTimeout(collectTimer); collectTimer = setTimeout(collectScroll, 60); }).observe(document.body, { childList: true, subtree: true });
+  collectScroll();
+
   function fireLoad() {
     if (paused()) return;
     document.querySelectorAll('[data-ink-interactions]').forEach(function (host) {

@@ -82,12 +82,12 @@ export function initialState(definition, settings) {
     return names.includes(fallback) ? fallback : names[0];
 }
 
-export const INTERACTION_EVENTS = ['click', 'hover', 'load', 'enter'];
+export const INTERACTION_EVENTS = ['click', 'hover', 'load', 'enter', 'scroll'];
 export const INTERACTION_ACTIONS = ['toggleState', 'setState', 'toggleClass', 'show', 'hide', 'scrollTo', 'playMotion'];
 export const INTERACTION_TARGETS = ['self', 'parent', 'next', 'previous', 'query', 'children'];
 
 export const INTERACTION_EVENT_LABELS = {
-    click: 'On click', hover: 'On hover', load: 'On page load', enter: 'When scrolled into view'
+    click: 'On click', hover: 'On hover', load: 'On page load', enter: 'When scrolled into view', scroll: 'While the page is scrolled'
 };
 export const INTERACTION_ACTION_LABELS = {
     toggleState: 'Toggle state',
@@ -135,6 +135,12 @@ export function normalizeInteraction(record) {
     }
     if (['show', 'hide', 'scrollTo', 'playMotion'].includes(action) && record.inverse) out.inverse = true;
     if (record.group) out.group = String(record.group).trim().slice(0, 64);
+    // A scroll interaction holds while the page is scrolled past `offset` px and undoes itself
+    // above it: a navigation bar that turns into a floating pill, a back-to-top button.
+    if (on === 'scroll') {
+        const offset = Number(record.offset);
+        out.offset = Number.isFinite(offset) ? Math.max(0, Math.min(5000, Math.round(offset))) : 80;
+    }
     const delay = Number(record.delay);
     if (Number.isFinite(delay) && delay > 0) out.delay = Math.min(10000, Math.round(delay));
     return out;

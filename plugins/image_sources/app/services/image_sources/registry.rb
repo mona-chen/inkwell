@@ -7,6 +7,9 @@ module ImageSources
     class << self
       def definitions
         [
+          # Keyed stock libraries first: when a site has a key, their photos lead the merge.
+          [ Adapters::Pexels, {} ],
+          [ Adapters::Pixabay, {} ],
           [ Adapters::Openverse, {} ],
           [ Adapters::SimpleIcons, {} ],
           [ Adapters::DiceBear, { kind: "avatar" } ],

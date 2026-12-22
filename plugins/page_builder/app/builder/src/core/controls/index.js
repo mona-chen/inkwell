@@ -1,4 +1,4 @@
-import { SHADER_PRESETS, CUSTOM_SHADER_EXAMPLE, normalizeShader, validateCustomShader } from '../shaderPresets.js';
+import { SHADER_PRESETS, CUSTOM_SHADER_EXAMPLE, normalizeShader, validateCustomShader, shaderThumbnail } from '../shaderPresets.js';
 // Standalone control renderers — independent implementations with a uniform contract:
 //   render(panel, control, node, value, row) => row
 // PanelManager stays thin: renderControl() delegates here via the ControlRegistry.
@@ -575,8 +575,17 @@ const MOTION_PRESETS = [
     { id: 'fade-up', label: 'Fade + move up', frames: [{ offset: 0, opacity: 0, transform: 'translateY(24px)' }, { offset: 1, opacity: 1, transform: 'translateY(0)' }] },
     { id: 'scale-in', label: 'Scale in', frames: [{ offset: 0, opacity: 0, transform: 'scale(0.9)' }, { offset: 1, opacity: 1, transform: 'scale(1)' }] },
     { id: 'slide-in', label: 'Slide in from left', frames: [{ offset: 0, opacity: 0, transform: 'translateX(-32px)' }, { offset: 1, opacity: 1, transform: 'translateX(0)' }] },
+    { id: 'slide-right', label: 'Slide in from right', frames: [{ offset: 0, opacity: 0, transform: 'translateX(32px)' }, { offset: 1, opacity: 1, transform: 'translateX(0)' }] },
+    { id: 'blur-in', label: 'Blur in', frames: [{ offset: 0, opacity: 0, filter: 'blur(12px)', transform: 'translateY(12px)' }, { offset: 1, opacity: 1, filter: 'blur(0px)', transform: 'translateY(0)' }] },
+    { id: 'pop', label: 'Pop', frames: [{ offset: 0, opacity: 0, transform: 'scale(0.6)' }, { offset: 0.7, opacity: 1, transform: 'scale(1.04)' }, { offset: 1, opacity: 1, transform: 'scale(1)' }] },
+    { id: 'rise-tilt', label: 'Rise + tilt', frames: [{ offset: 0, opacity: 0, transform: 'perspective(800px) translateY(40px) rotateX(18deg)' }, { offset: 1, opacity: 1, transform: 'perspective(800px) translateY(0) rotateX(0deg)' }] },
+    { id: 'clip-up', label: 'Wipe up', frames: [{ offset: 0, 'clip-path': 'inset(100% 0 0 0)' }, { offset: 1, 'clip-path': 'inset(0% 0 0 0)' }] },
+    { id: 'float', label: 'Float (loop)', loop: true, frames: [{ offset: 0, transform: 'translateY(0)' }, { offset: 0.5, transform: 'translateY(-10px)' }, { offset: 1, transform: 'translateY(0)' }] },
+    { id: 'pulse', label: 'Pulse (loop)', loop: true, frames: [{ offset: 0, transform: 'scale(1)' }, { offset: 0.5, transform: 'scale(1.05)' }, { offset: 1, transform: 'scale(1)' }] },
+    { id: 'spin', label: 'Spin (loop)', loop: true, linear: true, frames: [{ offset: 0, transform: 'rotate(0deg)' }, { offset: 1, transform: 'rotate(360deg)' }] },
+    { id: 'drift-up', label: 'Parallax drift', scroll: true, frames: [{ offset: 0, transform: 'translateY(80px)' }, { offset: 1, transform: 'translateY(-80px)' }] },
 ];
-const motionFrameSignature = (list) => (Array.isArray(list) ? list : []).map((frame) => `${Number(frame?.offset)}|${frame?.opacity ?? ''}|${frame?.transform ?? ''}`).join('~');
+const motionFrameSignature = (list) => (Array.isArray(list) ? list : []).map((frame) => `${Number(frame?.offset)}|${frame?.opacity ?? ''}|${frame?.transform ?? ''}|${frame?.filter ?? ''}|${frame?.['clip-path'] ?? ''}`).join('~');
 const motionPresetFor = (frames, enabled) => (enabled === false ? 'none' : (MOTION_PRESETS.find((preset) => motionFrameSignature(preset.frames) === motionFrameSignature(frames))?.id || 'custom'));
 // Name the effect, not the mechanics: "Fade + Move", not "two keyframes".
 const describeMotionFrames = (frames) => {
@@ -618,7 +627,25 @@ export function motion(panel, control, node, value, row) {
     // that reaches the page is always a string the stylesheet accepts.
     let easingState = { easing: validateEasing(current.easing) || easingCss(parseEasing(current.easing).points), spring: current.spring && typeof current.spring === 'object' ? { ...current.spring } : null };
 
-    field('Effect', animation);
+    // Effect tiles: each tile plays its own motion on hover, so the author picks by seeing it.
+    const tiles = document.createElement('div'); tiles.className = 'ink-v2-motion-tiles'; tiles.setAttribute('role', 'listbox'); tiles.setAttribute('aria-label', 'Animation effect');
+    const tileFor = (id, label, preset) => {
+        const tile = document.createElement('button'); tile.type = 'button'; tile.className = 'ink-v2-motion-tile'; tile.dataset.effect = id; tile.setAttribute('role', 'option');
+        const stage = document.createElement('span'); stage.className = 'ink-v2-motion-tile-stage';
+        const dot = document.createElement('span'); dot.className = 'ink-v2-motion-tile-dot'; stage.appendChild(dot);
+        const name = document.createElement('span'); name.className = 'ink-v2-motion-tile-label'; name.textContent = label;
+        tile.append(stage, name);
+        const play = () => { if (!preset || !dot.animate) return; dot.getAnimations().forEach((a) => a.cancel()); dot.animate(preset.frames.map(({ offset, ...rest }) => ({ offset, ...rest })), { duration: preset.loop ? 1400 : 700, iterations: preset.loop ? 2 : 1, easing: preset.linear ? 'linear' : 'cubic-bezier(.16,1,.3,1)', fill: 'both' }); };
+        tile.addEventListener('pointerenter', play); tile.addEventListener('focus', play);
+        tile.addEventListener('click', () => { animation.value = id; animation.dispatchEvent(new Event('change')); });
+        tiles.appendChild(tile); return tile;
+    };
+    tileFor('none', 'None', null);
+    const SHORT = { 'fade-up': 'Rise', 'slide-in': 'From left', 'slide-right': 'From right', 'rise-tilt': 'Tilt up', 'drift-up': 'Parallax' };
+    MOTION_PRESETS.forEach((preset) => { const tile = tileFor(preset.id, SHORT[preset.id] || preset.label.replace(' (loop)', ''), preset); tile.title = preset.label; });
+    const syncTiles = () => tiles.querySelectorAll('.ink-v2-motion-tile').forEach((tile) => { const on = tile.dataset.effect === animation.value; tile.classList.toggle('is-active', on); tile.setAttribute('aria-selected', String(on)); });
+    const effectLabel = makeField('Effect'); effectLabel.classList.add('ink-v2-motion-effect'); effectLabel.appendChild(tiles);
+    if (animation.value === 'custom') { const custom = document.createElement('small'); custom.className = 'ink-v2-motion-hint'; custom.textContent = 'Custom keyframes · edit under Advanced'; effectLabel.appendChild(custom); }
     const summary = document.createElement('div'); summary.className = 'ink-v2-motion-summary';
     const summaryText = document.createElement('span'); summaryText.className = 'ink-v2-motion-summary-text';
     const previewButton = document.createElement('button'); previewButton.type = 'button'; previewButton.className = 'ink-v2-action-button'; previewButton.textContent = 'Preview';
@@ -710,14 +737,23 @@ export function motion(panel, control, node, value, row) {
     animation.addEventListener('change', () => {
         const preset = MOTION_PRESETS.find((entry) => entry.id === animation.value);
         if (animation.value === 'none') enabled = false;
-        else { enabled = true; if (preset) frames = preset.frames.map((frame) => ({ ...frame })); }
+        else {
+            enabled = true;
+            if (preset) {
+                frames = preset.frames.map((frame) => ({ ...frame }));
+                // Loops and parallax set the timing they need, so one click gives a working effect.
+                if (preset.loop) { iterations.value = 'infinite'; direction.value = 'normal'; durationField.setValue(preset.linear ? 12000 : 4000); if (trigger.value !== 'load') trigger.value = 'load'; if (preset.linear) easingState = { easing: 'linear', spring: null }; else easingState = { easing: 'ease-in-out', spring: null }; }
+                else if (preset.scroll) { trigger.value = 'scroll'; }
+                else if (iterations.value === 'infinite') { iterations.value = '1'; }
+            }
+        }
         write({ keyframes: frames });
-        refreshSummary(); syncFields();
+        refreshSummary(); syncFields(); syncTiles();
     });
     trigger.addEventListener('change', () => { syncFields(); write(); });
     [iterations, direction].forEach((input) => input.addEventListener('change', () => write()));
     [durationField.input, delayField.input].forEach((input) => input.addEventListener('change', () => { refreshSummary(); }));
-    syncFields(); refreshSummary();
+    syncFields(); refreshSummary(); syncTiles();
     row.appendChild(wrapper); return row;
 }
 
@@ -1663,12 +1699,43 @@ export function background(panel, control, node, value, row) {
 function renderShaderFill(panel, node, wrapper) {
     const values = normalizeShader(node.settings.shaderFill);
     const update = (patch) => panel.runtime.update(node.id, { settings: { shaderFill: { ...values, enabled: true, ...patch } } }, 'Change shader fill');
-    const gallery = document.createElement('div'); gallery.className = 'ink-shader-gallery'; gallery.setAttribute('aria-label', 'Shader presets');
-    SHADER_PRESETS.forEach(([id, title, a, b, c]) => { const button = document.createElement('button'); button.type = 'button'; button.textContent = title; button.setAttribute('aria-pressed', String(values.preset === id)); button.style.backgroundImage = `radial-gradient(ellipse at 80% 20%, ${c}, transparent 65%), linear-gradient(135deg, ${a}, ${b})`; button.addEventListener('click', () => update({ preset: id, colorA: a, colorB: b, colorC: c })); gallery.appendChild(button); }); wrapper.appendChild(gallery);
+    // Gallery: each style drawn by the real shader. Picking one keeps the layer's own colours
+    // when they were customised; "Use style colours" resets them to the style's palette.
+    const gallery = document.createElement('div'); gallery.className = 'ink-shader-gallery'; gallery.setAttribute('role', 'listbox'); gallery.setAttribute('aria-label', 'Shader styles');
+    SHADER_PRESETS.forEach(([id, title, a, b, c]) => {
+        const button = document.createElement('button'); button.type = 'button'; button.setAttribute('role', 'option'); button.setAttribute('aria-selected', String(values.preset === id)); button.setAttribute('aria-pressed', String(values.preset === id));
+        const still = shaderThumbnail({ preset: id, colorA: a, colorB: b, colorC: c, intensity: .8 });
+        button.style.backgroundImage = still ? `url(${still})` : `radial-gradient(ellipse at 80% 20%, ${c}, transparent 65%), linear-gradient(135deg, ${a}, ${b})`;
+        const label = document.createElement('span'); label.textContent = title; button.appendChild(label);
+        button.addEventListener('click', () => update({ preset: id, colorA: a, colorB: b, colorC: c }));
+        gallery.appendChild(button);
+    });
+    wrapper.appendChild(gallery);
+    const heading = (text) => { const h = document.createElement('div'); h.className = 'ink-shader-heading'; h.textContent = text; wrapper.appendChild(h); };
+    heading('Colours');
+    const palette = document.createElement('div'); palette.className = 'ink-shader-palette';
     const proxy = Object.create(panel); proxy.setValue = (control, _node, value) => update({ [control.name]: value });
-    [['colorA','Base'],['colorB','Primary'],['colorC','Accent']].forEach(([name,label]) => { const row = document.createElement('div'); row.className = 'ink-v2-control'; row.append(label); color(proxy, { name }, node, values[name], row); wrapper.appendChild(row); });
+    [['colorA','Base'],['colorB','Primary'],['colorC','Highlight']].forEach(([name,label]) => { const row = document.createElement('div'); row.className = 'ink-v2-control'; row.append(label); color(proxy, { name }, node, values[name], row); palette.appendChild(row); });
+    wrapper.appendChild(palette);
+    heading('Look');
+    const slider = (name, label, min, max, step, format) => {
+        const row = document.createElement('label'); row.className = 'ink-shader-slider';
+        const text = document.createElement('span'); text.textContent = label;
+        const range = document.createElement('input'); range.type = 'range'; range.min = min; range.max = max; range.step = step; range.value = values[name]; range.setAttribute('aria-label', `Shader ${label.toLowerCase()}`);
+        const out = document.createElement('output'); const show = () => { out.textContent = format(Number(range.value)); }; show();
+        range.addEventListener('input', show);
+        range.addEventListener('change', () => update({ [name]: Math.max(min, Math.min(max, Number(range.value) || 0)) }));
+        row.append(text, range, out); wrapper.appendChild(row);
+    };
+    const pct = (n) => `${Math.round(n * 100)}%`;
+    slider('intensity', 'Intensity', 0, 1, .01, pct);
+    slider('scale', 'Zoom', .25, 4, .05, (n) => `${n.toFixed(2)}×`);
+    slider('grain', 'Grain', 0, .3, .01, (n) => `${Math.round(n / .3 * 100)}%`);
+    heading('Motion');
     const animate = document.createElement('label'); animate.className = 'ink-shader-animate'; const check = document.createElement('input'); check.type = 'checkbox'; check.checked = values.animate; check.addEventListener('change', () => update({ animate: check.checked })); animate.append(check,'Animate'); wrapper.appendChild(animate);
-    [['speed','Speed',0,2,.05],['intensity','Intensity',0,1,.01],['grain','Grain',0,.3,.01]].forEach(([name,label,min,max,step]) => { const row = document.createElement('label'); row.className = 'ink-shader-number'; row.append(label); const input = document.createElement('input'); input.type = 'number'; input.min = min; input.max = max; input.step = step; input.value = values[name]; input.setAttribute('aria-label', `Shader ${label.toLowerCase()}`); input.addEventListener('change', () => update({ [name]: Math.max(min,Math.min(max,Number(input.value)||0)) })); row.appendChild(input); wrapper.appendChild(row); });
+    slider('speed', 'Speed', 0, 2, .05, (n) => `${n.toFixed(2)}×`);
+    slider('interactive', 'Follow pointer', 0, 1, .05, (n) => n ? pct(n) : 'Off');
+    const note = document.createElement('p'); note.className = 'ink-shader-note'; note.textContent = 'Visitors who ask for reduced motion see a still frame.'; wrapper.appendChild(note);
     const custom = document.createElement('details'); custom.className = 'ink-shader-custom'; custom.open = values.preset === 'custom'; const summary = document.createElement('summary'); summary.textContent = 'Custom shader';
     const hint = document.createElement('p'); hint.textContent = 'GLSL · inkShader(uv, time, resolution). Colors a, b, c and intensity are available.';
     const code = document.createElement('textarea'); code.rows = 8; code.value = values.customCode || CUSTOM_SHADER_EXAMPLE; code.setAttribute('aria-label', 'Custom shader GLSL');

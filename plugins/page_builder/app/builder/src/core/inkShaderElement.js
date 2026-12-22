@@ -1,4 +1,4 @@
-const presets = ['Aurora', 'Liquid', 'Waves', 'Grain'];
+import { SHADER_PRESETS } from './shaderPresets.js';
 const setting = (name, type, label, extra = {}) => ({ tab: 'content', target: 'settings', section: 'Shader', name, type, label, ...extra });
 
 export default function registerInkShaderElement(registry) {
@@ -8,12 +8,14 @@ export default function registerInkShaderElement(registry) {
         selectors: { root: '&', inner: '.ink-el-shader-content' },
         styleMap: Object.fromEntries(['display', 'flex-direction', 'flex-wrap', 'justify-content', 'align-items', 'gap', 'grid-template-columns', 'grid-template-rows'].map((name) => [name, { part: 'inner' }])),
         controls: [
-            setting('preset', 'select', 'Preset', { options: presets.map((label) => ({ label, value: label.toLowerCase() })) }),
+            setting('preset', 'select', 'Preset', { options: SHADER_PRESETS.map(([value, label]) => ({ label, value })) }),
             setting('colorA', 'color', 'Base'), setting('colorB', 'color', 'Primary'), setting('colorC', 'color', 'Accent'),
             setting('animate', 'switcher', 'Animate', { default: true }),
             setting('speed', 'slider', 'Speed', { min: 0, max: 2, step: .05, default: .5, condition: { animate: true } }),
             setting('intensity', 'slider', 'Intensity', { min: 0, max: 1, step: .01, default: .7 }),
             setting('grain', 'slider', 'Grain', { min: 0, max: .3, step: .01, default: .06 }),
+            setting('scale', 'slider', 'Zoom', { min: .25, max: 4, step: .05, default: 1 }),
+            setting('interactive', 'slider', 'Follow pointer', { min: 0, max: 1, step: .05, default: 0 }),
             { tab: 'style', target: 'styles', section: 'Layout', name: '__layout-flow', type: 'layout-flow', label: 'Flow', responsive: true },
             { tab: 'style', target: 'styles', section: 'Layout', name: '__alignment-gap', type: 'alignment-gap', label: 'Layout', hideLabel: true, responsive: true },
             { tab: 'style', target: 'styles', section: 'Appearance', name: 'border-radius', type: 'dimensions', label: 'Corner radius', units: ['px', '%'], responsive: true },

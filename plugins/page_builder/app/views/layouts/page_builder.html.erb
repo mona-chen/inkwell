@@ -31,8 +31,17 @@
 </head>
 <body>
   <!-- Loading Overlay -->
-  <div id="page-loader-overlay">
-    <div class="loader"></div>
+  <div id="page-loader-overlay" role="status" aria-label="Opening the editor">
+    <div class="ink-boot-progress" aria-hidden="true"></div>
+    <div class="ink-boot-shell" aria-hidden="true">
+      <div class="ink-boot-bar"><i></i><i></i><i class="is-wide"></i><span></span><i></i><i class="is-accent"></i></div>
+      <div class="ink-boot-body">
+        <div class="ink-boot-side"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ink-boot-canvas"><div class="ink-boot-page"><b></b><i></i><i></i><i class="is-short"></i><div class="ink-boot-cards"><u></u><u></u><u></u></div></div></div>
+        <div class="ink-boot-side is-right"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="ink-boot-mark" aria-hidden="true"><span></span><span></span><span></span></div>
   </div>
 
   <script>
@@ -64,16 +73,18 @@
       <button type="button" id="pageSwitcherButton" class="ink-appbar-document" title="Pages" aria-label="Open pages"><span class="ink-appbar-document-name">Blank</span><span class="material-symbols-rounded">expand_more</span></button>
       <div id="pageSwitcher" class="ink-page-switcher" hidden></div>
       <span class="ink-appbar-divider"></span>
-      <button id="desktopModeButton" onclick="switchToDesktopMode()" type="button" class="builder-mode-button active" title="Desktop"><span class="material-symbols-rounded">desktop_windows</span></button>
-      <button id="tabletModeButton" onclick="switchToTabletMode()" type="button" class="builder-mode-button" title="Tablet"><span class="material-symbols-rounded">tablet</span></button>
-      <button id="mobileModeButton" onclick="switchToMobileMode()" type="button" class="builder-mode-button" title="Mobile"><span class="material-symbols-rounded">smartphone</span></button>
-      <button type="button" data-studio-breakpoints aria-label="Show all breakpoints" aria-pressed="false" title="Compare breakpoints"><span class="material-symbols-rounded">view_column</span></button>
+      <div class="ink-device-switch" role="group" aria-label="Breakpoint">
+      <button id="desktopModeButton" onclick="switchToDesktopMode()" type="button" class="builder-mode-button active" title="Desktop" aria-label="Desktop"><span class="material-symbols-rounded">desktop_windows</span></button>
+      <button id="tabletModeButton" onclick="switchToTabletMode()" type="button" class="builder-mode-button" title="Tablet" aria-label="Tablet"><span class="material-symbols-rounded">tablet</span></button>
+      <button id="mobileModeButton" onclick="switchToMobileMode()" type="button" class="builder-mode-button" title="Mobile" aria-label="Mobile"><span class="material-symbols-rounded">smartphone</span></button>
+      <button type="button" class="builder-mode-button" data-studio-breakpoints aria-label="Show all breakpoints" aria-pressed="false" title="Compare breakpoints"><span class="material-symbols-rounded">view_column</span></button>
+      </div>
     </div>
     <div class="ink-appbar-end">
 
 
 
-      <button id="toggleButton" onclick="toggleDesignMode()" type="button" title="Preview" aria-label="Preview"><span class="material-symbols-rounded">visibility_off</span></button>
+      <button id="toggleButton" class="ink-appbar-preview" onclick="toggleDesignMode()" type="button" title="Preview (P)" aria-label="Preview"><span class="material-symbols-rounded">play_arrow</span><span>Preview</span></button>
       <button type="button" id="draftSaveButton" onclick="saveDraftToInkwell()" title="Save draft (⌘S)" aria-label="Save draft"><span class="material-symbols-rounded">cloud_done</span><span data-save-status role="status">Saved</span></button>
       <button id="btn-save" onclick="saveToInkwell()" type="button" class="ink-appbar-publish"><span class="material-symbols-rounded">publish</span><span>Publish</span></button>
       <button type="button" data-action="menu" title="Page actions" aria-label="Page actions"><span class="material-symbols-rounded">more_vert</span></button>
@@ -122,7 +133,7 @@
         <footer class="ink-explorer-footer"><button type="button" data-action="studio-finder"><span class="material-symbols-rounded">search</span>Quick actions <kbd>⌘ K</kbd></button><button type="button" onclick="builder?.toggleHotkeys?.()" aria-label="Keyboard shortcuts">?</button></footer>
       </aside>
       <main class="ink-canvas-stage" aria-label="Design canvas">
-        <div class="spin-loader"></div>
+        <div class="spin-loader" aria-hidden="true"></div>
         <div id="MainContainer" class="content-container"></div>
         <section id="PagesCanvas" class="ink-pages-canvas" aria-label="All pages" hidden></section>
       </main>
@@ -650,8 +661,11 @@
       }
       var btn = document.getElementById('toggleButton');
       if (btn) {
-        var icon = builder.getMode() == 'design' ? 'visibility_off' : 'visibility';
-        btn.innerHTML = '<span class="d-flex align-items-center"><span class="material-symbols-rounded">' + icon + '</span></span>';
+        var editing = builder.getMode() == 'design';
+        btn.innerHTML = '<span class="material-symbols-rounded">' + (editing ? 'play_arrow' : 'edit') + '</span><span>' + (editing ? 'Preview' : 'Back to editing') + '</span>';
+        btn.setAttribute('aria-label', editing ? 'Preview' : 'Back to editing');
+        btn.classList.toggle('is-active', !editing);
+        if (window.installLucideIcons) window.installLucideIcons(btn);
       }
     }
     function activateSmenu(name) {

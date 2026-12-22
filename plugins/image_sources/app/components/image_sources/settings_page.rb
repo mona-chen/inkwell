@@ -41,10 +41,19 @@ module ImageSources
               end
 
               div(class: "mt-2") do
+                form.field(:pexels_api_key, value: Settings.pexels_api_key(@site), label: "Pexels API key", as: :password)
+              end
+              div(class: "mt-2") do
+                form.field(:pixabay_api_key, value: Settings.pixabay_api_key(@site), label: "Pixabay API key", as: :password)
+              end
+              div(class: "px-1 pb-1 text-xs leading-relaxed text-muted-foreground") do
+                "Free keys from pexels.com/api and pixabay.com/api/docs. Without a key a source stays off; with one, its photos lead the results."
+              end
+              div(class: "mt-2") do
                 form.field(:microlink_api_key, value: Settings.microlink_api_key(@site), label: "Microlink API key (optional)", as: :password)
               end
               div(class: "px-1 pb-2 text-xs leading-relaxed text-muted-foreground") do
-                "Keys are stored in site settings and fall back to the MICROLINK_API_KEY environment variable; they are never sent to the browser."
+                "Keys are stored in site settings and fall back to the PEXELS_API_KEY, PIXABAY_API_KEY and MICROLINK_API_KEY environment variables; they are never sent to the browser."
               end
 
               div(class: "flex justify-end pt-2") { form.submit("Save settings") }

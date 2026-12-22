@@ -709,3 +709,15 @@ body.ink-is-scrubbing { cursor: ew-resize; user-select: none; }
 .ink-v2-theme-colors button:hover { border-color: var(--ink-editor-accent-bright); }
 .ink-v2-theme-colors i { flex: 0 0 12px; width: 12px; height: 12px; border-radius: 3px; background: var(--swatch); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
 .ink-v2-theme-colors span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+// Motion effect tiles: a small stage per effect that plays on hover.
+.ink-v2-motion-control > .ink-v2-motion-effect { grid-column: 1 / -1; }
+.ink-v2-motion-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ink-v2-motion-tile { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink-editor-muted); font: 500 9.5px/1.2 var(--ink-editor-font); text-align: center; }
+.ink-v2-motion-tile-stage { position: relative; display: grid; place-items: center; aspect-ratio: 1.25; border-radius: 7px; background: var(--ink-editor-surface-2, rgb(127 127 127 / 10%)); box-shadow: inset 0 0 0 1px var(--ink-editor-border); overflow: hidden; perspective: 400px; transition: box-shadow .15s ease; }
+.ink-v2-motion-tile-dot { width: 38%; aspect-ratio: 1.4; border-radius: 4px; background: linear-gradient(135deg, var(--ink-editor-accent), color-mix(in srgb, var(--ink-editor-accent) 55%, #fff)); }
+.ink-v2-motion-tile[data-effect="none"] .ink-v2-motion-tile-dot { background: none; box-shadow: inset 0 0 0 1.5px var(--ink-editor-faint); }
+.ink-v2-motion-tile:hover .ink-v2-motion-tile-stage { box-shadow: inset 0 0 0 1px var(--ink-editor-faint); }
+.ink-v2-motion-tile.is-active { color: var(--ink-editor-text); }
+.ink-v2-motion-tile.is-active .ink-v2-motion-tile-stage { box-shadow: 0 0 0 2px var(--ink-editor-accent); }
+.ink-v2-motion-tile-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -915,7 +915,35 @@ module AiWriter
              * a progress line: a 2px rail whose fill scrubs transform scaleX(0) → scaleX(1) with
                trigger "scroll" and transform-origin "left center";
              * parallax: decorative or quote cards drift translateY(+N px) → translateY(-N px) with
-               trigger "scroll", N between 60 and 160, different per card.
+               trigger "scroll", N between 60 and 160, different per card;
+             * pinned heading with a card stream (testimonials, proof): the section has no
+               overflow hidden; a stage frame with position "sticky", top 0, height "100vh",
+               centred column, z-index 1 holds eyebrow, headline, line and button; then a stream
+               frame with z-index 2, margin-top "-60vh", a column with 100-140px gaps, max-width
+               1340 and pointer-events "none" holds 4-6 cards about 390px wide whose align-self
+               alternates "flex-start" / "flex-end" (pointer-events "auto"). On mobile the stage
+               is position "relative", height "auto" and the stream margin-top 0.
+           - Floating navigation: the nav frame is position "fixed", top 16, left 0, right 0,
+             margin auto, width "calc(100% - 48px)", max-width 1200, z-index 60, with a transition
+             on max-width, top, color, background-color and box-shadow. Its children use color
+             "inherit" (inner pills: background and border from color-mix with currentColor), so
+             one colour on the bar restyles all of it. Its styles also carry a "state:scrolled"
+             bucket matched to the page body, not the hero: on a light page, color dark,
+             background rgba(255,255,255,.78), a hairline border, backdrop-filter blur(18px)
+             saturate(180%), a soft shadow, max-width ~940, top 12. Never a dark translucent bar
+             over light sections: it turns muddy grey. A pill inside the bar (the links group)
+             gets the same scroll interaction and a "state:scrolled" bucket with a transparent
+             background and border and backdrop-filter "none", so the floating bar is ONE
+             surface, never a pill stacked on a pill. set_interactions gives it stateNames
+             ["scrolled"] and interactions [{ on: "scroll", action: "setState", state:
+             "scrolled", offset: 80 }]. Give the section that holds it z-index 10 and enough top
+             padding for the bar.
+           - Shader backgrounds: a hero or closing section can take settings.shaderFill
+             { enabled: true, preset, colorA (base), colorB, colorC (highlight), intensity .7-.9,
+             speed .2-.5, scale .8-1.6, interactive 0-.5 (eases toward the pointer), grain
+             .03-.06 }. Pick colours from the page palette, keep text contrast high, and use at
+             most two shader sections per page. Calm presets for type-heavy heroes: silk, mesh-
+             gradient, aurora, blobs, light-rays; textured: halftone, dither, grain.
            - Tickers for logos or claims: a track frame with display flex, width "max-content",
              holding the strip twice, motion trigger "load", iterations "infinite", easing
              "linear", duration 30000, keyframes translateX(0%) → translateX(-50%), inside a frame
@@ -1040,7 +1068,9 @@ module AiWriter
                  "nothing that already exists will do"
       end
 
-      "the site's media library is the source of pictures — #{steps.join('; ')}, then place the url " \
+      "a marketing page needs real pictures: a hero image or product shot, people for testimonials " \
+      "and team, texture for feature cards. The site's media library is the source of pictures — " \
+      "#{steps.join('; ')}, then place the url " \
       "you get in an Image element's src with its alt text. Never hotlink an outside image or invent " \
       "a url; if the tools come up empty, an empty media slot beats a broken one."
     end

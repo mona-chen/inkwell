@@ -5712,9 +5712,22 @@ function createCopilotTools(runtime, builder) {
         setting: 'shaderFill',
         example: {
           enabled: true,
-          preset: 'mesh-gradient',
-          speed: .5,
-          intensity: .7
+          preset: 'silk',
+          colorA: '#070b1d',
+          colorB: '#2f4bd1',
+          colorC: '#b9c6ff',
+          speed: .35,
+          intensity: .85,
+          scale: 1.2,
+          interactive: .4,
+          grain: .05
+        },
+        knobs: {
+          scale: 'zoom .25-4',
+          interactive: 'pointer follow 0-1',
+          speed: '0-2',
+          intensity: '0-1',
+          grain: '0-.3'
         },
         customShader: _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.CUSTOM_SHADER_EXAMPLE,
         guidance: 'Apply shader fills to existing layers with set_shader_fill. Custom GLSL compiles before applying and stays editable in Fill.'
@@ -7460,7 +7473,7 @@ function createCopilotTools(runtime, builder) {
     }
   }, {
     name: 'set_interactions',
-    description: 'Set declarative interactions and/or component-state names on one element. interactions is an array of { on: click|hover|load|enter, action: toggleState|setState|toggleClass|show|hide|scrollTo|playMotion, target: self|parent|next|previous|query|children, state, className, selector, exclusive, delay }. stateNames names this layer\'s variants and state picks the authored one. Everything stays editable in the Interaction panel and runs in Preview/published output.',
+    description: 'Set declarative interactions and/or component-state names on one element. interactions is an array of { on: click|hover|load|enter|scroll, offset (px, scroll only: the action holds while the page is scrolled past it and is undone above it), action: toggleState|setState|toggleClass|show|hide|scrollTo|playMotion, target: self|parent|next|previous|query|children, state, className, selector, exclusive, delay }. stateNames names this layer\'s variants and state picks the authored one. Everything stays editable in the Interaction panel and runs in Preview/published output.',
     parameters: {
       type: 'object',
       properties: {
@@ -17018,7 +17031,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _valueInput_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../valueInput.js */ "./src/core/valueInput.js");
 /* harmony import */ var _easing_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../easing.js */ "./src/core/easing.js");
 /* harmony import */ var _gridTracks_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../gridTracks.js */ "./src/core/gridTracks.js");
-var _excluded = ["offset"];
+var _excluded = ["offset"],
+  _excluded2 = ["offset"];
 function _toArray(r) { return _arrayWithHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableRest(); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
@@ -18213,11 +18227,126 @@ var MOTION_PRESETS = [{
     opacity: 1,
     transform: 'translateX(0)'
   }]
+}, {
+  id: 'slide-right',
+  label: 'Slide in from right',
+  frames: [{
+    offset: 0,
+    opacity: 0,
+    transform: 'translateX(32px)'
+  }, {
+    offset: 1,
+    opacity: 1,
+    transform: 'translateX(0)'
+  }]
+}, {
+  id: 'blur-in',
+  label: 'Blur in',
+  frames: [{
+    offset: 0,
+    opacity: 0,
+    filter: 'blur(12px)',
+    transform: 'translateY(12px)'
+  }, {
+    offset: 1,
+    opacity: 1,
+    filter: 'blur(0px)',
+    transform: 'translateY(0)'
+  }]
+}, {
+  id: 'pop',
+  label: 'Pop',
+  frames: [{
+    offset: 0,
+    opacity: 0,
+    transform: 'scale(0.6)'
+  }, {
+    offset: 0.7,
+    opacity: 1,
+    transform: 'scale(1.04)'
+  }, {
+    offset: 1,
+    opacity: 1,
+    transform: 'scale(1)'
+  }]
+}, {
+  id: 'rise-tilt',
+  label: 'Rise + tilt',
+  frames: [{
+    offset: 0,
+    opacity: 0,
+    transform: 'perspective(800px) translateY(40px) rotateX(18deg)'
+  }, {
+    offset: 1,
+    opacity: 1,
+    transform: 'perspective(800px) translateY(0) rotateX(0deg)'
+  }]
+}, {
+  id: 'clip-up',
+  label: 'Wipe up',
+  frames: [{
+    offset: 0,
+    'clip-path': 'inset(100% 0 0 0)'
+  }, {
+    offset: 1,
+    'clip-path': 'inset(0% 0 0 0)'
+  }]
+}, {
+  id: 'float',
+  label: 'Float (loop)',
+  loop: true,
+  frames: [{
+    offset: 0,
+    transform: 'translateY(0)'
+  }, {
+    offset: 0.5,
+    transform: 'translateY(-10px)'
+  }, {
+    offset: 1,
+    transform: 'translateY(0)'
+  }]
+}, {
+  id: 'pulse',
+  label: 'Pulse (loop)',
+  loop: true,
+  frames: [{
+    offset: 0,
+    transform: 'scale(1)'
+  }, {
+    offset: 0.5,
+    transform: 'scale(1.05)'
+  }, {
+    offset: 1,
+    transform: 'scale(1)'
+  }]
+}, {
+  id: 'spin',
+  label: 'Spin (loop)',
+  loop: true,
+  linear: true,
+  frames: [{
+    offset: 0,
+    transform: 'rotate(0deg)'
+  }, {
+    offset: 1,
+    transform: 'rotate(360deg)'
+  }]
+}, {
+  id: 'drift-up',
+  label: 'Parallax drift',
+  scroll: true,
+  frames: [{
+    offset: 0,
+    transform: 'translateY(80px)'
+  }, {
+    offset: 1,
+    transform: 'translateY(-80px)'
+  }]
 }];
 var motionFrameSignature = function motionFrameSignature(list) {
   return (Array.isArray(list) ? list : []).map(function (frame) {
-    var _frame$opacity, _frame$transform2;
-    return "".concat(Number(frame === null || frame === void 0 ? void 0 : frame.offset), "|").concat((_frame$opacity = frame === null || frame === void 0 ? void 0 : frame.opacity) !== null && _frame$opacity !== void 0 ? _frame$opacity : '', "|").concat((_frame$transform2 = frame === null || frame === void 0 ? void 0 : frame.transform) !== null && _frame$transform2 !== void 0 ? _frame$transform2 : '');
+    var _frame$opacity, _frame$transform2, _frame$filter, _frame$clipPath;
+    return "".concat(Number(frame === null || frame === void 0 ? void 0 : frame.offset), "|").concat((_frame$opacity = frame === null || frame === void 0 ? void 0 : frame.opacity) !== null && _frame$opacity !== void 0 ? _frame$opacity : '', "|").concat((_frame$transform2 = frame === null || frame === void 0 ? void 0 : frame.transform) !== null && _frame$transform2 !== void 0 ? _frame$transform2 : '', "|").concat((_frame$filter = frame === null || frame === void 0 ? void 0 : frame.filter) !== null && _frame$filter !== void 0 ? _frame$filter : '', "|").concat((_frame$clipPath = frame === null || frame === void 0 ? void 0 : frame['clip-path']) !== null && _frame$clipPath !== void 0 ? _frame$clipPath : '');
   }).join('~');
 };
 var motionPresetFor = function motionPresetFor(frames, enabled) {
@@ -18317,7 +18446,82 @@ function motion(panel, control, node, value, row) {
     easing: (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.validateEasing)(current.easing) || (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.easingCss)((0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.parseEasing)(current.easing).points),
     spring: current.spring && _typeof(current.spring) === 'object' ? _objectSpread({}, current.spring) : null
   };
-  field('Effect', animation);
+
+  // Effect tiles: each tile plays its own motion on hover, so the author picks by seeing it.
+  var tiles = document.createElement('div');
+  tiles.className = 'ink-v2-motion-tiles';
+  tiles.setAttribute('role', 'listbox');
+  tiles.setAttribute('aria-label', 'Animation effect');
+  var tileFor = function tileFor(id, label, preset) {
+    var tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'ink-v2-motion-tile';
+    tile.dataset.effect = id;
+    tile.setAttribute('role', 'option');
+    var stage = document.createElement('span');
+    stage.className = 'ink-v2-motion-tile-stage';
+    var dot = document.createElement('span');
+    dot.className = 'ink-v2-motion-tile-dot';
+    stage.appendChild(dot);
+    var name = document.createElement('span');
+    name.className = 'ink-v2-motion-tile-label';
+    name.textContent = label;
+    tile.append(stage, name);
+    var play = function play() {
+      if (!preset || !dot.animate) return;
+      dot.getAnimations().forEach(function (a) {
+        return a.cancel();
+      });
+      dot.animate(preset.frames.map(function (_ref18) {
+        var offset = _ref18.offset,
+          rest = _objectWithoutProperties(_ref18, _excluded);
+        return _objectSpread({
+          offset: offset
+        }, rest);
+      }), {
+        duration: preset.loop ? 1400 : 700,
+        iterations: preset.loop ? 2 : 1,
+        easing: preset.linear ? 'linear' : 'cubic-bezier(.16,1,.3,1)',
+        fill: 'both'
+      });
+    };
+    tile.addEventListener('pointerenter', play);
+    tile.addEventListener('focus', play);
+    tile.addEventListener('click', function () {
+      animation.value = id;
+      animation.dispatchEvent(new Event('change'));
+    });
+    tiles.appendChild(tile);
+    return tile;
+  };
+  tileFor('none', 'None', null);
+  var SHORT = {
+    'fade-up': 'Rise',
+    'slide-in': 'From left',
+    'slide-right': 'From right',
+    'rise-tilt': 'Tilt up',
+    'drift-up': 'Parallax'
+  };
+  MOTION_PRESETS.forEach(function (preset) {
+    var tile = tileFor(preset.id, SHORT[preset.id] || preset.label.replace(' (loop)', ''), preset);
+    tile.title = preset.label;
+  });
+  var syncTiles = function syncTiles() {
+    return tiles.querySelectorAll('.ink-v2-motion-tile').forEach(function (tile) {
+      var on = tile.dataset.effect === animation.value;
+      tile.classList.toggle('is-active', on);
+      tile.setAttribute('aria-selected', String(on));
+    });
+  };
+  var effectLabel = makeField('Effect');
+  effectLabel.classList.add('ink-v2-motion-effect');
+  effectLabel.appendChild(tiles);
+  if (animation.value === 'custom') {
+    var custom = document.createElement('small');
+    custom.className = 'ink-v2-motion-hint';
+    custom.textContent = 'Custom keyframes · edit under Advanced';
+    effectLabel.appendChild(custom);
+  }
   var summary = document.createElement('div');
   summary.className = 'ink-v2-motion-summary';
   var summaryText = document.createElement('span');
@@ -18386,7 +18590,7 @@ function motion(panel, control, node, value, row) {
     if (!(element !== null && element !== void 0 && element.animate) || !frames.length) return false;
     var browserFrames = frames.map(function (frame, index) {
       var offset = frame.offset,
-        rest = _objectWithoutProperties(frame, _excluded);
+        rest = _objectWithoutProperties(frame, _excluded2);
       var position = Number(offset);
       return _objectSpread({
         offset: Number.isFinite(position) ? Math.max(0, Math.min(1, position)) : index / Math.max(1, frames.length - 1)
@@ -18422,9 +18626,9 @@ function motion(panel, control, node, value, row) {
   var easingHost = easingEditor({
     value: easingState.easing,
     spring: easingState.spring,
-    onChange: function onChange(_ref18) {
-      var easing = _ref18.easing,
-        spring = _ref18.spring;
+    onChange: function onChange(_ref19) {
+      var easing = _ref19.easing,
+        spring = _ref19.spring;
       return write({
         easing: easing,
         spring: spring
@@ -18475,15 +18679,36 @@ function motion(panel, control, node, value, row) {
     });
     if (animation.value === 'none') enabled = false;else {
       enabled = true;
-      if (preset) frames = preset.frames.map(function (frame) {
-        return _objectSpread({}, frame);
-      });
+      if (preset) {
+        frames = preset.frames.map(function (frame) {
+          return _objectSpread({}, frame);
+        });
+        // Loops and parallax set the timing they need, so one click gives a working effect.
+        if (preset.loop) {
+          iterations.value = 'infinite';
+          direction.value = 'normal';
+          durationField.setValue(preset.linear ? 12000 : 4000);
+          if (trigger.value !== 'load') trigger.value = 'load';
+          if (preset.linear) easingState = {
+            easing: 'linear',
+            spring: null
+          };else easingState = {
+            easing: 'ease-in-out',
+            spring: null
+          };
+        } else if (preset.scroll) {
+          trigger.value = 'scroll';
+        } else if (iterations.value === 'infinite') {
+          iterations.value = '1';
+        }
+      }
     }
     write({
       keyframes: frames
     });
     refreshSummary();
     syncFields();
+    syncTiles();
   });
   trigger.addEventListener('change', function () {
     syncFields();
@@ -18501,6 +18726,7 @@ function motion(panel, control, node, value, row) {
   });
   syncFields();
   refreshSummary();
+  syncTiles();
   row.appendChild(wrapper);
   return row;
 }
@@ -18554,8 +18780,8 @@ function motionGroup(panel, control, node, value, row) {
   var groupEasing = (group === null || group === void 0 ? void 0 : group.easing) || '';
   var easingHost = easingEditor({
     value: groupEasing || 'ease',
-    onChange: function onChange(_ref19) {
-      var easing = _ref19.easing;
+    onChange: function onChange(_ref20) {
+      var easing = _ref20.easing;
       groupEasing = easing;
       syncAndCommit();
     }
@@ -18576,10 +18802,10 @@ function motionGroup(panel, control, node, value, row) {
     syncAndCommit();
   });
   var reference = document.createElement('select');
-  [['group', 'The group section'], ['parent', "The group\u2019s parent"]].forEach(function (_ref20) {
-    var _ref21 = _slicedToArray(_ref20, 2),
-      name = _ref21[0],
-      label = _ref21[1];
+  [['group', 'The group section'], ['parent', "The group\u2019s parent"]].forEach(function (_ref21) {
+    var _ref22 = _slicedToArray(_ref21, 2),
+      name = _ref22[0],
+      label = _ref22[1];
     return reference.add(new Option(label, name));
   });
   reference.value = (group === null || group === void 0 || (_group$scrub = group.scrub) === null || _group$scrub === void 0 ? void 0 : _group$scrub.reference) || 'group';
@@ -18736,7 +18962,7 @@ function sticky(panel, control, node, value, row) {
   return row;
 }
 function slider(panel, control, node, value, row) {
-  var _control$min3, _control$max3, _control$step3, _ref22, _control$default;
+  var _control$min3, _control$max3, _control$step3, _ref23, _control$default;
   var host = document.createElement('div');
   host.className = 'ink-v2-slider';
   // Some values are stored normalized but read in the author's units -- opacity lives at 0-1 and
@@ -18758,7 +18984,7 @@ function slider(panel, control, node, value, row) {
   number.max = range.max;
   number.step = range.step;
   var size = value && _typeof(value) === 'object' ? value.size : value;
-  var initial = size === '' || size === undefined || size === null ? (_ref22 = (_control$default = control["default"]) !== null && _control$default !== void 0 ? _control$default : control.min) !== null && _ref22 !== void 0 ? _ref22 : 0 : size;
+  var initial = size === '' || size === undefined || size === null ? (_ref23 = (_control$default = control["default"]) !== null && _control$default !== void 0 ? _control$default : control.min) !== null && _ref23 !== void 0 ? _ref23 : 0 : size;
   var displayed = function displayed(raw) {
     return String(Number((Number(raw) * scale).toFixed(4)));
   };
@@ -18908,10 +19134,10 @@ function layoutFlow(panel, control, node, _value, row) {
   choices.className = 'ink-v2-layout-flow';
   choices.setAttribute('role', 'radiogroup');
   choices.setAttribute('aria-label', 'Layout flow');
-  [['free', 'Freeform'], ['vertical', 'Vertical'], ['horizontal', 'Horizontal'], ['grid', 'Grid']].forEach(function (_ref23) {
-    var _ref24 = _slicedToArray(_ref23, 2),
-      mode = _ref24[0],
-      label = _ref24[1];
+  [['free', 'Freeform'], ['vertical', 'Vertical'], ['horizontal', 'Horizontal'], ['grid', 'Grid']].forEach(function (_ref24) {
+    var _ref25 = _slicedToArray(_ref24, 2),
+      mode = _ref25[0],
+      label = _ref25[1];
     var button = document.createElement('button');
     button.type = 'button';
     button.title = label;
@@ -18985,10 +19211,10 @@ var renderResizingFields = function renderResizingFields(panel, control, node) {
     var menu = document.createElement('div');
     menu.className = 'ink-v2-resize-menu';
     menu.hidden = true;
-    [['fixed', 'Fixed'], ['relative', 'Relative'], ['hug', 'Hug contents'], ['fill', 'Fill container']].forEach(function (_ref25) {
-      var _ref26 = _slicedToArray(_ref25, 2),
-        nextMode = _ref26[0],
-        label = _ref26[1];
+    [['fixed', 'Fixed'], ['relative', 'Relative'], ['hug', 'Hug contents'], ['fill', 'Fill container']].forEach(function (_ref26) {
+      var _ref27 = _slicedToArray(_ref26, 2),
+        nextMode = _ref27[0],
+        label = _ref27[1];
       var option = document.createElement('button');
       option.type = 'button';
       option.dataset.mode = nextMode;
@@ -19024,11 +19250,11 @@ var renderResizingFields = function renderResizingFields(panel, control, node) {
     });
     var limits = document.createElement('div');
     limits.className = 'ink-v2-resize-limits';
-    [['min', "Min ".concat(property)], ['max', "Max ".concat(property)]].forEach(function (_ref27) {
+    [['min', "Min ".concat(property)], ['max', "Max ".concat(property)]].forEach(function (_ref28) {
       var _value$size;
-      var _ref28 = _slicedToArray(_ref27, 2),
-        kind = _ref28[0],
-        label = _ref28[1];
+      var _ref29 = _slicedToArray(_ref28, 2),
+        kind = _ref29[0],
+        label = _ref29[1];
       var limit = document.createElement('label');
       limit.append(label);
       var input = document.createElement('input');
@@ -19049,10 +19275,10 @@ var renderResizingFields = function renderResizingFields(panel, control, node) {
     menus.push([menu, mode]);
     mode.addEventListener('click', function () {
       var opening = menu.hidden;
-      menus.forEach(function (_ref29) {
-        var _ref30 = _slicedToArray(_ref29, 2),
-          other = _ref30[0],
-          trigger = _ref30[1];
+      menus.forEach(function (_ref30) {
+        var _ref31 = _slicedToArray(_ref30, 2),
+          other = _ref31[0],
+          trigger = _ref31[1];
         other.hidden = true;
         trigger.classList.remove('is-active');
       });
@@ -19097,11 +19323,11 @@ function positioning(panel, control, node, _value, row) {
   modes.className = 'ink-v2-position-modes';
   modes.setAttribute('role', 'radiogroup');
   modes.setAttribute('aria-label', 'Position mode');
-  [['flow', 'Flow', flowValue], ['absolute', 'Absolute', 'absolute'], ['fixed', 'Fixed', 'fixed'], ['sticky', 'Sticky', 'sticky']].forEach(function (_ref31) {
-    var _ref32 = _slicedToArray(_ref31, 3),
-      mode = _ref32[0],
-      label = _ref32[1],
-      value = _ref32[2];
+  [['flow', 'Flow', flowValue], ['absolute', 'Absolute', 'absolute'], ['fixed', 'Fixed', 'fixed'], ['sticky', 'Sticky', 'sticky']].forEach(function (_ref32) {
+    var _ref33 = _slicedToArray(_ref32, 3),
+      mode = _ref33[0],
+      label = _ref33[1],
+      value = _ref33[2];
     var selected = activeMode === mode;
     var button = document.createElement('button');
     button.type = 'button';
@@ -19332,10 +19558,10 @@ function alignmentGap(panel, control, node, _value, row) {
   });
   unit.value = gaps.unit || 'px';
   var distribution = document.createElement('select');
-  [['Packed', 'flex-start'], ['Center', 'center'], ['Space between', 'space-between'], ['Space around', 'space-around'], ['Space evenly', 'space-evenly']].forEach(function (_ref33) {
-    var _ref34 = _slicedToArray(_ref33, 2),
-      label = _ref34[0],
-      value = _ref34[1];
+  [['Packed', 'flex-start'], ['Center', 'center'], ['Space between', 'space-between'], ['Space around', 'space-around'], ['Space evenly', 'space-evenly']].forEach(function (_ref34) {
+    var _ref35 = _slicedToArray(_ref34, 2),
+      label = _ref35[0],
+      value = _ref35[1];
     return distribution.add(new Option(label, value));
   });
   distribution.value = justify;
@@ -19362,10 +19588,10 @@ function alignmentGap(panel, control, node, _value, row) {
   paddingPopover.appendChild(paddingUnit);
   host.appendChild(paddingPopover);
   var closePopovers = function closePopovers(except) {
-    [[popover, settings], [paddingPopover, individual]].forEach(function (_ref35) {
-      var _ref36 = _slicedToArray(_ref35, 2),
-        menu = _ref36[0],
-        button = _ref36[1];
+    [[popover, settings], [paddingPopover, individual]].forEach(function (_ref36) {
+      var _ref37 = _slicedToArray(_ref36, 2),
+        menu = _ref37[0],
+        button = _ref37[1];
       if (menu !== except) {
         menu.hidden = true;
         button.classList.remove('is-active');
@@ -19598,10 +19824,10 @@ var colorChannels = function colorChannels(source) {
     a: 1
   };
 };
-var colorHex = function colorHex(_ref37) {
-  var r = _ref37.r,
-    g = _ref37.g,
-    b = _ref37.b;
+var colorHex = function colorHex(_ref38) {
+  var r = _ref38.r,
+    g = _ref38.g,
+    b = _ref38.b;
   return "#".concat([r, g, b].map(function (value) {
     return Math.round(clamp(value, 0, 255)).toString(16).padStart(2, '0');
   }).join(''));
@@ -19655,10 +19881,10 @@ var projectPalette = function projectPalette(panel, selectedNode) {
   });
   return found;
 };
-var rgbToHsv = function rgbToHsv(_ref38) {
-  var r = _ref38.r,
-    g = _ref38.g,
-    b = _ref38.b;
+var rgbToHsv = function rgbToHsv(_ref39) {
+  var r = _ref39.r,
+    g = _ref39.g,
+    b = _ref39.b;
   var rr = r / 255;
   var gg = g / 255;
   var bb = b / 255;
@@ -19673,12 +19899,12 @@ var rgbToHsv = function rgbToHsv(_ref38) {
     v: max
   };
 };
-var hsvToRgb = function hsvToRgb(_ref39) {
-  var h = _ref39.h,
-    s = _ref39.s,
-    v = _ref39.v,
-    _ref39$a = _ref39.a,
-    a = _ref39$a === void 0 ? 1 : _ref39$a;
+var hsvToRgb = function hsvToRgb(_ref40) {
+  var h = _ref40.h,
+    s = _ref40.s,
+    v = _ref40.v,
+    _ref40$a = _ref40.a,
+    a = _ref40$a === void 0 ? 1 : _ref40$a;
   var c = v * s;
   var x = c * (1 - Math.abs(h / 60 % 2 - 1));
   var m = v - c;
@@ -19889,10 +20115,10 @@ var THEME_COLOR_NAMES = [['accent', 'Accent'], ['text', 'Text'], ['muted', 'Mute
 // layer follows the theme when it changes, the way Framer's colour styles do.
 function themeColors(panel) {
   var variables = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_2__.tokenVariables)((0,_designTokens_js__WEBPACK_IMPORTED_MODULE_2__.tokensFromPageSettings)(panel.runtime.document.data.settings || {}));
-  return THEME_COLOR_NAMES.map(function (_ref41) {
-    var _ref42 = _slicedToArray(_ref41, 2),
-      key = _ref42[0],
-      name = _ref42[1];
+  return THEME_COLOR_NAMES.map(function (_ref42) {
+    var _ref43 = _slicedToArray(_ref42, 2),
+      key = _ref43[0],
+      name = _ref43[1];
     return {
       name: name,
       token: "var(--ink-t-".concat(key, ")"),
@@ -19957,13 +20183,13 @@ function cssFilters(panel, control, node, value, row) {
   var add = document.createElement('select');
   add.setAttribute('aria-label', 'Add filter');
   add.add(new Option('Add filter…', ''));
-  definitions.filter(function (_ref43) {
-    var _ref44 = _slicedToArray(_ref43, 1),
-      name = _ref44[0];
+  definitions.filter(function (_ref44) {
+    var _ref45 = _slicedToArray(_ref44, 1),
+      name = _ref45[0];
     return filters[name] === undefined;
-  }).forEach(function (_ref45) {
-    var _ref46 = _slicedToArray(_ref45, 1),
-      name = _ref46[0];
+  }).forEach(function (_ref46) {
+    var _ref47 = _slicedToArray(_ref46, 1),
+      name = _ref47[0];
     return add.add(new Option(name[0].toUpperCase() + name.slice(1), name));
   });
   add.disabled = add.options.length === 1;
@@ -19971,17 +20197,17 @@ function cssFilters(panel, control, node, value, row) {
     if (add.value) panel.setValue(control, node, _objectSpread(_objectSpread({}, filters), {}, _defineProperty({}, add.value, ['blur', 'hue'].includes(add.value) ? 0 : 100)));
   });
   wrapper.appendChild(add);
-  definitions.filter(function (_ref47) {
-    var _ref48 = _slicedToArray(_ref47, 1),
-      name = _ref48[0];
+  definitions.filter(function (_ref48) {
+    var _ref49 = _slicedToArray(_ref48, 1),
+      name = _ref49[0];
     return filters[name] !== undefined;
-  }).forEach(function (_ref49) {
+  }).forEach(function (_ref50) {
     var _filters$name;
-    var _ref50 = _slicedToArray(_ref49, 4),
-      name = _ref50[0],
-      min = _ref50[1],
-      max = _ref50[2],
-      step = _ref50[3];
+    var _ref51 = _slicedToArray(_ref50, 4),
+      name = _ref51[0],
+      min = _ref51[1],
+      max = _ref51[2],
+      step = _ref51[3];
     var label = document.createElement('label');
     label.textContent = name;
     var input = document.createElement('input');
@@ -20495,10 +20721,10 @@ function url(panel, control, node, value, row) {
   var summary = document.createElement('summary');
   summary.textContent = '⚙';
   options.appendChild(summary);
-  [['isExternal', 'Open in new window'], ['nofollow', 'Add nofollow']].forEach(function (_ref51) {
-    var _ref52 = _slicedToArray(_ref51, 2),
-      name = _ref52[0],
-      text = _ref52[1];
+  [['isExternal', 'Open in new window'], ['nofollow', 'Add nofollow']].forEach(function (_ref52) {
+    var _ref53 = _slicedToArray(_ref52, 2),
+      name = _ref53[0],
+      text = _ref53[1];
     var label = document.createElement('label');
     var checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
@@ -20736,10 +20962,10 @@ function border(panel, control, node, value, row) {
   var legacy = value && _typeof(value) === 'object' ? value : {};
   var current = panel.currentValue(styleControl, node) || legacy.style || '';
   var style = document.createElement('select');
-  [["", 'Default'], ['none', 'None'], ['solid', 'Solid'], ['double', 'Double'], ['dotted', 'Dotted'], ['dashed', 'Dashed'], ['groove', 'Groove']].forEach(function (_ref53) {
-    var _ref54 = _slicedToArray(_ref53, 2),
-      name = _ref54[0],
-      label = _ref54[1];
+  [["", 'Default'], ['none', 'None'], ['solid', 'Solid'], ['double', 'Double'], ['dotted', 'Dotted'], ['dashed', 'Dashed'], ['groove', 'Groove']].forEach(function (_ref54) {
+    var _ref55 = _slicedToArray(_ref54, 2),
+      name = _ref55[0],
+      label = _ref55[1];
     return style.add(new Option(label, name));
   });
   style.value = current;
@@ -20793,10 +21019,10 @@ function repeater(panel, control, node, value, row) {
     summary.innerHTML = "<span>\u22EE\u22EE</span><strong>".concat(item[control.titleField] || item.title || "Item ".concat(index + 1), "</strong>");
     var tools = document.createElement('span');
     tools.className = 'ink-v2-repeater-tools';
-    [['↑', -1], ['↓', 1]].forEach(function (_ref55) {
-      var _ref56 = _slicedToArray(_ref55, 2),
-        label = _ref56[0],
-        direction = _ref56[1];
+    [['↑', -1], ['↓', 1]].forEach(function (_ref56) {
+      var _ref57 = _slicedToArray(_ref56, 2),
+        label = _ref57[0],
+        direction = _ref57[1];
       var button = document.createElement('button');
       button.type = 'button';
       button.textContent = label;
@@ -20804,9 +21030,9 @@ function repeater(panel, control, node, value, row) {
       button.addEventListener('click', function (event) {
         event.preventDefault();
         var next = _toConsumableArray(items);
-        var _ref57 = [next[index + direction], next[index]];
-        next[index] = _ref57[0];
-        next[index + direction] = _ref57[1];
+        var _ref58 = [next[index + direction], next[index]];
+        next[index] = _ref58[0];
+        next[index + direction] = _ref58[1];
         update(next);
       });
       tools.appendChild(button);
@@ -20836,7 +21062,7 @@ function repeater(panel, control, node, value, row) {
     var fields = document.createElement('div');
     fields.className = 'ink-v2-repeater-fields';
     (control.fields || []).forEach(function (field) {
-      var _ref58, _item$field$name;
+      var _ref59, _item$field$name;
       var label = document.createElement('label');
       label.textContent = field.label || field.name;
       var input;
@@ -20849,7 +21075,7 @@ function repeater(panel, control, node, value, row) {
         input = document.createElement(field.type === 'textarea' ? 'textarea' : 'input');
         if (input.tagName === 'INPUT') input.type = field.type === 'number' ? 'number' : 'text';
       }
-      input.value = (_ref58 = (_item$field$name = item[field.name]) !== null && _item$field$name !== void 0 ? _item$field$name : field["default"]) !== null && _ref58 !== void 0 ? _ref58 : '';
+      input.value = (_ref59 = (_item$field$name = item[field.name]) !== null && _item$field$name !== void 0 ? _item$field$name : field["default"]) !== null && _ref59 !== void 0 ? _ref59 : '';
       input.addEventListener('change', function () {
         var next = structuredClone(items);
         next[index][field.name] = field.type === 'number' ? Number(input.value) : input.value;
@@ -20934,11 +21160,11 @@ function background(panel, control, node, value, row) {
   choices.setAttribute('aria-label', overlay ? 'Overlay fill type' : 'Fill type');
   var backgroundChoices = [['classic', 'square', 'Solid'], ['gradient', 'blend', 'Gradient'], ['image', 'image', 'Image'], ['pattern', 'grid-2x2', 'Pattern']];
   if (!overlay && (control.state || 'base') === 'base') backgroundChoices.push(['video', 'square-play', 'Video'], ['slideshow', 'images', 'Slideshow'], ['shader', 'waves', 'Shader']);
-  backgroundChoices.forEach(function (_ref59) {
-    var _ref60 = _slicedToArray(_ref59, 3),
-      choiceValue = _ref60[0],
-      iconName = _ref60[1],
-      title = _ref60[2];
+  backgroundChoices.forEach(function (_ref60) {
+    var _ref61 = _slicedToArray(_ref60, 3),
+      choiceValue = _ref61[0],
+      iconName = _ref61[1],
+      title = _ref61[2];
     var button = document.createElement('button');
     button.type = 'button';
     button.title = title;
@@ -21047,11 +21273,11 @@ function background(panel, control, node, value, row) {
     var patterns = [['Dots', 'radial-gradient(circle, #81818a 1px, transparent 1px)', '12px 12px'], ['Lines', 'repeating-linear-gradient(45deg, transparent 0px 9px, #81818a 9px 10px)', 'auto'], ['Grid', 'linear-gradient(#81818a 1px, transparent 1px), linear-gradient(90deg, #81818a 1px, transparent 1px)', '20px 20px'], ['Checker', 'conic-gradient(#81818a 25%, transparent 0% 50%, #81818a 0% 75%, transparent 0%)', '24px 24px']];
     var _gallery = document.createElement('div');
     _gallery.className = 'ink-shader-gallery';
-    patterns.forEach(function (_ref61) {
-      var _ref62 = _slicedToArray(_ref61, 3),
-        title = _ref62[0],
-        image = _ref62[1],
-        size = _ref62[2];
+    patterns.forEach(function (_ref62) {
+      var _ref63 = _slicedToArray(_ref62, 3),
+        title = _ref63[0],
+        image = _ref63[1],
+        size = _ref63[2];
       var button = document.createElement('button');
       button.type = 'button';
       button.textContent = title;
@@ -21259,10 +21485,10 @@ function background(panel, control, node, value, row) {
   if (typeof fillImage === 'string') swatch.style.backgroundImage = fillImage;
   if (typeof fillColor === 'string') swatch.style.backgroundColor = fillColor;
   var name = document.createElement('span');
-  name.textContent = displayedMode === 'shader' ? ((_SHADER_PRESETS$find = _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.find(function (_ref63) {
+  name.textContent = displayedMode === 'shader' ? ((_SHADER_PRESETS$find = _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.find(function (_ref64) {
     var _node$settings$shader2;
-    var _ref64 = _slicedToArray(_ref63, 1),
-      id = _ref64[0];
+    var _ref65 = _slicedToArray(_ref64, 1),
+      id = _ref65[0];
     return id === ((_node$settings$shader2 = node.settings.shaderFill) === null || _node$settings$shader2 === void 0 ? void 0 : _node$settings$shader2.preset);
   })) === null || _SHADER_PRESETS$find === void 0 ? void 0 : _SHADER_PRESETS$find[1]) || 'Custom shader' : displayedMode === 'gradient' ? 'Gradient' : ['video', 'slideshow'].includes(displayedMode) ? displayedMode[0].toUpperCase() + displayedMode.slice(1) : fillImage ? 'Image' : fillColor || 'Add fill…';
   trigger.append(swatch, name);
@@ -21335,21 +21561,35 @@ function renderShaderFill(panel, node, wrapper) {
       }
     }, 'Change shader fill');
   };
+  // Gallery: each style drawn by the real shader. Picking one keeps the layer's own colours
+  // when they were customised; "Use style colours" resets them to the style's palette.
   var gallery = document.createElement('div');
   gallery.className = 'ink-shader-gallery';
-  gallery.setAttribute('aria-label', 'Shader presets');
-  _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.forEach(function (_ref65) {
-    var _ref66 = _slicedToArray(_ref65, 5),
-      id = _ref66[0],
-      title = _ref66[1],
-      a = _ref66[2],
-      b = _ref66[3],
-      c = _ref66[4];
+  gallery.setAttribute('role', 'listbox');
+  gallery.setAttribute('aria-label', 'Shader styles');
+  _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.forEach(function (_ref66) {
+    var _ref67 = _slicedToArray(_ref66, 5),
+      id = _ref67[0],
+      title = _ref67[1],
+      a = _ref67[2],
+      b = _ref67[3],
+      c = _ref67[4];
     var button = document.createElement('button');
     button.type = 'button';
-    button.textContent = title;
+    button.setAttribute('role', 'option');
+    button.setAttribute('aria-selected', String(values.preset === id));
     button.setAttribute('aria-pressed', String(values.preset === id));
-    button.style.backgroundImage = "radial-gradient(ellipse at 80% 20%, ".concat(c, ", transparent 65%), linear-gradient(135deg, ").concat(a, ", ").concat(b, ")");
+    var still = (0,_shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.shaderThumbnail)({
+      preset: id,
+      colorA: a,
+      colorB: b,
+      colorC: c,
+      intensity: .8
+    });
+    button.style.backgroundImage = still ? "url(".concat(still, ")") : "radial-gradient(ellipse at 80% 20%, ".concat(c, ", transparent 65%), linear-gradient(135deg, ").concat(a, ", ").concat(b, ")");
+    var label = document.createElement('span');
+    label.textContent = title;
+    button.appendChild(label);
     button.addEventListener('click', function () {
       return update({
         preset: id,
@@ -21361,22 +21601,68 @@ function renderShaderFill(panel, node, wrapper) {
     gallery.appendChild(button);
   });
   wrapper.appendChild(gallery);
+  var heading = function heading(text) {
+    var h = document.createElement('div');
+    h.className = 'ink-shader-heading';
+    h.textContent = text;
+    wrapper.appendChild(h);
+  };
+  heading('Colours');
+  var palette = document.createElement('div');
+  palette.className = 'ink-shader-palette';
   var proxy = Object.create(panel);
   proxy.setValue = function (control, _node, value) {
     return update(_defineProperty({}, control.name, value));
   };
-  [['colorA', 'Base'], ['colorB', 'Primary'], ['colorC', 'Accent']].forEach(function (_ref67) {
-    var _ref68 = _slicedToArray(_ref67, 2),
-      name = _ref68[0],
-      label = _ref68[1];
+  [['colorA', 'Base'], ['colorB', 'Primary'], ['colorC', 'Highlight']].forEach(function (_ref68) {
+    var _ref69 = _slicedToArray(_ref68, 2),
+      name = _ref69[0],
+      label = _ref69[1];
     var row = document.createElement('div');
     row.className = 'ink-v2-control';
     row.append(label);
     color(proxy, {
       name: name
     }, node, values[name], row);
-    wrapper.appendChild(row);
+    palette.appendChild(row);
   });
+  wrapper.appendChild(palette);
+  heading('Look');
+  var slider = function slider(name, label, min, max, step, format) {
+    var row = document.createElement('label');
+    row.className = 'ink-shader-slider';
+    var text = document.createElement('span');
+    text.textContent = label;
+    var range = document.createElement('input');
+    range.type = 'range';
+    range.min = min;
+    range.max = max;
+    range.step = step;
+    range.value = values[name];
+    range.setAttribute('aria-label', "Shader ".concat(label.toLowerCase()));
+    var out = document.createElement('output');
+    var show = function show() {
+      out.textContent = format(Number(range.value));
+    };
+    show();
+    range.addEventListener('input', show);
+    range.addEventListener('change', function () {
+      return update(_defineProperty({}, name, Math.max(min, Math.min(max, Number(range.value) || 0))));
+    });
+    row.append(text, range, out);
+    wrapper.appendChild(row);
+  };
+  var pct = function pct(n) {
+    return "".concat(Math.round(n * 100), "%");
+  };
+  slider('intensity', 'Intensity', 0, 1, .01, pct);
+  slider('scale', 'Zoom', .25, 4, .05, function (n) {
+    return "".concat(n.toFixed(2), "\xD7");
+  });
+  slider('grain', 'Grain', 0, .3, .01, function (n) {
+    return "".concat(Math.round(n / .3 * 100), "%");
+  });
+  heading('Motion');
   var animate = document.createElement('label');
   animate.className = 'ink-shader-animate';
   var check = document.createElement('input');
@@ -21389,29 +21675,16 @@ function renderShaderFill(panel, node, wrapper) {
   });
   animate.append(check, 'Animate');
   wrapper.appendChild(animate);
-  [['speed', 'Speed', 0, 2, .05], ['intensity', 'Intensity', 0, 1, .01], ['grain', 'Grain', 0, .3, .01]].forEach(function (_ref69) {
-    var _ref70 = _slicedToArray(_ref69, 5),
-      name = _ref70[0],
-      label = _ref70[1],
-      min = _ref70[2],
-      max = _ref70[3],
-      step = _ref70[4];
-    var row = document.createElement('label');
-    row.className = 'ink-shader-number';
-    row.append(label);
-    var input = document.createElement('input');
-    input.type = 'number';
-    input.min = min;
-    input.max = max;
-    input.step = step;
-    input.value = values[name];
-    input.setAttribute('aria-label', "Shader ".concat(label.toLowerCase()));
-    input.addEventListener('change', function () {
-      return update(_defineProperty({}, name, Math.max(min, Math.min(max, Number(input.value) || 0))));
-    });
-    row.appendChild(input);
-    wrapper.appendChild(row);
+  slider('speed', 'Speed', 0, 2, .05, function (n) {
+    return "".concat(n.toFixed(2), "\xD7");
   });
+  slider('interactive', 'Follow pointer', 0, 1, .05, function (n) {
+    return n ? pct(n) : 'Off';
+  });
+  var note = document.createElement('p');
+  note.className = 'ink-shader-note';
+  note.textContent = 'Visitors who ask for reduced motion see a still frame.';
+  wrapper.appendChild(note);
   var custom = document.createElement('details');
   custom.className = 'ink-shader-custom';
   custom.open = values.preset === 'custom';
@@ -21495,10 +21768,10 @@ function shapeDivider(panel, control, node, value, row) {
   };
   var type = document.createElement('select');
   type.add(new Option('None', ''));
-  Object.entries(_elementorShapes_js__WEBPACK_IMPORTED_MODULE_6__.ELEMENTOR_SHAPES).forEach(function (_ref71) {
-    var _ref72 = _slicedToArray(_ref71, 2),
-      key = _ref72[0],
-      shape = _ref72[1];
+  Object.entries(_elementorShapes_js__WEBPACK_IMPORTED_MODULE_6__.ELEMENTOR_SHAPES).forEach(function (_ref70) {
+    var _ref71 = _slicedToArray(_ref70, 2),
+      key = _ref71[0],
+      shape = _ref71[1];
     return type.add(new Option(shape.title, key));
   });
   type.value = dividerValue.type || '';
@@ -21519,15 +21792,15 @@ function shapeDivider(panel, control, node, value, row) {
       });
     });
     field('Color', colorInput);
-    [].concat(_toConsumableArray(shapeMeta.heightOnly ? [] : [['Width', 'width', 100, 300, 100, '%']]), [['Height', 'height', 0, 500, 100, 'px']]).forEach(function (_ref73) {
+    [].concat(_toConsumableArray(shapeMeta.heightOnly ? [] : [['Width', 'width', 100, 300, 100, '%']]), [['Height', 'height', 0, 500, 100, 'px']]).forEach(function (_ref72) {
       var _dividerValue$key;
-      var _ref74 = _slicedToArray(_ref73, 6),
-        labelText = _ref74[0],
-        key = _ref74[1],
-        min = _ref74[2],
-        max = _ref74[3],
-        fallback = _ref74[4],
-        unit = _ref74[5];
+      var _ref73 = _slicedToArray(_ref72, 6),
+        labelText = _ref73[0],
+        key = _ref73[1],
+        min = _ref73[2],
+        max = _ref73[3],
+        fallback = _ref73[4],
+        unit = _ref73[5];
       var group = document.createElement('div');
       group.className = 'ink-v2-shape-range';
       var range = document.createElement('input');
@@ -21559,10 +21832,10 @@ function shapeDivider(panel, control, node, value, row) {
       group.append(range, number, suffix);
       field(labelText, group);
     });
-    [].concat(_toConsumableArray(shapeMeta.flip ? [['Flip', 'flip']] : []), _toConsumableArray(shapeMeta.negative ? [['Invert', 'invert']] : []), [['Bring to Front', 'front']]).forEach(function (_ref75) {
-      var _ref76 = _slicedToArray(_ref75, 2),
-        labelText = _ref76[0],
-        key = _ref76[1];
+    [].concat(_toConsumableArray(shapeMeta.flip ? [['Flip', 'flip']] : []), _toConsumableArray(shapeMeta.negative ? [['Invert', 'invert']] : []), [['Bring to Front', 'front']]).forEach(function (_ref74) {
+      var _ref75 = _slicedToArray(_ref74, 2),
+        labelText = _ref75[0],
+        key = _ref75[1];
       var _switchControl3 = switchControl({
           checked: !!dividerValue[key],
           ariaLabel: labelText
@@ -21778,25 +22051,25 @@ function wysiwyg(panel, control, node, value, row) {
     level: 3
   }], [10, 'toggleBlockquote', '❝', 'blockquote', null], [11, 'toggleCodeBlock', '</>', 'codeBlock', null], [12, 'setHorizontalRule', '—', null, null]];
   var refreshActive = function refreshActive() {
-    commands.forEach(function (_ref77) {
-      var _ref78 = _slicedToArray(_ref77, 5),
-        index = _ref78[0],
-        command = _ref78[1],
-        label = _ref78[2],
-        stateCommand = _ref78[3],
-        arg = _ref78[4];
+    commands.forEach(function (_ref76) {
+      var _ref77 = _slicedToArray(_ref76, 5),
+        index = _ref77[0],
+        command = _ref77[1],
+        label = _ref77[2],
+        stateCommand = _ref77[3],
+        arg = _ref77[4];
       if (!stateCommand) return;
       var button = toolbar.querySelector("[data-cmd=\"".concat(index, "\"]"));
       if (button) button.classList.toggle('is-active', adapter.isActive(stateCommand));
     });
   };
-  commands.forEach(function (_ref79) {
-    var _ref80 = _slicedToArray(_ref79, 5),
-      index = _ref80[0],
-      command = _ref80[1],
-      label = _ref80[2],
-      stateCommand = _ref80[3],
-      arg = _ref80[4];
+  commands.forEach(function (_ref78) {
+    var _ref79 = _slicedToArray(_ref78, 5),
+      index = _ref79[0],
+      command = _ref79[1],
+      label = _ref79[2],
+      stateCommand = _ref79[3],
+      arg = _ref79[4];
     var button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
@@ -21868,10 +22141,10 @@ function dataBinding(panel, control, node, _value, row) {
   var sourceSelect = document.createElement('select');
   sourceSelect.setAttribute('aria-label', 'Data source');
   sourceSelect.add(new Option('Static', ''));
-  Object.entries(sources).forEach(function (_ref81) {
-    var _ref82 = _slicedToArray(_ref81, 2),
-      key = _ref82[0],
-      def = _ref82[1];
+  Object.entries(sources).forEach(function (_ref80) {
+    var _ref81 = _slicedToArray(_ref80, 2),
+      key = _ref81[0],
+      def = _ref81[1];
     return sourceSelect.add(new Option(def.label || key, key));
   });
   sourceSelect.value = currentSource;
@@ -21886,10 +22159,10 @@ function dataBinding(panel, control, node, _value, row) {
       return;
     }
     fieldSelect.add(new Option('Choose field…', ''));
-    Object.entries(def.fields || {}).forEach(function (_ref83) {
-      var _ref84 = _slicedToArray(_ref83, 2),
-        path = _ref84[0],
-        label = _ref84[1];
+    Object.entries(def.fields || {}).forEach(function (_ref82) {
+      var _ref83 = _slicedToArray(_ref82, 2),
+        path = _ref83[0],
+        label = _ref83[1];
       return fieldSelect.add(new Option(label, path));
     });
     fieldSelect.value = currentField;
@@ -23674,6 +23947,7 @@ __webpack_require__.r(__webpack_exports__);
 // inputs, but the editor renders them as inline Lucide SVGs so icons cannot become text when
 // an imported page changes typography.
 var aliases = {
+  play_arrow: 'play',
   account_tree: 'workflow',
   add: 'plus',
   alternate_email: 'at-sign',
@@ -31317,19 +31591,24 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ registerInkShaderElement)
 /* harmony export */ });
+/* harmony import */ var _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./shaderPresets.js */ "./src/core/shaderPresets.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-var presets = ['Aurora', 'Liquid', 'Waves', 'Grain'];
+
 var setting = function setting(name, type, label) {
   var extra = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
   return _objectSpread({
@@ -31390,10 +31669,13 @@ function registerInkShaderElement(registry) {
       }];
     })),
     controls: [setting('preset', 'select', 'Preset', {
-      options: presets.map(function (label) {
+      options: _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.map(function (_ref) {
+        var _ref2 = _slicedToArray(_ref, 2),
+          value = _ref2[0],
+          label = _ref2[1];
         return {
           label: label,
-          value: label.toLowerCase()
+          value: value
         };
       })
     }), setting('colorA', 'color', 'Base'), setting('colorB', 'color', 'Primary'), setting('colorC', 'color', 'Accent'), setting('animate', 'switcher', 'Animate', {
@@ -31416,6 +31698,16 @@ function registerInkShaderElement(registry) {
       max: .3,
       step: .01,
       "default": .06
+    }), setting('scale', 'slider', 'Zoom', {
+      min: .25,
+      max: 4,
+      step: .05,
+      "default": 1
+    }), setting('interactive', 'slider', 'Follow pointer', {
+      min: 0,
+      max: 1,
+      step: .05,
+      "default": 0
     }), {
       tab: 'style',
       target: 'styles',
@@ -31471,8 +31763,8 @@ function registerInkShaderElement(registry) {
       type: 'text',
       label: 'CSS classes'
     }],
-    render: function render(_ref, node) {
-      var domDocument = _ref.domDocument;
+    render: function render(_ref3, node) {
+      var domDocument = _ref3.domDocument;
       var root = domDocument.createElement('div');
       root.className = 'ink-el-shader';
       var color = function color(value, fallback) {
@@ -31529,7 +31821,7 @@ function _taggedTemplateLiteral(e, t) { return t || (t = e.slice(0)), Object.fre
 //
 // Keep this string free of ERB-sensitive tokens ({{ }}, <% %>): the saved page HTML is later
 // rendered as a live template.
-var INTERACTION_RUNTIME = String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["(function () {\n  if (window.__inkInteractions) return;\n  window.__inkInteractions = true;\n\n  function closest(el, sel) {\n    while (el && el.nodeType === 1) { if (el.matches(sel)) return el; el = el.parentNode; }\n    return null;\n  }\n  function hostOf(el) { return closest(el, '[data-ink-interactions]'); }\n  function paused() { return document.body.classList.contains('ink-builder-design'); }\n  function records(host) {\n    try {\n      var parsed = JSON.parse(host.getAttribute('data-ink-interactions') || '[]');\n      return Array.isArray(parsed) ? parsed : [];\n    } catch (error) { return []; }\n  }\n  function resolveTarget(host, record) {\n    switch (record.target) {\n      case 'parent': return closest(host.parentElement, '.ink-element, .ink-imported-element') || host.parentElement;\n      case 'next': return host.nextElementSibling;\n      case 'previous': return host.previousElementSibling;\n      case 'query': try { return host.ownerDocument.querySelector(record.selector); } catch (error) { return null; }\n      case 'children': return host.firstElementChild;\n      default: return host;\n    }\n  }\n\n  // A state group is the set of elements that share one state vocabulary (data-ink-state-group).\n  // Exclusive groups behave like an accordion: only one member may carry the state at a time.\n  function members(host) {\n    var group = host.getAttribute('data-ink-state-group');\n    if (!group) return [host];\n    return Array.prototype.slice.call(host.ownerDocument.querySelectorAll('[data-ink-state-group=\"' + CSS.escape(group) + '\"]'));\n  }\n  function applyState(host, state, toggle, exclusive) {\n    var current = host.getAttribute('data-ink-state');\n    var next = toggle && current === state ? null : state;\n    if (exclusive) members(host).forEach(function (member) { if (member !== host) member.removeAttribute('data-ink-state'); });\n    if (next) host.setAttribute('data-ink-state', next); else host.removeAttribute('data-ink-state');\n    host.dispatchEvent(new CustomEvent('ink:statechange', { bubbles: true, detail: { state: host.getAttribute('data-ink-state') } }));\n  }\n  function setHidden(target, hidden) {\n    if (!target) return;\n    target.hidden = hidden;\n    if (hidden) target.setAttribute('data-ink-hidden-by-interaction', ''); else target.removeAttribute('data-ink-hidden-by-interaction');\n  }\n  function playMotion(target) {\n    if (!target) return;\n    target.style.animation = 'none';\n    void target.offsetWidth;\n    target.style.animation = '';\n  }\n\n  function run(host, record) {\n    var target = resolveTarget(host, record);\n    if (!target) return;\n    var fire = function () {\n      if (record.action === 'toggleState' || record.action === 'setState') {\n        applyState(target, record.state, record.action === 'toggleState', record.exclusive === true);\n      } else if (record.action === 'toggleClass') {\n        target.classList.toggle(record.className);\n      } else if (record.action === 'show') {\n        setHidden(target, false);\n      } else if (record.action === 'hide') {\n        setHidden(target, true);\n      } else if (record.action === 'scrollTo') {\n        target.scrollIntoView({ behavior: 'smooth', block: 'start' });\n      } else if (record.action === 'playMotion') {\n        playMotion(target);\n      }\n    };\n    if (record.delay) setTimeout(fire, record.delay); else fire();\n  }\n\n  function handle(event, name) {\n    if (paused()) return;\n    var host = hostOf(event.target);\n    if (!host) return;\n    records(host).forEach(function (record) { if (record.on === name) run(host, record); });\n  }\n\n  document.addEventListener('click', function (event) { handle(event, 'click'); }, true);\n  document.addEventListener('keydown', function (event) {\n    if (event.key !== 'Enter' && event.key !== ' ') return;\n    if (event.target && event.target.tagName === 'BUTTON') return;\n    handle(event, 'click');\n  }, true);\n  document.addEventListener('mouseover', function (event) {\n    if (event.relatedTarget && event.target.contains(event.relatedTarget)) return;\n    handle(event, 'hover');\n  }, true);\n\n  // The enter event fires once when the host first crosses into the viewport.\n  function observe() {\n    if (paused() || typeof IntersectionObserver !== 'function') return;\n    var observer = new IntersectionObserver(function (entries) {\n      entries.forEach(function (entry) {\n        if (!entry.isIntersecting) return;\n        observer.unobserve(entry.target);\n        records(entry.target).forEach(function (record) { if (record.on === 'enter') run(entry.target, record); });\n      });\n    }, { threshold: 0.25 });\n    return observer;\n  }\n  var observer = observe();\n  function scan() {\n    if (!observer || paused()) return;\n    document.querySelectorAll('[data-ink-interactions]').forEach(function (host) {\n      if (host.dataset.inkInteractionObserved) return;\n      var needsEnter = records(host).some(function (record) { return record.on === 'enter'; });\n      if (!needsEnter) return;\n      host.dataset.inkInteractionObserved = '1';\n      observer.observe(host);\n    });\n  }\n  scan();\n  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });\n\n  function fireLoad() {\n    if (paused()) return;\n    document.querySelectorAll('[data-ink-interactions]').forEach(function (host) {\n      records(host).forEach(function (record) { if (record.on === 'load') run(host, record); });\n    });\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fireLoad);\n  else fireLoad();\n})();"])));
+var INTERACTION_RUNTIME = String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["(function () {\n  if (window.__inkInteractions) return;\n  window.__inkInteractions = true;\n\n  function closest(el, sel) {\n    while (el && el.nodeType === 1) { if (el.matches(sel)) return el; el = el.parentNode; }\n    return null;\n  }\n  function hostOf(el) { return closest(el, '[data-ink-interactions]'); }\n  function paused() { return document.body.classList.contains('ink-builder-design'); }\n  function records(host) {\n    try {\n      var parsed = JSON.parse(host.getAttribute('data-ink-interactions') || '[]');\n      return Array.isArray(parsed) ? parsed : [];\n    } catch (error) { return []; }\n  }\n  function resolveTarget(host, record) {\n    switch (record.target) {\n      case 'parent': return closest(host.parentElement, '.ink-element, .ink-imported-element') || host.parentElement;\n      case 'next': return host.nextElementSibling;\n      case 'previous': return host.previousElementSibling;\n      case 'query': try { return host.ownerDocument.querySelector(record.selector); } catch (error) { return null; }\n      case 'children': return host.firstElementChild;\n      default: return host;\n    }\n  }\n\n  // A state group is the set of elements that share one state vocabulary (data-ink-state-group).\n  // Exclusive groups behave like an accordion: only one member may carry the state at a time.\n  function members(host) {\n    var group = host.getAttribute('data-ink-state-group');\n    if (!group) return [host];\n    return Array.prototype.slice.call(host.ownerDocument.querySelectorAll('[data-ink-state-group=\"' + CSS.escape(group) + '\"]'));\n  }\n  function applyState(host, state, toggle, exclusive) {\n    var current = host.getAttribute('data-ink-state');\n    var next = toggle && current === state ? null : state;\n    if (exclusive) members(host).forEach(function (member) { if (member !== host) member.removeAttribute('data-ink-state'); });\n    if (next) host.setAttribute('data-ink-state', next); else host.removeAttribute('data-ink-state');\n    host.dispatchEvent(new CustomEvent('ink:statechange', { bubbles: true, detail: { state: host.getAttribute('data-ink-state') } }));\n  }\n  function setHidden(target, hidden) {\n    if (!target) return;\n    target.hidden = hidden;\n    if (hidden) target.setAttribute('data-ink-hidden-by-interaction', ''); else target.removeAttribute('data-ink-hidden-by-interaction');\n  }\n  function playMotion(target) {\n    if (!target) return;\n    target.style.animation = 'none';\n    void target.offsetWidth;\n    target.style.animation = '';\n  }\n\n  function run(host, record) {\n    var target = resolveTarget(host, record);\n    if (!target) return;\n    var fire = function () {\n      if (record.action === 'toggleState' || record.action === 'setState') {\n        applyState(target, record.state, record.action === 'toggleState', record.exclusive === true);\n      } else if (record.action === 'toggleClass') {\n        target.classList.toggle(record.className);\n      } else if (record.action === 'show') {\n        setHidden(target, false);\n      } else if (record.action === 'hide') {\n        setHidden(target, true);\n      } else if (record.action === 'scrollTo') {\n        target.scrollIntoView({ behavior: 'smooth', block: 'start' });\n      } else if (record.action === 'playMotion') {\n        playMotion(target);\n      }\n    };\n    if (record.delay) setTimeout(fire, record.delay); else fire();\n  }\n\n  function handle(event, name) {\n    if (paused()) return;\n    var host = hostOf(event.target);\n    if (!host) return;\n    records(host).forEach(function (record) { if (record.on === name) run(host, record); });\n  }\n\n  document.addEventListener('click', function (event) { handle(event, 'click'); }, true);\n  document.addEventListener('keydown', function (event) {\n    if (event.key !== 'Enter' && event.key !== ' ') return;\n    if (event.target && event.target.tagName === 'BUTTON') return;\n    handle(event, 'click');\n  }, true);\n  document.addEventListener('mouseover', function (event) {\n    if (event.relatedTarget && event.target.contains(event.relatedTarget)) return;\n    handle(event, 'hover');\n  }, true);\n\n  // The enter event fires once when the host first crosses into the viewport.\n  function observe() {\n    if (paused() || typeof IntersectionObserver !== 'function') return;\n    var observer = new IntersectionObserver(function (entries) {\n      entries.forEach(function (entry) {\n        if (!entry.isIntersecting) return;\n        observer.unobserve(entry.target);\n        records(entry.target).forEach(function (record) { if (record.on === 'enter') run(entry.target, record); });\n      });\n    }, { threshold: 0.25 });\n    return observer;\n  }\n  var observer = observe();\n  function scan() {\n    if (!observer || paused()) return;\n    document.querySelectorAll('[data-ink-interactions]').forEach(function (host) {\n      if (host.dataset.inkInteractionObserved) return;\n      var needsEnter = records(host).some(function (record) { return record.on === 'enter'; });\n      if (!needsEnter) return;\n      host.dataset.inkInteractionObserved = '1';\n      observer.observe(host);\n    });\n  }\n  scan();\n  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });\n\n  // Scroll interactions are levels, not events: past the offset the action holds, above it the\n  // action is undone, so scrolling back to the top restores the authored state.\n  var scrollHosts = [];\n  function collectScroll() {\n    scrollHosts = [];\n    document.querySelectorAll('[data-ink-interactions]').forEach(function (host) {\n      records(host).forEach(function (record) { if (record.on === 'scroll') { var t = resolveTarget(host, record); scrollHosts.push({ host: host, record: record, active: null, initial: t ? t.getAttribute('data-ink-state') : null }); } });\n    });\n    onScroll();\n  }\n  var scrollQueued = false;\n  function onScroll() {\n    if (scrollQueued) return;\n    scrollQueued = true;\n    requestAnimationFrame(function () {\n      scrollQueued = false;\n      if (paused()) return;\n      var y = window.scrollY || document.documentElement.scrollTop || 0;\n      scrollHosts.forEach(function (entry) {\n        var past = y > (Number(entry.record.offset) || 0);\n        if (past === entry.active) return;\n        entry.active = past;\n        var target = resolveTarget(entry.host, entry.record);\n        if (!target) return;\n        var r = entry.record;\n        if (r.action === 'setState' || r.action === 'toggleState') {\n          if (past) applyState(target, r.state, false, r.exclusive === true);\n          else if (target.getAttribute('data-ink-state') === r.state) { if (entry.initial && entry.initial !== r.state) applyState(target, entry.initial, false, false); else applyState(target, r.state, true, false); }\n        } else if (r.action === 'toggleClass') target.classList.toggle(r.className, past);\n        else if (r.action === 'show') setHidden(target, !past);\n        else if (r.action === 'hide') setHidden(target, past);\n      });\n    });\n  }\n  addEventListener('scroll', onScroll, { passive: true });\n  var collectTimer = null;\n  new MutationObserver(function () { clearTimeout(collectTimer); collectTimer = setTimeout(collectScroll, 60); }).observe(document.body, { childList: true, subtree: true });\n  collectScroll();\n\n  function fireLoad() {\n    if (paused()) return;\n    document.querySelectorAll('[data-ink-interactions]').forEach(function (host) {\n      records(host).forEach(function (record) { if (record.on === 'load') run(host, record); });\n    });\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fireLoad);\n  else fireLoad();\n})();"])));
 
 /***/ }),
 
@@ -33640,10 +33932,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   CUSTOM_SHADER_EXAMPLE: () => (/* binding */ CUSTOM_SHADER_EXAMPLE),
 /* harmony export */   SHADER_FRAGMENT: () => (/* binding */ SHADER_FRAGMENT),
 /* harmony export */   SHADER_HEADER: () => (/* binding */ SHADER_HEADER),
+/* harmony export */   SHADER_MODES: () => (/* binding */ SHADER_MODES),
 /* harmony export */   SHADER_PRESETS: () => (/* binding */ SHADER_PRESETS),
 /* harmony export */   attachShaderFill: () => (/* binding */ attachShaderFill),
 /* harmony export */   customShaderSource: () => (/* binding */ customShaderSource),
 /* harmony export */   normalizeShader: () => (/* binding */ normalizeShader),
+/* harmony export */   shaderThumbnail: () => (/* binding */ shaderThumbnail),
 /* harmony export */   validateCustomShader: () => (/* binding */ validateCustomShader)
 /* harmony export */ });
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
@@ -33662,7 +33956,10 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-var SHADER_PRESETS = [['moving-gradient', 'Moving gradient', '#291a53', '#b24fea', '#ffcd79'], ['mesh-gradient', 'Mesh gradient', '#080d35', '#5344df', '#f4bacd'], ['water-caustic', 'Water caustic', '#087cad', '#2cc5e9', '#d3fbff'], ['nebula', 'Nebula', '#030715', '#40347b', '#dcecff'], ['clouds', 'Clouds', '#448dcc', '#a9d6f0', '#ffffff'], ['fractal-noise', 'Fractal noise', '#172523', '#6d8b74', '#d9d9b6'], ['moire', 'Moiré', '#121320', '#9396bc', '#ffffff'], ['glowing-wave', 'Glowing wave', '#090e20', '#576be8', '#a8fff4'], ['concentric-patterns', 'Concentric patterns', '#201442', '#8d5ad2', '#ffd997'], ['pattern-grid', 'Pattern grid', '#112823', '#499b83', '#d3f4c1'], ['aurora', 'Aurora', '#171c36', '#8369d8', '#8fe3c5'], ['liquid', 'Liquid', '#361325', '#de6c9a', '#f5d4a5'], ['waves', 'Waves', '#17234c', '#677ed9', '#afeee1'], ['grain', 'Grain', '#282035', '#a383b7', '#eed2b2']];
+var SHADER_PRESETS = [['moving-gradient', 'Moving gradient', '#291a53', '#b24fea', '#ffcd79'], ['mesh-gradient', 'Mesh gradient', '#080d35', '#5344df', '#f4bacd'], ['water-caustic', 'Water caustic', '#087cad', '#2cc5e9', '#d3fbff'], ['nebula', 'Nebula', '#030715', '#40347b', '#dcecff'], ['clouds', 'Clouds', '#448dcc', '#a9d6f0', '#ffffff'], ['fractal-noise', 'Fractal noise', '#172523', '#6d8b74', '#d9d9b6'], ['moire', 'Moiré', '#121320', '#9396bc', '#ffffff'], ['glowing-wave', 'Glowing wave', '#090e20', '#576be8', '#a8fff4'], ['concentric-patterns', 'Concentric patterns', '#201442', '#8d5ad2', '#ffd997'], ['pattern-grid', 'Pattern grid', '#112823', '#499b83', '#d3f4c1'], ['aurora', 'Aurora', '#171c36', '#8369d8', '#8fe3c5'], ['liquid', 'Liquid', '#361325', '#de6c9a', '#f5d4a5'], ['waves', 'Waves', '#17234c', '#677ed9', '#afeee1'], ['grain', 'Grain', '#282035', '#a383b7', '#eed2b2'], ['silk', 'Silk', '#0b1026', '#3b5bdb', '#c7d2fe'], ['blobs', 'Soft blobs', '#0d0a1f', '#7c3aed', '#fb7185'], ['light-rays', 'Light rays', '#04060f', '#1e3a8a', '#e0f2fe'], ['halftone', 'Halftone', '#0f172a', '#2563eb', '#f8fafc'], ['dither', 'Dither', '#111111', '#3f3cbb', '#f5f5f0'], ['plasma', 'Plasma', '#0a0a23', '#ff4d6d', '#ffd166']];
+// The fragment shader picks its branch by a number. That number is the preset's position in this
+// list, which is the order the branches are written in below -- never a second hand-kept list.
+var SHADER_MODES = ['aurora', 'liquid', 'waves', 'grain', 'moving-gradient', 'mesh-gradient', 'water-caustic', 'nebula', 'clouds', 'fractal-noise', 'moire', 'glowing-wave', 'concentric-patterns', 'pattern-grid', 'silk', 'blobs', 'light-rays', 'halftone', 'dither', 'plasma'];
 var CUSTOM_SHADER_EXAMPLE = "vec4 inkShader(vec2 uv, float time, vec2 resolution) {\n    float wave = sin(uv.x * 8.0 + time) * 0.12;\n    vec3 color = mix(a, b, smoothstep(0.0, 1.0, uv.y + wave));\n    color = mix(color, c, 0.2 * sin(uv.x * 3.0 + time) + 0.2);\n    return vec4(color, 1.0);\n}";
 function normalizeShader() {
   var _source$speed, _source$intensity, _source$grain;
@@ -33691,11 +33988,13 @@ function normalizeShader() {
     speed: (_source$speed = source.speed) !== null && _source$speed !== void 0 ? _source$speed : .5,
     intensity: (_source$intensity = source.intensity) !== null && _source$intensity !== void 0 ? _source$intensity : .7,
     grain: (_source$grain = source.grain) !== null && _source$grain !== void 0 ? _source$grain : .04,
-    animate: source.animate !== false
+    animate: source.animate !== false,
+    scale: Math.max(.25, Math.min(4, Number(source.scale) || 1)),
+    interactive: Math.max(0, Math.min(1, Number(source.interactive) || 0))
   });
 }
-var SHADER_HEADER = 'precision mediump float; uniform vec2 resolution; uniform float time,mode,intensity,grain; uniform vec3 a,b,c;\n';
-var SHADER_FRAGMENT = SHADER_HEADER + "\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\nfloat noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}\nfloat fbm(vec2 p){float v=0.,amp=.5;for(int i=0;i<5;i++){v+=amp*noise(p);p=p*2.03+3.7;amp*=.5;}return v;}\nvoid main(){vec2 uv=gl_FragCoord.xy/resolution;vec2 p=(uv-.5)*vec2(resolution.x/resolution.y,1.);float t=time*.3;float v=0.,w=0.;\nif(mode<.5){v=sin(p.x*3.+sin(p.y*3.+t)*1.2+t)*.5+.5;w=pow(max(0.,1.-abs(p.y+.18*sin(p.x*4.+t)))*.85,3.);}\nelse if(mode<1.5){v=sin(p.x*4.+cos(p.y*5.-t)+t)*sin(p.y*3.+sin(p.x*4.+t))*.5+.5;w=sin(length(p+vec2(sin(t),cos(t))*.2)*7.-t)*.5+.5;}\nelse if(mode<2.5){v=sin((p.y+.2*sin(p.x*3.+t))*10.+t)*.5+.5;w=smoothstep(-.6,.7,p.x+.3*sin(p.y*3.-t));}\nelse if(mode<3.5){v=smoothstep(-.7,.7,p.x+p.y+.2*sin(t));w=exp(-3.*length(p-vec2(.3*sin(t),.2*cos(t))));}\nelse if(mode<4.5){vec2 q=p*3.;float f=fbm(q+vec2(t,-t)*.4);v=sin((q.x+f*3.)*2.+t)*.5+.5;w=smoothstep(.4,.9,fbm(q+f*4.-t*.2));}\nelse if(mode<5.5){v=exp(-2.5*length(p-vec2(.4*sin(t),.25*cos(t))));w=exp(-3.*length(p-vec2(-.45*cos(t*.8),-.3*sin(t))));}\nelse if(mode<6.5){vec2 q=p*9.;float f=sin(q.x+sin(q.y+t))+sin(q.y+cos(q.x-t));v=.65+.25*sin(f);w=pow(1.-abs(sin(f*1.5+t*.3)),8.);}\nelse if(mode<7.5){v=pow(fbm(p*4.+t*.06),2.);vec2 cells=uv*vec2(180.,100.);float star=pow(hash(floor(cells)),80.)*pow(max(0.,1.-length(fract(cells)-.5)*2.),4.);w=star+pow(fbm(p*6.-t*.07),4.)*.6;}\nelse if(mode<8.5){v=fbm(p*3.+vec2(t*.15,0.));w=smoothstep(.35,.8,fbm(p*5.+v*2.+t*.08));}\nelse if(mode<9.5){v=fbm(p*8.+t*.12);w=fbm(p*16.+vec2(v*2.,t*.08));}\nelse if(mode<10.5){v=sin(length(p-vec2(.2*sin(t),0.))*100.)*sin(length(p+vec2(.2*cos(t),0.))*100.)*.5+.5;w=v*.4;}\nelse if(mode<11.5){float d=abs(p.y-.15*sin(p.x*5.+t));v=exp(-d*12.);w=exp(-d*80.);}\nelse if(mode<12.5){v=sin(length(p)*50.-t*2.)*.5+.5;w=smoothstep(.7,1.,v);}\nelse{vec2 grid=fract((p+vec2(t*.03))*12.);float d=length(grid-.5);v=smoothstep(.3,.28,d);w=v*(sin(p.x*3.+p.y*4.+t)*.5+.5);}\nvec3 color=mix(a,b,clamp(v*intensity+.12,0.,1.));color=mix(color,c,clamp(w*intensity,0.,1.));color+=(hash(gl_FragCoord.xy)-.5)*grain;gl_FragColor=vec4(clamp(color,0.,1.),1.);}";
+var SHADER_HEADER = 'precision mediump float; uniform vec2 resolution,pointer; uniform float time,mode,intensity,grain,scale,interact; uniform vec3 a,b,c;\n';
+var SHADER_FRAGMENT = SHADER_HEADER + "\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\nfloat noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}\nfloat fbm(vec2 p){float v=0.,amp=.5;for(int i=0;i<5;i++){v+=amp*noise(p);p=p*2.03+3.7;amp*=.5;}return v;}\nvoid main(){vec2 uv=gl_FragCoord.xy/resolution;vec2 asp=vec2(resolution.x/resolution.y,1.);vec2 p=(uv-.5)*asp;float zoom=scale<.01?1.:scale;p=p/zoom-(pointer-.5)*asp*.18*interact;float t=time*.3;float v=0.,w=0.;\nif(mode<.5){v=sin(p.x*3.+sin(p.y*3.+t)*1.2+t)*.5+.5;w=pow(max(0.,1.-abs(p.y+.18*sin(p.x*4.+t)))*.85,3.);}\nelse if(mode<1.5){v=sin(p.x*4.+cos(p.y*5.-t)+t)*sin(p.y*3.+sin(p.x*4.+t))*.5+.5;w=sin(length(p+vec2(sin(t),cos(t))*.2)*7.-t)*.5+.5;}\nelse if(mode<2.5){v=sin((p.y+.2*sin(p.x*3.+t))*10.+t)*.5+.5;w=smoothstep(-.6,.7,p.x+.3*sin(p.y*3.-t));}\nelse if(mode<3.5){v=smoothstep(-.7,.7,p.x+p.y+.2*sin(t));w=exp(-3.*length(p-vec2(.3*sin(t),.2*cos(t))));}\nelse if(mode<4.5){vec2 q=p*3.;float f=fbm(q+vec2(t,-t)*.4);v=sin((q.x+f*3.)*2.+t)*.5+.5;w=smoothstep(.4,.9,fbm(q+f*4.-t*.2));}\nelse if(mode<5.5){v=exp(-2.5*length(p-vec2(.4*sin(t),.25*cos(t))));w=exp(-3.*length(p-vec2(-.45*cos(t*.8),-.3*sin(t))));}\nelse if(mode<6.5){vec2 q=p*9.;float f=sin(q.x+sin(q.y+t))+sin(q.y+cos(q.x-t));v=.65+.25*sin(f);w=pow(1.-abs(sin(f*1.5+t*.3)),8.);}\nelse if(mode<7.5){v=pow(fbm(p*4.+t*.06),2.);vec2 cells=uv*vec2(180.,100.);float star=pow(hash(floor(cells)),80.)*pow(max(0.,1.-length(fract(cells)-.5)*2.),4.);w=star+pow(fbm(p*6.-t*.07),4.)*.6;}\nelse if(mode<8.5){v=fbm(p*3.+vec2(t*.15,0.));w=smoothstep(.35,.8,fbm(p*5.+v*2.+t*.08));}\nelse if(mode<9.5){v=fbm(p*8.+t*.12);w=fbm(p*16.+vec2(v*2.,t*.08));}\nelse if(mode<10.5){v=sin(length(p-vec2(.2*sin(t),0.))*100.)*sin(length(p+vec2(.2*cos(t),0.))*100.)*.5+.5;w=v*.4;}\nelse if(mode<11.5){float d=abs(p.y-.15*sin(p.x*5.+t));v=exp(-d*12.);w=exp(-d*80.);}\nelse if(mode<12.5){v=sin(length(p)*50.-t*2.)*.5+.5;w=smoothstep(.7,1.,v);}\nelse if(mode<13.5){vec2 grid=fract((p+vec2(t*.03))*12.);float d=length(grid-.5);v=smoothstep(.3,.28,d);w=v*(sin(p.x*3.+p.y*4.+t)*.5+.5);}\nelse if(mode<14.5){vec2 q=p*1.6;float f=sin(q.x*2.+sin(q.y*1.7+t)*1.5+t*.7)+sin(q.y*2.3+cos(q.x*1.3-t*.6)*1.4);v=.5+.5*sin(f*1.3);w=pow(.5+.5*sin(f*2.6+t*.4),6.);}\nelse if(mode<15.5){float m=0.;for(int i=0;i<5;i++){float fi=float(i);vec2 o=vec2(sin(t*.9+fi*1.7)*.55,cos(t*.7+fi*2.3)*.32);m+=.07/(length(p-o)+.06);}v=clamp(m*.45,0.,1.);w=smoothstep(.9,1.6,m*.5);}\nelse if(mode<16.5){vec2 d=p-vec2(.15*sin(t*.4),.8);float ang=atan(d.x,-d.y);float r=length(d);float rays=.5+.5*sin(ang*17.+t*.9)*sin(ang*6.-t*.6);v=exp(-r*1.1)*(.35+.65*rays);w=exp(-r*2.6)*rays;}\nelse if(mode<17.5){float base=fbm(p*1.4+vec2(t*.12,-t*.08))*.7+.3*(.5+.5*sin(p.x*2.+t*.5));float rad=base*.62;float d=length(fract(gl_FragCoord.xy/11.)-.5);v=1.-smoothstep(rad-.06,rad,d);w=v*smoothstep(.55,.85,base);}\nelse if(mode<18.5){float base=smoothstep(-.7,.7,p.y+.28*sin(p.x*3.+t))+(fbm(p*2.+t*.1)-.5)*.5;vec2 cell=mod(floor(gl_FragCoord.xy/3.),2.);float th=(mod(2.*cell.x+3.*cell.y-4.*cell.x*cell.y,4.)+.5)/4.;v=step(th,base);w=v*step(.8,base)*.7;}\nelse{float f=sin(p.x*5.+t)+sin(p.y*4.+t*1.3)+sin((p.x+p.y)*4.+t*.7)+sin(length(p*6.)-t*1.5);v=.5+.5*sin(f*1.1);w=pow(.5+.5*cos(f*1.7),4.);}\nw+=interact*.45*exp(-7.*length((uv-pointer)*asp));\nvec3 color=mix(a,b,clamp(v*intensity+.12,0.,1.));color=mix(color,c,clamp(w*intensity,0.,1.));color+=(hash(gl_FragCoord.xy)-.5)*grain;gl_FragColor=vec4(clamp(color,0.,1.),1.);}";
 function customShaderSource(code) {
   if (typeof code !== 'string' || code.length > 16000 || !/vec4\s+inkShader\s*\(/.test(code)) throw new Error('Define vec4 inkShader(vec2 uv, float time, vec2 resolution), up to 16,000 characters.');
   if (/\b(while|do)\b/.test(code)) throw new Error('Use fixed, bounded for loops in custom shaders.');
@@ -33729,6 +34028,83 @@ function attachShaderFill(element, node) {
   element.prepend(host);
 }
 
+// One shared WebGL canvas draws every preset's still for the panel's gallery, so the picker shows
+// what the shader really looks like instead of a gradient guess. Cached per preset and colours.
+var thumbCache = new Map();
+var thumbGl = null;
+function shaderThumbnail(values) {
+  var width = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 168;
+  var height = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 104;
+  var v = normalizeShader(values);
+  if (v.preset === 'custom') return null;
+  var key = [v.preset, v.colorA, v.colorB, v.colorC, v.intensity, v.scale].join('|');
+  if (thumbCache.has(key)) return thumbCache.get(key);
+  try {
+    if (!thumbGl) {
+      var _canvas = document.createElement('canvas');
+      _canvas.width = width;
+      _canvas.height = height;
+      var _gl = _canvas.getContext('webgl', {
+        preserveDrawingBuffer: true,
+        antialias: false
+      });
+      if (!_gl) return null;
+      var vs = _gl.createShader(_gl.VERTEX_SHADER);
+      _gl.shaderSource(vs, 'attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}');
+      _gl.compileShader(vs);
+      var fs = _gl.createShader(_gl.FRAGMENT_SHADER);
+      _gl.shaderSource(fs, SHADER_FRAGMENT);
+      _gl.compileShader(fs);
+      var program = _gl.createProgram();
+      _gl.attachShader(program, vs);
+      _gl.attachShader(program, fs);
+      _gl.linkProgram(program);
+      if (!_gl.getProgramParameter(program, _gl.LINK_STATUS)) return null;
+      _gl.useProgram(program);
+      var buffer = _gl.createBuffer();
+      _gl.bindBuffer(_gl.ARRAY_BUFFER, buffer);
+      _gl.bufferData(_gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), _gl.STATIC_DRAW);
+      var at = _gl.getAttribLocation(program, 'p');
+      _gl.enableVertexAttribArray(at);
+      _gl.vertexAttribPointer(at, 2, _gl.FLOAT, false, 0, 0);
+      thumbGl = {
+        gl: _gl,
+        canvas: _canvas,
+        u: function u(name) {
+          return _gl.getUniformLocation(program, name);
+        }
+      };
+    }
+    var _thumbGl = thumbGl,
+      gl = _thumbGl.gl,
+      canvas = _thumbGl.canvas,
+      u = _thumbGl.u;
+    var rgb = function rgb(hex) {
+      return [1, 3, 5].map(function (i) {
+        return parseInt(hex.slice(i, i + 2), 16) / 255;
+      });
+    };
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u('resolution'), canvas.width, canvas.height);
+    gl.uniform2f(u('pointer'), .5, .5);
+    gl.uniform1f(u('time'), 6);
+    gl.uniform1f(u('mode'), Math.max(0, SHADER_MODES.indexOf(v.preset)));
+    gl.uniform1f(u('intensity'), v.intensity);
+    gl.uniform1f(u('grain'), 0);
+    gl.uniform1f(u('scale'), v.scale);
+    gl.uniform1f(u('interact'), 0);
+    gl.uniform3fv(u('a'), rgb(v.colorA));
+    gl.uniform3fv(u('b'), rgb(v.colorB));
+    gl.uniform3fv(u('c'), rgb(v.colorC));
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    var url = canvas.toDataURL('image/jpeg', .82);
+    thumbCache.set(key, url);
+    return url;
+  } catch (_) {
+    return null;
+  }
+}
+
 /***/ }),
 
 /***/ "./src/core/shaderRuntime.js":
@@ -33747,7 +34123,7 @@ var _templateObject;
 function _taggedTemplateLiteral(e, t) { return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } })); }
 
 // This same source runs in the editor and published pages. No external library or network.
-var SHADER_RUNTIME = String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["\n(function () {\n  if (window.__inkShaderRuntimeReady) return;\n  window.__inkShaderRuntimeReady = true;\n  var mounted = new Map();\n  function mount(canvas) {\n    var root = canvas.parentElement, settings;\n    try { settings = JSON.parse(root.dataset.inkShader || '{}'); } catch (_) { return function() {}; }\n    // preserveDrawingBuffer keeps the last frame readable, so canvas snapshots (visual review,\n    // thumbnails) capture the shader instead of a blank rectangle.\n    var gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power', preserveDrawingBuffer: true });\n    if (!gl) {root.dataset.shaderStatus='fallback';return function() {};}\n    var frame = 0, disposed = false, visible = true, lost = false, last = 0;\n    var reduced = matchMedia('(prefers-reduced-motion: reduce)');\n    var vertex = gl.createShader(gl.VERTEX_SHADER), fragment = gl.createShader(gl.FRAGMENT_SHADER);\n    gl.shaderSource(vertex, 'attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}');\n    var source = ", ";\n    if(settings.preset==='custom') source=", "+(settings.customCode||'')+'\nvoid main(){gl_FragColor=clamp(inkShader(gl_FragCoord.xy/resolution,time,resolution),0.,1.);}';\n    gl.shaderSource(fragment, source);\n    gl.compileShader(vertex); gl.compileShader(fragment);\n    var program = gl.createProgram(); gl.attachShader(program,vertex); gl.attachShader(program,fragment); gl.linkProgram(program);\n    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) { root.dataset.shaderStatus='error';root.dataset.shaderError=gl.getShaderInfoLog(fragment)||gl.getProgramInfoLog(program)||'Shader compilation failed'; gl.deleteProgram(program);gl.deleteShader(vertex);gl.deleteShader(fragment);return function() {}; }\n    gl.useProgram(program);\n    var buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);\n    var position=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);\n    var uniforms={};['resolution','time','mode','intensity','grain','a','b','c'].forEach(function(name){uniforms[name]=gl.getUniformLocation(program,name);});\n    function color(hex){return [1,3,5].map(function(i){return parseInt(hex.slice(i,i+2),16)/255;});}\n    gl.uniform3fv(uniforms.a,color(settings.colorA));gl.uniform3fv(uniforms.b,color(settings.colorB));gl.uniform3fv(uniforms.c,color(settings.colorC));\n    gl.uniform1f(uniforms.mode,Math.max(0,['aurora','liquid','waves','grain','moving-gradient','mesh-gradient','water-caustic','nebula','clouds','fractal-noise','moire','glowing-wave','concentric-patterns','pattern-grid'].indexOf(settings.preset)));\n    gl.uniform1f(uniforms.intensity,Math.max(0,Math.min(1,Number(settings.intensity)||0)));\n    gl.uniform1f(uniforms.grain,Math.max(0,Math.min(.3,Number(settings.grain)||0)));\n    function draw(now) {\n      frame=0;if(disposed||lost||!visible||document.hidden)return;\n      if(now-last>=32||!last){\n        last=now;\n        var ratio=Math.min(window.devicePixelRatio||1,1.5);var width=Math.max(1,Math.min(1920,Math.round(root.clientWidth*ratio)));var height=Math.max(1,Math.min(1080,Math.round(root.clientHeight*ratio)));\n        if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height);}\n        gl.uniform2f(uniforms.resolution,width,height);gl.uniform1f(uniforms.time,reduced.matches||settings.animate===false?4:now*.001*Math.max(0,Math.min(2,Number(settings.speed)||0)));\n        gl.drawArrays(gl.TRIANGLES,0,6);canvas.style.opacity='1';root.dataset.shaderStatus='ready';\n      }\n      if(!reduced.matches&&settings.animate!==false&&Number(settings.speed)>0)frame=requestAnimationFrame(draw);\n    }\n    function wake(){cancelAnimationFrame(frame);last=0;frame=requestAnimationFrame(draw);}\n    var resize=new ResizeObserver(wake);resize.observe(root);\n    var intersection=new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;wake();});intersection.observe(root);\n    function onLost(event){event.preventDefault();lost=true;cancelAnimationFrame(frame);canvas.style.opacity='0';root.dataset.shaderStatus='fallback';}\n    function onRestore(){dispose(false);mounted.delete(canvas);mounted.set(canvas,mount(canvas));}\n    canvas.addEventListener('webglcontextlost',onLost);canvas.addEventListener('webglcontextrestored',onRestore);\n    reduced.addEventListener('change',wake);document.addEventListener('visibilitychange',wake);wake();\n    function dispose(release){if(disposed)return;disposed=true;cancelAnimationFrame(frame);resize.disconnect();intersection.disconnect();reduced.removeEventListener('change',wake);document.removeEventListener('visibilitychange',wake);canvas.removeEventListener('webglcontextlost',onLost);canvas.removeEventListener('webglcontextrestored',onRestore);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vertex);gl.deleteShader(fragment);if(release!==false&&!lost){var extension=gl.getExtension('WEBGL_lose_context');if(extension)extension.loseContext();}}\n    return dispose;\n  }\n  function scan(){mounted.forEach(function(dispose,canvas){if(!canvas.isConnected){dispose();mounted.delete(canvas);}});document.querySelectorAll('[data-ink-shader] > canvas').forEach(function(canvas){if(!mounted.has(canvas))mounted.set(canvas,mount(canvas));});}\n  var observer=new MutationObserver(scan);observer.observe(document.body,{childList:true,subtree:true});scan();\n})();\n"], ["\n(function () {\n  if (window.__inkShaderRuntimeReady) return;\n  window.__inkShaderRuntimeReady = true;\n  var mounted = new Map();\n  function mount(canvas) {\n    var root = canvas.parentElement, settings;\n    try { settings = JSON.parse(root.dataset.inkShader || '{}'); } catch (_) { return function() {}; }\n    // preserveDrawingBuffer keeps the last frame readable, so canvas snapshots (visual review,\n    // thumbnails) capture the shader instead of a blank rectangle.\n    var gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power', preserveDrawingBuffer: true });\n    if (!gl) {root.dataset.shaderStatus='fallback';return function() {};}\n    var frame = 0, disposed = false, visible = true, lost = false, last = 0;\n    var reduced = matchMedia('(prefers-reduced-motion: reduce)');\n    var vertex = gl.createShader(gl.VERTEX_SHADER), fragment = gl.createShader(gl.FRAGMENT_SHADER);\n    gl.shaderSource(vertex, 'attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}');\n    var source = ", ";\n    if(settings.preset==='custom') source=", "+(settings.customCode||'')+'\\nvoid main(){gl_FragColor=clamp(inkShader(gl_FragCoord.xy/resolution,time,resolution),0.,1.);}';\n    gl.shaderSource(fragment, source);\n    gl.compileShader(vertex); gl.compileShader(fragment);\n    var program = gl.createProgram(); gl.attachShader(program,vertex); gl.attachShader(program,fragment); gl.linkProgram(program);\n    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) { root.dataset.shaderStatus='error';root.dataset.shaderError=gl.getShaderInfoLog(fragment)||gl.getProgramInfoLog(program)||'Shader compilation failed'; gl.deleteProgram(program);gl.deleteShader(vertex);gl.deleteShader(fragment);return function() {}; }\n    gl.useProgram(program);\n    var buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);\n    var position=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);\n    var uniforms={};['resolution','time','mode','intensity','grain','a','b','c'].forEach(function(name){uniforms[name]=gl.getUniformLocation(program,name);});\n    function color(hex){return [1,3,5].map(function(i){return parseInt(hex.slice(i,i+2),16)/255;});}\n    gl.uniform3fv(uniforms.a,color(settings.colorA));gl.uniform3fv(uniforms.b,color(settings.colorB));gl.uniform3fv(uniforms.c,color(settings.colorC));\n    gl.uniform1f(uniforms.mode,Math.max(0,['aurora','liquid','waves','grain','moving-gradient','mesh-gradient','water-caustic','nebula','clouds','fractal-noise','moire','glowing-wave','concentric-patterns','pattern-grid'].indexOf(settings.preset)));\n    gl.uniform1f(uniforms.intensity,Math.max(0,Math.min(1,Number(settings.intensity)||0)));\n    gl.uniform1f(uniforms.grain,Math.max(0,Math.min(.3,Number(settings.grain)||0)));\n    function draw(now) {\n      frame=0;if(disposed||lost||!visible||document.hidden)return;\n      if(now-last>=32||!last){\n        last=now;\n        var ratio=Math.min(window.devicePixelRatio||1,1.5);var width=Math.max(1,Math.min(1920,Math.round(root.clientWidth*ratio)));var height=Math.max(1,Math.min(1080,Math.round(root.clientHeight*ratio)));\n        if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height);}\n        gl.uniform2f(uniforms.resolution,width,height);gl.uniform1f(uniforms.time,reduced.matches||settings.animate===false?4:now*.001*Math.max(0,Math.min(2,Number(settings.speed)||0)));\n        gl.drawArrays(gl.TRIANGLES,0,6);canvas.style.opacity='1';root.dataset.shaderStatus='ready';\n      }\n      if(!reduced.matches&&settings.animate!==false&&Number(settings.speed)>0)frame=requestAnimationFrame(draw);\n    }\n    function wake(){cancelAnimationFrame(frame);last=0;frame=requestAnimationFrame(draw);}\n    var resize=new ResizeObserver(wake);resize.observe(root);\n    var intersection=new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;wake();});intersection.observe(root);\n    function onLost(event){event.preventDefault();lost=true;cancelAnimationFrame(frame);canvas.style.opacity='0';root.dataset.shaderStatus='fallback';}\n    function onRestore(){dispose(false);mounted.delete(canvas);mounted.set(canvas,mount(canvas));}\n    canvas.addEventListener('webglcontextlost',onLost);canvas.addEventListener('webglcontextrestored',onRestore);\n    reduced.addEventListener('change',wake);document.addEventListener('visibilitychange',wake);wake();\n    function dispose(release){if(disposed)return;disposed=true;cancelAnimationFrame(frame);resize.disconnect();intersection.disconnect();reduced.removeEventListener('change',wake);document.removeEventListener('visibilitychange',wake);canvas.removeEventListener('webglcontextlost',onLost);canvas.removeEventListener('webglcontextrestored',onRestore);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vertex);gl.deleteShader(fragment);if(release!==false&&!lost){var extension=gl.getExtension('WEBGL_lose_context');if(extension)extension.loseContext();}}\n    return dispose;\n  }\n  function scan(){mounted.forEach(function(dispose,canvas){if(!canvas.isConnected){dispose();mounted.delete(canvas);}});document.querySelectorAll('[data-ink-shader] > canvas').forEach(function(canvas){if(!mounted.has(canvas))mounted.set(canvas,mount(canvas));});}\n  var observer=new MutationObserver(scan);observer.observe(document.body,{childList:true,subtree:true});scan();\n})();\n"])), JSON.stringify(_shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_FRAGMENT), JSON.stringify(_shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_HEADER));
+var SHADER_RUNTIME = String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["\n(function () {\n  if (window.__inkShaderRuntimeReady) return;\n  window.__inkShaderRuntimeReady = true;\n  var mounted = new Map();\n  function mount(canvas) {\n    var root = canvas.parentElement, settings;\n    try { settings = JSON.parse(root.dataset.inkShader || '{}'); } catch (_) { return function() {}; }\n    // preserveDrawingBuffer keeps the last frame readable, so canvas snapshots (visual review,\n    // thumbnails) capture the shader instead of a blank rectangle.\n    var gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power', preserveDrawingBuffer: true });\n    if (!gl) {root.dataset.shaderStatus='fallback';return function() {};}\n    var frame = 0, disposed = false, visible = true, lost = false, last = 0;\n    var reduced = matchMedia('(prefers-reduced-motion: reduce)');\n    var vertex = gl.createShader(gl.VERTEX_SHADER), fragment = gl.createShader(gl.FRAGMENT_SHADER);\n    gl.shaderSource(vertex, 'attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}');\n    var source = ", ";\n    if(settings.preset==='custom') source=", "+(settings.customCode||'')+'\nvoid main(){gl_FragColor=clamp(inkShader(gl_FragCoord.xy/resolution,time,resolution),0.,1.);}';\n    gl.shaderSource(fragment, source);\n    gl.compileShader(vertex); gl.compileShader(fragment);\n    var program = gl.createProgram(); gl.attachShader(program,vertex); gl.attachShader(program,fragment); gl.linkProgram(program);\n    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) { root.dataset.shaderStatus='error';root.dataset.shaderError=gl.getShaderInfoLog(fragment)||gl.getProgramInfoLog(program)||'Shader compilation failed'; gl.deleteProgram(program);gl.deleteShader(vertex);gl.deleteShader(fragment);return function() {}; }\n    gl.useProgram(program);\n    var buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);\n    var position=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);\n    var uniforms={};['resolution','time','mode','intensity','grain','a','b','c','scale','interact','pointer'].forEach(function(name){uniforms[name]=gl.getUniformLocation(program,name);});\n    function color(hex){return [1,3,5].map(function(i){return parseInt(hex.slice(i,i+2),16)/255;});}\n    gl.uniform3fv(uniforms.a,color(settings.colorA));gl.uniform3fv(uniforms.b,color(settings.colorB));gl.uniform3fv(uniforms.c,color(settings.colorC));\n    gl.uniform1f(uniforms.mode,Math.max(0,", ".indexOf(settings.preset)));\n    var interact=Math.max(0,Math.min(1,Number(settings.interactive)||0));\n    gl.uniform1f(uniforms.scale,Math.max(.25,Math.min(4,Number(settings.scale)||1)));gl.uniform1f(uniforms.interact,interact);\n    // Pointer: eased towards the cursor over this layer, and back to the centre when it leaves.\n    var aim=[.5,.5],pt=[.5,.5];\n    function onMove(event){var rect=root.getBoundingClientRect();if(!rect.width||!rect.height)return;var x=(event.clientX-rect.left)/rect.width,y=1-(event.clientY-rect.top)/rect.height;aim=(x<0||x>1||y<0||y>1)?[.5,.5]:[x,y];if(interact)wake();}\n    if(interact)addEventListener('pointermove',onMove,{passive:true});\n    gl.uniform1f(uniforms.intensity,Math.max(0,Math.min(1,Number(settings.intensity)||0)));\n    gl.uniform1f(uniforms.grain,Math.max(0,Math.min(.3,Number(settings.grain)||0)));\n    function draw(now) {\n      frame=0;if(disposed||lost||!visible||document.hidden)return;\n      if(now-last>=(width0()>1400?24:16)||!last){\n        last=now;\n        var ratio=Math.min(window.devicePixelRatio||1,1.5);var width=Math.max(1,Math.min(1920,Math.round(root.clientWidth*ratio)));var height=Math.max(1,Math.min(1080,Math.round(root.clientHeight*ratio)));\n        if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height);}\n        pt[0]+=(aim[0]-pt[0])*.08;pt[1]+=(aim[1]-pt[1])*.08;gl.uniform2f(uniforms.pointer,pt[0],pt[1]);\n        gl.uniform2f(uniforms.resolution,width,height);gl.uniform1f(uniforms.time,reduced.matches||settings.animate===false?4:now*.001*Math.max(0,Math.min(2,Number(settings.speed)||0)));\n        gl.drawArrays(gl.TRIANGLES,0,6);canvas.style.opacity='1';root.dataset.shaderStatus='ready';\n      }\n      var easing=Math.abs(aim[0]-pt[0])+Math.abs(aim[1]-pt[1])>.002;\n      if(!reduced.matches&&((settings.animate!==false&&Number(settings.speed)>0)||(interact&&easing)))frame=requestAnimationFrame(draw);\n    }\n    function width0(){return root.clientWidth*(window.devicePixelRatio||1);}\n    function wake(){cancelAnimationFrame(frame);last=0;frame=requestAnimationFrame(draw);}\n    var resize=new ResizeObserver(wake);resize.observe(root);\n    var intersection=new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;wake();});intersection.observe(root);\n    function onLost(event){event.preventDefault();lost=true;cancelAnimationFrame(frame);canvas.style.opacity='0';root.dataset.shaderStatus='fallback';}\n    function onRestore(){dispose(false);mounted.delete(canvas);mounted.set(canvas,mount(canvas));}\n    canvas.addEventListener('webglcontextlost',onLost);canvas.addEventListener('webglcontextrestored',onRestore);\n    reduced.addEventListener('change',wake);document.addEventListener('visibilitychange',wake);wake();\n    function dispose(release){if(disposed)return;disposed=true;cancelAnimationFrame(frame);resize.disconnect();intersection.disconnect();reduced.removeEventListener('change',wake);document.removeEventListener('visibilitychange',wake);removeEventListener('pointermove',onMove);canvas.removeEventListener('webglcontextlost',onLost);canvas.removeEventListener('webglcontextrestored',onRestore);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vertex);gl.deleteShader(fragment);if(release!==false&&!lost){var extension=gl.getExtension('WEBGL_lose_context');if(extension)extension.loseContext();}}\n    return dispose;\n  }\n  function scan(){mounted.forEach(function(dispose,canvas){if(!canvas.isConnected){dispose();mounted.delete(canvas);}});document.querySelectorAll('[data-ink-shader] > canvas').forEach(function(canvas){if(!mounted.has(canvas))mounted.set(canvas,mount(canvas));});}\n  var observer=new MutationObserver(scan);observer.observe(document.body,{childList:true,subtree:true});scan();\n})();\n"], ["\n(function () {\n  if (window.__inkShaderRuntimeReady) return;\n  window.__inkShaderRuntimeReady = true;\n  var mounted = new Map();\n  function mount(canvas) {\n    var root = canvas.parentElement, settings;\n    try { settings = JSON.parse(root.dataset.inkShader || '{}'); } catch (_) { return function() {}; }\n    // preserveDrawingBuffer keeps the last frame readable, so canvas snapshots (visual review,\n    // thumbnails) capture the shader instead of a blank rectangle.\n    var gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power', preserveDrawingBuffer: true });\n    if (!gl) {root.dataset.shaderStatus='fallback';return function() {};}\n    var frame = 0, disposed = false, visible = true, lost = false, last = 0;\n    var reduced = matchMedia('(prefers-reduced-motion: reduce)');\n    var vertex = gl.createShader(gl.VERTEX_SHADER), fragment = gl.createShader(gl.FRAGMENT_SHADER);\n    gl.shaderSource(vertex, 'attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}');\n    var source = ", ";\n    if(settings.preset==='custom') source=", "+(settings.customCode||'')+'\\nvoid main(){gl_FragColor=clamp(inkShader(gl_FragCoord.xy/resolution,time,resolution),0.,1.);}';\n    gl.shaderSource(fragment, source);\n    gl.compileShader(vertex); gl.compileShader(fragment);\n    var program = gl.createProgram(); gl.attachShader(program,vertex); gl.attachShader(program,fragment); gl.linkProgram(program);\n    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) { root.dataset.shaderStatus='error';root.dataset.shaderError=gl.getShaderInfoLog(fragment)||gl.getProgramInfoLog(program)||'Shader compilation failed'; gl.deleteProgram(program);gl.deleteShader(vertex);gl.deleteShader(fragment);return function() {}; }\n    gl.useProgram(program);\n    var buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);\n    var position=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);\n    var uniforms={};['resolution','time','mode','intensity','grain','a','b','c','scale','interact','pointer'].forEach(function(name){uniforms[name]=gl.getUniformLocation(program,name);});\n    function color(hex){return [1,3,5].map(function(i){return parseInt(hex.slice(i,i+2),16)/255;});}\n    gl.uniform3fv(uniforms.a,color(settings.colorA));gl.uniform3fv(uniforms.b,color(settings.colorB));gl.uniform3fv(uniforms.c,color(settings.colorC));\n    gl.uniform1f(uniforms.mode,Math.max(0,", ".indexOf(settings.preset)));\n    var interact=Math.max(0,Math.min(1,Number(settings.interactive)||0));\n    gl.uniform1f(uniforms.scale,Math.max(.25,Math.min(4,Number(settings.scale)||1)));gl.uniform1f(uniforms.interact,interact);\n    // Pointer: eased towards the cursor over this layer, and back to the centre when it leaves.\n    var aim=[.5,.5],pt=[.5,.5];\n    function onMove(event){var rect=root.getBoundingClientRect();if(!rect.width||!rect.height)return;var x=(event.clientX-rect.left)/rect.width,y=1-(event.clientY-rect.top)/rect.height;aim=(x<0||x>1||y<0||y>1)?[.5,.5]:[x,y];if(interact)wake();}\n    if(interact)addEventListener('pointermove',onMove,{passive:true});\n    gl.uniform1f(uniforms.intensity,Math.max(0,Math.min(1,Number(settings.intensity)||0)));\n    gl.uniform1f(uniforms.grain,Math.max(0,Math.min(.3,Number(settings.grain)||0)));\n    function draw(now) {\n      frame=0;if(disposed||lost||!visible||document.hidden)return;\n      if(now-last>=(width0()>1400?24:16)||!last){\n        last=now;\n        var ratio=Math.min(window.devicePixelRatio||1,1.5);var width=Math.max(1,Math.min(1920,Math.round(root.clientWidth*ratio)));var height=Math.max(1,Math.min(1080,Math.round(root.clientHeight*ratio)));\n        if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height);}\n        pt[0]+=(aim[0]-pt[0])*.08;pt[1]+=(aim[1]-pt[1])*.08;gl.uniform2f(uniforms.pointer,pt[0],pt[1]);\n        gl.uniform2f(uniforms.resolution,width,height);gl.uniform1f(uniforms.time,reduced.matches||settings.animate===false?4:now*.001*Math.max(0,Math.min(2,Number(settings.speed)||0)));\n        gl.drawArrays(gl.TRIANGLES,0,6);canvas.style.opacity='1';root.dataset.shaderStatus='ready';\n      }\n      var easing=Math.abs(aim[0]-pt[0])+Math.abs(aim[1]-pt[1])>.002;\n      if(!reduced.matches&&((settings.animate!==false&&Number(settings.speed)>0)||(interact&&easing)))frame=requestAnimationFrame(draw);\n    }\n    function width0(){return root.clientWidth*(window.devicePixelRatio||1);}\n    function wake(){cancelAnimationFrame(frame);last=0;frame=requestAnimationFrame(draw);}\n    var resize=new ResizeObserver(wake);resize.observe(root);\n    var intersection=new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;wake();});intersection.observe(root);\n    function onLost(event){event.preventDefault();lost=true;cancelAnimationFrame(frame);canvas.style.opacity='0';root.dataset.shaderStatus='fallback';}\n    function onRestore(){dispose(false);mounted.delete(canvas);mounted.set(canvas,mount(canvas));}\n    canvas.addEventListener('webglcontextlost',onLost);canvas.addEventListener('webglcontextrestored',onRestore);\n    reduced.addEventListener('change',wake);document.addEventListener('visibilitychange',wake);wake();\n    function dispose(release){if(disposed)return;disposed=true;cancelAnimationFrame(frame);resize.disconnect();intersection.disconnect();reduced.removeEventListener('change',wake);document.removeEventListener('visibilitychange',wake);removeEventListener('pointermove',onMove);canvas.removeEventListener('webglcontextlost',onLost);canvas.removeEventListener('webglcontextrestored',onRestore);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vertex);gl.deleteShader(fragment);if(release!==false&&!lost){var extension=gl.getExtension('WEBGL_lose_context');if(extension)extension.loseContext();}}\n    return dispose;\n  }\n  function scan(){mounted.forEach(function(dispose,canvas){if(!canvas.isConnected){dispose();mounted.delete(canvas);}});document.querySelectorAll('[data-ink-shader] > canvas').forEach(function(canvas){if(!mounted.has(canvas))mounted.set(canvas,mount(canvas));});}\n  var observer=new MutationObserver(scan);observer.observe(document.body,{childList:true,subtree:true});scan();\n})();\n"])), JSON.stringify(_shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_FRAGMENT), JSON.stringify(_shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_HEADER), JSON.stringify(_shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_MODES));
 
 /***/ }),
 
@@ -33893,14 +34269,15 @@ function initialState(definition, settings) {
   var fallback = normalizeStateName(definition === null || definition === void 0 ? void 0 : definition.defaultState);
   return names.includes(fallback) ? fallback : names[0];
 }
-var INTERACTION_EVENTS = ['click', 'hover', 'load', 'enter'];
+var INTERACTION_EVENTS = ['click', 'hover', 'load', 'enter', 'scroll'];
 var INTERACTION_ACTIONS = ['toggleState', 'setState', 'toggleClass', 'show', 'hide', 'scrollTo', 'playMotion'];
 var INTERACTION_TARGETS = ['self', 'parent', 'next', 'previous', 'query', 'children'];
 var INTERACTION_EVENT_LABELS = {
   click: 'On click',
   hover: 'On hover',
   load: 'On page load',
-  enter: 'When scrolled into view'
+  enter: 'When scrolled into view',
+  scroll: 'While the page is scrolled'
 };
 var INTERACTION_ACTION_LABELS = {
   toggleState: 'Toggle state',
@@ -33957,6 +34334,12 @@ function normalizeInteraction(record) {
   }
   if (['show', 'hide', 'scrollTo', 'playMotion'].includes(action) && record.inverse) out.inverse = true;
   if (record.group) out.group = String(record.group).trim().slice(0, 64);
+  // A scroll interaction holds while the page is scrolled past `offset` px and undoes itself
+  // above it: a navigation bar that turns into a floating pill, a back-to-top button.
+  if (on === 'scroll') {
+    var offset = Number(record.offset);
+    out.offset = Number.isFinite(offset) ? Math.max(0, Math.min(5000, Math.round(offset))) : 80;
+  }
   var delay = Number(record.delay);
   if (Number.isFinite(delay) && delay > 0) out.delay = Math.min(10000, Math.round(delay));
   return out;

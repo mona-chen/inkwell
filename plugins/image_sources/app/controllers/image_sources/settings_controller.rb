@@ -14,6 +14,8 @@ module ImageSources
       Current.site.set_setting!("image_sources_providers", providers.presence&.join(",") || Settings::NONE)
       Current.site.set_setting!("image_sources_openverse_license", raw[:openverse_license].to_s == "all" ? "all" : "commercial")
       Current.site.set_setting!("image_sources_microlink_api_key", raw[:microlink_api_key].to_s.strip)
+      Current.site.set_setting!("image_sources_pexels_api_key", raw[:pexels_api_key].to_s.strip)
+      Current.site.set_setting!("image_sources_pixabay_api_key", raw[:pixabay_api_key].to_s.strip)
 
       redirect_to settings_url, notice: "Image sources saved."
     end

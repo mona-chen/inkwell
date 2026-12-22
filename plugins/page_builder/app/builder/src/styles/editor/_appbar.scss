@@ -173,3 +173,29 @@
     [data-retry] { background: #fff; color: #2a1215; font-weight: 600; white-space: nowrap; }
     [data-dismiss] { background: transparent; color: #fca5a5; font-size: 16px; padding: 2px 8px; }
 }
+
+// Breakpoints as one segmented control, the active device on a raised pill.
+.ink-device-switch { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: rgb(255 255 255 / 4%); box-shadow: inset 0 0 0 1px var(--ink-editor-border); }
+.ink-device-switch .builder-mode-button { width: 30px; height: 26px !important; border-radius: 6px !important; }
+.ink-device-switch .builder-mode-button.active,
+.ink-device-switch .builder-mode-button[aria-pressed="true"] { background: var(--ink-editor-panel, #1c1c1f) !important; color: var(--ink-editor-text) !important; box-shadow: 0 1px 2px rgb(0 0 0 / 35%), inset 0 0 0 1px rgb(255 255 255 / 7%) !important; }
+.ink-device-switch .material-symbols-rounded, .ink-device-switch svg { width: 15px; height: 15px; font-size: 15px; }
+.ink-appbar svg.lucide, .ink-appbar .ink-lucide svg { width: 16px; height: 16px; stroke-width: 1.6; }
+
+// Preview: a named action, not a crossed-out eye.
+.ink-appbar-preview { padding: 0 10px 0 8px !important; color: var(--ink-editor-text) !important; }
+.ink-appbar-preview.is-active { background: color-mix(in srgb, var(--ink-editor-accent) 18%, transparent) !important; color: var(--ink-editor-accent-bright) !important; }
+
+// Save state reads as status: a small dot and a word, quiet until there is something unsaved.
+#draftSaveButton { color: var(--ink-editor-faint) !important; font-weight: 500 !important; }
+#draftSaveButton .material-symbols-rounded, #draftSaveButton svg { display: none; }
+#draftSaveButton::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgb(52 211 153 / 15%); }
+#draftSaveButton.is-unsaved { color: var(--ink-editor-muted) !important; }
+#draftSaveButton.is-unsaved::before { background: #fbbf24; box-shadow: 0 0 0 3px rgb(251 191 36 / 15%); }
+
+// Publish: confident but not shouting.
+.ink-appbar-publish { height: 30px !important; border-radius: 8px !important; padding: 0 14px 0 12px !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 1px 2px rgb(0 0 0 / 30%); }
+.ink-appbar-publish .material-symbols-rounded, .ink-appbar-publish svg { width: 15px; height: 15px; font-size: 15px; }
+.ink-appbar-end { gap: 4px; }
+.ink-appbar .ink-collaborate-button { height: 28px; padding: 0 11px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--ink-editor-border); color: var(--ink-editor-text); }
+.ink-appbar .ink-collaborate-button:hover { box-shadow: inset 0 0 0 1px var(--ink-editor-faint); }

@@ -3,9 +3,11 @@ module ImageSources
   # enough to get photos, logos, avatars and screenshots; these settings exist to narrow that
   # (or to raise a quota). Values live in site settings and keys fall back to ENV.
   module Settings
-    PROVIDER_KEYS = %w[openverse simple_icons dice_bear microlink].freeze
+    PROVIDER_KEYS = %w[pexels pixabay openverse simple_icons dice_bear microlink].freeze
     NONE = "none".freeze
     PROVIDER_LABELS = {
+      "pexels" => "Pexels — professional stock photos (free API key)",
+      "pixabay" => "Pixabay — stock photos (free API key)",
       "openverse" => "Openverse — openly licensed photos",
       "simple_icons" => "Simple Icons — brand and product logos",
       "dice_bear" => "DiceBear — avatars and mascots",
@@ -30,6 +32,14 @@ module ImageSources
       # index deliberately.
       def openverse_license(site)
         site.setting("image_sources_openverse_license").to_s == "all" ? "all" : "commercial"
+      end
+
+      def pexels_api_key(site)
+        site.setting("image_sources_pexels_api_key").presence || ENV["PEXELS_API_KEY"].presence
+      end
+
+      def pixabay_api_key(site)
+        site.setting("image_sources_pixabay_api_key").presence || ENV["PIXABAY_API_KEY"].presence
       end
 
       def microlink_api_key(site)
