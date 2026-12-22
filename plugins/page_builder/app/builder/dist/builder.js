@@ -1154,6 +1154,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ BreakpointCanvasManager)
 /* harmony export */ });
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _readOnlyError(r) { throw new TypeError('"' + r + '" is read-only'); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
@@ -1171,6 +1177,7 @@ var BreakpointCanvasManager = /*#__PURE__*/function () {
     this.viewport = builder.viewport;
     this.enabled = false;
     this.previews = new Map();
+    this.heights = {};
     this.unsubscribers = [];
   }
   return _createClass(BreakpointCanvasManager, [{
@@ -1210,6 +1217,19 @@ var BreakpointCanvasManager = /*#__PURE__*/function () {
           doc.addEventListener('submit', function (event) {
             return event.preventDefault();
           }, true);
+          // Each frame is as tall as its own design, like the main canvas: a phone page is
+          // much longer than a desktop one, and the whole of it is what needs checking.
+          _this.heights[device] = _this.measure(doc, device);
+          _this.markSelection(device);
+          _this.layout();
+          doc.addEventListener('pointerover', function (event) {
+            var _this$builder$runtime, _this$builder$runtime2, _event$target$closest2;
+            return (_this$builder$runtime = (_this$builder$runtime2 = _this.builder.runtime.selection).hover) === null || _this$builder$runtime === void 0 ? void 0 : _this$builder$runtime.call(_this$builder$runtime2, ((_event$target$closest2 = event.target.closest('[data-ink-element-id]')) === null || _event$target$closest2 === void 0 ? void 0 : _event$target$closest2.dataset.inkElementId) || null);
+          });
+          doc.addEventListener('pointerleave', function () {
+            var _this$builder$runtime3, _this$builder$runtime4;
+            return (_this$builder$runtime3 = (_this$builder$runtime4 = _this.builder.runtime.selection).hover) === null || _this$builder$runtime3 === void 0 ? void 0 : _this$builder$runtime3.call(_this$builder$runtime4, null);
+          });
           doc.addEventListener('wheel', function (event) {
             _this.viewport.onWheel(event, true, iframe);
           }, {
@@ -1227,6 +1247,15 @@ var BreakpointCanvasManager = /*#__PURE__*/function () {
       ['document:update', 'document:insert', 'document:remove', 'document:replace', 'document:move', 'document:settings', 'canvas:render'].forEach(function (event) {
         return _this.unsubscribers.push(_this.builder.runtime.events.on(event, function () {
           return _this.schedule();
+        }));
+      });
+      // The selected and hovered layer are marked in every frame, so one change can be followed
+      // across all three widths without switching.
+      ['selection:change', 'selection:hover'].forEach(function (event) {
+        return _this.unsubscribers.push(_this.builder.runtime.events.on(event, function () {
+          return _this.previews.forEach(function (preview, device) {
+            return _this.markSelection(device);
+          });
         }));
       });
       this.observer = new MutationObserver(function () {
@@ -1300,6 +1329,39 @@ var BreakpointCanvasManager = /*#__PURE__*/function () {
       this.refresh();
     }
   }, {
+    key: "measure",
+    value: function measure(doc, device) {
+      var _this$viewport$sizes$;
+      var root = doc.querySelector('.ink-canvas-root');
+      var screen = ((_this$viewport$sizes$ = this.viewport.sizes[device]) === null || _this$viewport$sizes$ === void 0 ? void 0 : _this$viewport$sizes$.height) || 800;
+      var elements = root ? _toConsumableArray(root.children).filter(function (node) {
+        return node.matches('.ink-element');
+      }) : [];
+      if (!elements.length) return screen;
+      return Math.max(screen, Math.ceil(Math.max.apply(Math, _toConsumableArray(elements.map(function (node) {
+        return node.getBoundingClientRect().bottom + doc.defaultView.scrollY;
+      })))));
+    }
+  }, {
+    key: "markSelection",
+    value: function markSelection(device) {
+      var _this$previews$get, _doc$querySelector2;
+      var doc = (_this$previews$get = this.previews.get(device)) === null || _this$previews$get === void 0 ? void 0 : _this$previews$get.iframe.contentDocument;
+      if (!(doc !== null && doc !== void 0 && doc.body) || !this.enabled) return;
+      var selection = this.builder.runtime.selection;
+      var selected = new Set(selection.selectedIds || []);
+      var hovered = selection.hoveredId || null;
+      doc.querySelectorAll('.ink-bp-selected, .ink-bp-hovered').forEach(function (node) {
+        return node.classList.remove('ink-bp-selected', 'ink-bp-hovered');
+      });
+      selected.forEach(function (id) {
+        var _doc$querySelector;
+        return (_doc$querySelector = doc.querySelector("[data-ink-element-id=\"".concat(CSS.escape(id), "\"]"))) === null || _doc$querySelector === void 0 ? void 0 : _doc$querySelector.classList.add('ink-bp-selected');
+      });
+      if (hovered && !selected.has(hovered)) (_doc$querySelector2 = doc.querySelector("[data-ink-element-id=\"".concat(CSS.escape(hovered), "\"]"))) === null || _doc$querySelector2 === void 0 || _doc$querySelector2.classList.add('ink-bp-hovered');
+      doc.documentElement.style.setProperty('--ink-bp-line', "".concat(2 / (this.viewport.scale || 1), "px"));
+    }
+  }, {
     key: "schedule",
     value: function schedule() {
       var _this4 = this;
@@ -1325,14 +1387,20 @@ var BreakpointCanvasManager = /*#__PURE__*/function () {
       clone.querySelectorAll('.ink-is-selected').forEach(function (node) {
         return node.classList.remove('ink-is-selected');
       });
+      // Text reveals show their finished state: nothing plays here, so nothing may wait to.
+      clone.querySelectorAll('.ink-rv-ready, [data-ink-text-reveal]').forEach(function (node) {
+        return node.classList.add('is-revealed');
+      });
       clone.querySelectorAll('[contenteditable],[draggable]').forEach(function (node) {
         node.removeAttribute('contenteditable');
         node.removeAttribute('draggable');
       });
-      clone.querySelector('body').classList.remove('ink-builder-design');
+      // The design-mode class stays: motion and reveals key their hidden start states off its
+      // absence, and these frames run no scripts to play them, so without it animated content
+      // would be invisible here. Editor chrome itself is gone with #ink-editor-canvas-styles.
       clone.style.removeProperty('--ink-editor-canvas-scale');
       var style = document.createElement('style');
-      style.textContent = 'html:has(>body),html>body{overflow:clip!important;overscroll-behavior:none}*{cursor:pointer!important}';
+      style.textContent = 'html:has(>body),html>body{overflow:clip!important;overscroll-behavior:none}*{cursor:pointer!important}.ink-bp-selected{outline:var(--ink-bp-line,2px) solid #0099ff!important;outline-offset:calc(var(--ink-bp-line,2px) * -.5)}.ink-bp-hovered{outline:var(--ink-bp-line,2px) solid rgba(0,153,255,.55)!important;outline-offset:calc(var(--ink-bp-line,2px) * -.5)}';
       clone.querySelector('head').appendChild(style);
       var source = '<!doctype html>' + clone.outerHTML;
       this.previews.forEach(function (_ref3, device) {
@@ -1356,12 +1424,12 @@ var BreakpointCanvasManager = /*#__PURE__*/function () {
           iframe = _ref4.iframe,
           label = _ref4.label;
         host.hidden = device === _this6.viewport.device;
-        var _this6$viewport$sizes = _this6.viewport.sizes[device],
-          width = _this6$viewport$sizes.width,
-          height = _this6$viewport$sizes.height;
+        var width = _this6.viewport.sizes[device].width;
+        var height = _this6.heights[device] || _this6.viewport.sizes[device].height;
         host.style.cssText = "width:".concat(width, "px;height:").concat(height, "px;transform:translate(").concat(x + offsets[device] * scale, "px,").concat(y, "px) scale(").concat(scale, ");--ink-preview-scale:").concat(scale);
         iframe.style.height = "".concat(height, "px");
         label.textContent = "".concat(device === 'mobile' ? 'Phone' : device[0].toUpperCase() + device.slice(1), " \xB7 ").concat(width);
+        _this6.markSelection(device);
       });
     }
   }, {
