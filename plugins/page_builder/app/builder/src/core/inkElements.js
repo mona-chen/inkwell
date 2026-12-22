@@ -714,8 +714,10 @@ export default function registerInkElements(registry) {
             return root;
         },
     }));
+    // Its rows come from `items`; nested layers are optional, so an accordion with no layers
+    // inside is complete and shows no empty drop zone.
     register(registry, {
-        type: 'timeline-accordion', title: 'Timeline Accordion', icon: 'account_tree', category: 'Interactive', acceptsChildren: true,
+        type: 'timeline-accordion', title: 'Timeline Accordion', icon: 'account_tree', category: 'Interactive', acceptsChildren: true, showEmptyView: false,
         defaults: {
             settings: {
                 behavior: 'single', defaultOpen: 0, transitionDuration: 280,

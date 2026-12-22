@@ -5288,6 +5288,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _webTools_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./webTools.js */ "./src/core/webTools.js");
 /* harmony import */ var _reviewTools_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./reviewTools.js */ "./src/core/reviewTools.js");
 /* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -5305,6 +5306,7 @@ function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
 
 
 
@@ -5433,6 +5435,22 @@ function createCopilotTools(runtime, builder) {
       contentSettings: contentSettings
     } : {});
   };
+
+  // The layers of a component copy an AI can fill: key, type, and current text.
+  var componentKeys = function componentKeys(root) {
+    var out = [];
+    var _walk = function walk(item) {
+      var _item$settings;
+      if ((_item$settings = item.settings) !== null && _item$settings !== void 0 && _item$settings.componentKey) out.push({
+        key: item.settings.componentKey,
+        type: item.type,
+        text: item.settings.text || item.settings.title || undefined
+      });
+      (item.children || []).forEach(_walk);
+    };
+    _walk(root);
+    return out;
+  };
   var capabilities = function capabilities() {
     var groups = {};
     // Legacy and shelved types stay registered (existing pages keep rendering, tools can still
@@ -5535,6 +5553,49 @@ function createCopilotTools(runtime, builder) {
         guidance: 'The design system is tokens plus named section archetypes. Set the palette once with set_design_tokens (or pass preset), then compose with compose_page/compose_section using archetype names and variants. Archetypes emit real editable elements styled only from tokens, so a human can reproduce any composition from the Elements library and the Theme controls.'
       },
       elements: groups,
+      layerStyles: {
+        guidance: 'Every layer accepts these style keys in styles.<device>.<state>, beside ordinary CSS properties. Prefer them to custom CSS: they stay editable in the design panel.',
+        themeColours: 'Use var(--ink-t-accent), var(--ink-t-text), var(--ink-t-muted), var(--ink-t-bg), var(--ink-t-surface), var(--ink-t-border), var(--ink-t-accent-contrast) as colour values so the layer follows the theme. Sizes: var(--ink-t-h1)…var(--ink-t-h5), var(--ink-t-small), var(--ink-t-radius), var(--ink-t-gap), var(--ink-t-section-pad).',
+        keys: {
+          'text-fill': ['accent', 'sunset', 'ocean', 'aurora', 'mono'],
+          'clip-shape': ['circle', 'ellipse', 'pill', 'triangle', 'diamond', 'hexagon', 'arch', 'slant', 'ticket'],
+          'mask-fade': ['bottom', 'top', 'sides', 'edges', 'radial'],
+          'backdrop-blur': '{ size: 16, unit: "px" } — frosted glass over what is behind the layer',
+          'line-clamp': 'number of lines before text is cut with an ellipsis',
+          'text-wrap': ['balance', 'pretty', 'nowrap'],
+          'grid-column': 'e.g. "span 2" or "1 / -1" inside a grid parent',
+          'grid-row': 'e.g. "span 2"',
+          'justify-self': ['start', 'center', 'end', 'stretch'],
+          'mix-blend-mode': ['multiply', 'screen', 'overlay', 'soft-light', 'difference', 'luminosity'],
+          'pointer-events': ['none — decoration that clicks pass through']
+        },
+        example: {
+          desktop: {
+            base: {
+              'text-fill': 'aurora',
+              'text-wrap': 'balance',
+              'font-size': 'var(--ink-t-h1)'
+            }
+          },
+          mobile: {
+            base: {
+              'font-size': {
+                size: 40,
+                unit: 'px'
+              }
+            }
+          }
+        }
+      },
+      components: {
+        onThisSite: (0,_components_js__WEBPACK_IMPORTED_MODULE_13__.listComponents)(runtime.document.data.settings).map(function (entry) {
+          return {
+            id: entry.id,
+            name: entry.name
+          };
+        }),
+        guidance: 'A component is a reusable layer shared by every page on the site. When a design repeats (cards, plans, testimonials, nav), build one, call create_component on it, then insert_component for the others and change only their text/images. update_component_copies sends one copy\'s design to all copies; each keeps its own content.'
+      },
       icons: {
         libraries: ['material', 'lucide', 'phosphor'].map(function (library) {
           return {
@@ -5595,10 +5656,12 @@ function createCopilotTools(runtime, builder) {
         guidance: webGuidance()
       },
       customCode: {
-        css: true,
-        javascript: true,
+        allowed: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.customCodeAllowed)(),
+        css: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.customCodeAllowed)(),
+        javascript: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.customCodeAllowed)(),
         designKitClasses: true,
-        maximumCharactersEach: MAX_CUSTOM_CODE_LENGTH
+        maximumCharactersEach: MAX_CUSTOM_CODE_LENGTH,
+        guidance: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.customCodeAllowed)() ? 'Custom CSS/JS is allowed but is the last resort: layerStyles covers most effects and stays editable in the panel.' : 'This site cannot save custom CSS or JavaScript; any call that writes it fails. Build every effect from layerStyles, interactions and motion.'
       },
       shaderFills: {
         presets: _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.map(function (_ref) {
@@ -5783,6 +5846,10 @@ function createCopilotTools(runtime, builder) {
   };
   var validateCustomCode = function validateCustomCode(value, label) {
     var text = String(value || '');
+    var current = label === 'CSS' ? builder.customCode.getCss() : builder.customCode.getJs();
+    if (text.trim() && text !== current && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.customCodeAllowed)()) {
+      throw new TypeError("This site cannot save custom ".concat(label, ". Style layers with node styles instead (get_capabilities.layerStyles lists gradients, blur, shapes, fades, grid placement and theme colours), and use set_interactions / motion for behaviour."));
+    }
     if (text.length > MAX_CUSTOM_CODE_LENGTH) throw new RangeError("".concat(label, " exceeds ").concat(MAX_CUSTOM_CODE_LENGTH, " characters."));
     return text;
   };
@@ -5868,7 +5935,7 @@ function createCopilotTools(runtime, builder) {
     var node = materialize(args.tree, parent);
     var insertion = {
       parentId: (parent === null || parent === void 0 ? void 0 : parent.id) || null,
-      index: parent ? ((_parent$children = parent.children) === null || _parent$children === void 0 ? void 0 : _parent$children.length) || 0 : runtime.document.data.children.length
+      index: parent ? ((_parent$children = parent.children) === null || _parent$children === void 0 ? void 0 : _parent$children.length) || 0 : runtime.rootAppendIndex()
     };
     runtime.history.execute({
       label: 'AI add layout',
@@ -6029,7 +6096,7 @@ function createCopilotTools(runtime, builder) {
     var node = materialize(built.spec, parent);
     var insertion = {
       parentId: (parent === null || parent === void 0 ? void 0 : parent.id) || null,
-      index: parent ? ((_parent$children2 = parent.children) === null || _parent$children2 === void 0 ? void 0 : _parent$children2.length) || 0 : runtime.document.data.children.length
+      index: parent ? ((_parent$children2 = parent.children) === null || _parent$children2 === void 0 ? void 0 : _parent$children2.length) || 0 : runtime.rootAppendIndex()
     };
     var settingsBefore = clone(runtime.document.data.settings);
     var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.designSystemPatch)(settingsBefore, tokens);
@@ -6393,7 +6460,7 @@ function createCopilotTools(runtime, builder) {
             if (target && !runtime.elements.get(target.node.type).acceptsChildren) return 'target cannot contain children';
             var node = runtime.insert(args.type, {
               parentId: (target === null || target === void 0 ? void 0 : target.node.id) || null,
-              index: target ? ((_target$node$children = target.node.children) === null || _target$node$children === void 0 ? void 0 : _target$node$children.length) || 0 : runtime.document.data.children.length
+              index: target ? ((_target$node$children = target.node.children) === null || _target$node$children === void 0 ? void 0 : _target$node$children.length) || 0 : runtime.rootAppendIndex()
             }, {
               settings: args.settings,
               styles: args.styles
@@ -6434,6 +6501,68 @@ function createCopilotTools(runtime, builder) {
             });
             return 'ok';
           }
+        case 'create_component':
+          {
+            if (!target) return 'element not found';
+            if (runtime.componentOf(target.node.id)) return asJson({
+              ok: false,
+              error: 'That layer is already part of a component.'
+            });
+            var id = runtime.createComponent(target.node.id, typeof args.name === 'string' ? args.name.trim().slice(0, 80) : '');
+            return asJson({
+              ok: Boolean(id),
+              componentId: id,
+              copyId: target.node.id
+            });
+          }
+        case 'insert_component':
+          {
+            var _runtime$document$dat, _parent$children3, _target$parent;
+            if (!((_runtime$document$dat = runtime.document.data.settings.components) !== null && _runtime$document$dat !== void 0 && _runtime$document$dat[args.componentId])) return asJson({
+              ok: false,
+              error: 'Unknown componentId; get_capabilities.components.onThisSite lists them.'
+            });
+            var parent = target && runtime.elements.get(target.node.type).acceptsChildren ? target.node : null;
+            var _destination = parent ? {
+              parentId: parent.id,
+              index: ((_parent$children3 = parent.children) === null || _parent$children3 === void 0 ? void 0 : _parent$children3.length) || 0
+            } : target ? {
+              parentId: ((_target$parent = target.parent) === null || _target$parent === void 0 ? void 0 : _target$parent.id) || null,
+              index: (target.parent ? target.parent.children : runtime.document.data.children).findIndex(function (node) {
+                return node.id === target.node.id;
+              }) + 1
+            } : {};
+            var _node2 = runtime.insertComponent(args.componentId, _destination);
+            if (_node2 && args.settings && _typeof(args.settings) === 'object') {
+              // Content overrides addressed by componentKey: { "<componentKey>": { text, src, url, ... } }.
+              var byKey = new Map();
+              var _walk2 = function walk(item) {
+                var _item$settings2;
+                if ((_item$settings2 = item.settings) !== null && _item$settings2 !== void 0 && _item$settings2.componentKey) byKey.set(item.settings.componentKey, item);
+                (item.children || []).forEach(_walk2);
+              };
+              _walk2(runtime.document.get(_node2.id));
+              Object.entries(args.settings).forEach(function (_ref14) {
+                var _ref15 = _slicedToArray(_ref14, 2),
+                  key = _ref15[0],
+                  patch = _ref15[1];
+                var layer = byKey.get(key);
+                if (layer && patch && _typeof(patch) === 'object') runtime.update(layer.id, {
+                  settings: patch
+                }, 'AI fill component copy');
+              });
+            }
+            return asJson({
+              ok: Boolean(_node2),
+              id: _node2 === null || _node2 === void 0 ? void 0 : _node2.id,
+              layers: _node2 ? componentKeys(runtime.document.get(_node2.id)) : []
+            });
+          }
+        case 'update_component_copies':
+          if (!target) return 'element not found';
+          return asJson({
+            ok: runtime.pushComponent(target.node.id)
+          });
         case 'remove_element':
           if (!target) return 'element not found';
           runtime.remove(target.node.id);
@@ -7118,6 +7247,59 @@ function createCopilotTools(runtime, builder) {
       required: ['position']
     }
   }, {
+    name: 'create_component',
+    description: 'Turn an existing layer (path/id) into a reusable component shared by every page of the site. Use it for any design that repeats: build the first card/plan/testimonial, then create_component, then insert_component for the rest.',
+    parameters: {
+      type: 'object',
+      properties: {
+        path: {
+          type: 'string'
+        },
+        id: {
+          type: 'string'
+        },
+        name: {
+          type: 'string'
+        }
+      }
+    }
+  }, {
+    name: 'insert_component',
+    description: 'Place a copy of a component inside a container (path/id) or after a layer. settings maps componentKey → content overrides, e.g. { "k1": { "text": "Fast" } }; the result lists each copy layer\'s key, type and text.',
+    parameters: {
+      type: 'object',
+      properties: {
+        componentId: {
+          type: 'string'
+        },
+        path: {
+          type: 'string'
+        },
+        id: {
+          type: 'string'
+        },
+        settings: {
+          type: 'object',
+          additionalProperties: true
+        }
+      },
+      required: ['componentId']
+    }
+  }, {
+    name: 'update_component_copies',
+    description: 'Send the design of this component copy (path/id inside it) to the component and every copy on the site. Each copy keeps its own text, images and links.',
+    parameters: {
+      type: 'object',
+      properties: {
+        path: {
+          type: 'string'
+        },
+        id: {
+          type: 'string'
+        }
+      }
+    }
+  }, {
     name: 'remove_element',
     description: 'Remove an element and its children.',
     parameters: {
@@ -7268,7 +7450,7 @@ function createCopilotTools(runtime, builder) {
       properties: {}
     }
   }];
-  var MUTATING_TOOLS = new Set(['set_shader_fill', 'set_interactions', 'set_motion_group', 'set_sticky', 'compose_landing_page', 'compose_page', 'compose_section', 'set_design_tokens', 'replace_page', 'append_tree', 'insert_element', 'update_element', 'set_styles', 'move_element', 'remove_element', 'duplicate_element', 'set_custom_css', 'set_custom_js', 'css_edit', 'undo', 'redo']);
+  var MUTATING_TOOLS = new Set(['set_shader_fill', 'set_interactions', 'set_motion_group', 'set_sticky', 'compose_landing_page', 'compose_page', 'compose_section', 'set_design_tokens', 'replace_page', 'append_tree', 'insert_element', 'update_element', 'set_styles', 'move_element', 'remove_element', 'duplicate_element', 'create_component', 'insert_component', 'update_component_copies', 'set_custom_css', 'set_custom_js', 'css_edit', 'undo', 'redo']);
   var context = function context() {
     var _builder$iframe, _builder$iframe2;
     return {
@@ -9492,11 +9674,18 @@ var EditorDocument = /*#__PURE__*/function () {
         _ref2$parentId = _ref2.parentId,
         parentId = _ref2$parentId === void 0 ? null : _ref2$parentId,
         index = _ref2.index;
+      var isFooter = function isFooter(item) {
+        var _item$settings, _item$settings2, _item$settings3;
+        return (item === null || item === void 0 ? void 0 : item.type) === 'site-part' && ((_item$settings = item.settings) === null || _item$settings === void 0 ? void 0 : _item$settings.partKey) === 'footer' || (item === null || item === void 0 || (_item$settings2 = item.settings) === null || _item$settings2 === void 0 ? void 0 : _item$settings2.role) === 'footer' || (item === null || item === void 0 || (_item$settings3 = item.settings) === null || _item$settings3 === void 0 ? void 0 : _item$settings3.tag) === 'footer';
+      };
       if (this.index.has(node.id)) throw new Error("Duplicate element id: ".concat(node.id));
       var parent = parentId ? this.get(parentId) : null;
       if (parent && !this.registry.accepts(parent, node)) throw new Error("".concat(parent.type, " cannot contain ").concat(node.type));
       var children = parent ? parent.children : this.data.children;
-      var insertionIndex = index == null ? children.length : Math.max(0, Math.min(index, children.length));
+      // Appending to the page with no position lands above a trailing site footer, never below it.
+      var end = children.length;
+      if (!parent && !isFooter(node)) while (end > 0 && isFooter(children[end - 1])) end -= 1;
+      var insertionIndex = index == null ? end : Math.max(0, Math.min(index, children.length));
       children.splice(insertionIndex, 0, node);
       this.reindex();
       this.emit('document:insert', {
@@ -10530,6 +10719,21 @@ var EditorRuntime = /*#__PURE__*/function () {
       return (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.componentRootOf)(this.document, id);
     }
 
+    // Where a new top-level layer goes: the end of the page, but above the site footer, so content
+    // added by the AI or the library never lands below the footer.
+  }, {
+    key: "rootAppendIndex",
+    value: function rootAppendIndex() {
+      var roots = this.document.data.children;
+      var index = roots.length;
+      var isFooter = function isFooter(item) {
+        var _item$settings, _item$settings2, _item$settings3;
+        return (item === null || item === void 0 ? void 0 : item.type) === 'site-part' && ((_item$settings = item.settings) === null || _item$settings === void 0 ? void 0 : _item$settings.partKey) === 'footer' || (item === null || item === void 0 || (_item$settings2 = item.settings) === null || _item$settings2 === void 0 ? void 0 : _item$settings2.role) === 'footer' || (item === null || item === void 0 || (_item$settings3 = item.settings) === null || _item$settings3 === void 0 ? void 0 : _item$settings3.tag) === 'footer';
+      };
+      while (index > 0 && isFooter(roots[index - 1])) index -= 1;
+      return index;
+    }
+
     // Send a component's main design to the site library, then stamp the version the site gave it
     // on the page entry and every copy here. Copies on other pages catch up when they open.
   }, {
@@ -10628,6 +10832,10 @@ var EditorRuntime = /*#__PURE__*/function () {
       var entry = (_this$document$data$s3 = this.document.data.settings.components) === null || _this$document$data$s3 === void 0 ? void 0 : _this$document$data$s3[componentId];
       if (!entry) return null;
       var node = (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.instantiate)(entry.tree, componentId, null, entry.version || null);
+      if (target.parentId === undefined && target.index === undefined) target = {
+        parentId: null,
+        index: this.rootAppendIndex()
+      };
       this.history.execute({
         label: "Add ".concat(entry.name),
         "do": function _do() {
@@ -16234,6 +16442,7 @@ function childHostOf(element) {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   customCodeAllowed: () => (/* binding */ customCodeAllowed),
 /* harmony export */   hiddenArchetypeNames: () => (/* binding */ hiddenArchetypeNames),
 /* harmony export */   hiddenElementTypes: () => (/* binding */ hiddenElementTypes),
 /* harmony export */   isArchetypeHidden: () => (/* binding */ isArchetypeHidden),
@@ -16273,6 +16482,14 @@ function isArchetypeHidden(name) {
 function isElementHidden(type) {
   var key = String(type !== null && type !== void 0 ? type : '').trim().toLowerCase();
   return key.length > 0 && hiddenElementTypes().has(key);
+}
+
+// Whether this site may save page-level custom CSS/JS. The server refuses it on sites without the
+// custom_code capability, so the builder (and its AI) must style with layer styles instead.
+// Hosts that say nothing keep the old behaviour (allowed).
+function customCodeAllowed() {
+  var _clientConfig2;
+  return ((_clientConfig2 = clientConfig()) === null || _clientConfig2 === void 0 ? void 0 : _clientConfig2.customCode) !== false;
 }
 
 /***/ }),
@@ -27048,12 +27265,15 @@ function registerInkElements(registry) {
       }
     });
   });
+  // Its rows come from `items`; nested layers are optional, so an accordion with no layers
+  // inside is complete and shows no empty drop zone.
   register(registry, {
     type: 'timeline-accordion',
     title: 'Timeline Accordion',
     icon: 'account_tree',
     category: 'Interactive',
     acceptsChildren: true,
+    showEmptyView: false,
     defaults: {
       settings: {
         behavior: 'single',

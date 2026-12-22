@@ -380,6 +380,16 @@ export default class EditorRuntime {
 
     componentOf(id) { return componentRootOf(this.document, id); }
 
+    // Where a new top-level layer goes: the end of the page, but above the site footer, so content
+    // added by the AI or the library never lands below the footer.
+    rootAppendIndex() {
+        const roots = this.document.data.children;
+        let index = roots.length;
+        const isFooter = (item) => (item?.type === 'site-part' && item.settings?.partKey === 'footer') || item?.settings?.role === 'footer' || item?.settings?.tag === 'footer';
+        while (index > 0 && isFooter(roots[index - 1])) index -= 1;
+        return index;
+    }
+
     // Send a component's main design to the site library, then stamp the version the site gave it
     // on the page entry and every copy here. Copies on other pages catch up when they open.
     async publishComponent(componentId) {
@@ -422,6 +432,7 @@ export default class EditorRuntime {
         const entry = this.document.data.settings.components?.[componentId];
         if (!entry) return null;
         const node = instantiate(entry.tree, componentId, null, entry.version || null);
+        if (target.parentId === undefined && target.index === undefined) target = { parentId: null, index: this.rootAppendIndex() };
         this.history.execute({ label: `Add ${entry.name}`, do: () => this.document.insert(node, target), undo: () => this.document.remove(node.id) });
         this.selection.select(node.id);
         return node;

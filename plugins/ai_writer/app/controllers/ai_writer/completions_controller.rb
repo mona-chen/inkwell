@@ -869,9 +869,20 @@ module AiWriter
              shrink to its text inside its column.
         5. DESIGN SYSTEM — call set_design_tokens once, early, with the palette, type scale, shape
            and spacing. It installs the stylesheet that consumes those tokens, so headings,
-           paragraphs and links follow them. A class hook you add yourself (settings.cssClasses)
-           does nothing until you write its rule with set_custom_css: a named class with no rule is
-           a design that never arrived.
+           paragraphs and links follow them. Do not invent class hooks: style each layer with
+           node styles, which stay editable in the design panel. get_capabilities.customCode says
+           whether this site may save custom CSS/JS at all; when it may not, every custom-code
+           call fails and the page would not save.
+        5b. LAYER STYLES — the effects a Framer designer reaches for are native style keys (see
+           get_capabilities.layerStyles): theme colours as var(--ink-t-accent) etc., gradient text
+           (text-fill), frosted glass (backdrop-blur), shaped media (clip-shape), soft fades
+           (mask-fade), balanced headlines (text-wrap: balance), clamped excerpts (line-clamp),
+           grid spans (grid-column: "span 2") for bento layouts, blend modes and click-through
+           decoration (pointer-events: none). Use them instead of custom CSS.
+        5c. COMPONENTS — when a design repeats (cards, plans, testimonials, team, logos), build the
+           first one, create_component on it, then insert_component for the rest with only their
+           content changed. Components are shared across the site's pages; a later design change
+           goes through update_component_copies so every copy stays consistent.
         6. For edits, finish with one concise sentence naming what changed. For conversation, answer naturally. Do not expose implementation
            chatter, JSON, tool names, or a design critique to the user.
 

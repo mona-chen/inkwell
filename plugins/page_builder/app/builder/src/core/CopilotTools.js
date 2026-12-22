@@ -15,7 +15,8 @@ import { iconCount, libraryTitle, searchIcons } from './icons.js';
 import { availableMediaTools, generateImage, imageProviders, imageSearchUrl, listMedia, mediaLibraryUrl, searchImages } from './mediaTools.js';
 import { availableWebTools, fetchWebPage, webSearch, webSearchProvider } from './webTools.js';
 import { createReviewTools } from './reviewTools.js';
-import { isArchetypeHidden, isElementHidden } from './clientConfig.js';
+import { customCodeAllowed, isArchetypeHidden, isElementHidden } from './clientConfig.js';
+import { listComponents } from './components.js';
 // Client-side design tools for the AI Copilot. The design lives in the browser as the v2
 // builder store, so every mutation is applied to the live runtime and recorded as one or more
 // undoable commands. Whole pages are composed atomically; surgical follow-up edits still use
@@ -100,6 +101,9 @@ export function createCopilotTools(runtime, builder) {
         };
     };
 
+    // The layers of a component copy an AI can fill: key, type, and current text.
+    const componentKeys = (root) => { const out = []; const walk = (item) => { if (item.settings?.componentKey) out.push({ key: item.settings.componentKey, type: item.type, text: item.settings.text || item.settings.title || undefined }); (item.children || []).forEach(walk); }; walk(root); return out; };
+
     const capabilities = () => {
         const groups = {};
         // Legacy and shelved types stay registered (existing pages keep rendering, tools can still
@@ -134,6 +138,27 @@ export function createCopilotTools(runtime, builder) {
                 guidance: 'The design system is tokens plus named section archetypes. Set the palette once with set_design_tokens (or pass preset), then compose with compose_page/compose_section using archetype names and variants. Archetypes emit real editable elements styled only from tokens, so a human can reproduce any composition from the Elements library and the Theme controls.',
             },
             elements: groups,
+            layerStyles: {
+                guidance: 'Every layer accepts these style keys in styles.<device>.<state>, beside ordinary CSS properties. Prefer them to custom CSS: they stay editable in the design panel.',
+                themeColours: 'Use var(--ink-t-accent), var(--ink-t-text), var(--ink-t-muted), var(--ink-t-bg), var(--ink-t-surface), var(--ink-t-border), var(--ink-t-accent-contrast) as colour values so the layer follows the theme. Sizes: var(--ink-t-h1)…var(--ink-t-h5), var(--ink-t-small), var(--ink-t-radius), var(--ink-t-gap), var(--ink-t-section-pad).',
+                keys: {
+                    'text-fill': ['accent', 'sunset', 'ocean', 'aurora', 'mono'],
+                    'clip-shape': ['circle', 'ellipse', 'pill', 'triangle', 'diamond', 'hexagon', 'arch', 'slant', 'ticket'],
+                    'mask-fade': ['bottom', 'top', 'sides', 'edges', 'radial'],
+                    'backdrop-blur': '{ size: 16, unit: "px" } — frosted glass over what is behind the layer',
+                    'line-clamp': 'number of lines before text is cut with an ellipsis',
+                    'text-wrap': ['balance', 'pretty', 'nowrap'],
+                    'grid-column': 'e.g. "span 2" or "1 / -1" inside a grid parent', 'grid-row': 'e.g. "span 2"',
+                    'justify-self': ['start', 'center', 'end', 'stretch'],
+                    'mix-blend-mode': ['multiply', 'screen', 'overlay', 'soft-light', 'difference', 'luminosity'],
+                    'pointer-events': ['none — decoration that clicks pass through'],
+                },
+                example: { desktop: { base: { 'text-fill': 'aurora', 'text-wrap': 'balance', 'font-size': 'var(--ink-t-h1)' } }, mobile: { base: { 'font-size': { size: 40, unit: 'px' } } } },
+            },
+            components: {
+                onThisSite: listComponents(runtime.document.data.settings).map((entry) => ({ id: entry.id, name: entry.name })),
+                guidance: 'A component is a reusable layer shared by every page on the site. When a design repeats (cards, plans, testimonials, nav), build one, call create_component on it, then insert_component for the others and change only their text/images. update_component_copies sends one copy\'s design to all copies; each keeps its own content.',
+            },
             icons: {
                 libraries: ['material', 'lucide', 'phosphor'].map((library) => ({ library, title: libraryTitle(library), count: iconCount(library) })),
                 valueShape: 'A bare name is a Material Symbols ligature and must be a real snake_case Material name ("arrow_forward"). Prefix another library as "lucide:eye-off" or "phosphor:eye-slash" to store that vendored icon.',
@@ -174,7 +199,7 @@ export function createCopilotTools(runtime, builder) {
                 searchProvider: canSearchWeb() ? webSearchProvider() : null,
                 guidance: webGuidance(),
             },
-            customCode: { css: true, javascript: true, designKitClasses: true, maximumCharactersEach: MAX_CUSTOM_CODE_LENGTH },
+            customCode: { allowed: customCodeAllowed(), css: customCodeAllowed(), javascript: customCodeAllowed(), designKitClasses: true, maximumCharactersEach: MAX_CUSTOM_CODE_LENGTH, guidance: customCodeAllowed() ? 'Custom CSS/JS is allowed but is the last resort: layerStyles covers most effects and stays editable in the panel.' : 'This site cannot save custom CSS or JavaScript; any call that writes it fails. Build every effect from layerStyles, interactions and motion.' },
             shaderFills: { presets: SHADER_PRESETS.map(([id]) => id), setting: 'shaderFill', example: { enabled: true, preset: 'mesh-gradient', speed: .5, intensity: .7 }, customShader: CUSTOM_SHADER_EXAMPLE, guidance: 'Apply shader fills to existing layers with set_shader_fill. Custom GLSL compiles before applying and stays editable in Fill.' },
             composition: {
                 maximumNodes: MAX_TREE_NODES,
@@ -306,6 +331,10 @@ export function createCopilotTools(runtime, builder) {
 
     const validateCustomCode = (value, label) => {
         const text = String(value || '');
+        const current = label === 'CSS' ? builder.customCode.getCss() : builder.customCode.getJs();
+        if (text.trim() && text !== current && !customCodeAllowed()) {
+            throw new TypeError(`This site cannot save custom ${label}. Style layers with node styles instead (get_capabilities.layerStyles lists gradients, blur, shapes, fades, grid placement and theme colours), and use set_interactions / motion for behaviour.`);
+        }
         if (text.length > MAX_CUSTOM_CODE_LENGTH) throw new RangeError(`${label} exceeds ${MAX_CUSTOM_CODE_LENGTH} characters.`);
         return text;
     };
@@ -357,7 +386,7 @@ export function createCopilotTools(runtime, builder) {
         const parent = target?.node || null;
         if (parent && !runtime.elements.get(parent.type).acceptsChildren) throw new TypeError('Target cannot contain children.');
         const node = materialize(args.tree, parent);
-        const insertion = { parentId: parent?.id || null, index: parent ? (parent.children?.length || 0) : runtime.document.data.children.length };
+        const insertion = { parentId: parent?.id || null, index: parent ? (parent.children?.length || 0) : runtime.rootAppendIndex() };
         runtime.history.execute({ label: 'AI add layout', do: () => runtime.document.insert(node, insertion), undo: () => runtime.document.remove(node.id) });
         runtime.selection.select(node.id);
         return withWarnings({ ok: true, nodes: total, id: node.id }, treeStyleWarnings(args.tree));
@@ -444,7 +473,7 @@ export function createCopilotTools(runtime, builder) {
         const parent = target?.node || null;
         if (parent && !runtime.elements.get(parent.type).acceptsChildren) throw new TypeError('Target cannot contain children.');
         const node = materialize(built.spec, parent);
-        const insertion = { parentId: parent?.id || null, index: parent ? (parent.children?.length || 0) : runtime.document.data.children.length };
+        const insertion = { parentId: parent?.id || null, index: parent ? (parent.children?.length || 0) : runtime.rootAppendIndex() };
         const settingsBefore = clone(runtime.document.data.settings);
         const patch = designSystemPatch(settingsBefore, tokens);
         runtime.history.execute({
@@ -608,7 +637,7 @@ export function createCopilotTools(runtime, builder) {
                     if (!runtime.elements.has(args.type)) return `unknown element type: ${args.type}`;
                     if (isElementHidden(args.type)) return `"${args.type}" is not available on this site`;
                     if (target && !runtime.elements.get(target.node.type).acceptsChildren) return 'target cannot contain children';
-                    const node = runtime.insert(args.type, { parentId: target?.node.id || null, index: target ? (target.node.children?.length || 0) : runtime.document.data.children.length }, { settings: args.settings, styles: args.styles });
+                    const node = runtime.insert(args.type, { parentId: target?.node.id || null, index: target ? (target.node.children?.length || 0) : runtime.rootAppendIndex() }, { settings: args.settings, styles: args.styles });
                     runtime.selection.select(node.id);
                     return asJson(withWarnings({ ok: true, id: node.id, type: node.type }, styleWarnings(args.styles)));
                 }
@@ -628,6 +657,25 @@ export function createCopilotTools(runtime, builder) {
                     const insertionIndex = args.position === 'inside' ? siblings.length : siblings.findIndex((node) => node.id === destination.node.id) + (args.position === 'after' ? 1 : 0);
                     runtime.move(target.node.id, { parentId, index: Math.max(0, insertionIndex) }); return 'ok';
                 }
+                case 'create_component': {
+                    if (!target) return 'element not found';
+                    if (runtime.componentOf(target.node.id)) return asJson({ ok: false, error: 'That layer is already part of a component.' });
+                    const id = runtime.createComponent(target.node.id, typeof args.name === 'string' ? args.name.trim().slice(0, 80) : '');
+                    return asJson({ ok: Boolean(id), componentId: id, copyId: target.node.id });
+                }
+                case 'insert_component': {
+                    if (!runtime.document.data.settings.components?.[args.componentId]) return asJson({ ok: false, error: 'Unknown componentId; get_capabilities.components.onThisSite lists them.' });
+                    const parent = target && runtime.elements.get(target.node.type).acceptsChildren ? target.node : null;
+                    const destination = parent ? { parentId: parent.id, index: parent.children?.length || 0 } : (target ? { parentId: target.parent?.id || null, index: (target.parent ? target.parent.children : runtime.document.data.children).findIndex((node) => node.id === target.node.id) + 1 } : {});
+                    const node = runtime.insertComponent(args.componentId, destination);
+                    if (node && args.settings && typeof args.settings === 'object') {
+                        // Content overrides addressed by componentKey: { "<componentKey>": { text, src, url, ... } }.
+                        const byKey = new Map(); const walk = (item) => { if (item.settings?.componentKey) byKey.set(item.settings.componentKey, item); (item.children || []).forEach(walk); }; walk(runtime.document.get(node.id));
+                        Object.entries(args.settings).forEach(([key, patch]) => { const layer = byKey.get(key); if (layer && patch && typeof patch === 'object') runtime.update(layer.id, { settings: patch }, 'AI fill component copy'); });
+                    }
+                    return asJson({ ok: Boolean(node), id: node?.id, layers: node ? componentKeys(runtime.document.get(node.id)) : [] });
+                }
+                case 'update_component_copies': if (!target) return 'element not found'; return asJson({ ok: runtime.pushComponent(target.node.id) });
                 case 'remove_element': if (!target) return 'element not found'; runtime.remove(target.node.id); return 'ok';
                 case 'duplicate_element': if (!target) return 'element not found'; runtime.duplicate(target.node.id); return 'ok';
                 case 'set_custom_css':
@@ -709,6 +757,9 @@ export function createCopilotTools(runtime, builder) {
         { name: 'update_element', description: 'Change an element settings such as copy, tag, URL, icon, or CSS classes.', parameters: { type: 'object', properties: { path: { type: 'string' }, id: { type: 'string' }, settings: { type: 'object' } }, required: ['settings'] } },
         { name: 'set_styles', description: 'Merge responsive styles into one element. Shape is {desktop:{base:{}},tablet:{base:{}},mobile:{base:{}}}.', parameters: { type: 'object', properties: { path: { type: 'string' }, id: { type: 'string' }, styles: { type: 'object' } }, required: ['styles'] } },
         { name: 'move_element', description: 'Move an element before, after, or inside another element.', parameters: { type: 'object', properties: { path: { type: 'string' }, id: { type: 'string' }, targetPath: { type: 'string' }, targetId: { type: 'string' }, position: { type: 'string', enum: ['before', 'after', 'inside'] } }, required: ['position'] } },
+        { name: 'create_component', description: 'Turn an existing layer (path/id) into a reusable component shared by every page of the site. Use it for any design that repeats: build the first card/plan/testimonial, then create_component, then insert_component for the rest.', parameters: { type: 'object', properties: { path: { type: 'string' }, id: { type: 'string' }, name: { type: 'string' } } } },
+        { name: 'insert_component', description: 'Place a copy of a component inside a container (path/id) or after a layer. settings maps componentKey → content overrides, e.g. { "k1": { "text": "Fast" } }; the result lists each copy layer\'s key, type and text.', parameters: { type: 'object', properties: { componentId: { type: 'string' }, path: { type: 'string' }, id: { type: 'string' }, settings: { type: 'object', additionalProperties: true } }, required: ['componentId'] } },
+        { name: 'update_component_copies', description: 'Send the design of this component copy (path/id inside it) to the component and every copy on the site. Each copy keeps its own text, images and links.', parameters: { type: 'object', properties: { path: { type: 'string' }, id: { type: 'string' } } } },
         { name: 'remove_element', description: 'Remove an element and its children.', parameters: { type: 'object', properties: { path: { type: 'string' }, id: { type: 'string' } } } },
         { name: 'duplicate_element', description: 'Duplicate an element as a sibling.', parameters: { type: 'object', properties: { path: { type: 'string' }, id: { type: 'string' } } } },
         { name: 'set_custom_css', description: 'Replace page-level custom CSS. Scope design classes under .ink-canvas-root and preserve responsive behavior.', parameters: { type: 'object', properties: { css: { type: 'string' } }, required: ['css'] } },
@@ -721,7 +772,7 @@ export function createCopilotTools(runtime, builder) {
         { name: 'redo', description: 'Redo the last undone change.', parameters: { type: 'object', properties: {} } },
     ];
 
-    const MUTATING_TOOLS = new Set(['set_shader_fill', 'set_interactions', 'set_motion_group', 'set_sticky', 'compose_landing_page', 'compose_page', 'compose_section', 'set_design_tokens', 'replace_page', 'append_tree', 'insert_element', 'update_element', 'set_styles', 'move_element', 'remove_element', 'duplicate_element', 'set_custom_css', 'set_custom_js', 'css_edit', 'undo', 'redo']);
+    const MUTATING_TOOLS = new Set(['set_shader_fill', 'set_interactions', 'set_motion_group', 'set_sticky', 'compose_landing_page', 'compose_page', 'compose_section', 'set_design_tokens', 'replace_page', 'append_tree', 'insert_element', 'update_element', 'set_styles', 'move_element', 'remove_element', 'duplicate_element', 'create_component', 'insert_component', 'update_component_copies', 'set_custom_css', 'set_custom_js', 'css_edit', 'undo', 'redo']);
     const context = () => ({
         selection: [...runtime.selection.selectedIds].map((id) => { const node = runtime.document.get(id); return node ? { id, type: node.type, label: node.settings.label || labelOf(node) } : null; }).filter(Boolean),
         device: runtime.responsive.device,

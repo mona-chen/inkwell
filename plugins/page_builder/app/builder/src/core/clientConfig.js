@@ -30,3 +30,10 @@ export function isElementHidden(type) {
     const key = String(type ?? '').trim().toLowerCase();
     return key.length > 0 && hiddenElementTypes().has(key);
 }
+
+// Whether this site may save page-level custom CSS/JS. The server refuses it on sites without the
+// custom_code capability, so the builder (and its AI) must style with layer styles instead.
+// Hosts that say nothing keep the old behaviour (allowed).
+export function customCodeAllowed() {
+    return clientConfig()?.customCode !== false;
+}

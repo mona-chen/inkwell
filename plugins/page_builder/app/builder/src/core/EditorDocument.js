@@ -120,11 +120,15 @@ export default class EditorDocument {
     }
 
     insert(node, { parentId = null, index } = {}) {
+        const isFooter = (item) => (item?.type === 'site-part' && item.settings?.partKey === 'footer') || item?.settings?.role === 'footer' || item?.settings?.tag === 'footer';
         if (this.index.has(node.id)) throw new Error(`Duplicate element id: ${node.id}`);
         const parent = parentId ? this.get(parentId) : null;
         if (parent && !this.registry.accepts(parent, node)) throw new Error(`${parent.type} cannot contain ${node.type}`);
         const children = parent ? parent.children : this.data.children;
-        const insertionIndex = index == null ? children.length : Math.max(0, Math.min(index, children.length));
+        // Appending to the page with no position lands above a trailing site footer, never below it.
+        let end = children.length;
+        if (!parent && !isFooter(node)) while (end > 0 && isFooter(children[end - 1])) end -= 1;
+        const insertionIndex = index == null ? end : Math.max(0, Math.min(index, children.length));
         children.splice(insertionIndex, 0, node);
         this.reindex();
         this.emit('document:insert', { node, parentId, index: insertionIndex });
