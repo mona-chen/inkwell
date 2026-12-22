@@ -175,6 +175,23 @@ RSpec.describe "AI Writer plugin", type: :request do
         expect(AiWriter::Client.parse_tool_arguments("   ")[:reason]).to eq(:empty)
         expect(AiWriter::Client.parse_tool_arguments("[]")[:reason]).to eq(:not_an_object)
         expect(AiWriter::Client.parse_tool_arguments('{"children":[{"type":"frame"}]}')).to include(ok: true)
+        # A complete payload with one closer too many (a common DeepSeek slip) is repaired, not lost.
+        extra = AiWriter::Client.parse_tool_arguments('{"tree":{"type":"frame","settings":{"text":"a } b"},"children":[]}}}')
+        expect(extra).to include(ok: true, repaired: true)
+        expect(extra[:value].dig("tree", "settings", "text")).to eq("a } b")
+        # A payload cut short is still refused: its missing closers are never guessed.
+        expect(AiWriter::Client.parse_tool_arguments('{"tree":{"type":"frame"')[:reason]).to eq(:unparseable)
+        expect(AiWriter::Client.parse_tool_arguments('{"a":"}}}')[:reason]).to eq(:unparseable)
+        # A closer that skips an open object: the skipped one is closed first.
+        skipped = AiWriter::Client.parse_tool_arguments('{"tree":{"children":[{"type":"frame"]}}')
+        expect(skipped).to include(ok: true, repaired: true)
+        expect(skipped[:value].dig("tree", "children", 0, "type")).to eq("frame")
+        # A trailing comma before a closer.
+        expect(AiWriter::Client.parse_tool_arguments('{"a":[1,2,],}')).to include(ok: true, repaired: true)
+        # Missing closers at the end are supplied only when the provider finished the message.
+        expect(AiWriter::Client.parse_tool_arguments('{"tree":{"type":"frame"', complete: true)).to include(ok: true, repaired: true)
+        expect(AiWriter::Client.parse_tool_arguments('{"tree":{"type":"frame"', complete: false)[:reason]).to eq(:unparseable)
+        expect(AiWriter::Client.parse_tool_arguments('{"tree":{"text":"cut', complete: true)[:reason]).to eq(:unparseable)
       end
 
       # The two failures need opposite corrections — split the work vs. send it — so the wording has

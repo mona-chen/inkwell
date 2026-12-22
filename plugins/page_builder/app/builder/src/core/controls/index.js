@@ -1267,7 +1267,7 @@ export function gradient(panel, control, node, value, row) {
     const color = (source) => { const channels = colorChannels(source); return { hex: colorHex(channels), alpha: Math.round(channels.a * 100) }; };
     const parsed = (() => {
         const match = /^linear-gradient\((.*)\)$/i.exec(String(value || '').trim());
-        if (!match) return { angle: 90, stops: [{ color: '#6ec1e4', alpha: 100, position: 0 }, { color: '#4054b2', alpha: 100, position: 100 }] };
+        if (!match) return { angle: 90, stops: [{ color: '#7c5cff', alpha: 100, position: 0 }, { color: '#22c1c3', alpha: 100, position: 100 }] };
         const parts = split(match[1]); const anglePart = /^(-?\d+(?:\.\d+)?)deg$/i.exec(parts[0]);
         const stopParts = anglePart ? parts.slice(1) : parts; const count = Math.max(1, stopParts.length - 1);
         return { angle: anglePart ? Number(anglePart[1]) : 90, stops: stopParts.map((part, index) => { const position = /\s+(-?\d+(?:\.\d+)?)%\s*$/.exec(part); const rawColor = position ? part.slice(0, position.index).trim() : part; const parsedColor = color(rawColor); return { color: parsedColor.hex, alpha: parsedColor.alpha, position: position ? Number(position[1]) : Math.round(index / count * 100) }; }) };

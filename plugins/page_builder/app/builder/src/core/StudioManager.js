@@ -22,7 +22,13 @@ export default class StudioManager {
         document.querySelector('[data-studio-breakpoints]')?.addEventListener('click', () => this.builder.breakpoints.setEnabled(!this.builder.breakpoints.enabled), { signal: this.abort.signal });
         this.renderTools();
         this.canvasChrome = new CanvasChromeManager(this.builder).mount();
-        this.on('history:change', () => { this.revision++; this.renderSaveStatus(); });
+        this.on('history:change', () => { this.revision++; this.renderSaveStatus(); this.scheduleAutosave(); });
+        // Work is never only in the tab: edits (the author's and the AI's) save as a draft shortly
+        // after they stop, and leaving with unsaved work asks first. Publishing stays a deliberate act.
+        window.addEventListener('beforeunload', (event) => {
+            if (this.revision === this.savedRevision) return;
+            event.preventDefault(); event.returnValue = '';
+        }, { signal: this.abort.signal });
         this.on('frame:draw-end', () => this.setTool('select'));
         this.on('frame:draw', () => this.setTool('frame', false));
         this.on('selection:change', () => { if (!this.runtime.dragDrop.frameDraw && this.tool !== 'comment') this.setTool('select'); });
@@ -41,7 +47,7 @@ export default class StudioManager {
     on(name, handler) { this.unsubscribers.push(this.runtime.events.on(name, handler)); }
 
     destroy() {
-        this.abort.abort(); this.unsubscribers.forEach((off) => off()); this.unsubscribers = [];
+        clearTimeout(this.autosaveTimer); this.abort.abort(); this.unsubscribers.forEach((off) => off()); this.unsubscribers = [];
         this.canvasChrome?.destroy(); this.layers?.destroy(); this.toolbar?.remove();
     }
 
@@ -176,6 +182,16 @@ export default class StudioManager {
         notice.querySelector('[data-reason]').textContent = String(error?.message || 'The server did not accept the save.').replace(/^Forbidden:\s*/, '');
     }
 
+    scheduleAutosave(delay = 2500) {
+        clearTimeout(this.autosaveTimer);
+        if (typeof window.persistBuilderDocument !== 'function') return;
+        this.autosaveTimer = setTimeout(() => {
+            if (this.revision === this.savedRevision) return;
+            if (this.saving || document.getElementById('inkSaveError')) return this.scheduleAutosave(delay);
+            this.saveDraft();
+        }, delay);
+    }
+
     async saveDraft() {
         if (this.saving || typeof window.persistBuilderDocument !== 'function') return;
         window.applyCustomCode?.();
@@ -185,6 +201,7 @@ export default class StudioManager {
             const payload = await window.persistBuilderDocument(false);
             if (payload.preview_url) window.previewPageUrl = payload.preview_url;
             this.savedRevision = revision; this.renderSaveStatus();
+            if (this.revision !== revision) this.scheduleAutosave();
             return payload;
         } catch (error) {
             this.renderSaveStatus('Retry save');

@@ -45,6 +45,6 @@
 .ink-el-image-link { display: block; max-width: 100%; }
 .ink-el-image-figure { margin: 0; max-width: 100%; }
 .ink-el-image-figure img { display: block; width: 100%; height: auto; }
-.ink-el-image-figure figcaption { margin-top: .5em; color: #7a7a7a; font-size: .9em; text-align: center; }
+.ink-el-image-figure figcaption { margin-top: .5em; color: var(--ink-t-muted, #6b7280); font-size: .9em; text-align: center; }
 .ink-el-image.is-align-center { margin-inline: auto; }
 .ink-el-image.is-align-right { margin-left: auto; }

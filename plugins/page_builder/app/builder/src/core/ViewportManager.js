@@ -69,7 +69,9 @@ export default class ViewportManager {
         if (!root) return null;
         const elements = [...root.children].filter((node) => node.matches('.ink-element'));
         if (!elements.length) return null;
-        return Math.max(320, Math.ceil(Math.max(...elements.map((node) => node.getBoundingClientRect().bottom))));
+        // Never shorter than one screen of this device: a page with one small section is still a
+        // page, and the frame must not jump from 900px to 320px on the first edit. It only grows.
+        return Math.max(DEFAULTS[this.device].height, Math.ceil(Math.max(...elements.map((node) => node.getBoundingClientRect().bottom))));
     }
     followsContent(device = this.device) { return this.autoHeight[device] !== false; }
     // Called after the design changes. Only ever moves the frame edge: the camera, the page data,

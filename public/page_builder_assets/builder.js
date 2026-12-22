@@ -1453,7 +1453,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
 
 var CANVAS_BASE_CSS = "\n:root{--ink-color-primary:#6750ff;--ink-color-secondary:#64748b;--ink-color-text:#1f2328;--ink-color-accent:#8b5cf6;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;color:var(--ink-color-text);background:#fff}\n*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{min-height:100vh}.ink-canvas-root{min-height:100vh}\nimg,svg,video,canvas{display:block;max-width:100%}button,input,select,textarea{font:inherit}a{color:inherit}\n.ink-element{position:relative;min-width:0}.ink-editor-overlay,.ink-editor-empty,.ink-editor-root-empty,.ink-editor-context-menu,.ink-editor-drop-line{display:none}\n";
-var EDITOR_CANVAS_CSS = "\nbody.ink-builder-design .ink-editor-overlay{position:absolute;inset:0;z-index:9990;pointer-events:none;display:block}\nbody.ink-builder-design .ink-canvas-root:has(> .ink-element){padding-top:28px}\nbody.ink-builder-design .ink-element:hover>.ink-editor-overlay{box-shadow:0 0 0 1px #a4afb7}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]:hover>.ink-editor-overlay{box-shadow:none}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]:hover>.ink-editor-overlay::after{content:\"\";position:absolute;inset:1px;outline:1px dashed #6d7882}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"].ink-is-selected>.ink-editor-overlay::after{display:none}\nbody.ink-builder-design .ink-editor-toolbar{position:absolute;top:0;right:0;display:flex;height:24px;overflow:hidden;background:#54595f;color:#fff;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;transition:opacity .12s}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-editor-toolbar{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"widget\"].ink-is-selected>.ink-editor-overlay>.ink-editor-toolbar{background:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-element[data-ink-kind=\"widget\"]>.ink-editor-overlay>.ink-editor-toolbar{border-radius:0 0 0 3px}\nbody.ink-builder-design .ink-element[data-ink-kind=\"section\"]>.ink-editor-overlay>.ink-editor-toolbar{top:auto;right:auto;bottom:0;left:0;flex-direction:row-reverse;border-radius:0 5px 0 0;background:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-editor-toolbar{top:auto;right:auto;bottom:0;left:0;flex-direction:row-reverse;border-radius:0 3px 0 0;background:#7a7a7a}\nbody.ink-builder-design .ink-element[data-ink-kind=\"container\"]>.ink-editor-overlay{box-shadow:0 0 0 1px #0099ff}\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"container\"]>.ink-editor-overlay{box-shadow:0 0 0 2px #0099ff}\nbody.ink-builder-design .ink-element[data-ink-kind=\"container\"]>.ink-editor-overlay>.ink-editor-toolbar{top:-24px;right:auto;left:50%;height:24px;transform:translateX(-50%);flex-direction:row;border-radius:0;background:#0099ff;color:#17191c;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);padding-inline:8px}\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"section\"]>.ink-editor-overlay>.ink-editor-toolbar,\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-editor-toolbar,\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"container\"]>.ink-editor-overlay>.ink-editor-toolbar{background:#0099ff}\nbody.ink-builder-design .ink-editor-toolbar button{display:flex;width:28px;height:24px;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;pointer-events:auto}\nbody.ink-builder-design .ink-editor-toolbar button:hover{background:rgba(0,0,0,.18)}body.ink-builder-design .ink-editor-toolbar .material-symbols-rounded{font-size:15px}\nbody.ink-builder-design .ink-editor-toolbar .ink-canvas-action-icon{display:block;width:15px;height:15px;stroke:currentColor}\n/* Imported/native nodes keep their authored DOM pristine. Their editor chrome is portalled to\n   the iframe body, so selection and actions behave like ordinary elements without becoming\n   extra children that break captured :first-child/direct-child selectors. */\nbody.ink-builder-design .ink-imported-floating-chrome{position:fixed;z-index:9992;display:block;border:2px solid var(--ink-editor-accent,#0099ff);pointer-events:none}\nbody.ink-builder-design .ink-imported-floating-chrome.is-container{border-color:#0099ff}\nbody.ink-builder-design .ink-imported-floating-chrome>.ink-editor-toolbar{top:-24px;right:0;opacity:1;pointer-events:auto;background:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-imported-floating-chrome.is-container>.ink-editor-toolbar{left:50%;right:auto;padding-inline:8px;transform:translateX(-50%);background:#0099ff;color:#17191c;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%)}\n\n/* Empty frame \u2014 a quiet tinted slot with one clear way to fill it, not a dashed drop zone */\nbody.ink-builder-design .ink-editor-empty,body.ink-builder-design .ink-editor-root-empty{position:relative;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid rgba(124,92,255,.18);background:rgba(124,92,255,.035);color:#8a8f98;font-family:Inter,system-ui,sans-serif;transition:background .15s,border-color .15s}\nbody.ink-builder-design .ink-editor-empty:hover,body.ink-builder-design .ink-editor-root-empty:hover{border-color:rgba(124,92,255,.45);background:rgba(124,92,255,.06)}\nbody.ink-builder-design .ink-editor-root-empty{width:100%;max-width:1160px;min-height:220px;margin:32px auto;padding:40px 16px;border-radius:12px}\nbody.ink-builder-design .ink-editor-empty{width:100%;min-height:72px;padding:14px 12px;border-radius:8px}\nbody.ink-builder-design .ink-empty-actions{display:flex;gap:6px;align-items:center;justify-content:center}\nbody.ink-builder-design .ink-empty-action{display:inline-flex;height:28px;gap:4px;align-items:center;justify-content:center;padding:0 10px 0 8px;border:1px solid rgba(17,24,39,.1);border-radius:999px;background:#fff;color:#374151;font:500 12px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(17,24,39,.06);transition:border-color .15s,color .15s,box-shadow .15s}\nbody.ink-builder-design .ink-empty-action.is-primary{border-color:transparent;background:#7c5cff;color:#fff;box-shadow:0 1px 2px rgba(124,92,255,.3)}\nbody.ink-builder-design .ink-empty-action:hover{border-color:rgba(124,92,255,.5);color:#5b3fe0;box-shadow:0 2px 6px rgba(17,24,39,.08)}\nbody.ink-builder-design .ink-empty-action.is-primary:hover{background:#6a48f5;color:#fff}\nbody.ink-builder-design .ink-empty-action .material-symbols-rounded{font-size:16px}\nbody.ink-builder-design .ink-empty-caption{font-size:11px;line-height:1.4;color:#9aa0a8}\nbody.ink-builder-design .ink-editor-empty .ink-empty-caption{display:none}\n\n/* Structure preset gallery \u2014 a wide visual state, not an overlapping popover */\nbody.ink-builder-design .ink-empty-presets{display:flex;width:100%;max-width:650px;flex-direction:column;gap:14px}\nbody.ink-builder-design .ink-empty-presets[hidden]{display:none}\nbody.ink-builder-design .ink-empty-presets-header{display:flex;gap:8px;align-items:center}\nbody.ink-builder-design .ink-empty-back{display:flex;width:26px;height:26px;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:#a4afb7;cursor:pointer}\nbody.ink-builder-design .ink-empty-back:hover{background:rgba(0,0,0,.06);color:#495157}\nbody.ink-builder-design .ink-empty-back .material-symbols-rounded{font-size:18px}\nbody.ink-builder-design .ink-empty-presets-title{font-size:13px;font-weight:500;color:#495157}\nbody.ink-builder-design .ink-empty-preset-list{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}\nbody.ink-builder-design .ink-empty-preset{display:flex;flex-direction:column;gap:6px;align-items:center;padding:8px 6px;border:0;background:transparent;color:#495157;font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer}\nbody.ink-builder-design .ink-empty-preset:hover{color:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-empty-preset-bars{display:flex;width:88px;height:40px;gap:3px;align-items:stretch}\nbody.ink-builder-design .ink-empty-preset-bars i{display:block;border:1px solid #a4afb7;border-radius:2px;background:#fff;transition:background .15s,border-color .15s}\nbody.ink-builder-design .ink-empty-preset:hover .ink-empty-preset-bars i{border-color:var(--ink-editor-accent,#0099ff);background:color-mix(in srgb,var(--ink-editor-accent,#0099ff) 12%,#fff)}\n\n/* Column resize handles + percentage feedback */\nbody.ink-builder-design .ink-el-column-resize{position:absolute;z-index:2;top:0;bottom:0;width:9px;cursor:col-resize;pointer-events:auto}\nbody.ink-builder-design .ink-el-column-resize.is-e{right:-5px}\nbody.ink-builder-design .ink-el-column-resize.is-w{left:-5px}\nbody.ink-builder-design .ink-el-column-resize::after{content:\"\";position:absolute;top:0;bottom:0;left:50%;width:2px;background:transparent;transition:background .15s}\nbody.ink-builder-design .ink-element:hover>.ink-editor-overlay .ink-el-column-resize::after,body.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay .ink-el-column-resize::after{background:rgba(255,255,255,.7)}\nbody.ink-builder-design .ink-el-column-percent{position:fixed;z-index:9999;padding:4px 8px;border-radius:5px;background:#2c2c2c;color:#fff;font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .12s;transform:translate(-50%,-100%)}\n\n/* Drag & drop indicators */\nbody.ink-builder-design .ink-element[data-ink-drop-position=\"inside\"]{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-imported-element[data-ink-drop-position=\"inside\"]{outline:2px solid var(--ink-editor-accent,#0099ff);outline-offset:-2px}\nbody.ink-builder-design .ink-element[data-ink-drop-position=\"inside\"].ink-el-columns>*,body.ink-builder-design .ink-el-columns[data-ink-drop-position=\"inside\"]{box-shadow:none}\nbody.ink-builder-design [data-ink-drop-position=\"before\"]{box-shadow:inset 0 4px 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design [data-ink-drop-position=\"before\"][data-ink-drop-axis=\"row\"]{box-shadow:inset 4px 0 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design [data-ink-drop-position=\"after\"]{box-shadow:inset 0 -4px 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design [data-ink-drop-position=\"after\"][data-ink-drop-axis=\"row\"]{box-shadow:inset -4px 0 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-editor-drop-line{position:absolute;z-index:9995;display:block;background:var(--ink-editor-accent,#0099ff);pointer-events:none;border-radius:2px}\nbody.ink-builder-design .ink-editor-drop-line.is-before{top:0;left:0;right:0;height:4px}\nbody.ink-builder-design .ink-editor-drop-line.is-after{bottom:0;left:0;right:0;height:4px}\n\nbody.ink-builder-design .ink-editor-context-menu{position:fixed;z-index:10000;display:flex;width:180px;flex-direction:column;padding:5px 0;border:1px solid #d5dadf;border-radius:5px;background:#fff;box-shadow:0 2px 15px rgba(0,0,0,.2);font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;color:#495157}\nbody.ink-builder-design .ink-editor-context-menu button{display:flex;gap:10px;align-items:center;padding:8px 14px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}\nbody.ink-builder-design .ink-editor-context-menu button:hover{background:#f1f3f5;color:var(--ink-editor-accent,#0099ff)}body.ink-builder-design .ink-editor-context-menu button:disabled{opacity:.4;cursor:not-allowed}body.ink-builder-design .ink-editor-context-menu span.material-symbols-rounded{font-size:16px}\nbody.ink-builder-design .ink-editor-inline-toolbar{position:absolute;z-index:9996;display:flex;top:calc(100% + 2px);left:0;padding:2px;border-radius:3px;background:#26292c;color:#fff;pointer-events:auto;box-shadow:0 2px 10px rgba(0,0,0,.2)}\nbody.ink-builder-design .ink-editor-inline-toolbar button{display:flex;width:26px;height:26px;align-items:center;justify-content:center;border:0;border-radius:3px;background:transparent;color:#fff;font-size:12px;cursor:pointer}\nbody.ink-builder-design .ink-editor-inline-toolbar button:hover{background:rgba(255,255,255,.15)}\n\nbody.ink-builder-design .ink-element[data-ink-hidden].ink-is-selected>.ink-editor-overlay::after{display:none}\n\n/* Rotate handle \u2014 a drag knob above the selection, Framer-style. Revealed only when the\n   element is selected and never in Preview. The stem connects the knob to the selection. */\nbody.ink-builder-design .ink-rotate-handle{position:absolute;left:50%;top:-32px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink-editor-accent,#0099ff);border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none;opacity:0;cursor:-webkit-grab;cursor:grab;transition:opacity .12s}\nbody.ink-builder-design .ink-rotate-handle::before{content:\"\";position:absolute;left:50%;bottom:-8px;width:1px;height:8px;background:var(--ink-editor-accent,#0099ff);transform:translateX(-50%)}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-rotate-handle{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-rotate-handle{display:none}\nbody.ink-builder-design .ink-rotate-tooltip{position:fixed;z-index:10000;transform:translate(-50%,calc(-100% - 8px));padding:2px 5px;border-radius:3px;background:#17191c;color:#fff;font:10px/14px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.22)}\n/* Resize handles \u2014 corner squares and edge bars, shown on selection */\nbody.ink-builder-design .ink-resize-handle{position:absolute;pointer-events:none;opacity:0;transition:opacity .12s}\nbody.ink-builder-design .ink-resize-handle.is-corner{width:7px;height:7px;background:#fff;border:1.5px solid var(--ink-editor-accent,#0099ff);z-index:9991}\nbody.ink-builder-design .ink-resize-handle.is-edge{background:var(--ink-editor-accent,#0099ff);z-index:9991}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"n\"],body.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"s\"]{left:20%;right:20%;height:4px;border-radius:2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"e\"],body.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"w\"]{top:20%;bottom:20%;width:4px;border-radius:2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"n\"]{top:-2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"s\"]{bottom:-2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"e\"]{right:-2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"w\"]{left:-2px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"nw\"]{top:-4px;left:-4px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"ne\"]{top:-4px;right:-4px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"se\"]{bottom:-4px;right:-4px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"sw\"]{bottom:-4px;left:-4px}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-resize-handle{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-resize-handle{display:none}\n/* Radius handle \u2014 drag knob inset from the top-right corner, Framer-style.\n   Offset inward to avoid colliding with the NE resize handle. */\nbody.ink-builder-design .ink-radius-handle{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--ink-editor-accent,#0099ff);border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2);pointer-events:none;opacity:0;cursor:crosshair;z-index:9991;transition:opacity .12s}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-radius-handle{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-radius-handle{display:none}\nbody.ink-builder-design.ink-is-resizing,body.ink-builder-design.ink-is-resizing *{cursor:inherit!important;user-select:none!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"nw\"]{cursor:nwse-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"ne\"]{cursor:nesw-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"se\"]{cursor:nwse-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"sw\"]{cursor:nesw-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"n\"],body.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"s\"]{cursor:ns-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"e\"],body.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"w\"]{cursor:ew-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-radius-handle{cursor:crosshair!important}\nbody.ink-builder-design .ink-resize-tooltip{position:fixed;z-index:10000;transform:translate(-50%,calc(-100% - 8px));padding:2px 5px;border-radius:3px;background:#17191c;color:#fff;font:10px/14px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.22)}\nbody.ink-builder-design.ink-is-rotating,body.ink-builder-design.ink-is-rotating *{cursor:grabbing!important;user-select:none!important}\n\n/* Hidden + locked element states (Phase 4 navigator toggles) */\nbody.ink-builder-design .ink-element[data-ink-hidden]{opacity:.4}\nbody.ink-builder-design .ink-element[data-ink-hidden]>.ink-editor-overlay{box-shadow:inset 0 0 0 1px dashed #6d7882}\nbody.ink-builder-design .ink-element[data-ink-hidden]>.ink-editor-overlay::after{content:\"hidden\";position:absolute;top:2px;left:2px;padding:1px 5px;border-radius:2px;background:rgba(84,89,95,.85);color:#fff;font:9px/12px Inter,ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px}\nbody.ink-builder-design .ink-editor-overlay.is-locked{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.04) 0 6px,transparent 6px 12px)}\nbody.ink-builder-design .ink-editor-overlay.is-locked::after{content:\"lock\";font-family:\"Material Symbols Rounded\";position:absolute;right:2px;bottom:2px;font-size:15px;color:#6d7882}\nbody.ink-builder-design .ink-element[data-ink-locked]{cursor:not-allowed}\nbody.ink-builder-design.ink-is-position-dragging,body.ink-builder-design.ink-is-position-dragging *{cursor:grabbing!important;user-select:none!important}\nbody.ink-builder-design .ink-element.ink-is-position-dragging>.ink-editor-overlay{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design.ink-is-drawing-frame,body.ink-builder-design.ink-is-drawing-frame *{cursor:crosshair!important;user-select:none!important}\nbody.ink-builder-design .ink-frame-draw-preview{position:fixed;z-index:10001;border:1px solid #55b7ff;background:rgba(85,183,255,.12);pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.75) inset}\nbody.ink-builder-design .ink-marquee-selection{position:fixed;z-index:10001;border:1px solid var(--ink-editor-accent,#0099ff);background:color-mix(in srgb,var(--ink-editor-accent,#0099ff) 14%,transparent);pointer-events:none}\nbody.ink-builder-design .ink-position-tooltip{position:fixed;z-index:10000;transform:translate(-50%,calc(-100% - 8px));padding:3px 7px;border-radius:4px;background:#17191c;color:#fff;font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.28)}\nbody.ink-builder-design .ink-snap-guide{position:fixed;z-index:9998;background:#ff4ec7;pointer-events:none}\nbody.ink-builder-design .ink-snap-guide.is-vertical{width:1px}\nbody.ink-builder-design .ink-snap-guide.is-horizontal{height:1px}\nbody.ink-builder-design .ink-snap-guide.is-parent-center{background:#55b7ff}\nbody.ink-builder-design .ink-distance-measure{position:fixed;z-index:9999;color:#ff4ec7;pointer-events:none}\nbody.ink-builder-design .ink-distance-measure.is-horizontal{height:1px;border-top:1px solid currentColor}\nbody.ink-builder-design .ink-distance-measure.is-vertical{width:1px;border-left:1px solid currentColor}\nbody.ink-builder-design .ink-distance-measure::before,body.ink-builder-design .ink-distance-measure::after{content:\"\";position:absolute;background:currentColor}\nbody.ink-builder-design .ink-distance-measure.is-horizontal::before,body.ink-builder-design .ink-distance-measure.is-horizontal::after{top:-3px;width:1px;height:7px}\nbody.ink-builder-design .ink-distance-measure.is-horizontal::before{left:0}body.ink-builder-design .ink-distance-measure.is-horizontal::after{right:0}\nbody.ink-builder-design .ink-distance-measure.is-vertical::before,body.ink-builder-design .ink-distance-measure.is-vertical::after{left:-3px;width:7px;height:1px}\nbody.ink-builder-design .ink-distance-measure.is-vertical::before{top:0}body.ink-builder-design .ink-distance-measure.is-vertical::after{bottom:0}\nbody.ink-builder-design .ink-distance-measure span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:1px 4px;border-radius:3px;background:#17191c;color:#fff;font:10px/14px Inter,ui-sans-serif,system-ui,sans-serif;white-space:nowrap}\n";
+var EDITOR_CANVAS_CSS = "\nbody.ink-builder-design .ink-editor-overlay{position:absolute;inset:0;z-index:9990;pointer-events:none;display:block}\nbody.ink-builder-design .ink-canvas-root:has(> .ink-element){padding-top:28px}\nbody.ink-builder-design .ink-element:hover>.ink-editor-overlay{box-shadow:0 0 0 1px #a4afb7}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]:hover>.ink-editor-overlay{box-shadow:none}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]:hover>.ink-editor-overlay::after{content:\"\";position:absolute;inset:1px;outline:1px dashed #6d7882}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"].ink-is-selected>.ink-editor-overlay::after{display:none}\nbody.ink-builder-design .ink-editor-toolbar{position:absolute;top:0;right:0;display:flex;height:24px;overflow:hidden;background:#17191c;color:#fff;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;transition:opacity .12s}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-editor-toolbar{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"widget\"].ink-is-selected>.ink-editor-overlay>.ink-editor-toolbar{background:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-element[data-ink-kind=\"widget\"]>.ink-editor-overlay>.ink-editor-toolbar{border-radius:0 0 0 3px}\nbody.ink-builder-design .ink-element[data-ink-kind=\"section\"]>.ink-editor-overlay>.ink-editor-toolbar{top:auto;right:auto;bottom:0;left:0;flex-direction:row-reverse;border-radius:0 5px 0 0;background:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-editor-toolbar{top:auto;right:auto;bottom:0;left:0;flex-direction:row-reverse;border-radius:0 3px 0 0;background:#2a2d31}\nbody.ink-builder-design .ink-element[data-ink-kind=\"container\"]>.ink-editor-overlay{box-shadow:0 0 0 1px #0099ff}\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"container\"]>.ink-editor-overlay{box-shadow:0 0 0 2px #0099ff}\nbody.ink-builder-design .ink-element[data-ink-kind=\"container\"]>.ink-editor-overlay>.ink-editor-toolbar{top:-24px;right:auto;left:50%;height:24px;transform:translateX(-50%);flex-direction:row;border-radius:0;background:#0099ff;color:#17191c;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);padding-inline:8px}\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"section\"]>.ink-editor-overlay>.ink-editor-toolbar,\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-editor-toolbar,\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"container\"]>.ink-editor-overlay>.ink-editor-toolbar{background:#0099ff}\nbody.ink-builder-design .ink-editor-toolbar button{display:flex;width:28px;height:24px;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;pointer-events:auto}\nbody.ink-builder-design .ink-editor-toolbar button:hover{background:rgba(0,0,0,.18)}body.ink-builder-design .ink-editor-toolbar .material-symbols-rounded{font-size:15px}\nbody.ink-builder-design .ink-editor-toolbar .ink-canvas-action-icon{display:block;width:15px;height:15px;stroke:currentColor}\n/* Imported/native nodes keep their authored DOM pristine. Their editor chrome is portalled to\n   the iframe body, so selection and actions behave like ordinary elements without becoming\n   extra children that break captured :first-child/direct-child selectors. */\nbody.ink-builder-design .ink-imported-floating-chrome{position:fixed;z-index:9992;display:block;border:2px solid var(--ink-editor-accent,#0099ff);pointer-events:none}\nbody.ink-builder-design .ink-imported-floating-chrome.is-container{border-color:#0099ff}\nbody.ink-builder-design .ink-imported-floating-chrome>.ink-editor-toolbar{top:-24px;right:0;opacity:1;pointer-events:auto;background:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-imported-floating-chrome.is-container>.ink-editor-toolbar{left:50%;right:auto;padding-inline:8px;transform:translateX(-50%);background:#0099ff;color:#17191c;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%)}\n\n/* The AI at work: what it just built settles in, and what it touched glows once */\nbody.ink-builder-design .ink-ai-enter{animation:ink-ai-enter .55s cubic-bezier(.2,.7,.2,1) both}\nbody.ink-builder-design .ink-ai-touched{outline:2px solid rgba(124,92,255,.85);outline-offset:-2px;animation:ink-ai-glow 1.6s ease-out forwards}\n@keyframes ink-ai-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n@keyframes ink-ai-glow{0%{outline-color:rgba(124,92,255,.95);box-shadow:0 0 0 6px rgba(124,92,255,.16)}70%{outline-color:rgba(124,92,255,.6);box-shadow:0 0 0 0 rgba(124,92,255,0)}100%{outline-color:rgba(124,92,255,0)}}\n@media (prefers-reduced-motion:reduce){body.ink-builder-design .ink-ai-enter{animation:none}body.ink-builder-design .ink-ai-touched{animation-duration:.01s}}\n\n/* Empty frame \u2014 a quiet tinted slot with one clear way to fill it, not a dashed drop zone */\nbody.ink-builder-design .ink-editor-empty,body.ink-builder-design .ink-editor-root-empty{position:relative;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid rgba(124,92,255,.18);background:rgba(124,92,255,.035);color:#8a8f98;font-family:Inter,system-ui,sans-serif;transition:background .15s,border-color .15s}\nbody.ink-builder-design .ink-editor-empty:hover,body.ink-builder-design .ink-editor-root-empty:hover{border-color:rgba(124,92,255,.45);background:rgba(124,92,255,.06)}\nbody.ink-builder-design .ink-editor-root-empty{width:100%;max-width:1160px;min-height:220px;margin:32px auto;padding:40px 16px;border-radius:12px}\nbody.ink-builder-design .ink-editor-empty{width:100%;min-height:72px;padding:14px 12px;border-radius:8px}\nbody.ink-builder-design .ink-empty-actions{display:flex;gap:6px;align-items:center;justify-content:center}\nbody.ink-builder-design .ink-empty-action{display:inline-flex;height:28px;gap:4px;align-items:center;justify-content:center;padding:0 10px 0 8px;border:1px solid rgba(17,24,39,.1);border-radius:999px;background:#fff;color:#374151;font:500 12px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(17,24,39,.06);transition:border-color .15s,color .15s,box-shadow .15s}\nbody.ink-builder-design .ink-empty-action.is-primary{border-color:transparent;background:#7c5cff;color:#fff;box-shadow:0 1px 2px rgba(124,92,255,.3)}\nbody.ink-builder-design .ink-empty-action:hover{border-color:rgba(124,92,255,.5);color:#5b3fe0;box-shadow:0 2px 6px rgba(17,24,39,.08)}\nbody.ink-builder-design .ink-empty-action.is-primary:hover{background:#6a48f5;color:#fff}\nbody.ink-builder-design .ink-empty-action .material-symbols-rounded{font-size:16px}\nbody.ink-builder-design .ink-empty-caption{font-size:11px;line-height:1.4;color:#9aa0a8}\nbody.ink-builder-design .ink-editor-empty .ink-empty-caption{display:none}\n\n/* Structure preset gallery \u2014 a wide visual state, not an overlapping popover */\nbody.ink-builder-design .ink-empty-presets{display:flex;width:100%;max-width:650px;flex-direction:column;gap:14px}\nbody.ink-builder-design .ink-empty-presets[hidden]{display:none}\nbody.ink-builder-design .ink-empty-presets-header{display:flex;gap:8px;align-items:center}\nbody.ink-builder-design .ink-empty-back{display:flex;width:26px;height:26px;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:#a4afb7;cursor:pointer}\nbody.ink-builder-design .ink-empty-back:hover{background:rgba(0,0,0,.06);color:#495157}\nbody.ink-builder-design .ink-empty-back .material-symbols-rounded{font-size:18px}\nbody.ink-builder-design .ink-empty-presets-title{font-size:13px;font-weight:500;color:#495157}\nbody.ink-builder-design .ink-empty-preset-list{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}\nbody.ink-builder-design .ink-empty-preset{display:flex;flex-direction:column;gap:6px;align-items:center;padding:8px 6px;border:0;background:transparent;color:#495157;font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer}\nbody.ink-builder-design .ink-empty-preset:hover{color:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-empty-preset-bars{display:flex;width:88px;height:40px;gap:3px;align-items:stretch}\nbody.ink-builder-design .ink-empty-preset-bars i{display:block;border:1px solid #a4afb7;border-radius:2px;background:#fff;transition:background .15s,border-color .15s}\nbody.ink-builder-design .ink-empty-preset:hover .ink-empty-preset-bars i{border-color:var(--ink-editor-accent,#0099ff);background:color-mix(in srgb,var(--ink-editor-accent,#0099ff) 12%,#fff)}\n\n/* Column resize handles + percentage feedback */\nbody.ink-builder-design .ink-el-column-resize{position:absolute;z-index:2;top:0;bottom:0;width:9px;cursor:col-resize;pointer-events:auto}\nbody.ink-builder-design .ink-el-column-resize.is-e{right:-5px}\nbody.ink-builder-design .ink-el-column-resize.is-w{left:-5px}\nbody.ink-builder-design .ink-el-column-resize::after{content:\"\";position:absolute;top:0;bottom:0;left:50%;width:2px;background:transparent;transition:background .15s}\nbody.ink-builder-design .ink-element:hover>.ink-editor-overlay .ink-el-column-resize::after,body.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay .ink-el-column-resize::after{background:rgba(255,255,255,.7)}\nbody.ink-builder-design .ink-el-column-percent{position:fixed;z-index:9999;padding:4px 8px;border-radius:5px;background:#2c2c2c;color:#fff;font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .12s;transform:translate(-50%,-100%)}\n\n/* Drag & drop indicators */\nbody.ink-builder-design .ink-element[data-ink-drop-position=\"inside\"]{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-imported-element[data-ink-drop-position=\"inside\"]{outline:2px solid var(--ink-editor-accent,#0099ff);outline-offset:-2px}\nbody.ink-builder-design .ink-element[data-ink-drop-position=\"inside\"].ink-el-columns>*,body.ink-builder-design .ink-el-columns[data-ink-drop-position=\"inside\"]{box-shadow:none}\nbody.ink-builder-design [data-ink-drop-position=\"before\"]{box-shadow:inset 0 4px 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design [data-ink-drop-position=\"before\"][data-ink-drop-axis=\"row\"]{box-shadow:inset 4px 0 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design [data-ink-drop-position=\"after\"]{box-shadow:inset 0 -4px 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design [data-ink-drop-position=\"after\"][data-ink-drop-axis=\"row\"]{box-shadow:inset -4px 0 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-editor-drop-line{position:absolute;z-index:9995;display:block;background:var(--ink-editor-accent,#0099ff);pointer-events:none;border-radius:2px}\nbody.ink-builder-design .ink-editor-drop-line.is-before{top:0;left:0;right:0;height:4px}\nbody.ink-builder-design .ink-editor-drop-line.is-after{bottom:0;left:0;right:0;height:4px}\n\nbody.ink-builder-design .ink-editor-context-menu{position:fixed;z-index:10000;display:flex;width:180px;flex-direction:column;padding:5px 0;border:1px solid #d5dadf;border-radius:5px;background:#fff;box-shadow:0 2px 15px rgba(0,0,0,.2);font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;color:#495157}\nbody.ink-builder-design .ink-editor-context-menu button{display:flex;gap:10px;align-items:center;padding:8px 14px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}\nbody.ink-builder-design .ink-editor-context-menu button:hover{background:#f1f3f5;color:var(--ink-editor-accent,#0099ff)}body.ink-builder-design .ink-editor-context-menu button:disabled{opacity:.4;cursor:not-allowed}body.ink-builder-design .ink-editor-context-menu span.material-symbols-rounded{font-size:16px}\nbody.ink-builder-design .ink-editor-inline-toolbar{position:absolute;z-index:9996;display:flex;top:calc(100% + 2px);left:0;padding:2px;border-radius:3px;background:#26292c;color:#fff;pointer-events:auto;box-shadow:0 2px 10px rgba(0,0,0,.2)}\nbody.ink-builder-design .ink-editor-inline-toolbar button{display:flex;width:26px;height:26px;align-items:center;justify-content:center;border:0;border-radius:3px;background:transparent;color:#fff;font-size:12px;cursor:pointer}\nbody.ink-builder-design .ink-editor-inline-toolbar button:hover{background:rgba(255,255,255,.15)}\n\nbody.ink-builder-design .ink-element[data-ink-hidden].ink-is-selected>.ink-editor-overlay::after{display:none}\n\n/* Rotate handle \u2014 a drag knob above the selection, Framer-style. Revealed only when the\n   element is selected and never in Preview. The stem connects the knob to the selection. */\nbody.ink-builder-design .ink-rotate-handle{position:absolute;left:50%;top:-32px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink-editor-accent,#0099ff);border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none;opacity:0;cursor:-webkit-grab;cursor:grab;transition:opacity .12s}\nbody.ink-builder-design .ink-rotate-handle::before{content:\"\";position:absolute;left:50%;bottom:-8px;width:1px;height:8px;background:var(--ink-editor-accent,#0099ff);transform:translateX(-50%)}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-rotate-handle{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-rotate-handle{display:none}\nbody.ink-builder-design .ink-rotate-tooltip{position:fixed;z-index:10000;transform:translate(-50%,calc(-100% - 8px));padding:2px 5px;border-radius:3px;background:#17191c;color:#fff;font:10px/14px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.22)}\n/* Resize handles \u2014 corner squares and edge bars, shown on selection */\nbody.ink-builder-design .ink-resize-handle{position:absolute;pointer-events:none;opacity:0;transition:opacity .12s}\nbody.ink-builder-design .ink-resize-handle.is-corner{width:7px;height:7px;background:#fff;border:1.5px solid var(--ink-editor-accent,#0099ff);z-index:9991}\nbody.ink-builder-design .ink-resize-handle.is-edge{background:var(--ink-editor-accent,#0099ff);z-index:9991}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"n\"],body.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"s\"]{left:20%;right:20%;height:4px;border-radius:2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"e\"],body.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"w\"]{top:20%;bottom:20%;width:4px;border-radius:2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"n\"]{top:-2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"s\"]{bottom:-2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"e\"]{right:-2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"w\"]{left:-2px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"nw\"]{top:-4px;left:-4px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"ne\"]{top:-4px;right:-4px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"se\"]{bottom:-4px;right:-4px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"sw\"]{bottom:-4px;left:-4px}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-resize-handle{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-resize-handle{display:none}\n/* Radius handle \u2014 drag knob inset from the top-right corner, Framer-style.\n   Offset inward to avoid colliding with the NE resize handle. */\nbody.ink-builder-design .ink-radius-handle{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--ink-editor-accent,#0099ff);border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2);pointer-events:none;opacity:0;cursor:crosshair;z-index:9991;transition:opacity .12s}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-radius-handle{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-radius-handle{display:none}\nbody.ink-builder-design.ink-is-resizing,body.ink-builder-design.ink-is-resizing *{cursor:inherit!important;user-select:none!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"nw\"]{cursor:nwse-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"ne\"]{cursor:nesw-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"se\"]{cursor:nwse-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"sw\"]{cursor:nesw-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"n\"],body.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"s\"]{cursor:ns-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"e\"],body.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"w\"]{cursor:ew-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-radius-handle{cursor:crosshair!important}\nbody.ink-builder-design .ink-resize-tooltip{position:fixed;z-index:10000;transform:translate(-50%,calc(-100% - 8px));padding:2px 5px;border-radius:3px;background:#17191c;color:#fff;font:10px/14px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.22)}\nbody.ink-builder-design.ink-is-rotating,body.ink-builder-design.ink-is-rotating *{cursor:grabbing!important;user-select:none!important}\n\n/* Hidden + locked element states (Phase 4 navigator toggles) */\nbody.ink-builder-design .ink-element[data-ink-hidden]{opacity:.4}\nbody.ink-builder-design .ink-element[data-ink-hidden]>.ink-editor-overlay{box-shadow:inset 0 0 0 1px dashed #6d7882}\nbody.ink-builder-design .ink-element[data-ink-hidden]>.ink-editor-overlay::after{content:\"hidden\";position:absolute;top:2px;left:2px;padding:1px 5px;border-radius:2px;background:rgba(84,89,95,.85);color:#fff;font:9px/12px Inter,ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px}\nbody.ink-builder-design .ink-editor-overlay.is-locked{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.04) 0 6px,transparent 6px 12px)}\nbody.ink-builder-design .ink-editor-overlay.is-locked::after{content:\"lock\";font-family:\"Material Symbols Rounded\";position:absolute;right:2px;bottom:2px;font-size:15px;color:#6d7882}\nbody.ink-builder-design .ink-element[data-ink-locked]{cursor:not-allowed}\nbody.ink-builder-design.ink-is-position-dragging,body.ink-builder-design.ink-is-position-dragging *{cursor:grabbing!important;user-select:none!important}\nbody.ink-builder-design .ink-element.ink-is-position-dragging>.ink-editor-overlay{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design.ink-is-drawing-frame,body.ink-builder-design.ink-is-drawing-frame *{cursor:crosshair!important;user-select:none!important}\nbody.ink-builder-design .ink-frame-draw-preview{position:fixed;z-index:10001;border:1px solid #55b7ff;background:rgba(85,183,255,.12);pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.75) inset}\nbody.ink-builder-design .ink-marquee-selection{position:fixed;z-index:10001;border:1px solid var(--ink-editor-accent,#0099ff);background:color-mix(in srgb,var(--ink-editor-accent,#0099ff) 14%,transparent);pointer-events:none}\nbody.ink-builder-design .ink-position-tooltip{position:fixed;z-index:10000;transform:translate(-50%,calc(-100% - 8px));padding:3px 7px;border-radius:4px;background:#17191c;color:#fff;font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.28)}\nbody.ink-builder-design .ink-snap-guide{position:fixed;z-index:9998;background:#ff4ec7;pointer-events:none}\nbody.ink-builder-design .ink-snap-guide.is-vertical{width:1px}\nbody.ink-builder-design .ink-snap-guide.is-horizontal{height:1px}\nbody.ink-builder-design .ink-snap-guide.is-parent-center{background:#55b7ff}\nbody.ink-builder-design .ink-distance-measure{position:fixed;z-index:9999;color:#ff4ec7;pointer-events:none}\nbody.ink-builder-design .ink-distance-measure.is-horizontal{height:1px;border-top:1px solid currentColor}\nbody.ink-builder-design .ink-distance-measure.is-vertical{width:1px;border-left:1px solid currentColor}\nbody.ink-builder-design .ink-distance-measure::before,body.ink-builder-design .ink-distance-measure::after{content:\"\";position:absolute;background:currentColor}\nbody.ink-builder-design .ink-distance-measure.is-horizontal::before,body.ink-builder-design .ink-distance-measure.is-horizontal::after{top:-3px;width:1px;height:7px}\nbody.ink-builder-design .ink-distance-measure.is-horizontal::before{left:0}body.ink-builder-design .ink-distance-measure.is-horizontal::after{right:0}\nbody.ink-builder-design .ink-distance-measure.is-vertical::before,body.ink-builder-design .ink-distance-measure.is-vertical::after{left:-3px;width:7px;height:1px}\nbody.ink-builder-design .ink-distance-measure.is-vertical::before{top:0}body.ink-builder-design .ink-distance-measure.is-vertical::after{bottom:0}\nbody.ink-builder-design .ink-distance-measure span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:1px 4px;border-radius:3px;background:#17191c;color:#fff;font:10px/14px Inter,ui-sans-serif,system-ui,sans-serif;white-space:nowrap}\n";
 var BuilderV2 = /*#__PURE__*/function () {
   function BuilderV2() {
     var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
@@ -1679,65 +1679,99 @@ var BuilderV2 = /*#__PURE__*/function () {
       // Ungroup works while users are actively arranging layers on the canvas.
       this.iframeDoc.addEventListener('keydown', this.onKeyDown);
     }
+
+    // Lets the author watch the AI work: the canvas follows each change, a new section settles in,
+    // and an edited layer glows once. Scrolling is skipped while the author is dragging or typing.
+  }, {
+    key: "revealAiChange",
+    value: function revealAiChange(id) {
+      var _this4 = this;
+      var _ref3 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+        _ref3$entering = _ref3.entering,
+        entering = _ref3$entering === void 0 ? false : _ref3$entering;
+      if (!id || !this.canvasRoot) return;
+      requestAnimationFrame(function () {
+        var _this4$iframeDoc, _this4$runtime$drag, _this4$iframeDoc2;
+        var element = _this4.canvasRoot.querySelector("[data-ink-element-id=\"".concat(CSS.escape(id), "\"]"));
+        if (!element) return;
+        var busy = ((_this4$iframeDoc = _this4.iframeDoc) === null || _this4$iframeDoc === void 0 || (_this4$iframeDoc = _this4$iframeDoc.activeElement) === null || _this4$iframeDoc === void 0 ? void 0 : _this4$iframeDoc.isContentEditable) || ((_this4$runtime$drag = _this4.runtime.drag) === null || _this4$runtime$drag === void 0 ? void 0 : _this4$runtime$drag.active);
+        if (!busy) element.scrollIntoView({
+          behavior: 'smooth',
+          block: element.offsetHeight > (((_this4$iframeDoc2 = _this4.iframeDoc) === null || _this4$iframeDoc2 === void 0 || (_this4$iframeDoc2 = _this4$iframeDoc2.defaultView) === null || _this4$iframeDoc2 === void 0 ? void 0 : _this4$iframeDoc2.innerHeight) || 800) * 0.8 ? 'start' : 'center'
+        });
+        var cls = entering ? 'ink-ai-enter' : 'ink-ai-touched';
+        element.classList.remove('ink-ai-enter', 'ink-ai-touched');
+        void element.offsetWidth;
+        element.classList.add(cls);
+        setTimeout(function () {
+          return element.classList.remove(cls);
+        }, entering ? 700 : 1700);
+      });
+    }
   }, {
     key: "bindEditorState",
     value: function bindEditorState() {
-      var _this4 = this;
-      this.runtime.events.on('selection:change', function (_ref3) {
-        var id = _ref3.id,
-          _ref3$ids = _ref3.ids,
-          ids = _ref3$ids === void 0 ? id ? [id] : [] : _ref3$ids;
-        _this4.canvasRoot.querySelectorAll('.ink-is-selected').forEach(function (element) {
+      var _this5 = this;
+      this.runtime.events.on('selection:change', function (_ref4) {
+        var _document$querySelect;
+        var id = _ref4.id,
+          _ref4$ids = _ref4.ids,
+          ids = _ref4$ids === void 0 ? id ? [id] : [] : _ref4$ids;
+        _this5.canvasRoot.querySelectorAll('.ink-is-selected').forEach(function (element) {
           return element.classList.remove('ink-is-selected');
         });
         ids.forEach(function (selectedId) {
-          var _this4$canvasRoot$que;
-          return (_this4$canvasRoot$que = _this4.canvasRoot.querySelector("[data-ink-element-id=\"".concat(CSS.escape(selectedId), "\"]"))) === null || _this4$canvasRoot$que === void 0 ? void 0 : _this4$canvasRoot$que.classList.add('ink-is-selected');
+          var _this5$canvasRoot$que;
+          return (_this5$canvasRoot$que = _this5.canvasRoot.querySelector("[data-ink-element-id=\"".concat(CSS.escape(selectedId), "\"]"))) === null || _this5$canvasRoot$que === void 0 ? void 0 : _this5$canvasRoot$que.classList.add('ink-is-selected');
         });
-        if (id && window.sidebarTabManager) window.sidebarTabManager.openTab(document.querySelector('[data-tab="controls"]'));
+        // Selecting a layer opens its design controls, except while the Agent tab is open: the AI
+        // selects what it builds, and clicking a layer there points the AI at it. Neither should
+        // take the conversation away; Design is one click away.
+        var agentOpen = ((_document$querySelect = document.querySelector('[data-tab="copilot"]')) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.getAttribute('aria-selected')) === 'true';
+        if (id && !agentOpen && window.sidebarTabManager) window.sidebarTabManager.openTab(document.querySelector('[data-tab="controls"]'));
       });
-      this.runtime.events.on('responsive:change', function (_ref4) {
-        var device = _ref4.device;
-        return _this4.applyDeviceWidth(device);
+      this.runtime.events.on('responsive:change', function (_ref5) {
+        var device = _ref5.device;
+        return _this5.applyDeviceWidth(device);
       });
-      this.runtime.events.on('document:settings', function (_ref5) {
-        var settings = _ref5.settings;
+      this.runtime.events.on('document:settings', function (_ref6) {
+        var settings = _ref6.settings;
         var title = document.querySelector('.ink-appbar-document-name');
         if (title) title.textContent = (settings === null || settings === void 0 ? void 0 : settings.title) || 'Untitled';
       });
       this.runtime.events.on('library:open', function () {
-        var _ref6 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
-          parentId = _ref6.parentId;
-        return _this4.openPanelScreen('elements', {
+        var _ref7 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+          parentId = _ref7.parentId;
+        return _this5.openPanelScreen('elements', {
           preserveSelection: Boolean(parentId)
         });
       });
-      this.runtime.events.on('history:change', function (_ref7) {
-        var canUndo = _ref7.canUndo,
-          canRedo = _ref7.canRedo;
+      this.runtime.events.on('history:change', function (_ref8) {
+        var canUndo = _ref8.canUndo,
+          canRedo = _ref8.canRedo;
         var undo = document.querySelector('.ink-appbar button[title="Undo"]');
         if (undo) undo.disabled = !canUndo;
         var redo = document.querySelector('.ink-appbar button[title="Redo"]');
         if (redo) redo.disabled = !canRedo;
       });
       this.runtime.events.on('canvas:render', function () {
-        _this4.runtime.selection.selectedIds.forEach(function (id) {
-          var _this4$canvasRoot$que2;
-          return (_this4$canvasRoot$que2 = _this4.canvasRoot.querySelector("[data-ink-element-id=\"".concat(CSS.escape(id), "\"]"))) === null || _this4$canvasRoot$que2 === void 0 ? void 0 : _this4$canvasRoot$que2.classList.add('ink-is-selected');
+        _this5.runtime.selection.selectedIds.forEach(function (id) {
+          var _this5$canvasRoot$que2;
+          return (_this5$canvasRoot$que2 = _this5.canvasRoot.querySelector("[data-ink-element-id=\"".concat(CSS.escape(id), "\"]"))) === null || _this5$canvasRoot$que2 === void 0 ? void 0 : _this5$canvasRoot$que2.classList.add('ink-is-selected');
         });
       });
       // The frame height follows the design, so a section added below the fold is visible without
       // dragging the frame grip. Structural edits sync after the render; style edits are debounced
       // so live typing never resizes the frame mid-keystroke. A pinned frame is left alone.
       var syncFrameHeight = function syncFrameHeight() {
-        var _this4$viewport;
-        return (_this4$viewport = _this4.viewport) === null || _this4$viewport === void 0 ? void 0 : _this4$viewport.syncHeightToContent();
+        var _this5$viewport;
+        return (_this5$viewport = _this5.viewport) === null || _this5$viewport === void 0 ? void 0 : _this5$viewport.syncHeightToContent();
       };
       this.runtime.events.on('canvas:render', function () {
         return requestAnimationFrame(syncFrameHeight);
       });
       ['document:insert', 'document:remove', 'document:move', 'document:replace'].forEach(function (event) {
-        return _this4.runtime.events.on(event, function () {
+        return _this5.runtime.events.on(event, function () {
           return requestAnimationFrame(syncFrameHeight);
         });
       });
@@ -1753,9 +1787,9 @@ var BuilderV2 = /*#__PURE__*/function () {
     key: "openPanelScreen",
     value: function openPanelScreen(screen) {
       var _this$runtime;
-      var _ref8 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
-        _ref8$preserveSelecti = _ref8.preserveSelection,
-        preserveSelection = _ref8$preserveSelecti === void 0 ? false : _ref8$preserveSelecti;
+      var _ref9 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+        _ref9$preserveSelecti = _ref9.preserveSelection,
+        preserveSelection = _ref9$preserveSelecti === void 0 ? false : _ref9$preserveSelecti;
       var panel = (_this$runtime = this.runtime) === null || _this$runtime === void 0 ? void 0 : _this$runtime.panel;
       if (panel && ['elements', 'site', 'history'].includes(screen)) {
         if (screen === 'elements' && !preserveSelection) panel.insertionParentId = null;
@@ -1879,22 +1913,22 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "initHotkeys",
     value: function initHotkeys() {
-      var _this5 = this;
+      var _this6 = this;
       this.hotkeys = document.createElement('div');
       this.hotkeys.className = 'ink-hotkeys';
       this.hotkeys.hidden = true;
       var shortcuts = [['⌘/Ctrl + K', 'Open the finder'], ['?', 'Show keyboard shortcuts'], ['⌘/Ctrl + Z', 'Undo'], ['⌘/Ctrl + Shift + Z / Ctrl + Y', 'Redo'], ['⌘/Ctrl + G', 'Group selected sibling layers'], ['⌘/Ctrl + Shift + G', 'Ungroup selected group'], ['⌥ + ⌘/Ctrl + G', 'Frame selected sibling layers'], ['⌘/Ctrl + D', 'Duplicate selection'], ['⌘/Ctrl + C', 'Copy element'], ['⌘/Ctrl + V', 'Paste element'], ['⌘/Ctrl + Shift + C', 'Copy styles'], ['⌘/Ctrl + Shift + V', 'Paste styles'], ['⌘/Ctrl + S', 'Save draft'], ['V / H', 'Select / pan'], ['Space + drag', 'Pan canvas temporarily'], ['Arrow / Shift + Arrow', 'Nudge positioned layers 1 / 10 px'], ['F / T / I', 'Frame / text / insert'], ['Shift + 1 / Shift + 2', 'Fit canvas / zoom to selection'], ['+ / − / 0', 'Zoom in / out / actual size'], ['Delete / Backspace', 'Delete selection'], ['Shift / ⌘ + click', 'Multi-select'], ['Double-click text', 'Inline edit'], ['Escape', 'Deselect / close']];
-      this.hotkeys.innerHTML = "<div class=\"ink-hotkeys-surface\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Keyboard shortcuts\"><header><strong>Keyboard shortcuts</strong><button type=\"button\" data-close aria-label=\"Close\">\xD7</button></header><dl>".concat(shortcuts.map(function (_ref9) {
-        var _ref10 = _slicedToArray(_ref9, 2),
-          keys = _ref10[0],
-          action = _ref10[1];
+      this.hotkeys.innerHTML = "<div class=\"ink-hotkeys-surface\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Keyboard shortcuts\"><header><strong>Keyboard shortcuts</strong><button type=\"button\" data-close aria-label=\"Close\">\xD7</button></header><dl>".concat(shortcuts.map(function (_ref10) {
+        var _ref11 = _slicedToArray(_ref10, 2),
+          keys = _ref11[0],
+          action = _ref11[1];
         return "<div><dt><kbd>".concat(keys, "</kbd></dt><dd>").concat(action, "</dd></div>");
       }).join(''), "</dl><p>History is available from the toolbar and <kbd>\u2318/Ctrl + Z</kbd>.</p></div>");
       this.hotkeys.addEventListener('pointerdown', function (event) {
-        if (event.target === _this5.hotkeys) _this5.hotkeys.hidden = true;
+        if (event.target === _this6.hotkeys) _this6.hotkeys.hidden = true;
       });
       this.hotkeys.querySelector('[data-close]').addEventListener('click', function () {
-        _this5.hotkeys.hidden = true;
+        _this6.hotkeys.hidden = true;
       });
       document.body.appendChild(this.hotkeys);
     }
@@ -1911,7 +1945,7 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "clear",
     value: function clear() {
-      var _this6 = this;
+      var _this7 = this;
       var before = this.runtime.serialize();
       var empty = {
         version: 2,
@@ -1922,10 +1956,10 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.runtime.history.execute({
         label: 'Clear page',
         "do": function _do() {
-          return _this6.runtime.document.replace(empty);
+          return _this7.runtime.document.replace(empty);
         },
         undo: function undo() {
-          return _this6.runtime.document.replace(before);
+          return _this7.runtime.document.replace(before);
         }
       });
       this.runtime.selection.clear();
@@ -2025,15 +2059,15 @@ var BuilderV2 = /*#__PURE__*/function () {
     key: "insertArchetype",
     value: function insertArchetype(name) {
       var _parent, _parent$children;
-      var _ref11 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
-        variant = _ref11.variant,
-        _ref11$parentId = _ref11.parentId,
-        parentId = _ref11$parentId === void 0 ? null : _ref11$parentId,
-        _ref11$index = _ref11.index,
-        index = _ref11$index === void 0 ? null : _ref11$index,
-        content = _ref11.content,
-        media = _ref11.media,
-        sticky = _ref11.sticky;
+      var _ref12 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+        variant = _ref12.variant,
+        _ref12$parentId = _ref12.parentId,
+        parentId = _ref12$parentId === void 0 ? null : _ref12$parentId,
+        _ref12$index = _ref12.index,
+        index = _ref12$index === void 0 ? null : _ref12$index,
+        content = _ref12.content,
+        media = _ref12.media,
+        sticky = _ref12.sticky;
       var definition = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__.archetype)(name);
       if (!definition) throw new TypeError("Unknown section \"".concat(name, "\"."));
       if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_10__.isArchetypeHidden)(name)) throw new TypeError("Section \"".concat(name, "\" is not available on this site."));
@@ -2097,14 +2131,14 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "cloneSitePartInstance",
     value: function cloneSitePartInstance(part) {
-      var _this7 = this,
+      var _this8 = this,
         _reference$settings,
         _part$settings;
       var reference = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var instanceId = reference.id || crypto.randomUUID();
       var _cloneNode = function cloneNode(source) {
         var root = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
-        var node = _this7.cloneData(source);
+        var node = _this8.cloneData(source);
         var sourceId = source._sitePartSourceId || source.id || crypto.randomUUID();
         node.id = root ? instanceId : crypto.randomUUID();
         node._sitePartSourceId = sourceId;
@@ -2124,9 +2158,9 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "canonicalSitePart",
     value: function canonicalSitePart(instance) {
-      var _this8 = this;
+      var _this9 = this;
       var _canonicalize = function canonicalize(source) {
-        var node = _this8.cloneData(source);
+        var node = _this9.cloneData(source);
         node.id = source._sitePartSourceId || source.id || crypto.randomUUID();
         delete node._sitePartSourceId;
         delete node._sitePartInstanceId;
@@ -2138,15 +2172,15 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "hydrateSiteParts",
     value: function hydrateSiteParts(store) {
-      var _this9 = this;
+      var _this10 = this;
       var result = this.cloneData(store);
       var _hydrate = function hydrate(source) {
         var node = source;
         if ((source === null || source === void 0 ? void 0 : source.type) === 'site-part') {
-          var _source$settings, _this9$siteParts;
+          var _source$settings, _this10$siteParts;
           var key = (_source$settings = source.settings) === null || _source$settings === void 0 ? void 0 : _source$settings.partKey;
-          var part = key && ((_this9$siteParts = _this9.siteParts) === null || _this9$siteParts === void 0 ? void 0 : _this9$siteParts[key]);
-          if (part) return _this9.cloneSitePartInstance(part, source);
+          var part = key && ((_this10$siteParts = _this10.siteParts) === null || _this10$siteParts === void 0 ? void 0 : _this10$siteParts[key]);
+          if (part) return _this10.cloneSitePartInstance(part, source);
         }
         node.children = (node.children || []).map(_hydrate);
         return node;
@@ -2157,17 +2191,17 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "bindSitePartSync",
     value: function bindSitePartSync() {
-      var _this10 = this;
+      var _this11 = this;
       this.pendingSitePartSync = new Map();
       var contextFor = function contextFor() {
         var _root$settings, _instanceRoot, _candidate$settings;
-        var _ref12 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
-          id = _ref12.id,
-          node = _ref12.node,
-          parentId = _ref12.parentId;
-        var candidate = id && _this10.runtime.document.get(id) || parentId && _this10.runtime.document.get(parentId) || node;
+        var _ref13 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+          id = _ref13.id,
+          node = _ref13.node,
+          parentId = _ref13.parentId;
+        var candidate = id && _this11.runtime.document.get(id) || parentId && _this11.runtime.document.get(parentId) || node;
         if (!candidate) return null;
-        var path = candidate.id && _this10.runtime.document.get(candidate.id) ? _this10.runtime.document.pathTo(candidate.id) : [];
+        var path = candidate.id && _this11.runtime.document.get(candidate.id) ? _this11.runtime.document.pathTo(candidate.id) : [];
         var root = _toConsumableArray(path).reverse().find(function (item) {
           return item.type === 'site-part';
         });
@@ -2191,7 +2225,7 @@ var BuilderV2 = /*#__PURE__*/function () {
             }
             return null;
           };
-          instanceRoot = _find2(_this10.runtime.document.data.children || []);
+          instanceRoot = _find2(_this11.runtime.document.data.children || []);
         }
         var key = (root === null || root === void 0 || (_root$settings = root.settings) === null || _root$settings === void 0 ? void 0 : _root$settings.partKey) || ((_instanceRoot = instanceRoot) === null || _instanceRoot === void 0 || (_instanceRoot = _instanceRoot.settings) === null || _instanceRoot === void 0 ? void 0 : _instanceRoot.partKey) || ((_candidate$settings = candidate.settings) === null || _candidate$settings === void 0 ? void 0 : _candidate$settings.partKey);
         return key && instanceId ? {
@@ -2202,29 +2236,29 @@ var BuilderV2 = /*#__PURE__*/function () {
       var queue = function queue(payload) {
         var context = contextFor(payload);
         if (!context) return;
-        _this10.pendingSitePartSync.set(context.key, context.instanceId);
-        if (_this10.sitePartSyncQueued) return;
-        _this10.sitePartSyncQueued = true;
+        _this11.pendingSitePartSync.set(context.key, context.instanceId);
+        if (_this11.sitePartSyncQueued) return;
+        _this11.sitePartSyncQueued = true;
         queueMicrotask(function () {
-          _this10.sitePartSyncQueued = false;
-          var pending = _toConsumableArray(_this10.pendingSitePartSync.entries());
-          _this10.pendingSitePartSync.clear();
-          pending.forEach(function (_ref13) {
-            var _ref14 = _slicedToArray(_ref13, 2),
-              key = _ref14[0],
-              instanceId = _ref14[1];
-            return _this10.syncSitePartInstances(key, instanceId);
+          _this11.sitePartSyncQueued = false;
+          var pending = _toConsumableArray(_this11.pendingSitePartSync.entries());
+          _this11.pendingSitePartSync.clear();
+          pending.forEach(function (_ref14) {
+            var _ref15 = _slicedToArray(_ref14, 2),
+              key = _ref15[0],
+              instanceId = _ref15[1];
+            return _this11.syncSitePartInstances(key, instanceId);
           });
         });
       };
       ['document:update', 'document:insert', 'document:remove', 'document:move'].forEach(function (event) {
-        return _this10.runtime.events.on(event, queue);
+        return _this11.runtime.events.on(event, queue);
       });
     }
   }, {
     key: "syncSitePartInstances",
     value: function syncSitePartInstances(key, sourceInstanceId) {
-      var _this11 = this;
+      var _this12 = this;
       var roots = [];
       var _collect = function collect(nodes) {
         return nodes.forEach(function (node) {
@@ -2253,7 +2287,7 @@ var BuilderV2 = /*#__PURE__*/function () {
         return nodes.forEach(function (node, index) {
           var _node$settings5;
           if (node.type === 'site-part' && ((_node$settings5 = node.settings) === null || _node$settings5 === void 0 ? void 0 : _node$settings5.partKey) === key && node.id !== source.id) {
-            nodes[index] = _this11.cloneSitePartInstance(canonical, {
+            nodes[index] = _this12.cloneSitePartInstance(canonical, {
               id: node.id,
               settings: node.settings
             });
@@ -2269,13 +2303,13 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "getSiteParts",
     value: function getSiteParts() {
-      var _this12 = this,
+      var _this13 = this,
         _this$runtime4;
       var parts = {};
       var _visit2 = function visit(node) {
         var _node$settings6;
         if (node.type === 'site-part' && (_node$settings6 = node.settings) !== null && _node$settings6 !== void 0 && _node$settings6.partKey && !parts[node.settings.partKey]) {
-          parts[node.settings.partKey] = _this12.cloneData(_this12.siteParts[node.settings.partKey] || _this12.canonicalSitePart(node));
+          parts[node.settings.partKey] = _this13.cloneData(_this13.siteParts[node.settings.partKey] || _this13.canonicalSitePart(node));
         }
         (node.children || []).forEach(_visit2);
       };
@@ -2307,7 +2341,7 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "exportClone",
     value: function exportClone() {
-      var _this13 = this,
+      var _this14 = this,
         _clone$querySelector,
         _clone$querySelector2,
         _clone$querySelector3;
@@ -2319,7 +2353,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       // Dynamic content elements serialize as their server token (e.g. {{ blocks }}) so the
       // published page renders live data. The canvas keeps the labelled placeholder.
       clone.querySelectorAll('[data-ink-dynamic]').forEach(function (element) {
-        element.replaceWith(_this13.iframeDoc.createTextNode(element.getAttribute('data-ink-dynamic') || ''));
+        element.replaceWith(_this14.iframeDoc.createTextNode(element.getAttribute('data-ink-dynamic') || ''));
       });
       this.customCode.injectIntoClone(clone);
       (_clone$querySelector = clone.querySelector('#ink-editor-canvas-styles')) === null || _clone$querySelector === void 0 || _clone$querySelector.remove();
@@ -5629,6 +5663,7 @@ function createCopilotTools(runtime, builder) {
       },
       styleContract: {
         shape: 'styles is { desktop|tablet|mobile: { base|hover|focus|active|"state:<name>": { controlName: value } } }. A flat { base: {...} } is accepted and normalized.',
+        layout: 'A Frame with no display stacks its children vertically. display: "flex" with no flex-direction is a ROW, as in CSS: navigation bars, button groups, logo rows and side-by-side splits. Set flex-direction: "column" on tablet/mobile where a row should stack. Use display: "grid" with grid-template-columns for card grids and bento layouts.',
         valueShapes: {
           size: '{ size: 7, unit: "px" } — width, height, min/max width and height, font-size, border-radius, border-width, icon-size',
           box: '{ top, right, bottom, left, unit } — padding, margin, inset',
@@ -5759,6 +5794,51 @@ function createCopilotTools(runtime, builder) {
     return (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_5__.materializeSpec)(runtime, spec, parent);
   };
 
+  // The AI writes CSS, and in CSS `display: flex` with no direction is a row. The builder's own
+  // frames default to a column (a stack), so a nav bar the AI wrote as flex + space-between used
+  // to come out as a vertical list. Layers the AI writes follow the CSS rule: per device, a flex
+  // display with no direction gets `row`. Layers with no display keep the builder's stack.
+  var withCssFlex = function withCssFlex(styles) {
+    if (!styles || _typeof(styles) !== 'object') return styles;
+    var out = _objectSpread({}, styles);
+    Object.entries(out).forEach(function (_ref3) {
+      var _ref4 = _slicedToArray(_ref3, 2),
+        device = _ref4[0],
+        states = _ref4[1];
+      var base = states === null || states === void 0 ? void 0 : states.base;
+      if (!base || _typeof(base) !== 'object') return;
+      if (/^(inline-)?flex$/.test(String(base.display || '').trim()) && base['flex-direction'] == null) {
+        out[device] = _objectSpread(_objectSpread({}, states), {}, {
+          base: _objectSpread(_objectSpread({}, base), {}, {
+            'flex-direction': 'row'
+          })
+        });
+      }
+    });
+    return out;
+  };
+  var _cssFlexTree = function cssFlexTree(spec) {
+    return spec && _typeof(spec) === 'object' && !Array.isArray(spec) ? _objectSpread(_objectSpread({}, spec), {}, {
+      styles: withCssFlex(spec.styles),
+      children: Array.isArray(spec.children) ? spec.children.map(_cssFlexTree) : spec.children
+    }) : spec;
+  };
+  // Retired elements still render on old pages but are never written anew (see elementCatalog.js).
+  var _refuseRetired = function refuseRetired(spec) {
+    var path = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'tree';
+    if (!spec || _typeof(spec) !== 'object') return;
+    var definition = spec.type && runtime.elements.has(spec.type) ? runtime.elements.get(spec.type) : null;
+    if (definition !== null && definition !== void 0 && definition.legacy) throw new TypeError("".concat(path, " uses \"").concat(spec.type, "\", which is retired. Build it from frames, text and layer styles instead (get_capabilities lists what is available)."));
+    (Array.isArray(spec.children) ? spec.children : []).forEach(function (child, index) {
+      return _refuseRetired(child, "".concat(path, ".children[").concat(index, "]"));
+    });
+  };
+  var materializeAi = function materializeAi(spec) {
+    var parent = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+    _refuseRetired(spec);
+    return materialize(_cssFlexTree(spec), parent);
+  };
+
   // A whole tree is rejected as one unit — that is what keeps the page atomic — so the rejection
   // has to carry everything needed to fix it in ONE retry. Naming only the first problem, or only
   // "a type is missing" without saying where in a 300-node payload, leaves the composer guessing
@@ -5791,27 +5871,27 @@ function createCopilotTools(runtime, builder) {
   var styleWarnings = function styleWarnings(styles) {
     var warnings = [];
     var inspect = function inspect(settings, where) {
-      Object.entries(settings || {}).forEach(function (_ref3) {
-        var _ref4 = _slicedToArray(_ref3, 2),
-          key = _ref4[0],
-          value = _ref4[1];
+      Object.entries(settings || {}).forEach(function (_ref5) {
+        var _ref6 = _slicedToArray(_ref5, 2),
+          key = _ref6[0],
+          value = _ref6[1];
         if (!value || _typeof(value) !== 'object' || Array.isArray(value)) return;
         var shape = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.shapeOf)(value);
         if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.isUnsupportedValue)(value)) warnings.push("styles.".concat(where, ".").concat(key, " = ").concat((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.previewValue)(value), " is not a value the builder can compile; use a CSS string or a documented record."));else if (shape === 'size' && !Object.hasOwn(value, 'size')) warnings.push("styles.".concat(where, ".").concat(key, ": normalized { value, unit } to the canonical { size, unit }."));
       });
     };
-    Object.entries(styles || {}).forEach(function (_ref5) {
-      var _ref6 = _slicedToArray(_ref5, 2),
-        bucket = _ref6[0],
-        value = _ref6[1];
+    Object.entries(styles || {}).forEach(function (_ref7) {
+      var _ref8 = _slicedToArray(_ref7, 2),
+        bucket = _ref8[0],
+        value = _ref8[1];
       if (!value || _typeof(value) !== 'object') return;
       var nested = Object.keys(value).some(function (key) {
         return ['base', 'hover', 'focus', 'active'].includes(key) || key.startsWith('state:');
       });
-      if (nested) Object.entries(value).forEach(function (_ref7) {
-        var _ref8 = _slicedToArray(_ref7, 2),
-          state = _ref8[0],
-          settings = _ref8[1];
+      if (nested) Object.entries(value).forEach(function (_ref9) {
+        var _ref10 = _slicedToArray(_ref9, 2),
+          state = _ref10[0],
+          settings = _ref10[1];
         return inspect(settings, "".concat(bucket, ".").concat(state));
       });else inspect(value, bucket);
     });
@@ -5883,7 +5963,7 @@ function createCopilotTools(runtime, builder) {
     }, 0);
     if (nodeCount > MAX_TREE_NODES) throw new RangeError("Page has ".concat(nodeCount, " nodes; maximum is ").concat(MAX_TREE_NODES, "."));
     var children = specs.map(function (spec) {
-      return materialize(spec);
+      return materializeAi(spec);
     });
     var before = {
       store: runtime.serialize(),
@@ -5932,7 +6012,7 @@ function createCopilotTools(runtime, builder) {
     if ((args.path || args.id) && !target) throw new TypeError('Target not found; read_design for current IDs. No elements were inserted.');
     var parent = (target === null || target === void 0 ? void 0 : target.node) || null;
     if (parent && !runtime.elements.get(parent.type).acceptsChildren) throw new TypeError('Target cannot contain children.');
-    var node = materialize(args.tree, parent);
+    var node = materializeAi(args.tree, parent);
     var insertion = {
       parentId: (parent === null || parent === void 0 ? void 0 : parent.id) || null,
       index: parent ? ((_parent$children = parent.children) === null || _parent$children === void 0 ? void 0 : _parent$children.length) || 0 : runtime.rootAppendIndex()
@@ -5963,9 +6043,9 @@ function createCopilotTools(runtime, builder) {
   var tokensFromArgs = function tokensFromArgs(args) {
     var _args$tokens;
     return (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.normalizeTokens)(_objectSpread(_objectSpread(_objectSpread({}, args.preset ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.presetTokens)(args.preset) || {} : {}), args.tokens || {}), {}, {
-      colors: _objectSpread(_objectSpread({}, ((_args$tokens = args.tokens) === null || _args$tokens === void 0 ? void 0 : _args$tokens.colors) || {}), Object.fromEntries(Object.entries(args.palette || {}).filter(function (_ref9) {
-        var _ref10 = _slicedToArray(_ref9, 2),
-          value = _ref10[1];
+      colors: _objectSpread(_objectSpread({}, ((_args$tokens = args.tokens) === null || _args$tokens === void 0 ? void 0 : _args$tokens.colors) || {}), Object.fromEntries(Object.entries(args.palette || {}).filter(function (_ref11) {
+        var _ref12 = _slicedToArray(_ref11, 2),
+          value = _ref12[1];
         return value != null;
       })))
     }));
@@ -6363,9 +6443,9 @@ function createCopilotTools(runtime, builder) {
             var definition = runtime.elements.get(args.type);
             return asJson(_objectSpread(_objectSpread({}, compactDefinition(definition)), {}, {
               controls: definition.controls.map(function (control) {
-                return Object.fromEntries(Object.entries(control).filter(function (_ref11) {
-                  var _ref12 = _slicedToArray(_ref11, 1),
-                    key = _ref12[0];
+                return Object.fromEntries(Object.entries(control).filter(function (_ref13) {
+                  var _ref14 = _slicedToArray(_ref13, 1),
+                    key = _ref14[0];
                   return ['name', 'type', 'target', 'part', 'options', 'default', 'units', 'min', 'max', 'step', 'responsive', 'condition'].includes(key);
                 }));
               })
@@ -6377,9 +6457,9 @@ function createCopilotTools(runtime, builder) {
             type: target.node.type,
             settings: target.node.settings,
             styles: target.node.styles,
-            children: (target.node.children || []).map(function (_ref13) {
-              var id = _ref13.id,
-                type = _ref13.type;
+            children: (target.node.children || []).map(function (_ref15) {
+              var id = _ref15.id,
+                type = _ref15.type;
               return {
                 id: id,
                 type: type
@@ -6456,6 +6536,10 @@ function createCopilotTools(runtime, builder) {
           {
             var _target$node$children;
             if (!runtime.elements.has(args.type)) return "unknown element type: ".concat(args.type);
+            if (runtime.elements.get(args.type).legacy) return asJson({
+              ok: false,
+              error: "\"".concat(args.type, "\" is retired; build it from frames, text and layer styles.")
+            });
             if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isElementHidden)(args.type)) return "\"".concat(args.type, "\" is not available on this site");
             if (target && !runtime.elements.get(target.node.type).acceptsChildren) return 'target cannot contain children';
             var node = runtime.insert(args.type, {
@@ -6463,7 +6547,7 @@ function createCopilotTools(runtime, builder) {
               index: target ? ((_target$node$children = target.node.children) === null || _target$node$children === void 0 ? void 0 : _target$node$children.length) || 0 : runtime.rootAppendIndex()
             }, {
               settings: args.settings,
-              styles: args.styles
+              styles: withCssFlex(args.styles)
             });
             runtime.selection.select(node.id);
             return asJson(withWarnings({
@@ -6542,10 +6626,10 @@ function createCopilotTools(runtime, builder) {
                 (item.children || []).forEach(_walk2);
               };
               _walk2(runtime.document.get(_node2.id));
-              Object.entries(args.settings).forEach(function (_ref14) {
-                var _ref15 = _slicedToArray(_ref14, 2),
-                  key = _ref15[0],
-                  patch = _ref15[1];
+              Object.entries(args.settings).forEach(function (_ref16) {
+                var _ref17 = _slicedToArray(_ref16, 2),
+                  key = _ref17[0],
+                  patch = _ref17[1];
                 var layer = byKey.get(key);
                 if (layer && patch && _typeof(patch) === 'object') runtime.update(layer.id, {
                   settings: patch
@@ -9833,27 +9917,28 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ EditorRuntime)
 /* harmony export */ });
-/* harmony import */ var _inkShaderElement_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./inkShaderElement.js */ "./src/core/inkShaderElement.js");
-/* harmony import */ var _EventBus_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EventBus.js */ "./src/core/EventBus.js");
-/* harmony import */ var _ElementRegistry_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ElementRegistry.js */ "./src/core/ElementRegistry.js");
-/* harmony import */ var _EditorDocument_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./EditorDocument.js */ "./src/core/EditorDocument.js");
-/* harmony import */ var _CommandHistory_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./CommandHistory.js */ "./src/core/CommandHistory.js");
-/* harmony import */ var _ResponsiveManager_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./ResponsiveManager.js */ "./src/core/ResponsiveManager.js");
-/* harmony import */ var _StyleEngine_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./StyleEngine.js */ "./src/core/StyleEngine.js");
-/* harmony import */ var _ControlRegistry_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./ControlRegistry.js */ "./src/core/ControlRegistry.js");
-/* harmony import */ var _SelectionManager_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./SelectionManager.js */ "./src/core/SelectionManager.js");
-/* harmony import */ var _CanvasRenderer_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./CanvasRenderer.js */ "./src/core/CanvasRenderer.js");
-/* harmony import */ var _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./inkFoundationElements.js */ "./src/core/inkFoundationElements.js");
-/* harmony import */ var _inkMagicElements_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./inkMagicElements.js */ "./src/core/inkMagicElements.js");
-/* harmony import */ var _inkElements_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./inkElements.js */ "./src/core/inkElements.js");
-/* harmony import */ var _PanelManager_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./PanelManager.js */ "./src/core/PanelManager.js");
-/* harmony import */ var _controls_index_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./controls/index.js */ "./src/core/controls/index.js");
-/* harmony import */ var _DragDropManager_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./DragDropManager.js */ "./src/core/DragDropManager.js");
-/* harmony import */ var _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./ContextMenuManager.js */ "./src/core/ContextMenuManager.js");
-/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
-/* harmony import */ var _childHost_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./childHost.js */ "./src/core/childHost.js");
-/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
-/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _elementCatalog_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./elementCatalog.js */ "./src/core/elementCatalog.js");
+/* harmony import */ var _inkShaderElement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./inkShaderElement.js */ "./src/core/inkShaderElement.js");
+/* harmony import */ var _EventBus_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./EventBus.js */ "./src/core/EventBus.js");
+/* harmony import */ var _ElementRegistry_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ElementRegistry.js */ "./src/core/ElementRegistry.js");
+/* harmony import */ var _EditorDocument_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./EditorDocument.js */ "./src/core/EditorDocument.js");
+/* harmony import */ var _CommandHistory_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./CommandHistory.js */ "./src/core/CommandHistory.js");
+/* harmony import */ var _ResponsiveManager_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./ResponsiveManager.js */ "./src/core/ResponsiveManager.js");
+/* harmony import */ var _StyleEngine_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./StyleEngine.js */ "./src/core/StyleEngine.js");
+/* harmony import */ var _ControlRegistry_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./ControlRegistry.js */ "./src/core/ControlRegistry.js");
+/* harmony import */ var _SelectionManager_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./SelectionManager.js */ "./src/core/SelectionManager.js");
+/* harmony import */ var _CanvasRenderer_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./CanvasRenderer.js */ "./src/core/CanvasRenderer.js");
+/* harmony import */ var _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./inkFoundationElements.js */ "./src/core/inkFoundationElements.js");
+/* harmony import */ var _inkMagicElements_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./inkMagicElements.js */ "./src/core/inkMagicElements.js");
+/* harmony import */ var _inkElements_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./inkElements.js */ "./src/core/inkElements.js");
+/* harmony import */ var _PanelManager_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./PanelManager.js */ "./src/core/PanelManager.js");
+/* harmony import */ var _controls_index_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./controls/index.js */ "./src/core/controls/index.js");
+/* harmony import */ var _DragDropManager_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./DragDropManager.js */ "./src/core/DragDropManager.js");
+/* harmony import */ var _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./ContextMenuManager.js */ "./src/core/ContextMenuManager.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _childHost_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./childHost.js */ "./src/core/childHost.js");
+/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
@@ -9894,37 +9979,38 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
 
 
+
 var EditorRuntime = /*#__PURE__*/function () {
   function EditorRuntime() {
     var _data$settings,
       _this = this;
     var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
     _classCallCheck(this, EditorRuntime);
-    this.events = new _EventBus_js__WEBPACK_IMPORTED_MODULE_1__["default"]();
-    this.elements = (0,_inkShaderElement_js__WEBPACK_IMPORTED_MODULE_0__["default"])((0,_inkMagicElements_js__WEBPACK_IMPORTED_MODULE_11__["default"])((0,_inkElements_js__WEBPACK_IMPORTED_MODULE_12__["default"])((0,_inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_10__["default"])(new _ElementRegistry_js__WEBPACK_IMPORTED_MODULE_2__["default"]()))));
-    this.controls = new _ControlRegistry_js__WEBPACK_IMPORTED_MODULE_7__["default"]();
-    this.responsive = new _ResponsiveManager_js__WEBPACK_IMPORTED_MODULE_5__["default"]({
+    this.events = new _EventBus_js__WEBPACK_IMPORTED_MODULE_2__["default"]();
+    this.elements = (0,_elementCatalog_js__WEBPACK_IMPORTED_MODULE_0__.curateCatalog)((0,_inkShaderElement_js__WEBPACK_IMPORTED_MODULE_1__["default"])((0,_inkMagicElements_js__WEBPACK_IMPORTED_MODULE_12__["default"])((0,_inkElements_js__WEBPACK_IMPORTED_MODULE_13__["default"])((0,_inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_11__["default"])(new _ElementRegistry_js__WEBPACK_IMPORTED_MODULE_3__["default"]())))));
+    this.controls = new _ControlRegistry_js__WEBPACK_IMPORTED_MODULE_8__["default"]();
+    this.responsive = new _ResponsiveManager_js__WEBPACK_IMPORTED_MODULE_6__["default"]({
       events: this.events,
       breakpoints: (_data$settings = data.settings) === null || _data$settings === void 0 ? void 0 : _data$settings.breakpoints
     });
-    this.document = new _EditorDocument_js__WEBPACK_IMPORTED_MODULE_3__["default"]({
+    this.document = new _EditorDocument_js__WEBPACK_IMPORTED_MODULE_4__["default"]({
       registry: this.elements,
       events: this.events,
       data: data
     });
-    this.history = new _CommandHistory_js__WEBPACK_IMPORTED_MODULE_4__["default"]({
+    this.history = new _CommandHistory_js__WEBPACK_IMPORTED_MODULE_5__["default"]({
       events: this.events
     });
-    this.selection = new _SelectionManager_js__WEBPACK_IMPORTED_MODULE_8__["default"]({
+    this.selection = new _SelectionManager_js__WEBPACK_IMPORTED_MODULE_9__["default"]({
       document: this.document,
       events: this.events
     });
-    this.styles = new _StyleEngine_js__WEBPACK_IMPORTED_MODULE_6__["default"]({
+    this.styles = new _StyleEngine_js__WEBPACK_IMPORTED_MODULE_7__["default"]({
       registry: this.elements,
       responsive: this.responsive,
       events: this.events
     });
-    this.canvas = new _CanvasRenderer_js__WEBPACK_IMPORTED_MODULE_9__["default"]({
+    this.canvas = new _CanvasRenderer_js__WEBPACK_IMPORTED_MODULE_10__["default"]({
       registry: this.elements,
       document: this.document,
       styles: this.styles,
@@ -10005,49 +10091,49 @@ var EditorRuntime = /*#__PURE__*/function () {
     key: "registerControls",
     value: function registerControls() {
       var controls = this.controls;
-      controls.register('media', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.media);
-      controls.register('imported-background', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.importedBackground);
-      controls.register('motion', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.motion);
-      controls.register('motion-group', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.motionGroup);
-      controls.register('sticky', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.sticky);
-      controls.register('gallery', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.gallery);
-      controls.register('repeater', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.repeater);
-      controls.register('box-shadow', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.shadow);
-      controls.register('text-shadow', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.shadow);
-      controls.register('url', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.url);
-      controls.register('data-binding', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.dataBinding);
-      controls.register('icon', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.icon);
-      controls.register('icons', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.icon);
-      controls.register('border', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.border);
-      controls.register('wysiwyg', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.wysiwyg);
-      controls.register('image-dimensions', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.imageDimensions);
-      controls.register('color', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.color);
-      controls.register('css-filters', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.cssFilters);
-      controls.register('text-stroke', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.textStroke);
-      controls.register('gradient', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.gradient);
-      controls.register('switcher', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.switcher);
-      controls.register('slider', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.slider);
-      controls.register('gaps', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.gaps);
-      controls.register('layout-flow', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.layoutFlow);
-      controls.register('alignment-gap', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.alignmentGap);
-      controls.register('resizing', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.resizing);
-      controls.register('positioning', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.positioning);
-      controls.register('dimensions', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.dimensions);
-      controls.register('background', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.background);
-      controls.register('shape-divider', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.shapeDivider);
-      controls.register('typography', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.typography);
-      controls.register('structure', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.structure);
-      controls.register('popover-toggle', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.popoverToggle);
+      controls.register('media', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.media);
+      controls.register('imported-background', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.importedBackground);
+      controls.register('motion', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.motion);
+      controls.register('motion-group', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.motionGroup);
+      controls.register('sticky', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.sticky);
+      controls.register('gallery', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.gallery);
+      controls.register('repeater', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.repeater);
+      controls.register('box-shadow', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.shadow);
+      controls.register('text-shadow', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.shadow);
+      controls.register('url', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.url);
+      controls.register('data-binding', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.dataBinding);
+      controls.register('icon', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.icon);
+      controls.register('icons', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.icon);
+      controls.register('border', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.border);
+      controls.register('wysiwyg', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.wysiwyg);
+      controls.register('image-dimensions', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.imageDimensions);
+      controls.register('color', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.color);
+      controls.register('css-filters', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.cssFilters);
+      controls.register('text-stroke', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.textStroke);
+      controls.register('gradient', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.gradient);
+      controls.register('switcher', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.switcher);
+      controls.register('slider', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.slider);
+      controls.register('gaps', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.gaps);
+      controls.register('layout-flow', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.layoutFlow);
+      controls.register('alignment-gap', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.alignmentGap);
+      controls.register('resizing', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.resizing);
+      controls.register('positioning', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.positioning);
+      controls.register('dimensions', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.dimensions);
+      controls.register('background', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.background);
+      controls.register('shape-divider', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.shapeDivider);
+      controls.register('typography', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.typography);
+      controls.register('structure', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.structure);
+      controls.register('popover-toggle', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.popoverToggle);
       ['heading', 'divider', 'raw-html', 'notice', 'alert'].forEach(function (type) {
-        return controls.register(type, _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.notice);
+        return controls.register(type, _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.notice);
       });
-      controls.register('button', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.actionButton);
-      controls.register('hidden', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.hidden);
-      controls.register('number', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.number);
-      controls.register('size', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.size);
-      controls.register('grid-tracks', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.gridTracks);
-      controls.register('state-names', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.stateNames);
-      controls.register('interactions', _controls_index_js__WEBPACK_IMPORTED_MODULE_14__.interactions);
+      controls.register('button', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.actionButton);
+      controls.register('hidden', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.hidden);
+      controls.register('number', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.number);
+      controls.register('size', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.size);
+      controls.register('grid-tracks', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.gridTracks);
+      controls.register('state-names', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.stateNames);
+      controls.register('interactions', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.interactions);
     }
   }, {
     key: "create",
@@ -10062,23 +10148,23 @@ var EditorRuntime = /*#__PURE__*/function () {
         settingsPanel = _ref6.settingsPanel;
       this.canvas.mount(root);
       if (panel) {
-        this.panel = new _PanelManager_js__WEBPACK_IMPORTED_MODULE_13__["default"]({
+        this.panel = new _PanelManager_js__WEBPACK_IMPORTED_MODULE_14__["default"]({
           runtime: this,
           container: panel,
           role: 'main'
         }).mount();
-        this.dragDrop = new _DragDropManager_js__WEBPACK_IMPORTED_MODULE_15__["default"]({
+        this.dragDrop = new _DragDropManager_js__WEBPACK_IMPORTED_MODULE_16__["default"]({
           runtime: this,
           canvas: root,
           library: panel
         }).mount();
       }
-      if (settingsPanel) this.settingsPanel = new _PanelManager_js__WEBPACK_IMPORTED_MODULE_13__["default"]({
+      if (settingsPanel) this.settingsPanel = new _PanelManager_js__WEBPACK_IMPORTED_MODULE_14__["default"]({
         runtime: this,
         container: settingsPanel,
         role: 'settings'
       }).mount();
-      this.contextMenu = new _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_16__["default"]({
+      this.contextMenu = new _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_17__["default"]({
         runtime: this,
         canvas: root
       }).mount();
@@ -10090,7 +10176,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       var _this3 = this;
       var target = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var overrides = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_17__.isElementHidden)(type)) throw new TypeError("\"".concat(type, "\" is not available on this site."));
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_18__.isElementHidden)(type)) throw new TypeError("\"".concat(type, "\" is not available on this site."));
       var node = this.create(type, overrides);
       this.history.execute({
         label: "Add ".concat(this.elements.get(type).title),
@@ -10424,7 +10510,7 @@ var EditorRuntime = /*#__PURE__*/function () {
         return (_this13$canvas$instan = _this13.canvas.instances.get(node.id)) === null || _this13$canvas$instan === void 0 ? void 0 : _this13$canvas$instan.element;
       }).filter(Boolean);
       var parentElement = parent ? (_this$canvas$instance = this.canvas.instances.get(parent.id)) === null || _this$canvas$instance === void 0 ? void 0 : _this$canvas$instance.element : this.canvas.root;
-      var childHost = (0,_childHost_js__WEBPACK_IMPORTED_MODULE_18__.childHostOf)(parentElement);
+      var childHost = (0,_childHost_js__WEBPACK_IMPORTED_MODULE_19__.childHostOf)(parentElement);
       if (nodes.length !== ordered.length || !parentElement || !childHost) return null;
       var rects = nodes.map(function (element) {
         return element.getBoundingClientRect();
@@ -10716,7 +10802,7 @@ var EditorRuntime = /*#__PURE__*/function () {
   }, {
     key: "componentOf",
     value: function componentOf(id) {
-      return (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.componentRootOf)(this.document, id);
+      return (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.componentRootOf)(this.document, id);
     }
 
     // Where a new top-level layer goes: the end of the page, but above the site footer, so content
@@ -10754,7 +10840,7 @@ var EditorRuntime = /*#__PURE__*/function () {
             case 3:
               _context.prev = 3;
               _context.next = 6;
-              return (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.saveSiteComponent)(entry);
+              return (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.saveSiteComponent)(entry);
             case 6:
               saved = _context.sent;
               if (saved) {
@@ -10765,7 +10851,7 @@ var EditorRuntime = /*#__PURE__*/function () {
             case 9:
               current = (_this$document$data$s2 = this.document.data.settings.components) === null || _this$document$data$s2 === void 0 ? void 0 : _this$document$data$s2[componentId];
               if (current) current.version = saved.version;
-              (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.instancesOf)(this.document, componentId).forEach(function (copy) {
+              (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.instancesOf)(this.document, componentId).forEach(function (copy) {
                 copy.settings.componentVersion = saved.version;
               });
               this.events.emit('components:saved', {
@@ -10801,11 +10887,11 @@ var EditorRuntime = /*#__PURE__*/function () {
       var node = this.document.get(id);
       if (!node || this.componentOf(id)) return null;
       var componentId = "cmp_".concat(Math.random().toString(36).slice(2, 10));
-      var label = name || (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_19__.layerName)(node, this.elements.get(node.type));
+      var label = name || (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_20__.layerName)(node, this.elements.get(node.type));
       this.snapshotStep("Create component \u201C".concat(label, "\u201D"), function () {
         var live = _this17.document.get(id);
-        var keyedRoot = (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.keyed)(live);
-        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.designFrom)(keyedRoot);
+        var keyedRoot = (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.keyed)(live);
+        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.designFrom)(keyedRoot);
         design.settings = _objectSpread(_objectSpread({}, design.settings), {}, {
           label: label
         });
@@ -10818,7 +10904,7 @@ var EditorRuntime = /*#__PURE__*/function () {
         _this17.document.data.settings = _objectSpread(_objectSpread({}, _this17.document.data.settings), {}, {
           components: components
         });
-        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.instantiate)(design, componentId, keyedRoot));
+        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.instantiate)(design, componentId, keyedRoot));
       });
       this.publishComponent(componentId);
       return componentId;
@@ -10831,7 +10917,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       var target = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var entry = (_this$document$data$s3 = this.document.data.settings.components) === null || _this$document$data$s3 === void 0 ? void 0 : _this$document$data$s3[componentId];
       if (!entry) return null;
-      var node = (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.instantiate)(entry.tree, componentId, null, entry.version || null);
+      var node = (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.instantiate)(entry.tree, componentId, null, entry.version || null);
       if (target.parentId === undefined && target.index === undefined) target = {
         parentId: null,
         index: this.rootAppendIndex()
@@ -10862,15 +10948,15 @@ var EditorRuntime = /*#__PURE__*/function () {
       var entry = (_this$document$data$s4 = this.document.data.settings.components) === null || _this$document$data$s4 === void 0 ? void 0 : _this$document$data$s4[componentId];
       if (!entry) return false;
       this.snapshotStep("Update all \u201C".concat(entry.name, "\u201D"), function () {
-        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.designFrom)((0,_components_js__WEBPACK_IMPORTED_MODULE_20__.keyed)(_this19.document.get(root.id)));
+        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.designFrom)((0,_components_js__WEBPACK_IMPORTED_MODULE_21__.keyed)(_this19.document.get(root.id)));
         delete design.settings.componentId;
         _this19.document.data.settings = _objectSpread(_objectSpread({}, _this19.document.data.settings), {}, {
           components: _objectSpread(_objectSpread({}, _this19.document.data.settings.components), {}, _defineProperty({}, componentId, _objectSpread(_objectSpread({}, entry), {}, {
             tree: design
           })))
         });
-        (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.instancesOf)(_this19.document, componentId).forEach(function (copy) {
-          return Object.assign(copy, (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.instantiate)(design, componentId, copy));
+        (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.instancesOf)(_this19.document, componentId).forEach(function (copy) {
+          return Object.assign(copy, (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.instantiate)(design, componentId, copy));
         });
       });
       this.publishComponent(componentId);
@@ -10889,7 +10975,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       if (!entry) return false;
       this.snapshotStep("Reset \u201C".concat(entry.name, "\u201D"), function () {
         var live = _this20.document.get(root.id);
-        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.instantiate)(entry.tree, entry.id, live));
+        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.instantiate)(entry.tree, entry.id, live));
       });
       return true;
     }
@@ -10902,7 +10988,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       if (!root) return false;
       this.snapshotStep('Detach from component', function () {
         var live = _this21.document.get(root.id);
-        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.detached)(live));
+        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_21__.detached)(live));
       });
       return true;
     }
@@ -11314,7 +11400,13 @@ var ElementRegistry = /*#__PURE__*/function () {
         _iterator.f();
       }
       var controls = _toConsumableArray(definition.controls || []);
-      if (definition.interactive !== false && !definition.internal) controls.push.apply(controls, INTERACTION_CONTROLS);
+      // Re-registering a curated definition must not add the shared controls twice.
+      var present = new Set(controls.map(function (control) {
+        return control.name;
+      }));
+      if (definition.interactive !== false && !definition.internal) controls.push.apply(controls, _toConsumableArray(INTERACTION_CONTROLS.filter(function (control) {
+        return !present.has(control.name);
+      })));
       if (!definition.internal) {
         var declaredNames = new Set(controls.map(function (control) {
           return control.name;
@@ -12014,19 +12106,20 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ PanelManager)
 /* harmony export */ });
-/* harmony import */ var _MediaPicker_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./MediaPicker.js */ "./src/core/MediaPicker.js");
-/* harmony import */ var _StyleValueModel_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./StyleValueModel.js */ "./src/core/StyleValueModel.js");
-/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./states.js */ "./src/core/states.js");
-/* harmony import */ var _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./RichTextAdapter.js */ "./src/core/RichTextAdapter.js");
-/* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./fonts.js */ "./src/core/fonts.js");
-/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
-/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
-/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
-/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
-/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
-/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
-/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
-/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _elementCatalog_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./elementCatalog.js */ "./src/core/elementCatalog.js");
+/* harmony import */ var _MediaPicker_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./MediaPicker.js */ "./src/core/MediaPicker.js");
+/* harmony import */ var _StyleValueModel_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./StyleValueModel.js */ "./src/core/StyleValueModel.js");
+/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./states.js */ "./src/core/states.js");
+/* harmony import */ var _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./RichTextAdapter.js */ "./src/core/RichTextAdapter.js");
+/* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./fonts.js */ "./src/core/fonts.js");
+/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
+/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
+/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
+/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
+/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -12060,8 +12153,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 
 
 
+
 var instancesCount = function instancesCount(document, componentId) {
-  return (0,_components_js__WEBPACK_IMPORTED_MODULE_12__.instancesOf)(document, componentId).length;
+  return (0,_components_js__WEBPACK_IMPORTED_MODULE_13__.instancesOf)(document, componentId).length;
 };
 var labelFor = function labelFor(option) {
   return _typeof(option) === 'object' ? option.label : String(option).replace(/-/g, ' ');
@@ -12554,12 +12648,12 @@ var PanelManager = /*#__PURE__*/function () {
       design.appendChild(inheritButton);
       var presets = document.createElement('div');
       presets.className = 'ink-v2-design-presets';
-      Object.entries(_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.THEME_PRESETS).forEach(function (_ref9) {
+      Object.entries(_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.THEME_PRESETS).forEach(function (_ref9) {
         var _ref10 = _slicedToArray(_ref9, 2),
           name = _ref10[0],
           preset = _ref10[1];
-        var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.presetTokens)(name);
-        var preview = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.tokenVariables)(tokens);
+        var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.presetTokens)(name);
+        var preview = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.tokenVariables)(tokens);
         var button = document.createElement('button');
         button.type = 'button';
         button.className = 'ink-v2-design-preset';
@@ -12573,7 +12667,7 @@ var PanelManager = /*#__PURE__*/function () {
       });
       design.appendChild(presets);
       var colors = section('Page colors');
-      Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_COLORS).forEach(function (_ref11) {
+      Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_COLORS).forEach(function (_ref11) {
         var _theme$colors;
         var _ref12 = _slicedToArray(_ref11, 2),
           name = _ref12[0],
@@ -12583,13 +12677,13 @@ var PanelManager = /*#__PURE__*/function () {
         });
       });
       var typography = section('Page typography');
-      field(typography, 'Font family', ((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || inherited.fontFamily || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, 'select', function (value) {
+      field(typography, 'Font family', ((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || inherited.fontFamily || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, 'select', function (value) {
         return _this3.updateTheme('typography', 'fontFamily', value);
-      }, ['Inter,ui-sans-serif,system-ui,sans-serif', 'Roboto,Arial,sans-serif', 'Georgia,serif', 'ui-monospace,SFMono-Regular,monospace'].concat(_toConsumableArray((0,_fonts_js__WEBPACK_IMPORTED_MODULE_4__.availableFonts)(this.runtime.document))));
-      field(typography, 'Base font size', ((_theme$typography2 = theme.typography) === null || _theme$typography2 === void 0 ? void 0 : _theme$typography2.baseSize) || inherited.baseSize || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_TYPOGRAPHY.baseSize, 'number', function (value) {
+      }, ['Inter,ui-sans-serif,system-ui,sans-serif', 'Roboto,Arial,sans-serif', 'Georgia,serif', 'ui-monospace,SFMono-Regular,monospace'].concat(_toConsumableArray((0,_fonts_js__WEBPACK_IMPORTED_MODULE_5__.availableFonts)(this.runtime.document))));
+      field(typography, 'Base font size', ((_theme$typography2 = theme.typography) === null || _theme$typography2 === void 0 ? void 0 : _theme$typography2.baseSize) || inherited.baseSize || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_TYPOGRAPHY.baseSize, 'number', function (value) {
         return _this3.updateTheme('typography', 'baseSize', value);
       });
-      field(typography, 'Line height', ((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || inherited.lineHeight || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, 'number', function (value) {
+      field(typography, 'Line height', ((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || inherited.lineHeight || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, 'number', function (value) {
         return _this3.updateTheme('typography', 'lineHeight', value);
       });
       var customFontSection = section('Custom fonts');
@@ -12692,10 +12786,10 @@ var PanelManager = /*#__PURE__*/function () {
     key: "applyDesignPreset",
     value: function applyDesignPreset(name) {
       var _THEME_PRESETS$name;
-      (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.applyDesignTokens)({
+      (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.applyDesignTokens)({
         runtime: this.runtime
-      }, (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.presetTokens)(name), {
-        label: "Apply ".concat(((_THEME_PRESETS$name = _designTokens_js__WEBPACK_IMPORTED_MODULE_9__.THEME_PRESETS[name]) === null || _THEME_PRESETS$name === void 0 ? void 0 : _THEME_PRESETS$name.label) || name, " theme")
+      }, (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.presetTokens)(name), {
+        label: "Apply ".concat(((_THEME_PRESETS$name = _designTokens_js__WEBPACK_IMPORTED_MODULE_10__.THEME_PRESETS[name]) === null || _THEME_PRESETS$name === void 0 ? void 0 : _THEME_PRESETS$name.label) || name, " theme")
       });
       this.render();
     }
@@ -12797,7 +12891,9 @@ var PanelManager = /*#__PURE__*/function () {
         _this4.renderComponentLibrary(groups, query);
         _this4.renderSectionLibrary(groups, query);
         var definitions = _this4.runtime.elements.list().filter(function (definition) {
-          return !definition.internal && !definition.legacy && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_10__.isElementHidden)(definition.type) && "".concat(definition.title, " ").concat(definition.keywords.join(' ')).toLowerCase().includes(query.toLowerCase());
+          return !definition.internal && !definition.legacy && !definition.libraryHidden && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_11__.isElementHidden)(definition.type) && "".concat(definition.title, " ").concat(definition.keywords.join(' ')).toLowerCase().includes(query.toLowerCase());
+        }).sort(function (a, b) {
+          return (0,_elementCatalog_js__WEBPACK_IMPORTED_MODULE_0__.categoryRank)(a.category) - (0,_elementCatalog_js__WEBPACK_IMPORTED_MODULE_0__.categoryRank)(b.category);
         });
         var categorized = Map.groupBy ? Map.groupBy(definitions, function (definition) {
           return definition.category;
@@ -12882,7 +12978,7 @@ var PanelManager = /*#__PURE__*/function () {
       var _this6 = this;
       var query = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
       var search = String(query || '').toLowerCase();
-      var entries = (0,_components_js__WEBPACK_IMPORTED_MODULE_12__.listComponents)(this.runtime.document.data.settings).filter(function (entry) {
+      var entries = (0,_components_js__WEBPACK_IMPORTED_MODULE_13__.listComponents)(this.runtime.document.data.settings).filter(function (entry) {
         return !search || "".concat(entry.name, " component").toLowerCase().includes(search);
       });
       if (!entries.length) return;
@@ -12920,7 +13016,7 @@ var PanelManager = /*#__PURE__*/function () {
       var _this7 = this;
       var query = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
       var search = String(query || '').toLowerCase();
-      var entries = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_8__.listArchetypes)().filter(function (entry) {
+      var entries = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__.listArchetypes)().filter(function (entry) {
         return !search || "".concat(entry.label, " ").concat(entry.name, " ").concat(entry.category, " ").concat(entry.description, " ").concat(entry.variants.join(' ')).toLowerCase().includes(search) || 'sections'.includes(search) || 'block'.includes(search);
       });
       if (!entries.length) return;
@@ -12937,7 +13033,7 @@ var PanelManager = /*#__PURE__*/function () {
         item.dataset.inkArchetype = entry.name;
         item.dataset.inkArchetypeVariant = entry.variants[0];
         item.title = "".concat(entry.label, " \u2014 ").concat(entry.description);
-        item.innerHTML = "<span class=\"material-symbols-rounded\">".concat(_editorIcons_js__WEBPACK_IMPORTED_MODULE_6__.SECTION_ICONS[entry.category] || 'view_quilt', "</span><span>").concat(entry.label, "</span>");
+        item.innerHTML = "<span class=\"material-symbols-rounded\">".concat(_editorIcons_js__WEBPACK_IMPORTED_MODULE_7__.SECTION_ICONS[entry.category] || 'view_quilt', "</span><span>").concat(entry.label, "</span>");
         item.addEventListener('click', function () {
           return _this7.insertArchetype(entry.name, entry.variants[0]);
         });
@@ -12948,7 +13044,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "insertArchetype",
     value: function insertArchetype(name, variant) {
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_10__.isArchetypeHidden)(name)) return;
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_11__.isArchetypeHidden)(name)) return;
       this.runtime.events.emit('archetype:insert', {
         name: name,
         variant: variant,
@@ -12958,7 +13054,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "insertDefinition",
     value: function insertDefinition(type) {
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_10__.isElementHidden)(type)) return;
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_11__.isElementHidden)(type)) return;
       var selected = this.runtime.selection.selectedId && this.runtime.document.get(this.runtime.selection.selectedId);
       var overrides = {};
       if (type === 'columns') {
@@ -13036,7 +13132,7 @@ var PanelManager = /*#__PURE__*/function () {
       identity.className = 'ink-inspector-identity';
       var name = document.createElement('input');
       name.type = 'text';
-      name.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_11__.layerName)(node, definition);
+      name.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_12__.layerName)(node, definition);
       name.setAttribute('aria-label', 'Layer name');
       name.addEventListener('change', function () {
         return _this8.runtime.update(node.id, {
@@ -13050,7 +13146,7 @@ var PanelManager = /*#__PURE__*/function () {
       path.setAttribute('aria-label', 'Selection ancestors');
       var ancestors = this.runtime.document.pathTo(node.id).slice(0, -1);
       var labelOf = function labelOf(ancestor) {
-        return (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_11__.layerName)(ancestor, _this8.runtime.elements.get(ancestor.type));
+        return (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_12__.layerName)(ancestor, _this8.runtime.elements.get(ancestor.type));
       };
       var crumb = function crumb(label, onClick) {
         var button = document.createElement('button');
@@ -13098,8 +13194,8 @@ var PanelManager = /*#__PURE__*/function () {
       // One state selector for the whole inspector. A "Normal" dropdown repeated under every
       // section read as form noise; the author picks the state once and every state-aware section
       // below follows it.
-      var declaredStates = (0,_states_js__WEBPACK_IMPORTED_MODULE_2__.elementStateNames)(definition, node.settings).map(function (name) {
-        return (0,_states_js__WEBPACK_IMPORTED_MODULE_2__.stateKey)(name);
+      var declaredStates = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.elementStateNames)(definition, node.settings).map(function (name) {
+        return (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.stateKey)(name);
       });
       var stateAware = _toConsumableArray(new Set([].concat(_toConsumableArray(definition.controls.filter(function (control) {
         return (_this8.activeTab === 'all' || control.tab === _this8.activeTab) && control.states;
@@ -13118,11 +13214,11 @@ var PanelManager = /*#__PURE__*/function () {
           hover: 'Hover',
           focus: 'Focus',
           active: 'Active'
-        }, Object.fromEntries(Object.entries((0,_states_js__WEBPACK_IMPORTED_MODULE_2__.elementStateLabels)(definition, node.settings)).map(function (_ref15) {
+        }, Object.fromEntries(Object.entries((0,_states_js__WEBPACK_IMPORTED_MODULE_3__.elementStateLabels)(definition, node.settings)).map(function (_ref15) {
           var _ref16 = _slicedToArray(_ref15, 2),
             name = _ref16[0],
             label = _ref16[1];
-          return [(0,_states_js__WEBPACK_IMPORTED_MODULE_2__.stateKey)(name), label];
+          return [(0,_states_js__WEBPACK_IMPORTED_MODULE_3__.stateKey)(name), label];
         })));
         var select = document.createElement('select');
         select.setAttribute('aria-label', 'Preview state');
@@ -13503,7 +13599,7 @@ var PanelManager = /*#__PURE__*/function () {
       var _node$settings$contro, _node$styles$location;
       if (control.target === 'settings' || control.target !== 'styles' && control.tab === 'content') return (_node$settings$contro = node.settings[control.name]) !== null && _node$settings$contro !== void 0 ? _node$settings$contro : '';
       var device = this.runtime.responsive.device;
-      var location = (0,_StyleValueModel_js__WEBPACK_IMPORTED_MODULE_1__.resolveLocation)(control, device);
+      var location = (0,_StyleValueModel_js__WEBPACK_IMPORTED_MODULE_2__.resolveLocation)(control, device);
       var explicit = (_node$styles$location = node.styles[location.device]) === null || _node$styles$location === void 0 || (_node$styles$location = _node$styles$location[location.state]) === null || _node$styles$location === void 0 ? void 0 : _node$styles$location[control.name];
       if (explicit !== undefined && explicit !== null && explicit !== '') return explicit;
       // Responsive values cascade exactly like the generated CSS. Showing the inherited
@@ -13542,7 +13638,7 @@ var PanelManager = /*#__PURE__*/function () {
           }, "Change ".concat(control.label));
         } else {
           var device = _this10.runtime.responsive.device;
-          var location = (0,_StyleValueModel_js__WEBPACK_IMPORTED_MODULE_1__.resolveLocation)(control, device);
+          var location = (0,_StyleValueModel_js__WEBPACK_IMPORTED_MODULE_2__.resolveLocation)(control, device);
           _this10.runtime.update(target.id, {
             styles: _defineProperty({}, location.device, _defineProperty({}, location.state, _defineProperty({}, control.name, value)))
           }, "Change ".concat(control.label));
@@ -14036,10 +14132,10 @@ var PanelManager = /*#__PURE__*/function () {
         button.dataset.inkNavigatorId = node.id;
         button.draggable = true;
         button.tabIndex = 0;
-        var elementIcon = (0,_icons_js__WEBPACK_IMPORTED_MODULE_5__.renderIcon)(document, "lucide:".concat((0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_6__.lucideName)(definition.icon)), 'ink-v2-navigator-icon');
+        var elementIcon = (0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.renderIcon)(document, "lucide:".concat((0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_7__.lucideName)(definition.icon)), 'ink-v2-navigator-icon');
         var elementLabel = document.createElement('span');
         elementLabel.dataset.inkNavigatorLabel = '';
-        elementLabel.textContent = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_11__.layerName)(node, definition);
+        elementLabel.textContent = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_12__.layerName)(node, definition);
         elementLabel.title = elementLabel.textContent;
         button.title = elementLabel.textContent;
         button.append(elementIcon, elementLabel);
@@ -14077,7 +14173,7 @@ var PanelManager = /*#__PURE__*/function () {
         visibility.className = 'ink-v2-navigator-vis';
         visibility.title = node.settings.hidden ? 'Show element' : 'Hide element';
         visibility.setAttribute('aria-label', visibility.title);
-        visibility.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_5__.renderIcon)(document, "lucide:".concat(node.settings.hidden ? 'eye-off' : 'eye'), 'ink-v2-navigator-icon'));
+        visibility.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.renderIcon)(document, "lucide:".concat(node.settings.hidden ? 'eye-off' : 'eye'), 'ink-v2-navigator-icon'));
         visibility.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
@@ -14093,7 +14189,7 @@ var PanelManager = /*#__PURE__*/function () {
         lock.className = 'ink-v2-navigator-lock';
         lock.title = node.settings.locked ? 'Unlock element' : 'Lock element';
         lock.setAttribute('aria-label', lock.title);
-        lock.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_5__.renderIcon)(document, "lucide:".concat(node.settings.locked ? 'lock' : 'unlock'), 'ink-v2-navigator-icon'));
+        lock.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.renderIcon)(document, "lucide:".concat(node.settings.locked ? 'lock' : 'unlock'), 'ink-v2-navigator-icon'));
         lock.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
@@ -14191,7 +14287,7 @@ var PanelManager = /*#__PURE__*/function () {
       var definition = this.runtime.elements.get(node.type);
       var input = document.createElement('input');
       input.type = 'text';
-      input.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_11__.layerName)(node, definition);
+      input.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_12__.layerName)(node, definition);
       label.replaceWith(input);
       input.focus();
       input.select();
@@ -14299,7 +14395,7 @@ var PanelManager = /*#__PURE__*/function () {
         var item = document.createElement('button');
         item.type = 'button';
         item.dataset.action = action;
-        var actionIcon = (0,_icons_js__WEBPACK_IMPORTED_MODULE_5__.renderIcon)(document, "lucide:".concat((0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_6__.lucideName)(icon)), 'ink-v2-navigator-icon');
+        var actionIcon = (0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.renderIcon)(document, "lucide:".concat((0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_7__.lucideName)(icon)), 'ink-v2-navigator-icon');
         var actionLabel = document.createElement('span');
         actionLabel.textContent = label;
         item.append(actionIcon, actionLabel);
@@ -14748,6 +14844,16 @@ var StudioManager = /*#__PURE__*/function () {
       this.on('history:change', function () {
         _this.revision++;
         _this.renderSaveStatus();
+        _this.scheduleAutosave();
+      });
+      // Work is never only in the tab: edits (the author's and the AI's) save as a draft shortly
+      // after they stop, and leaving with unsaved work asks first. Publishing stays a deliberate act.
+      window.addEventListener('beforeunload', function (event) {
+        if (_this.revision === _this.savedRevision) return;
+        event.preventDefault();
+        event.returnValue = '';
+      }, {
+        signal: this.abort.signal
       });
       this.on('frame:draw-end', function () {
         return _this.setTool('select');
@@ -14805,6 +14911,7 @@ var StudioManager = /*#__PURE__*/function () {
     key: "destroy",
     value: function destroy() {
       var _this$canvasChrome, _this$layers, _this$toolbar;
+      clearTimeout(this.autosaveTimer);
       this.abort.abort();
       this.unsubscribers.forEach(function (off) {
         return off();
@@ -15123,6 +15230,19 @@ var StudioManager = /*#__PURE__*/function () {
       notice.querySelector('[data-reason]').textContent = String((error === null || error === void 0 ? void 0 : error.message) || 'The server did not accept the save.').replace(/^Forbidden:\s*/, '');
     }
   }, {
+    key: "scheduleAutosave",
+    value: function scheduleAutosave() {
+      var _this6 = this;
+      var delay = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 2500;
+      clearTimeout(this.autosaveTimer);
+      if (typeof window.persistBuilderDocument !== 'function') return;
+      this.autosaveTimer = setTimeout(function () {
+        if (_this6.revision === _this6.savedRevision) return;
+        if (_this6.saving || document.getElementById('inkSaveError')) return _this6.scheduleAutosave(delay);
+        _this6.saveDraft();
+      }, delay);
+    }
+  }, {
     key: "saveDraft",
     value: function () {
       var _saveDraft = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -15151,9 +15271,10 @@ var StudioManager = /*#__PURE__*/function () {
               if (payload.preview_url) window.previewPageUrl = payload.preview_url;
               this.savedRevision = revision;
               this.renderSaveStatus();
+              if (this.revision !== revision) this.scheduleAutosave();
               return _context.abrupt("return", payload);
-            case 18:
-              _context.prev = 18;
+            case 19:
+              _context.prev = 19;
               _context.t0 = _context["catch"](8);
               this.renderSaveStatus('Retry save');
               this.showSaveError(_context.t0);
@@ -15162,16 +15283,16 @@ var StudioManager = /*#__PURE__*/function () {
                 ok: false,
                 error: (_context.t0 === null || _context.t0 === void 0 ? void 0 : _context.t0.message) || 'Save failed'
               });
-            case 24:
-              _context.prev = 24;
+            case 25:
+              _context.prev = 25;
               this.saving = false;
               if (button) button.disabled = false;
-              return _context.finish(24);
-            case 28:
+              return _context.finish(25);
+            case 29:
             case "end":
               return _context.stop();
           }
-        }, _callee, this, [[8, 18, 24, 28]]);
+        }, _callee, this, [[8, 19, 25, 29]]);
       }));
       function saveDraft() {
         return _saveDraft.apply(this, arguments);
@@ -16125,7 +16246,9 @@ var ViewportManager = /*#__PURE__*/function () {
         return node.matches('.ink-element');
       });
       if (!elements.length) return null;
-      return Math.max(320, Math.ceil(Math.max.apply(Math, _toConsumableArray(elements.map(function (node) {
+      // Never shorter than one screen of this device: a page with one small section is still a
+      // page, and the frame must not jump from 900px to 320px on the first edit. It only grows.
+      return Math.max(DEFAULTS[this.device].height, Math.ceil(Math.max.apply(Math, _toConsumableArray(elements.map(function (node) {
         return node.getBoundingClientRect().bottom;
       })))));
     }
@@ -19888,11 +20011,11 @@ function gradient(panel, control, node, value, row) {
     if (!match) return {
       angle: 90,
       stops: [{
-        color: '#6ec1e4',
+        color: '#7c5cff',
         alpha: 100,
         position: 0
       }, {
-        color: '#4054b2',
+        color: '#22c1c3',
         alpha: 100,
         position: 100
       }]
@@ -22960,7 +23083,7 @@ function tokenVariables(raw) {
 // The archetype component vocabulary. Every class an archetype emits is defined here, once, from
 // tokens -- so a section and the design system can never drift apart, and a human restyling the
 // page edits a token rather than a one-off rule.
-var ARCHETYPE_CSS = "/* Ink design system \u2014 archetype vocabulary (token driven) */\n.ink-canvas-root .ink-arch-section{position:relative;padding-block:var(--ink-t-section-pad);padding-inline:var(--ink-t-gutter)}\n.ink-canvas-root .ink-arch-shell{width:100%;max-width:var(--ink-t-content);margin-inline:auto;display:flex;flex-direction:column;gap:var(--ink-t-gap)}\n.ink-canvas-root .ink-arch-stack{display:flex;flex-direction:column;gap:calc(var(--ink-t-gap) * .66)}\n.ink-canvas-root .ink-arch-row{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .66);align-items:center}\n.ink-canvas-root .ink-arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--ink-t-gap) * .9)}\n.ink-canvas-root .ink-arch-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}\n.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}\n.ink-canvas-root .ink-arch-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}\n.ink-canvas-root .ink-arch-eyebrow{margin:0;color:var(--ink-t-muted);font:700 var(--ink-t-micro)/1.4 var(--ink-t-font);letter-spacing:.14em;text-transform:uppercase}\n.ink-canvas-root .ink-arch-display{margin:0;max-width:18ch;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h1);font-weight:var(--ink-t-heading-weight);line-height:1.02;letter-spacing:var(--ink-t-heading-tracking);text-wrap:balance}\n.ink-canvas-root .ink-arch-title{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1.12;letter-spacing:var(--ink-t-heading-tracking)}\n.ink-canvas-root .ink-arch-subtitle{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);font-weight:var(--ink-t-heading-weight);line-height:1.25}\n.ink-canvas-root .ink-arch-lede{margin:0;max-width:var(--ink-t-text-width);color:var(--ink-t-text);font-size:var(--ink-t-h5);line-height:1.55}\n.ink-canvas-root .ink-arch-body{margin:0;color:var(--ink-t-muted);font-size:var(--ink-t-base);line-height:var(--ink-t-line)}\n.ink-canvas-root .ink-arch-card{padding:calc(var(--ink-t-gap) * 1.1);border:var(--ink-t-border-width) solid var(--ink-t-border);border-radius:var(--ink-t-radius);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-card--plain{border-color:transparent;background:transparent;padding:0}\n.ink-canvas-root .ink-arch-media{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-media--wide{aspect-ratio:16/9}\n.ink-canvas-root .ink-arch-media--portrait{aspect-ratio:3/4}\n.ink-canvas-root .ink-arch-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px calc(var(--ink-t-gap) * .85);border:var(--ink-t-border-width) solid transparent;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-accent);color:var(--ink-t-accent-contrast);font:600 var(--ink-t-base)/1 var(--ink-t-font);text-decoration:none}\n.ink-canvas-root .ink-arch-button--ghost{background:transparent;color:var(--ink-t-text);border-color:var(--ink-t-border)}\n.ink-canvas-root .ink-arch-price{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h2);font-weight:var(--ink-t-heading-weight);line-height:1}\n.ink-canvas-root .ink-arch-stat{margin:0;align-items:flex-start;text-align:left;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1}\n.ink-canvas-root .ink-arch-stat .ink-el-counter-number,.ink-canvas-root .ink-arch-stat .ink-el-counter-title{justify-content:flex-start;text-align:left}\n.ink-canvas-root .ink-arch-quote{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);line-height:1.4}\n.ink-canvas-root .ink-arch-nav-links{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .75);align-items:center}\n.ink-canvas-root .ink-arch-nav-link{color:var(--ink-t-text);font:500 var(--ink-t-small)/1 var(--ink-t-font);text-decoration:none}\n.ink-canvas-root .ink-arch-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:var(--ink-t-border-width) solid var(--ink-t-border);color:var(--ink-t-muted);font:600 var(--ink-t-micro)/1 var(--ink-t-font);letter-spacing:.06em;text-transform:uppercase}\n\n.ink-canvas-root .ink-arch-divider{margin:0;border:0;border-top:var(--ink-t-border-width) solid var(--ink-t-border)}\n@media(max-width:991px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}.ink-canvas-root .ink-arch-split{grid-template-columns:minmax(0,1fr)}}\n@media(max-width:640px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--2,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:minmax(0,1fr)}.ink-canvas-root .ink-arch-display{font-size:var(--ink-t-h2)}}";
+var ARCHETYPE_CSS = "/* Ink design system \u2014 archetype vocabulary (token driven) */\n.ink-canvas-root .ink-arch-section{position:relative;padding-block:var(--ink-t-section-pad);padding-inline:var(--ink-t-gutter)}\n.ink-canvas-root .ink-arch-shell{width:100%;max-width:var(--ink-t-content);margin-inline:auto;display:flex;flex-direction:column;gap:var(--ink-t-gap)}\n.ink-canvas-root .ink-arch-stack{display:flex;flex-direction:column;gap:calc(var(--ink-t-gap) * .66)}\n.ink-canvas-root .ink-arch-row{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .66);align-items:center}\n.ink-canvas-root .ink-arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--ink-t-gap) * .9)}\n.ink-canvas-root .ink-arch-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}\n.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}\n.ink-canvas-root .ink-arch-card--wide{grid-column:span 2}\n.ink-canvas-root .ink-arch-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}\n.ink-canvas-root .ink-arch-eyebrow{margin:0;color:var(--ink-t-muted);font:700 var(--ink-t-micro)/1.4 var(--ink-t-font);letter-spacing:.14em;text-transform:uppercase}\n.ink-canvas-root .ink-arch-display{margin:0;max-width:18ch;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h1);font-weight:var(--ink-t-heading-weight);line-height:1.02;letter-spacing:var(--ink-t-heading-tracking);text-wrap:balance}\n.ink-canvas-root .ink-arch-title{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1.12;letter-spacing:var(--ink-t-heading-tracking)}\n.ink-canvas-root .ink-arch-subtitle{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);font-weight:var(--ink-t-heading-weight);line-height:1.25}\n.ink-canvas-root .ink-arch-lede{margin:0;max-width:var(--ink-t-text-width);color:var(--ink-t-text);font-size:var(--ink-t-h5);line-height:1.55}\n.ink-canvas-root .ink-arch-body{margin:0;color:var(--ink-t-muted);font-size:var(--ink-t-base);line-height:var(--ink-t-line)}\n.ink-canvas-root .ink-arch-card{padding:calc(var(--ink-t-gap) * 1.1);border:var(--ink-t-border-width) solid var(--ink-t-border);border-radius:var(--ink-t-radius);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-card--plain{border-color:transparent;background:transparent;padding:0}\n.ink-canvas-root .ink-arch-media{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-media--wide{aspect-ratio:16/9}\n.ink-canvas-root .ink-arch-media--portrait{aspect-ratio:3/4}\n.ink-canvas-root .ink-arch-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px calc(var(--ink-t-gap) * .85);border:var(--ink-t-border-width) solid transparent;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-accent);color:var(--ink-t-accent-contrast);font:600 var(--ink-t-base)/1 var(--ink-t-font);text-decoration:none}\n.ink-canvas-root .ink-arch-button--ghost{background:transparent;color:var(--ink-t-text);border-color:var(--ink-t-border)}\n.ink-canvas-root .ink-arch-price{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h2);font-weight:var(--ink-t-heading-weight);line-height:1}\n.ink-canvas-root .ink-arch-stat{margin:0;align-items:flex-start;text-align:left;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1}\n.ink-canvas-root .ink-arch-stat .ink-el-counter-number,.ink-canvas-root .ink-arch-stat .ink-el-counter-title{justify-content:flex-start;text-align:left}\n.ink-canvas-root .ink-arch-quote{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);line-height:1.4}\n.ink-canvas-root .ink-arch-nav-links{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .75);align-items:center}\n.ink-canvas-root .ink-arch-nav-link{color:var(--ink-t-text);font:500 var(--ink-t-small)/1 var(--ink-t-font);text-decoration:none}\n.ink-canvas-root .ink-arch-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:var(--ink-t-border-width) solid var(--ink-t-border);color:var(--ink-t-muted);font:600 var(--ink-t-micro)/1 var(--ink-t-font);letter-spacing:.06em;text-transform:uppercase}\n\n.ink-canvas-root .ink-arch-divider{margin:0;border:0;border-top:var(--ink-t-border-width) solid var(--ink-t-border)}\n@media(max-width:991px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}.ink-canvas-root .ink-arch-split{grid-template-columns:minmax(0,1fr)}}\n@media(max-width:640px){.ink-canvas-root .ink-arch-card--wide{grid-column:auto}.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--2,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:minmax(0,1fr)}.ink-canvas-root .ink-arch-display{font-size:var(--ink-t-h2)}}";
 
 // Section modifiers: one hook per archetype, so a composed page reads as a rhythm (background,
 // density, padding) rather than a uniform stack of boxes. Every section class an archetype emits
@@ -23652,6 +23775,291 @@ function installLucideIcons() {
     subtree: true
   });
   return observer;
+}
+
+/***/ }),
+
+/***/ "./src/core/elementCatalog.js":
+/*!************************************!*\
+  !*** ./src/core/elementCatalog.js ***!
+  \************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   CATEGORY_ORDER: () => (/* binding */ CATEGORY_ORDER),
+/* harmony export */   categoryRank: () => (/* binding */ categoryRank),
+/* harmony export */   curateCatalog: () => (/* binding */ curateCatalog)
+/* harmony export */ });
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+var _excluded = ["defaultSettings"];
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
+function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
+
+// The element catalogue as authors meet it: which elements the Insert panel offers, under what
+// name and group, in what order, and what a freshly inserted one says. Element files describe
+// how an element renders; this file is the product decision about which of them belong in
+// Inkwell. It runs once over the registry after every element file has registered.
+//
+//   retire  — still renders on pages that already use it, but is no longer offered to authors
+//             or to the AI (`legacy`). For imports from other builders and their stand-ins.
+//   hide    — real building blocks that should not be picked from a menu (parts of other
+//             elements, imported HTML): kept for the AI and importers, out of the Insert panel.
+
+var CATEGORY_ORDER = ['Layout', 'Basic', 'Content', 'Interactive', 'Media', 'Forms', 'Dynamic', 'Effects'];
+var RETIRE = ['div',
+// a third box beside Frame and Container
+'text-editor',
+// Elementor's rich-text widget; Paragraph and Heading edit inline
+'toggle',
+// the same element as Accordion under another name
+'anchor',
+// Elementor's Menu Anchor; any layer can carry an ID to link to
+'read-more' // WordPress's "more" tag, meaningless on a page
+];
+var HIDE = ['inline-text', 'line-break', 'figure', 'picture', 'media-source', 'list-item', 'svg', 'imported-element', 'tab-panel', 'site-part', 'plugin-widget'];
+var ENTRIES = {
+  container: {
+    category: 'Layout'
+  },
+  frame: {
+    category: 'Layout'
+  },
+  heading: {
+    category: 'Basic'
+  },
+  paragraph: {
+    category: 'Basic',
+    defaults: {
+      text: 'Write something worth reading.'
+    }
+  },
+  button: {
+    category: 'Basic',
+    defaults: {
+      text: 'Get started'
+    }
+  },
+  link: {
+    category: 'Basic'
+  },
+  image: {
+    category: 'Basic'
+  },
+  icon: {
+    category: 'Basic'
+  },
+  'unordered-list': {
+    category: 'Basic',
+    title: 'Bulleted list'
+  },
+  'ordered-list': {
+    category: 'Basic',
+    title: 'Numbered list'
+  },
+  divider: {
+    category: 'Basic'
+  },
+  spacer: {
+    category: 'Basic'
+  },
+  'icon-box': {
+    category: 'Content',
+    title: 'Feature'
+  },
+  'image-box': {
+    category: 'Content',
+    title: 'Image card'
+  },
+  'icon-list': {
+    category: 'Content',
+    title: 'Checklist'
+  },
+  counter: {
+    category: 'Content',
+    title: 'Number',
+    defaults: {
+      number: '24',
+      suffix: '',
+      title: 'Describe what this number counts'
+    }
+  },
+  progress: {
+    category: 'Content'
+  },
+  rating: {
+    category: 'Content'
+  },
+  testimonial: {
+    category: 'Content',
+    defaults: {
+      quote: 'Replace this with a real quote from someone who uses your product.',
+      name: 'Customer name',
+      role: 'Role, company'
+    }
+  },
+  alert: {
+    category: 'Content',
+    title: 'Callout',
+    defaults: {
+      title: 'Good to know',
+      message: 'Use a callout for one thing a reader must not miss.'
+    }
+  },
+  tabs: {
+    category: 'Interactive'
+  },
+  accordion: {
+    category: 'Interactive',
+    defaults: {
+      items: [{
+        title: 'A question people ask before they buy',
+        content: 'Answer it plainly, in two or three sentences.'
+      }, {
+        title: 'Another question worth answering here',
+        content: 'Short answers are read; long ones are skipped.'
+      }]
+    }
+  },
+  'timeline-accordion': {
+    category: 'Interactive',
+    title: 'Timeline',
+    defaults: {
+      items: [{
+        eyebrow: 'Step 1',
+        title: 'Where it started',
+        content: 'Tell the story behind this milestone.'
+      }, {
+        eyebrow: 'Step 2',
+        title: 'What changed',
+        content: 'Explain what happened and why it mattered.'
+      }, {
+        eyebrow: 'Step 3',
+        title: 'Where it is going',
+        content: 'Say what comes next.'
+      }]
+    }
+  },
+  carousel: {
+    category: 'Interactive'
+  },
+  gallery: {
+    category: 'Media'
+  },
+  video: {
+    category: 'Media'
+  },
+  audio: {
+    category: 'Media'
+  },
+  map: {
+    category: 'Media',
+    title: 'Map',
+    defaults: {
+      query: ''
+    }
+  },
+  'social-icons': {
+    category: 'Media',
+    title: 'Social links'
+  },
+  canvas: {
+    category: 'Media'
+  },
+  html: {
+    category: 'Media',
+    title: 'Embed'
+  },
+  form: {
+    category: 'Forms'
+  },
+  input: {
+    category: 'Forms'
+  },
+  textarea: {
+    category: 'Forms'
+  },
+  label: {
+    category: 'Forms'
+  },
+  'convert-form': {
+    category: 'Forms'
+  },
+  'query-loop': {
+    category: 'Dynamic'
+  },
+  'post-content': {
+    category: 'Dynamic'
+  },
+  shader: {
+    category: 'Effects'
+  }
+};
+
+// Definitions are frozen once registered, so curation builds each changed one anew and swaps it in
+// (unregister + register keeps the registry's own validation and control merging).
+function curateCatalog(registry) {
+  var patches = new Map();
+  var patch = function patch(type, change) {
+    return patches.set(type, _objectSpread(_objectSpread({}, patches.get(type) || {}), change));
+  };
+  RETIRE.forEach(function (type) {
+    return patch(type, {
+      legacy: true
+    });
+  });
+  HIDE.forEach(function (type) {
+    return patch(type, {
+      libraryHidden: true
+    });
+  });
+  // An embed is custom code: on a site that may not save custom code it is neither offered nor
+  // advertised to the AI, exactly like the Code tab.
+  if (!(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_0__.customCodeAllowed)()) patch('html', {
+    legacy: true
+  });
+  Object.entries(ENTRIES).forEach(function (_ref) {
+    var _ref2 = _slicedToArray(_ref, 2),
+      type = _ref2[0],
+      entry = _ref2[1];
+    var change = {};
+    if (entry.category) change.category = entry.category;
+    if (entry.title) change.title = entry.title;
+    if (entry.defaults) change.defaultSettings = entry.defaults;
+    patch(type, change);
+  });
+  patches.forEach(function (change, type) {
+    var _current$defaults;
+    if (!registry.has(type)) return;
+    var current = registry.get(type);
+    var defaultSettings = change.defaultSettings,
+      rest = _objectWithoutProperties(change, _excluded);
+    var next = _objectSpread(_objectSpread({}, current), rest);
+    if (defaultSettings) next.defaults = _objectSpread(_objectSpread({}, current.defaults || {}), {}, {
+      settings: _objectSpread(_objectSpread({}, ((_current$defaults = current.defaults) === null || _current$defaults === void 0 ? void 0 : _current$defaults.settings) || {}), defaultSettings)
+    });
+    registry.unregister(type);
+    registry.register(next);
+  });
+  return registry;
+}
+function categoryRank(category) {
+  var index = CATEGORY_ORDER.indexOf(category);
+  return index === -1 ? CATEGORY_ORDER.length : index;
 }
 
 /***/ }),
@@ -26483,7 +26891,7 @@ function registerInkElements(registry) {
       },
       styles: {
         base: {
-          color: '#6ec1e4'
+          color: 'var(--ink-t-accent)'
         }
       }
     },
@@ -27536,10 +27944,10 @@ function registerInkElements(registry) {
     render: function render(_ref44, node) {
       var domDocument = _ref44.domDocument;
       var colors = {
-        info: '#6ec1e4',
-        success: '#61ce70',
-        warning: '#f0ad4e',
-        danger: '#ec7063'
+        info: '#2563eb',
+        success: '#16a34a',
+        warning: '#d97706',
+        danger: '#dc2626'
       };
       var root = make(domDocument, 'div', 'ink-el-alert');
       root.style.setProperty('--alert-color', colors[node.settings.type] || colors.info);
@@ -30005,7 +30413,7 @@ function registerInkFoundationElements(registry) {
       styles: {
         base: {
           border: '0',
-          'border-top': '1px solid #7a7a7a',
+          'border-top': '1px solid var(--ink-t-border, #e5e7eb)',
           width: '100%'
         }
       }
@@ -32440,6 +32848,13 @@ var text = function text(value) {
   var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
   return value == null ? fallback : String(value);
 };
+
+// The site's own name, so a navigation or footer starts with the author's brand, not the product's.
+function siteName() {
+  var _window$inkBuilderCli;
+  var name = typeof window !== 'undefined' ? (_window$inkBuilderCli = window.inkBuilderClientConfig) === null || _window$inkBuilderCli === void 0 ? void 0 : _window$inkBuilderCli.siteName : '';
+  return String(name || '').trim() || 'Your brand';
+}
 var DEFAULT_CONTENT = {
   eyebrow: 'Product',
   title: 'A calmer way through complex work',
@@ -32453,7 +32868,7 @@ var DEFAULT_CONTENT = {
     url: '#demo'
   },
   nav: {
-    brand: 'Inkwell',
+    brand: siteName(),
     links: [{
       text: 'Product',
       url: '#product'
@@ -32479,18 +32894,19 @@ var DEFAULT_CONTENT = {
     title: 'Legible by default',
     body: 'Dense information stays readable at the speed decisions actually happen.'
   }],
+  // Placeholders, not claims: a template must never publish numbers nobody measured.
   stats: [{
-    number: '4.2',
-    suffix: 'x',
-    title: 'Faster handover'
+    number: '00',
+    suffix: '',
+    title: 'A number you can prove'
   }, {
-    number: '98',
+    number: '00',
     suffix: '%',
-    title: 'On-time delivery'
+    title: 'Another measured result'
   }, {
-    number: '12',
-    suffix: 'k',
-    title: 'Teams onboarded'
+    number: '00',
+    suffix: '',
+    title: 'One more worth showing'
   }],
   plans: [{
     name: 'Starter',
@@ -32535,29 +32951,29 @@ var DEFAULT_CONTENT = {
     answer: 'Nothing breaks. Your drafts stay editable and you choose a plan when you are ready to publish.'
   }],
   testimonials: [{
-    quote: 'We replaced three tools and a standing meeting with one board everyone actually reads.',
-    name: 'Alex Morgan',
-    role: 'Head of Operations'
+    quote: 'Replace this with a real quote from a customer — specific words beat praise.',
+    name: 'Customer name',
+    role: 'Role, company'
   }, {
-    quote: 'The first week paid for the year. Handover stopped being a project of its own.',
-    name: 'Priya Raman',
-    role: 'Delivery Lead'
+    quote: 'A second real quote, ideally about a different benefit than the first.',
+    name: 'Customer name',
+    role: 'Role, company'
   }],
   team: [{
-    name: 'Ada Lovelace',
-    role: 'Founder',
+    name: 'Team member',
+    role: 'Role',
     src: ''
   }, {
-    name: 'Grace Hopper',
-    role: 'Engineering',
+    name: 'Team member',
+    role: 'Role',
     src: ''
   }, {
-    name: 'Katherine Johnson',
-    role: 'Research',
+    name: 'Team member',
+    role: 'Role',
     src: ''
   }, {
-    name: 'Margaret Hamilton',
-    role: 'Platform',
+    name: 'Team member',
+    role: 'Role',
     src: ''
   }],
   gallery: [{
@@ -32653,7 +33069,7 @@ var ARCHETYPES = {
           top: 0,
           zIndex: 50
         }
-      } : {}), [container('ink-arch-shell ink-arch-row', [heading(text(nav.brand, 'Inkwell'), 'div', 'ink-arch-subtitle'), container('ink-arch-nav-links', links), button((_nav$cta = nav.cta) === null || _nav$cta === void 0 ? void 0 : _nav$cta.label, (_nav$cta2 = nav.cta) === null || _nav$cta2 === void 0 ? void 0 : _nav$cta2.url)])]);
+      } : {}), [container('ink-arch-shell ink-arch-row', [heading(text(nav.brand, siteName()), 'div', 'ink-arch-subtitle'), container('ink-arch-nav-links', links), button((_nav$cta = nav.cta) === null || _nav$cta === void 0 ? void 0 : _nav$cta.label, (_nav$cta2 = nav.cta) === null || _nav$cta2 === void 0 ? void 0 : _nav$cta2.url)])]);
     }
   },
   hero: {
@@ -32682,23 +33098,11 @@ var ARCHETYPES = {
     category: 'Social proof',
     role: 'content',
     description: 'A quiet row of customer or integration names.',
-    variants: ['marquee', 'row'],
+    variants: ['row'],
     build: function build(options) {
-      var names = list(options.content.logos, ['Northwind', 'Contoso', 'Fabrikam', 'Globex', 'Initech']).map(function (name) {
+      var names = list(options.content.logos, ['Your logo', 'Partner', 'Client', 'Integration', 'Press']).map(function (name) {
         return text(name);
       });
-      if (options.variant === 'marquee') {
-        return sectionShell('logos', [node('marquee', {
-          items: names.map(function (name) {
-            return {
-              name: name,
-              body: ''
-            };
-          }),
-          duration: 32,
-          pauseOnHover: true
-        })], options);
-      }
       return sectionShell('logos', [container('ink-arch-row', names.map(function (name) {
         return heading(name, 'div', 'ink-arch-eyebrow');
       }))], options);
@@ -32714,18 +33118,11 @@ var ARCHETYPES = {
       var items = list(options.content.features, DEFAULT_CONTENT.features);
       var body = [eyebrow(options.content.eyebrow), heading(options.content.featureTitle || 'Built for the work you actually do'), paragraph(options.content.featureLede || options.content.lede, 'ink-arch-lede')];
       if (options.variant === 'bento') {
-        return sectionShell('features', [].concat(body, [node('bento-grid', {
-          features: items.map(function (item, index) {
-            return {
-              name: text(item.title),
-              description: text(item.body),
-              icon: text(item.icon, 'auto_awesome'),
-              visual: 'files',
-              span: index % 3 === 1 ? 'is-wide' : 'is-narrow',
-              cta: ''
-            };
-          })
-        })]), options);
+        // A bento is a grid whose first card spans two columns: ordinary, editable cards.
+        var bento = container('ink-arch-grid', items.map(function (item, index) {
+          return card([heading(text(item.title), 'h3', 'ink-arch-subtitle'), paragraph(text(item.body))], index === 0 ? 'ink-arch-card--wide' : '');
+        }));
+        return sectionShell('features', [].concat(body, [bento]), options);
       }
       var grid = container(options.variant === 'grid' ? 'ink-arch-grid ink-arch-grid--4' : 'ink-arch-grid', items.map(function (item) {
         return card([heading(text(item.title), 'h3', 'ink-arch-subtitle'), paragraph(text(item.body))]);
@@ -34451,7 +34848,7 @@ module.exports = ".ink-magic-aurora-text {\n  display: flex;\n  align-items: bas
 /***/ ((module) => {
 
 "use strict";
-module.exports = ".ink-icon-svg {\n  width: 1em;\n  height: 1em;\n  flex: none;\n  vertical-align: middle;\n}\n\n.ink-element[data-ink-kind=container] {\n  position: relative;\n}\n\n.ink-layer {\n  position: relative;\n  min-width: 0;\n  isolation: isolate;\n}\n\n.ink-layer::before {\n  content: \"\";\n  position: absolute;\n  z-index: -1;\n  inset: 0;\n  border-radius: inherit;\n  pointer-events: none;\n  transition: opacity var(--ink-overlay-transition, 0s) ease, filter var(--ink-overlay-transition, 0s) ease, background-color var(--ink-overlay-transition, 0s) ease, background-image var(--ink-overlay-transition, 0s) ease;\n}\n\n.ink-layer.is-boxed {\n  padding-left: max(var(--ink-pad-l, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n  padding-right: max(var(--ink-pad-r, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n}\n\n.ink-el-stage {\n  position: sticky;\n  top: 0;\n  width: 100%;\n  min-height: 100vh;\n  display: inherit;\n  flex-direction: inherit;\n  flex-wrap: inherit;\n  justify-content: inherit;\n  align-items: inherit;\n  align-content: inherit;\n  gap: inherit;\n  grid-template-columns: inherit;\n  grid-template-rows: inherit;\n  grid-auto-flow: inherit;\n  justify-items: inherit;\n}\n\n.ink-el-frame {\n  min-width: 0;\n}\n\n.ink-el-group {\n  display: contents;\n}\n\n.ink-el-section {\n  width: 100%;\n  display: flex;\n  flex-direction: column;\n}\n\n.ink-el-container {\n  display: flex;\n  width: 100%;\n  flex-direction: column;\n  transition: background-color var(--ink-background-transition, 0s) ease, background-image var(--ink-background-transition, 0s) ease, border-color var(--ink-border-transition, 0s) ease, border-width var(--ink-border-transition, 0s) ease, border-radius var(--ink-border-transition, 0s) ease, box-shadow var(--ink-border-transition, 0s) ease;\n}\n\n.ink-el-container > *, .ink-el-section > * {\n  min-width: 0;\n  max-width: 100%;\n}\n\n.ink-el-background-media {\n  position: absolute;\n  z-index: -2;\n  inset: 0;\n  overflow: hidden;\n  border-radius: inherit;\n  background-position: center;\n  background-size: cover;\n  pointer-events: none;\n}\n\n.ink-el-background-video video {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.ink-el-background-video iframe {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 177.78vh;\n  min-width: 100%;\n  height: 56.25vw;\n  min-height: 100%;\n  border: 0;\n  transform: translate(-50%, -50%);\n}\n\n.ink-el-background-slide {\n  position: absolute;\n  inset: -1px;\n  opacity: 0;\n  overflow: hidden;\n  transition: opacity var(--ink-slide-transition, 500ms) ease, transform var(--ink-slide-transition, 500ms) ease;\n}\n\n.ink-el-background-slide > img {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n.ink-el-background-slide.is-active {\n  z-index: 1;\n  opacity: 1;\n  transform: translate(0);\n}\n\n.ink-el-background-slideshow.is-slide_right .ink-el-background-slide {\n  transform: translateX(-8%);\n}\n\n.ink-el-background-slideshow.is-slide_left .ink-el-background-slide {\n  transform: translateX(8%);\n}\n\n.ink-el-background-slideshow.is-slide_up .ink-el-background-slide {\n  transform: translateY(8%);\n}\n\n.ink-el-background-slideshow.is-slide_down .ink-el-background-slide {\n  transform: translateY(-8%);\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns {\n  animation-duration: var(--ink-slide-duration, 5000ms);\n  animation-timing-function: ease-in-out;\n  animation-fill-mode: both;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-in {\n  animation-name: ink-ken-burns-in;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-out {\n  animation-name: ink-ken-burns-out;\n}\n\n@keyframes ink-ken-burns-in {\n  from {\n    transform: scale(1);\n  }\n  to {\n    transform: scale(1.15);\n  }\n}\n@keyframes ink-ken-burns-out {\n  from {\n    transform: scale(1.15);\n  }\n  to {\n    transform: scale(1);\n  }\n}\n.ink-el-shape-divider {\n  position: absolute;\n  z-index: -1;\n  left: 0;\n  width: 100%;\n  overflow: hidden;\n  line-height: 0;\n  pointer-events: none;\n}\n\n.ink-el-shape-divider-top {\n  top: 0;\n}\n\n.ink-el-shape-divider-bottom {\n  bottom: 0;\n}\n\n.ink-el-shape-divider svg {\n  position: relative;\n  left: 50%;\n  display: block;\n  width: var(--ink-shape-width, 100%);\n  height: var(--ink-shape-height, 100px);\n  transform: translateX(-50%);\n  fill: var(--ink-shape-color, #fff);\n}\n\n.ink-el-shape-divider-top svg {\n  transform: translateX(-50%) rotate(180deg);\n}\n\n.ink-el-shape-divider.is-flipped svg {\n  transform: translateX(-50%) rotateY(180deg);\n}\n\n.ink-el-shape-divider-top.is-flipped svg {\n  transform: translateX(-50%) rotate(180deg) rotateY(180deg);\n}\n\n.ink-el-shape-divider.is-front {\n  z-index: 3;\n}\n\n.ink-el-columns {\n  display: flex;\n  flex-wrap: nowrap;\n  width: 100%;\n  gap: var(--ink-column-gap, 20px);\n}\n\n.ink-el-column {\n  display: flex;\n  min-width: 0;\n  flex: 1 1 0%;\n  flex-direction: column;\n}\n\n.ink-el-columns.is-50-50 > .ink-el-column {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-33-33-33 > .ink-el-column {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-25-25-25-25 > .ink-el-column {\n  flex: 1 1 25%;\n}\n\n.ink-el-columns.is-20-20-20-20-20 > .ink-el-column {\n  flex: 1 1 20%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:first-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:last-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:first-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:last-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:first-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:last-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:nth-child(2) {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:not(:nth-child(2)) {\n  flex: 1 1 25%;\n}\n\n@media (max-width: 767px) {\n  .ink-el-background-video.is-desktop-only {\n    display: none;\n  }\n  .ink-el-columns {\n    flex-wrap: wrap;\n  }\n  .ink-el-columns.is-50-50 > .ink-el-column,\n  .ink-el-columns.is-33-33-33 > .ink-el-column,\n  .ink-el-columns.is-25-25-25-25 > .ink-el-column,\n  .ink-el-columns.is-20-20-20-20-20 > .ink-el-column,\n  .ink-el-columns.is-60-40 > .ink-el-column,\n  .ink-el-columns.is-40-60 > .ink-el-column,\n  .ink-el-columns.is-66-34 > .ink-el-column,\n  .ink-el-columns.is-34-66 > .ink-el-column,\n  .ink-el-columns.is-33-67 > .ink-el-column,\n  .ink-el-columns.is-25-50-25 > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n  .ink-el-columns > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n}\nimg.is-placeholder {\n  display: block;\n  max-width: 100%;\n  height: auto;\n  object-fit: cover;\n  background: #eef0f3;\n}\n\n.ink-el-box-media {\n  display: block;\n  width: 100%;\n  height: auto;\n  object-fit: cover;\n}\n\n.ink-el-avatar.is-placeholder {\n  width: 40px;\n  height: 40px;\n  border-radius: 999px;\n}\n\n.ink-el-heading, .ink-el-heading a {\n  line-height: 1.2;\n  padding: 0;\n  margin: 0;\n}\n\n.ink-el-heading.ink-size-small {\n  font-size: 15px;\n}\n\n.ink-el-heading.ink-size-medium {\n  font-size: 19px;\n}\n\n.ink-el-heading.ink-size-large {\n  font-size: 29px;\n}\n\n.ink-el-heading.ink-size-xl {\n  font-size: 39px;\n}\n\n.ink-el-heading.ink-size-xxl {\n  font-size: 59px;\n}\n\n.ink-el-paragraph {\n  margin: 0;\n}\n\n.ink-el-paragraph p {\n  margin: 0 0 1em;\n}\n\n.ink-el-paragraph p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor {\n  line-height: 1.6;\n}\n\n.ink-el-text-editor p:first-child {\n  margin-top: 0;\n}\n\n.ink-el-text-editor p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor :where(ul, ol),\n.ink-el-unordered-list,\n.ink-el-ordered-list {\n  margin: 0 0 1em;\n  padding-inline-start: 1.5em;\n}\n\n.ink-el-text-editor ul,\n.ink-el-unordered-list {\n  list-style: disc outside;\n}\n\n.ink-el-text-editor ol,\n.ink-el-ordered-list {\n  list-style: decimal outside;\n}\n\n.ink-el-text-editor li,\n.ink-el-list-item {\n  display: list-item;\n  padding-inline-start: 0.2em;\n}\n\n.ink-el-text-editor :where(ul, ol) :where(ul, ol) {\n  margin-block: 0.35em;\n}\n\n.ink-el-divider {\n  width: 100%;\n  max-width: 100%;\n  border: 0;\n  border-top: 1px solid #7a7a7a;\n  height: 1px;\n}\n\n.ink-el-spacer {\n  display: block;\n}\n\n.ink-el-read-more {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.35rem;\n  color: var(--ink-color-primary, #6ec1e4);\n  font-weight: 600;\n  text-decoration: none;\n}\n\n.ink-el-read-more:hover {\n  color: #4054b2;\n}\n\n.ink-el-anchor {\n  display: block;\n  position: relative;\n  top: calc(-1 * var(--anchor-offset, 0px));\n  visibility: hidden;\n}\n\n.ink-el-button {\n  display: inline-flex;\n  width: fit-content;\n  height: fit-content;\n  align-items: flex-end;\n  padding: 0 0 var(--ink-button-depth, 0);\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-decoration: none;\n  cursor: pointer;\n  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;\n}\n\n.ink-el-button-surface {\n  display: inline-flex;\n  width: 100%;\n  min-width: 0;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ink-icon-gap, 8px);\n  overflow: hidden;\n  color: inherit;\n  fill: currentColor;\n  text-align: center;\n  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;\n}\n\n.ink-el-button:hover, .ink-el-button:focus, .ink-el-button:visited {\n  color: inherit;\n}\n\n.ink-el-button:active .ink-el-button-surface {\n  transform: translateY(min(var(--ink-button-depth, 0px), 3px));\n}\n\n.ink-el-button:focus-visible {\n  outline: 2px solid var(--ink-color-primary);\n  outline-offset: 2px;\n}\n\n.ink-el-button.is-align-left, .ink-el-button.is-align-center, .ink-el-button.is-align-right {\n  display: flex;\n  width: fit-content;\n}\n\n.ink-el-button.is-align-left {\n  margin-right: auto;\n}\n\n.ink-el-button.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-button.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-button-icon {\n  display: inline-flex;\n  align-items: center;\n}\n\n.ink-el-button-icon .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-image {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\n.ink-el-image-link {\n  display: block;\n  max-width: 100%;\n}\n\n.ink-el-image-figure {\n  margin: 0;\n  max-width: 100%;\n}\n\n.ink-el-image-figure img {\n  display: block;\n  width: 100%;\n  height: auto;\n}\n\n.ink-el-image-figure figcaption {\n  margin-top: 0.5em;\n  color: #7a7a7a;\n  font-size: 0.9em;\n  text-align: center;\n}\n\n.ink-el-image.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-image.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-icon {\n  display: inline-grid;\n  place-items: center;\n  font-size: 2.5rem;\n  line-height: 1;\n}\n\n.ink-el-icon-box {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n  gap: 0;\n}\n\n.ink-el-icon-box .ink-el-icon {\n  margin-bottom: 15px;\n  color: var(--ink-color-primary, #6ec1e4);\n  font-size: 40px;\n  transition: color 0.3s;\n}\n\n.ink-el-icon-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-icon-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: #7a7a7a;\n  line-height: 1.5;\n}\n\n.ink-el-image-box {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  text-align: left;\n}\n\n.ink-el-image-box > img {\n  width: 100%;\n  margin-bottom: 15px;\n  object-fit: cover;\n}\n\n.ink-el-image-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-image-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: #7a7a7a;\n  line-height: 1.5;\n}\n\n.ink-el-icon-list {\n  display: grid;\n  gap: 0.6rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.ink-el-icon-list li {\n  display: flex;\n  gap: 0.7rem;\n  align-items: center;\n}\n\n.ink-el-icon-list .material-symbols-rounded {\n  flex: none;\n  font-size: 1.2em;\n  color: var(--ink-color-primary, #6ec1e4);\n}\n\n.ink-el-icon-list a {\n  color: inherit;\n  text-decoration: none;\n}\n\n.ink-el-social {\n  display: flex;\n  gap: 0.5rem;\n}\n\n.ink-el-social a {\n  display: grid;\n  width: 40px;\n  height: 40px;\n  place-items: center;\n  border-radius: 50%;\n  background: #54595f;\n  color: #fff;\n  text-decoration: none;\n  transition: background 0.3s;\n}\n\n.ink-el-social a:hover {\n  background: #7a7a7a;\n}\n\n.ink-el-social .material-symbols-rounded {\n  font-size: 20px;\n}\n\n.ink-el-counter {\n  display: flex;\n  justify-content: center;\n  align-items: stretch;\n  flex-direction: column-reverse;\n}\n\n.ink-el-counter-number {\n  display: flex;\n  justify-content: center;\n  font-size: 69px;\n  font-weight: 600;\n  line-height: 1;\n  text-align: center;\n}\n\n.ink-el-counter-title {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 0;\n  padding: 0;\n  font-size: 19px;\n  font-weight: 400;\n  line-height: 2.5;\n  text-align: center;\n}\n\n.ink-el-progress {\n  text-align: left;\n}\n\n.ink-el-progress-track {\n  position: relative;\n  height: 30px;\n  overflow: hidden;\n  border-radius: 2px;\n  background: #e8eaeb;\n}\n\n.ink-el-progress-value {\n  display: flex;\n  height: 100%;\n  align-items: center;\n  background: #818a91;\n  border-radius: 2px;\n  font-size: 11px;\n  line-height: 30px;\n  color: #fff;\n  transition: width 1s ease-in-out;\n}\n\n.ink-el-progress-value span {\n  flex: 1;\n  padding-inline-start: 15px;\n}\n\n.ink-el-progress-value b {\n  padding-inline-end: 15px;\n  font-weight: 400;\n}\n\n.ink-el-rating {\n  display: flex;\n  gap: 0.1em;\n  font-size: 1.5rem;\n  line-height: 1;\n  color: #818a91;\n}\n\n.ink-el-rating .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-rating .is-rated {\n  color: #f0ad4e;\n}\n\n.ink-el-testimonial {\n  display: flex;\n  flex-direction: column;\n  gap: 1rem;\n}\n\n.ink-el-testimonial blockquote {\n  margin: 0;\n  font-size: 1.1rem;\n  line-height: 1.6;\n}\n\n.ink-el-testimonial figcaption {\n  display: flex;\n  gap: 0.75rem;\n  align-items: center;\n}\n\n.ink-el-testimonial img, .ink-el-avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.ink-el-testimonial-name {\n  font-weight: 600;\n}\n\n.ink-el-testimonial-role {\n  color: #7a7a7a;\n  font-size: 0.9rem;\n}\n\n.ink-builder-design .ink-el-query-loop {\n  outline: 1px dashed rgba(127, 127, 127, 0.35);\n  outline-offset: 3px;\n}\n\n.ink-builder-design .ink-el-post-content {\n  display: flex;\n  min-height: 96px;\n  align-items: center;\n  justify-content: center;\n  border: 1px dashed rgba(127, 127, 127, 0.5);\n  border-radius: 8px;\n  color: #8a8a8a;\n  font-size: 12px;\n  font-weight: 500;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n}\n\n.ink-el-tabs-nav {\n  display: flex;\n  gap: 0;\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-tabs-nav button {\n  position: relative;\n  padding: 0.75rem 1rem;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\n\n.ink-el-tabs-nav button.is-active {\n  border-bottom-color: var(--ink-color-primary, #6ec1e4);\n  color: var(--ink-color-primary, #6ec1e4);\n}\n\n.ink-el-tab-panel {\n  padding: 1rem 0;\n  line-height: 1.6;\n}\n\n/* Panel mode: the host only positions designed tab panels, it adds no chrome of its own. */\n.ink-el-tabs-panels {\n  display: block;\n}\n\n.ink-el-tabs-panels > .ink-el-tab-panel {\n  padding: 1rem 0;\n}\n\n.ink-el-tab-panel[hidden] {\n  display: none;\n}\n\n.ink-el-accordion {\n  display: grid;\n}\n\n.ink-el-accordion details {\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-accordion summary {\n  padding: 1rem 0;\n  font-weight: 600;\n  cursor: pointer;\n  list-style: none;\n}\n\n.ink-el-accordion summary::-webkit-details-marker {\n  display: none;\n}\n\n.ink-el-accordion details > div {\n  padding: 0 0 1rem;\n  line-height: 1.6;\n}\n\n.ink-el-timeline-accordion {\n  display: grid;\n  gap: 1rem;\n}\n\n.ink-el-timeline-item {\n  overflow: hidden;\n  border-radius: 1.5rem;\n  background: #111;\n  color: #fff;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-question {\n  display: flex;\n  width: 100%;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 1.35rem 1.5rem;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.ink-el-timeline-copy, .ink-el-timeline-eyebrow, .ink-el-timeline-title {\n  display: block;\n}\n\n.ink-el-timeline-eyebrow {\n  margin-bottom: 0.35rem;\n  color: #a970ff;\n  font-size: 0.75rem;\n  font-weight: 700;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n}\n\n.ink-el-timeline-title {\n  font-size: clamp(1rem, 2vw, 1.35rem);\n}\n\n.ink-el-timeline-glyph {\n  font-size: 1.6rem;\n  font-weight: 300;\n  transition: transform var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-content {\n  padding: 0 1.5rem 1.5rem;\n  color: #aaa;\n  line-height: 1.65;\n}\n\n.ink-el-timeline-item:not(.is-open) > .ink-el-timeline-content {\n  display: none;\n}\n\n.ink-el-timeline-item.is-open .ink-el-timeline-glyph {\n  transform: rotate(45deg);\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item] {\n  overflow: hidden !important;\n  height: auto !important;\n  min-height: 0 !important;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item]:not(.is-open) [data-ink-timeline-content] {\n  display: none !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-question] {\n  cursor: pointer;\n}\n\n.ink-el-alert {\n  display: flex;\n  gap: 0.75rem;\n  padding: 1rem;\n  border: 1px solid color-mix(in srgb, var(--alert-color) 35%, transparent);\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--alert-color) 8%, white);\n}\n\n.ink-el-alert > .material-symbols-rounded {\n  flex: none;\n  color: var(--alert-color);\n}\n\n.ink-el-alert strong, .ink-el-alert span {\n  display: block;\n}\n\n.ink-el-audio {\n  width: 100%;\n}\n\n.ink-el-video {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-map {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-gallery {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 0.75rem;\n}\n\n.ink-el-gallery img {\n  width: 100%;\n  aspect-ratio: 1;\n  object-fit: cover;\n}\n\n.ink-el-gallery[data-lightbox=true] img {\n  cursor: zoom-in;\n}\n\n.ink-el-carousel {\n  position: relative;\n  overflow: hidden;\n}\n\n.ink-el-carousel-track {\n  display: flex;\n  transition: transform 0.45s ease;\n}\n\n.ink-el-carousel-slide {\n  flex: 0 0 100%;\n  min-width: 0;\n}\n\n.ink-el-carousel-slide img {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  object-fit: cover;\n}\n\n.ink-el-carousel-nav {\n  position: absolute;\n  z-index: 2;\n  top: 50%;\n  display: flex;\n  width: 40px;\n  height: 40px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(0, 0, 0, 0.45);\n  color: #fff;\n  cursor: pointer;\n  transform: translateY(-50%);\n  transition: background 0.15s;\n}\n\n.ink-el-carousel-nav:hover {\n  background: rgba(0, 0, 0, 0.65);\n}\n\n.ink-el-carousel-nav:disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n\n.ink-el-carousel-nav.is-prev {\n  left: 10px;\n}\n\n.ink-el-carousel-nav.is-next {\n  right: 10px;\n}\n\n.ink-el-carousel-nav .material-symbols-rounded, .ink-el-carousel-nav .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-carousel-dots {\n  position: absolute;\n  z-index: 2;\n  right: 0;\n  bottom: 10px;\n  left: 0;\n  display: flex;\n  gap: 7px;\n  justify-content: center;\n}\n\n.ink-el-carousel-dot {\n  width: 9px;\n  height: 9px;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.6);\n  cursor: pointer;\n  transition: background 0.15s, transform 0.15s;\n}\n\n.ink-el-carousel-dot.is-active, .ink-el-carousel-dot:hover {\n  background: #fff;\n}\n\n.ink-el-carousel-dot.is-active {\n  transform: scale(1.25);\n}\n\n/* Gallery lightbox (ephemeral overlay created by the widget runtime) */\n.ink-lightbox {\n  position: fixed;\n  inset: 0;\n  z-index: 100000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: rgba(0, 0, 0, 0.92);\n}\n\n.ink-lightbox-image {\n  max-width: 86vw;\n  max-height: 82vh;\n  box-shadow: 0 8px 50px rgba(0, 0, 0, 0.55);\n}\n\n.ink-lightbox-close, .ink-lightbox-prev, .ink-lightbox-next {\n  position: absolute;\n  z-index: 2;\n  display: flex;\n  width: 42px;\n  height: 42px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.15);\n  color: #fff;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.ink-lightbox-close:hover, .ink-lightbox-prev:hover, .ink-lightbox-next:hover {\n  background: rgba(255, 255, 255, 0.3);\n}\n\n.ink-lightbox-close {\n  top: 14px;\n  right: 14px;\n}\n\n.ink-lightbox-prev {\n  top: 50%;\n  left: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox-next {\n  top: 50%;\n  right: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox .material-symbols-rounded, .ink-lightbox .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-plugin {\n  padding: 1rem;\n  border: 1px dashed #a4afb7;\n  background: #f8fafc;\n  color: #54595f;\n  font: 13px ui-monospace, monospace;\n}\n\n@media (max-width: 767px) {\n  .ink-el-gallery {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .ink-el-icon-box, .ink-el-image-box {\n    align-items: center;\n    text-align: center;\n  }\n  .ink-el-image-box > img {\n    width: 100%;\n  }\n}";
+module.exports = ".ink-icon-svg {\n  width: 1em;\n  height: 1em;\n  flex: none;\n  vertical-align: middle;\n}\n\n.ink-element[data-ink-kind=container] {\n  position: relative;\n}\n\n.ink-layer {\n  position: relative;\n  min-width: 0;\n  isolation: isolate;\n}\n\n.ink-layer::before {\n  content: \"\";\n  position: absolute;\n  z-index: -1;\n  inset: 0;\n  border-radius: inherit;\n  pointer-events: none;\n  transition: opacity var(--ink-overlay-transition, 0s) ease, filter var(--ink-overlay-transition, 0s) ease, background-color var(--ink-overlay-transition, 0s) ease, background-image var(--ink-overlay-transition, 0s) ease;\n}\n\n.ink-layer.is-boxed {\n  padding-left: max(var(--ink-pad-l, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n  padding-right: max(var(--ink-pad-r, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n}\n\n.ink-el-stage {\n  position: sticky;\n  top: 0;\n  width: 100%;\n  min-height: 100vh;\n  display: inherit;\n  flex-direction: inherit;\n  flex-wrap: inherit;\n  justify-content: inherit;\n  align-items: inherit;\n  align-content: inherit;\n  gap: inherit;\n  grid-template-columns: inherit;\n  grid-template-rows: inherit;\n  grid-auto-flow: inherit;\n  justify-items: inherit;\n}\n\n.ink-el-frame {\n  min-width: 0;\n}\n\n.ink-el-group {\n  display: contents;\n}\n\n.ink-el-section {\n  width: 100%;\n  display: flex;\n  flex-direction: column;\n}\n\n.ink-el-container {\n  display: flex;\n  width: 100%;\n  flex-direction: column;\n  transition: background-color var(--ink-background-transition, 0s) ease, background-image var(--ink-background-transition, 0s) ease, border-color var(--ink-border-transition, 0s) ease, border-width var(--ink-border-transition, 0s) ease, border-radius var(--ink-border-transition, 0s) ease, box-shadow var(--ink-border-transition, 0s) ease;\n}\n\n.ink-el-container > *, .ink-el-section > * {\n  min-width: 0;\n  max-width: 100%;\n}\n\n.ink-el-background-media {\n  position: absolute;\n  z-index: -2;\n  inset: 0;\n  overflow: hidden;\n  border-radius: inherit;\n  background-position: center;\n  background-size: cover;\n  pointer-events: none;\n}\n\n.ink-el-background-video video {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.ink-el-background-video iframe {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 177.78vh;\n  min-width: 100%;\n  height: 56.25vw;\n  min-height: 100%;\n  border: 0;\n  transform: translate(-50%, -50%);\n}\n\n.ink-el-background-slide {\n  position: absolute;\n  inset: -1px;\n  opacity: 0;\n  overflow: hidden;\n  transition: opacity var(--ink-slide-transition, 500ms) ease, transform var(--ink-slide-transition, 500ms) ease;\n}\n\n.ink-el-background-slide > img {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n.ink-el-background-slide.is-active {\n  z-index: 1;\n  opacity: 1;\n  transform: translate(0);\n}\n\n.ink-el-background-slideshow.is-slide_right .ink-el-background-slide {\n  transform: translateX(-8%);\n}\n\n.ink-el-background-slideshow.is-slide_left .ink-el-background-slide {\n  transform: translateX(8%);\n}\n\n.ink-el-background-slideshow.is-slide_up .ink-el-background-slide {\n  transform: translateY(8%);\n}\n\n.ink-el-background-slideshow.is-slide_down .ink-el-background-slide {\n  transform: translateY(-8%);\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns {\n  animation-duration: var(--ink-slide-duration, 5000ms);\n  animation-timing-function: ease-in-out;\n  animation-fill-mode: both;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-in {\n  animation-name: ink-ken-burns-in;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-out {\n  animation-name: ink-ken-burns-out;\n}\n\n@keyframes ink-ken-burns-in {\n  from {\n    transform: scale(1);\n  }\n  to {\n    transform: scale(1.15);\n  }\n}\n@keyframes ink-ken-burns-out {\n  from {\n    transform: scale(1.15);\n  }\n  to {\n    transform: scale(1);\n  }\n}\n.ink-el-shape-divider {\n  position: absolute;\n  z-index: -1;\n  left: 0;\n  width: 100%;\n  overflow: hidden;\n  line-height: 0;\n  pointer-events: none;\n}\n\n.ink-el-shape-divider-top {\n  top: 0;\n}\n\n.ink-el-shape-divider-bottom {\n  bottom: 0;\n}\n\n.ink-el-shape-divider svg {\n  position: relative;\n  left: 50%;\n  display: block;\n  width: var(--ink-shape-width, 100%);\n  height: var(--ink-shape-height, 100px);\n  transform: translateX(-50%);\n  fill: var(--ink-shape-color, #fff);\n}\n\n.ink-el-shape-divider-top svg {\n  transform: translateX(-50%) rotate(180deg);\n}\n\n.ink-el-shape-divider.is-flipped svg {\n  transform: translateX(-50%) rotateY(180deg);\n}\n\n.ink-el-shape-divider-top.is-flipped svg {\n  transform: translateX(-50%) rotate(180deg) rotateY(180deg);\n}\n\n.ink-el-shape-divider.is-front {\n  z-index: 3;\n}\n\n.ink-el-columns {\n  display: flex;\n  flex-wrap: nowrap;\n  width: 100%;\n  gap: var(--ink-column-gap, 20px);\n}\n\n.ink-el-column {\n  display: flex;\n  min-width: 0;\n  flex: 1 1 0%;\n  flex-direction: column;\n}\n\n.ink-el-columns.is-50-50 > .ink-el-column {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-33-33-33 > .ink-el-column {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-25-25-25-25 > .ink-el-column {\n  flex: 1 1 25%;\n}\n\n.ink-el-columns.is-20-20-20-20-20 > .ink-el-column {\n  flex: 1 1 20%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:first-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:last-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:first-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:last-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:first-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:last-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:nth-child(2) {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:not(:nth-child(2)) {\n  flex: 1 1 25%;\n}\n\n@media (max-width: 767px) {\n  .ink-el-background-video.is-desktop-only {\n    display: none;\n  }\n  .ink-el-columns {\n    flex-wrap: wrap;\n  }\n  .ink-el-columns.is-50-50 > .ink-el-column,\n  .ink-el-columns.is-33-33-33 > .ink-el-column,\n  .ink-el-columns.is-25-25-25-25 > .ink-el-column,\n  .ink-el-columns.is-20-20-20-20-20 > .ink-el-column,\n  .ink-el-columns.is-60-40 > .ink-el-column,\n  .ink-el-columns.is-40-60 > .ink-el-column,\n  .ink-el-columns.is-66-34 > .ink-el-column,\n  .ink-el-columns.is-34-66 > .ink-el-column,\n  .ink-el-columns.is-33-67 > .ink-el-column,\n  .ink-el-columns.is-25-50-25 > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n  .ink-el-columns > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n}\nimg.is-placeholder {\n  display: block;\n  max-width: 100%;\n  height: auto;\n  object-fit: cover;\n  background: #eef0f3;\n}\n\n.ink-el-box-media {\n  display: block;\n  width: 100%;\n  height: auto;\n  object-fit: cover;\n}\n\n.ink-el-avatar.is-placeholder {\n  width: 40px;\n  height: 40px;\n  border-radius: 999px;\n}\n\n.ink-el-heading, .ink-el-heading a {\n  line-height: 1.2;\n  padding: 0;\n  margin: 0;\n}\n\n.ink-el-heading.ink-size-small {\n  font-size: 15px;\n}\n\n.ink-el-heading.ink-size-medium {\n  font-size: 19px;\n}\n\n.ink-el-heading.ink-size-large {\n  font-size: 29px;\n}\n\n.ink-el-heading.ink-size-xl {\n  font-size: 39px;\n}\n\n.ink-el-heading.ink-size-xxl {\n  font-size: 59px;\n}\n\n.ink-el-paragraph {\n  margin: 0;\n}\n\n.ink-el-paragraph p {\n  margin: 0 0 1em;\n}\n\n.ink-el-paragraph p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor {\n  line-height: 1.6;\n}\n\n.ink-el-text-editor p:first-child {\n  margin-top: 0;\n}\n\n.ink-el-text-editor p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor :where(ul, ol),\n.ink-el-unordered-list,\n.ink-el-ordered-list {\n  margin: 0 0 1em;\n  padding-inline-start: 1.5em;\n}\n\n.ink-el-text-editor ul,\n.ink-el-unordered-list {\n  list-style: disc outside;\n}\n\n.ink-el-text-editor ol,\n.ink-el-ordered-list {\n  list-style: decimal outside;\n}\n\n.ink-el-text-editor li,\n.ink-el-list-item {\n  display: list-item;\n  padding-inline-start: 0.2em;\n}\n\n.ink-el-text-editor :where(ul, ol) :where(ul, ol) {\n  margin-block: 0.35em;\n}\n\n.ink-el-divider {\n  width: 100%;\n  max-width: 100%;\n  border: 0;\n  border-top: 1px solid var(--ink-t-border, #e5e7eb);\n  height: 1px;\n}\n\n.ink-el-spacer {\n  display: block;\n}\n\n.ink-el-read-more {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.35rem;\n  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n  font-weight: 600;\n  text-decoration: none;\n}\n\n.ink-el-read-more:hover {\n  color: #4054b2;\n}\n\n.ink-el-anchor {\n  display: block;\n  position: relative;\n  top: calc(-1 * var(--anchor-offset, 0px));\n  visibility: hidden;\n}\n\n.ink-el-button {\n  display: inline-flex;\n  width: fit-content;\n  height: fit-content;\n  align-items: flex-end;\n  padding: 0 0 var(--ink-button-depth, 0);\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-decoration: none;\n  cursor: pointer;\n  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;\n}\n\n.ink-el-button-surface {\n  display: inline-flex;\n  width: 100%;\n  min-width: 0;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ink-icon-gap, 8px);\n  overflow: hidden;\n  color: inherit;\n  fill: currentColor;\n  text-align: center;\n  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;\n}\n\n.ink-el-button:hover, .ink-el-button:focus, .ink-el-button:visited {\n  color: inherit;\n}\n\n.ink-el-button:active .ink-el-button-surface {\n  transform: translateY(min(var(--ink-button-depth, 0px), 3px));\n}\n\n.ink-el-button:focus-visible {\n  outline: 2px solid var(--ink-color-primary);\n  outline-offset: 2px;\n}\n\n.ink-el-button.is-align-left, .ink-el-button.is-align-center, .ink-el-button.is-align-right {\n  display: flex;\n  width: fit-content;\n}\n\n.ink-el-button.is-align-left {\n  margin-right: auto;\n}\n\n.ink-el-button.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-button.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-button-icon {\n  display: inline-flex;\n  align-items: center;\n}\n\n.ink-el-button-icon .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-image {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\n.ink-el-image-link {\n  display: block;\n  max-width: 100%;\n}\n\n.ink-el-image-figure {\n  margin: 0;\n  max-width: 100%;\n}\n\n.ink-el-image-figure img {\n  display: block;\n  width: 100%;\n  height: auto;\n}\n\n.ink-el-image-figure figcaption {\n  margin-top: 0.5em;\n  color: var(--ink-t-muted, #6b7280);\n  font-size: 0.9em;\n  text-align: center;\n}\n\n.ink-el-image.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-image.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-icon {\n  display: inline-grid;\n  place-items: center;\n  font-size: 2.5rem;\n  line-height: 1;\n}\n\n.ink-el-icon-box {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n  gap: 0;\n}\n\n.ink-el-icon-box .ink-el-icon {\n  margin-bottom: 15px;\n  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n  font-size: 40px;\n  transition: color 0.3s;\n}\n\n.ink-el-icon-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-icon-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: var(--ink-t-muted, #6b7280);\n  line-height: 1.5;\n}\n\n.ink-el-image-box {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  text-align: left;\n}\n\n.ink-el-image-box > img {\n  width: 100%;\n  margin-bottom: 15px;\n  object-fit: cover;\n}\n\n.ink-el-image-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-image-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: var(--ink-t-muted, #6b7280);\n  line-height: 1.5;\n}\n\n.ink-el-icon-list {\n  display: grid;\n  gap: 0.6rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.ink-el-icon-list li {\n  display: flex;\n  gap: 0.7rem;\n  align-items: center;\n}\n\n.ink-el-icon-list .material-symbols-rounded, .ink-el-icon-list .ink-el-icon {\n  flex: none;\n  font-size: 1.05em;\n  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n}\n\n.ink-el-icon-list a {\n  color: inherit;\n  text-decoration: none;\n}\n\n.ink-el-social {\n  display: flex;\n  gap: 0.5rem;\n}\n\n.ink-el-social a {\n  display: grid;\n  width: 40px;\n  height: 40px;\n  place-items: center;\n  border-radius: 50%;\n  background: var(--ink-t-text, #111827);\n  color: #fff;\n  text-decoration: none;\n  transition: background 0.3s;\n}\n\n.ink-el-social a:hover {\n  background: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n}\n\n.ink-el-social .material-symbols-rounded {\n  font-size: 20px;\n}\n\n.ink-el-counter {\n  display: flex;\n  justify-content: center;\n  align-items: stretch;\n  flex-direction: column-reverse;\n}\n\n.ink-el-counter-number {\n  display: flex;\n  justify-content: center;\n  font-size: 69px;\n  font-weight: 600;\n  line-height: 1;\n  text-align: center;\n}\n\n.ink-el-counter-title {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 0;\n  padding: 0;\n  font-size: 19px;\n  font-weight: 400;\n  line-height: 2.5;\n  text-align: center;\n}\n\n.ink-el-progress {\n  text-align: left;\n}\n\n.ink-el-progress-track {\n  position: relative;\n  height: 30px;\n  overflow: hidden;\n  border-radius: 2px;\n  background: #e8eaeb;\n}\n\n.ink-el-progress-value {\n  display: flex;\n  height: 100%;\n  align-items: center;\n  background: #818a91;\n  border-radius: 2px;\n  font-size: 11px;\n  line-height: 30px;\n  color: #fff;\n  transition: width 1s ease-in-out;\n}\n\n.ink-el-progress-value span {\n  flex: 1;\n  padding-inline-start: 15px;\n}\n\n.ink-el-progress-value b {\n  padding-inline-end: 15px;\n  font-weight: 400;\n}\n\n.ink-el-rating {\n  display: flex;\n  gap: 0.1em;\n  font-size: 1.5rem;\n  line-height: 1;\n  color: #818a91;\n}\n\n.ink-el-rating .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-rating .is-rated {\n  color: #f0ad4e;\n}\n\n.ink-el-testimonial {\n  display: flex;\n  flex-direction: column;\n  gap: 1rem;\n}\n\n.ink-el-testimonial blockquote {\n  margin: 0;\n  font-size: 1.1rem;\n  line-height: 1.6;\n}\n\n.ink-el-testimonial figcaption {\n  display: flex;\n  gap: 0.75rem;\n  align-items: center;\n}\n\n.ink-el-testimonial img, .ink-el-avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.ink-el-testimonial-name {\n  font-weight: 600;\n}\n\n.ink-el-testimonial-role {\n  color: var(--ink-t-muted, #6b7280);\n  font-size: 0.9rem;\n}\n\n.ink-builder-design .ink-el-query-loop {\n  outline: 1px dashed rgba(127, 127, 127, 0.35);\n  outline-offset: 3px;\n}\n\n.ink-builder-design .ink-el-post-content {\n  display: flex;\n  min-height: 96px;\n  align-items: center;\n  justify-content: center;\n  border: 1px dashed rgba(127, 127, 127, 0.5);\n  border-radius: 8px;\n  color: #8a8a8a;\n  font-size: 12px;\n  font-weight: 500;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n}\n\n.ink-el-tabs-nav {\n  display: flex;\n  gap: 0;\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-tabs-nav button {\n  position: relative;\n  padding: 0.75rem 1rem;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\n\n.ink-el-tabs-nav button.is-active {\n  border-bottom-color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n}\n\n.ink-el-tab-panel {\n  padding: 1rem 0;\n  line-height: 1.6;\n}\n\n/* Panel mode: the host only positions designed tab panels, it adds no chrome of its own. */\n.ink-el-tabs-panels {\n  display: block;\n}\n\n.ink-el-tabs-panels > .ink-el-tab-panel {\n  padding: 1rem 0;\n}\n\n.ink-el-tab-panel[hidden] {\n  display: none;\n}\n\n.ink-el-accordion {\n  display: grid;\n}\n\n.ink-el-accordion details {\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-accordion summary {\n  padding: 1rem 0;\n  font-weight: 600;\n  cursor: pointer;\n  list-style: none;\n}\n\n.ink-el-accordion summary::-webkit-details-marker {\n  display: none;\n}\n\n.ink-el-accordion details > div {\n  padding: 0 0 1rem;\n  line-height: 1.6;\n}\n\n.ink-el-timeline-accordion {\n  display: grid;\n  gap: 1rem;\n}\n\n.ink-el-timeline-item {\n  overflow: hidden;\n  border-radius: 1.5rem;\n  background: #111;\n  color: #fff;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-question {\n  display: flex;\n  width: 100%;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 1.35rem 1.5rem;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.ink-el-timeline-copy, .ink-el-timeline-eyebrow, .ink-el-timeline-title {\n  display: block;\n}\n\n.ink-el-timeline-eyebrow {\n  margin-bottom: 0.35rem;\n  color: #a970ff;\n  font-size: 0.75rem;\n  font-weight: 700;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n}\n\n.ink-el-timeline-title {\n  font-size: clamp(1rem, 2vw, 1.35rem);\n}\n\n.ink-el-timeline-glyph {\n  font-size: 1.6rem;\n  font-weight: 300;\n  transition: transform var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-content {\n  padding: 0 1.5rem 1.5rem;\n  color: #aaa;\n  line-height: 1.65;\n}\n\n.ink-el-timeline-item:not(.is-open) > .ink-el-timeline-content {\n  display: none;\n}\n\n.ink-el-timeline-item.is-open .ink-el-timeline-glyph {\n  transform: rotate(45deg);\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item] {\n  overflow: hidden !important;\n  height: auto !important;\n  min-height: 0 !important;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item]:not(.is-open) [data-ink-timeline-content] {\n  display: none !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-question] {\n  cursor: pointer;\n}\n\n.ink-el-alert {\n  display: flex;\n  gap: 0.75rem;\n  padding: 1rem;\n  border: 1px solid color-mix(in srgb, var(--alert-color) 35%, transparent);\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--alert-color) 8%, white);\n}\n\n.ink-el-alert > .material-symbols-rounded {\n  flex: none;\n  color: var(--alert-color);\n}\n\n.ink-el-alert strong, .ink-el-alert span {\n  display: block;\n}\n\n.ink-el-audio {\n  width: 100%;\n}\n\n.ink-el-video {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-map {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-gallery {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 0.75rem;\n}\n\n.ink-el-gallery img {\n  width: 100%;\n  aspect-ratio: 1;\n  object-fit: cover;\n}\n\n.ink-el-gallery[data-lightbox=true] img {\n  cursor: zoom-in;\n}\n\n.ink-el-carousel {\n  position: relative;\n  overflow: hidden;\n}\n\n.ink-el-carousel-track {\n  display: flex;\n  transition: transform 0.45s ease;\n}\n\n.ink-el-carousel-slide {\n  flex: 0 0 100%;\n  min-width: 0;\n}\n\n.ink-el-carousel-slide img {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  object-fit: cover;\n}\n\n.ink-el-carousel-nav {\n  position: absolute;\n  z-index: 2;\n  top: 50%;\n  display: flex;\n  width: 40px;\n  height: 40px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(0, 0, 0, 0.45);\n  color: #fff;\n  cursor: pointer;\n  transform: translateY(-50%);\n  transition: background 0.15s;\n}\n\n.ink-el-carousel-nav:hover {\n  background: rgba(0, 0, 0, 0.65);\n}\n\n.ink-el-carousel-nav:disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n\n.ink-el-carousel-nav.is-prev {\n  left: 10px;\n}\n\n.ink-el-carousel-nav.is-next {\n  right: 10px;\n}\n\n.ink-el-carousel-nav .material-symbols-rounded, .ink-el-carousel-nav .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-carousel-dots {\n  position: absolute;\n  z-index: 2;\n  right: 0;\n  bottom: 10px;\n  left: 0;\n  display: flex;\n  gap: 7px;\n  justify-content: center;\n}\n\n.ink-el-carousel-dot {\n  width: 9px;\n  height: 9px;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.6);\n  cursor: pointer;\n  transition: background 0.15s, transform 0.15s;\n}\n\n.ink-el-carousel-dot.is-active, .ink-el-carousel-dot:hover {\n  background: #fff;\n}\n\n.ink-el-carousel-dot.is-active {\n  transform: scale(1.25);\n}\n\n/* Gallery lightbox (ephemeral overlay created by the widget runtime) */\n.ink-lightbox {\n  position: fixed;\n  inset: 0;\n  z-index: 100000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: rgba(0, 0, 0, 0.92);\n}\n\n.ink-lightbox-image {\n  max-width: 86vw;\n  max-height: 82vh;\n  box-shadow: 0 8px 50px rgba(0, 0, 0, 0.55);\n}\n\n.ink-lightbox-close, .ink-lightbox-prev, .ink-lightbox-next {\n  position: absolute;\n  z-index: 2;\n  display: flex;\n  width: 42px;\n  height: 42px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.15);\n  color: #fff;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.ink-lightbox-close:hover, .ink-lightbox-prev:hover, .ink-lightbox-next:hover {\n  background: rgba(255, 255, 255, 0.3);\n}\n\n.ink-lightbox-close {\n  top: 14px;\n  right: 14px;\n}\n\n.ink-lightbox-prev {\n  top: 50%;\n  left: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox-next {\n  top: 50%;\n  right: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox .material-symbols-rounded, .ink-lightbox .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-plugin {\n  padding: 1rem;\n  border: 1px dashed #d1d5db;\n  background: #f8fafc;\n  color: #4b5563;\n  font: 13px ui-monospace, monospace;\n}\n\n@media (max-width: 767px) {\n  .ink-el-gallery {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .ink-el-icon-box, .ink-el-image-box {\n    align-items: center;\n    text-align: center;\n  }\n  .ink-el-image-box > img {\n    width: 100%;\n  }\n}";
 
 /***/ }),
 

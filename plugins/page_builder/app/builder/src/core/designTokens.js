@@ -348,6 +348,7 @@ export const ARCHETYPE_CSS = `/* Ink design system — archetype vocabulary (tok
 .ink-canvas-root .ink-arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--ink-t-gap) * .9)}
 .ink-canvas-root .ink-arch-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ink-canvas-root .ink-arch-card--wide{grid-column:span 2}
 .ink-canvas-root .ink-arch-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
 .ink-canvas-root .ink-arch-eyebrow{margin:0;color:var(--ink-t-muted);font:700 var(--ink-t-micro)/1.4 var(--ink-t-font);letter-spacing:.14em;text-transform:uppercase}
 .ink-canvas-root .ink-arch-display{margin:0;max-width:18ch;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h1);font-weight:var(--ink-t-heading-weight);line-height:1.02;letter-spacing:var(--ink-t-heading-tracking);text-wrap:balance}
@@ -372,7 +373,7 @@ export const ARCHETYPE_CSS = `/* Ink design system — archetype vocabulary (tok
 
 .ink-canvas-root .ink-arch-divider{margin:0;border:0;border-top:var(--ink-t-border-width) solid var(--ink-t-border)}
 @media(max-width:991px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}.ink-canvas-root .ink-arch-split{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--2,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:minmax(0,1fr)}.ink-canvas-root .ink-arch-display{font-size:var(--ink-t-h2)}}`;
+@media(max-width:640px){.ink-canvas-root .ink-arch-card--wide{grid-column:auto}.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--2,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:minmax(0,1fr)}.ink-canvas-root .ink-arch-display{font-size:var(--ink-t-h2)}}`;
 
 // Section modifiers: one hook per archetype, so a composed page reads as a rhythm (background,
 // density, padding) rather than a uniform stack of boxes. Every section class an archetype emits

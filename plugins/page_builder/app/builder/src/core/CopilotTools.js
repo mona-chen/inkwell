@@ -167,6 +167,7 @@ export function createCopilotTools(runtime, builder) {
             styleShape: { desktop: { base: { color: '#111827', padding: { top: 24, right: 24, bottom: 24, left: 24, unit: 'px' } } }, tablet: { base: {} }, mobile: { base: {} } },
             styleContract: {
                 shape: 'styles is { desktop|tablet|mobile: { base|hover|focus|active|"state:<name>": { controlName: value } } }. A flat { base: {...} } is accepted and normalized.',
+                layout: 'A Frame with no display stacks its children vertically. display: "flex" with no flex-direction is a ROW, as in CSS: navigation bars, button groups, logo rows and side-by-side splits. Set flex-direction: "column" on tablet/mobile where a row should stack. Use display: "grid" with grid-template-columns for card grids and bento layouts.',
                 valueShapes: {
                     size: '{ size: 7, unit: "px" } — width, height, min/max width and height, font-size, border-radius, border-width, icon-size',
                     box: '{ top, right, bottom, left, unit } — padding, margin, inset',
@@ -264,6 +265,34 @@ export function createCopilotTools(runtime, builder) {
     const countSpec = specNodeCount;
     const materialize = (spec, parent = null) => materializeSpec(runtime, spec, parent);
 
+    // The AI writes CSS, and in CSS `display: flex` with no direction is a row. The builder's own
+    // frames default to a column (a stack), so a nav bar the AI wrote as flex + space-between used
+    // to come out as a vertical list. Layers the AI writes follow the CSS rule: per device, a flex
+    // display with no direction gets `row`. Layers with no display keep the builder's stack.
+    const withCssFlex = (styles) => {
+        if (!styles || typeof styles !== 'object') return styles;
+        const out = { ...styles };
+        Object.entries(out).forEach(([device, states]) => {
+            const base = states?.base;
+            if (!base || typeof base !== 'object') return;
+            if (/^(inline-)?flex$/.test(String(base.display || '').trim()) && base['flex-direction'] == null) {
+                out[device] = { ...states, base: { ...base, 'flex-direction': 'row' } };
+            }
+        });
+        return out;
+    };
+    const cssFlexTree = (spec) => (spec && typeof spec === 'object' && !Array.isArray(spec)
+        ? { ...spec, styles: withCssFlex(spec.styles), children: Array.isArray(spec.children) ? spec.children.map(cssFlexTree) : spec.children }
+        : spec);
+    // Retired elements still render on old pages but are never written anew (see elementCatalog.js).
+    const refuseRetired = (spec, path = 'tree') => {
+        if (!spec || typeof spec !== 'object') return;
+        const definition = spec.type && runtime.elements.has(spec.type) ? runtime.elements.get(spec.type) : null;
+        if (definition?.legacy) throw new TypeError(`${path} uses "${spec.type}", which is retired. Build it from frames, text and layer styles instead (get_capabilities lists what is available).`);
+        (Array.isArray(spec.children) ? spec.children : []).forEach((child, index) => refuseRetired(child, `${path}.children[${index}]`));
+    };
+    const materializeAi = (spec, parent = null) => { refuseRetired(spec); return materialize(cssFlexTree(spec), parent); };
+
     // A whole tree is rejected as one unit — that is what keeps the page atomic — so the rejection
     // has to carry everything needed to fix it in ONE retry. Naming only the first problem, or only
     // "a type is missing" without saying where in a 300-node payload, leaves the composer guessing
@@ -356,7 +385,7 @@ export function createCopilotTools(runtime, builder) {
         if (broken) throw new TypeError(broken);
         const nodeCount = specs.reduce((sum, spec) => sum + countSpec(spec), 0);
         if (nodeCount > MAX_TREE_NODES) throw new RangeError(`Page has ${nodeCount} nodes; maximum is ${MAX_TREE_NODES}.`);
-        const children = specs.map((spec) => materialize(spec));
+        const children = specs.map((spec) => materializeAi(spec));
         const before = { store: runtime.serialize(), css: builder.customCode.getCss(), js: builder.customCode.getJs() };
         const after = {
             store: {
@@ -385,7 +414,7 @@ export function createCopilotTools(runtime, builder) {
         if ((args.path || args.id) && !target) throw new TypeError('Target not found; read_design for current IDs. No elements were inserted.');
         const parent = target?.node || null;
         if (parent && !runtime.elements.get(parent.type).acceptsChildren) throw new TypeError('Target cannot contain children.');
-        const node = materialize(args.tree, parent);
+        const node = materializeAi(args.tree, parent);
         const insertion = { parentId: parent?.id || null, index: parent ? (parent.children?.length || 0) : runtime.rootAppendIndex() };
         runtime.history.execute({ label: 'AI add layout', do: () => runtime.document.insert(node, insertion), undo: () => runtime.document.remove(node.id) });
         runtime.selection.select(node.id);
@@ -635,9 +664,10 @@ export function createCopilotTools(runtime, builder) {
                 case 'append_tree': return asJson(appendTree(args));
                 case 'insert_element': {
                     if (!runtime.elements.has(args.type)) return `unknown element type: ${args.type}`;
+                    if (runtime.elements.get(args.type).legacy) return asJson({ ok: false, error: `"${args.type}" is retired; build it from frames, text and layer styles.` });
                     if (isElementHidden(args.type)) return `"${args.type}" is not available on this site`;
                     if (target && !runtime.elements.get(target.node.type).acceptsChildren) return 'target cannot contain children';
-                    const node = runtime.insert(args.type, { parentId: target?.node.id || null, index: target ? (target.node.children?.length || 0) : runtime.rootAppendIndex() }, { settings: args.settings, styles: args.styles });
+                    const node = runtime.insert(args.type, { parentId: target?.node.id || null, index: target ? (target.node.children?.length || 0) : runtime.rootAppendIndex() }, { settings: args.settings, styles: withCssFlex(args.styles) });
                     runtime.selection.select(node.id);
                     return asJson(withWarnings({ ok: true, id: node.id, type: node.type }, styleWarnings(args.styles)));
                 }

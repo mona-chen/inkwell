@@ -496,7 +496,7 @@ export default function registerInkFoundationElements(registry) {
     });
     registry.register({
         type: 'divider', title: 'Divider', icon: 'horizontal_rule', category: 'Basic',
-        defaults: { settings: { weight: 1, align: '' }, styles: { base: { border: '0', 'border-top': '1px solid #7a7a7a', width: '100%' } } },
+        defaults: { settings: { weight: 1, align: '' }, styles: { base: { border: '0', 'border-top': '1px solid var(--ink-t-border, #e5e7eb)', width: '100%' } } },
         controls: [
             { tab: 'content', section: 'Divider', name: 'align', type: 'choose', label: 'Alignment', options: [{ value: '', icon: 'format_align_left', label: 'Left' }, { value: 'center', icon: 'format_align_center', label: 'Center' }, { value: 'right', icon: 'format_align_right', label: 'Right' }] },
             { tab: 'style', target: 'styles', section: 'Divider', name: 'border-top', type: 'border', label: 'Color / weight' },

@@ -29,7 +29,7 @@
 .ink-el-testimonial figcaption { display: flex; gap: .75rem; align-items: center; }
 .ink-el-testimonial img, .ink-el-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 .ink-el-testimonial-name { font-weight: 600; }
-.ink-el-testimonial-role { color: #7a7a7a; font-size: .9rem; }
+.ink-el-testimonial-role { color: var(--ink-t-muted, #6b7280); font-size: .9rem; }
 
 // Design-time affordances for dynamic elements. Scoped to the builder body class so they
 // never apply to published output (which drops `.ink-builder-design`).

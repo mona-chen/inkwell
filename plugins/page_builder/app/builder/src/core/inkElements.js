@@ -446,7 +446,7 @@ export default function registerInkElements(registry) {
     });
     register(registry, {
         type: 'icon', title: 'Icon', icon: 'star',
-        defaults: { settings: { icon: 'star', label: 'Star', rotate: 0 }, styles: { base: { color: '#6ec1e4' } } },
+        defaults: { settings: { icon: 'star', label: 'Star', rotate: 0 }, styles: { base: { color: 'var(--ink-t-accent)' } } },
         controls: [
             { tab: 'content', section: 'Icon', name: 'icon', type: 'icon', label: 'Icon' },
             { tab: 'content', section: 'Icon', name: 'label', type: 'text', label: 'Accessible label' },
@@ -810,7 +810,7 @@ export default function registerInkElements(registry) {
             ...spacing,
         ],
         render: ({ domDocument }, node) => {
-            const colors = { info: '#6ec1e4', success: '#61ce70', warning: '#f0ad4e', danger: '#ec7063' };
+            const colors = { info: '#2563eb', success: '#16a34a', warning: '#d97706', danger: '#dc2626' };
             const root = make(domDocument, 'div', 'ink-el-alert');
             root.style.setProperty('--alert-color', colors[node.settings.type] || colors.info);
             root.append(icon(domDocument, node.settings.type === 'success' ? 'check_circle' : node.settings.type === 'warning' ? 'warning' : node.settings.type === 'danger' ? 'error' : 'info'));

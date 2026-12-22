@@ -39,10 +39,13 @@
         <span class="bc-logo" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2l1.9 5.7L19.6 9.6l-5.7 1.9L12 17.2l-1.9-5.7L4.4 9.6l5.7-1.9z"/></svg>
         </span>
-        <span class="bc-title">Copilot</span>
+        <span class="bc-title" data-builder-copilot-target="title">New chat</span>
 
         <span data-builder-copilot-target="statusDot" class="bc-dot hidden"></span>
       </div>
+      <button type="button" data-action="builder-copilot#newChat" class="bc-icon-btn" aria-label="New chat" title="New chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
       <button type="button" data-action="builder-copilot#close" class="bc-icon-btn" aria-label="Close Copilot">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
@@ -55,8 +58,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 14 9l6 2-6 2-2 6-2-6-6-2 6-2 2-6Z"/><path d="m18.5 3 .6 1.9L21 5.5l-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6.6-1.9Z"/></svg>
           </span>
           <div class="bc-empty-copy">
-            <strong>What’s next?</strong>
-            <span>Start with an idea, or select a layer and make it better.</span>
+            <strong>What should we make?</strong>
+            <span>Describe a page or a section, or select a layer and say how to change it. You’ll see every step on the canvas as it happens.</span>
           </div>
           <div class="bc-suggestions" aria-label="Example prompts">
             <button type="button" data-action="builder-copilot#useSuggestion" data-prompt="Design a premium landing page for a collaborative writing workspace for editorial teams. Make it warm, tactile, confident, and conversion-focused.">Create a page</button>
@@ -82,16 +85,21 @@
       </div>
 
       <div class="bc-input-area">
-        <div class="bc-composer-context"><span aria-hidden="true">◇</span><span data-builder-copilot-target="scope">Current page</span></div>
-        <textarea data-builder-copilot-target="prompt" rows="2" data-action="keydown->builder-copilot#promptKeydown"
-                  placeholder="Ask, design, or refine…" class="bc-prompt"></textarea>
-        <div class="bc-input-row">
-          <span data-builder-copilot-target="status" class="bc-status"></span>
-          <button type="button" data-builder-copilot-target="send" data-action="builder-copilot#send" class="bc-btn bc-btn-send" aria-label="Send message">
-            <span>Send</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-          </button>
+        <div class="bc-composer" data-action="click->builder-copilot#focusPrompt">
+          <textarea data-builder-copilot-target="prompt" rows="1" data-action="keydown->builder-copilot#promptKeydown input->builder-copilot#autosize"
+                    placeholder="Ask, design, or refine…" class="bc-prompt" aria-label="Message the Agent"></textarea>
+          <div class="bc-composer-bar">
+            <span class="bc-composer-context" title="What the Agent will work on">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16"/></svg>
+              <span data-builder-copilot-target="scope">Current page</span>
+            </span>
+            <span data-builder-copilot-target="status" class="bc-status"></span>
+            <button type="button" data-builder-copilot-target="send" data-action="builder-copilot#send" class="bc-send" aria-label="Send message" title="Send (Enter)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+            </button>
+          </div>
         </div>
+        <div class="bc-composer-hint"><kbd>Enter</kbd> to send · <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line</div>
       </div>
     </div>
   </div>
@@ -594,6 +602,81 @@
       box-shadow: 0 4px 12px rgba(99, 102, 241, .3);
     }
     .bc-btn-send:hover:not(:disabled) { filter: brightness(1.06); }
+
+    /* ===== Agent: header, live run, composer ===== */
+    .bc-header-left .bc-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; font-weight: 600; }
+    .bc-header > .bc-icon-btn + .bc-icon-btn { margin-left: 2px; }
+    .bc-header { gap: 4px; }
+    .bc-header-left { flex: 1; }
+    .bc-transcript { display: flex; flex-direction: column; gap: 14px; }
+
+    .bc-user > div { background: var(--bc-surface); color: var(--bc-text); border: 1px solid var(--bc-border); border-radius: 12px 12px 4px 12px; font-size: 12.5px; line-height: 1.55; padding: 8px 11px; max-width: 88%; }
+    .bc-bubble { background: transparent; border: 0; padding: 0; font-size: 12.5px; line-height: 1.65; color: var(--bc-text); max-width: 100%; }
+    .bc-bubble::before { display: none; }
+    .bc-error { border: 1px solid rgba(244, 63, 94, .35); background: rgba(244, 63, 94, .08); color: #fda4af; border-radius: 8px; font-size: 12px; line-height: 1.5; padding: 8px 10px; }
+
+    .bc-run { border: 1px solid var(--bc-border); border-radius: 10px; background: color-mix(in srgb, var(--bc-surface) 55%, transparent); overflow: hidden; }
+    .bc-run-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 0; background: transparent; color: var(--bc-text); font: inherit; font-size: 12px; text-align: left; cursor: default; }
+    .bc-run:not(.is-running) .bc-run-head { cursor: pointer; }
+    .bc-run:not(.is-running) .bc-run-head:hover { background: var(--bc-surface); }
+    .bc-run-title { font-weight: 600; }
+    .bc-run-meta { margin-left: auto; color: var(--bc-faint); font-variant-numeric: tabular-nums; font-size: 11px; }
+    .bc-run-chevron { color: var(--bc-faint); transition: transform .18s ease; }
+    .bc-run.is-running .bc-run-chevron { display: none; }
+    .bc-run.is-open .bc-run-chevron { transform: rotate(180deg); }
+    .bc-run-icon { width: 12px; height: 12px; flex: none; border-radius: 50%; }
+    .bc-run.is-running .bc-run-icon { border: 1.6px solid var(--bc-border-strong); border-top-color: var(--bc-accent); animation: bc-spin .8s linear infinite; }
+    .bc-run.is-done .bc-run-icon { background: var(--bc-accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .bc-run.is-stopped .bc-run-icon { background: var(--bc-faint); border-radius: 2px; transform: scale(.75); }
+    .bc-steps { list-style: none; margin: 0; padding: 0 10px 6px 10px; display: flex; flex-direction: column; gap: 1px; max-height: 280px; overflow-y: auto; }
+    .bc-run:not(.is-running):not(.is-open) .bc-steps { display: none; }
+    .bc-run.is-running .bc-steps { max-height: none; overflow: visible; }
+    .bc-user > div.is-clamped { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+    .bc-user { flex-direction: column; align-items: flex-end; gap: 2px; }
+    .bc-more { border: 0; background: transparent; color: var(--bc-faint); font: inherit; font-size: 10.5px; cursor: pointer; padding: 0 2px; }
+    .bc-more:hover { color: var(--bc-text); }
+    .bc-step { display: flex; align-items: center; gap: 8px; min-height: 24px; padding: 2px 4px; border-radius: 6px; font-size: 11.5px; color: var(--bc-muted); animation: bc-step-in .25s ease both; }
+    .bc-step.is-link { cursor: pointer; }
+    .bc-step.is-link:hover { background: var(--bc-surface); color: var(--bc-text); }
+    .bc-step-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bc-step-count { margin-left: auto; color: var(--bc-faint); font-size: 10.5px; }
+    .bc-step-icon { width: 14px; height: 14px; flex: none; display: grid; place-items: center; }
+    .bc-step-icon::before { content: ""; width: 10px; height: 10px; background: currentColor; -webkit-mask: var(--bc-step-mask) center / contain no-repeat; mask: var(--bc-step-mask) center / contain no-repeat; }
+    .bc-step { --bc-step-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+    .bc-step:not(.is-quiet):not(.is-retry) .bc-step-icon { color: var(--bc-accent); }
+    .bc-step.is-quiet { --bc-step-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); color: var(--bc-faint); }
+    .bc-step.is-retry { --bc-step-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E"); color: #f5b454; }
+    .bc-live { display: flex; align-items: center; gap: 8px; padding: 6px 14px 10px; font-size: 11.5px; }
+    .bc-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bc-accent); box-shadow: 0 0 0 0 var(--bc-accent); animation: bc-live 1.4s ease-out infinite; flex: none; }
+    .bc-live-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: linear-gradient(90deg, var(--bc-muted) 0%, var(--bc-text) 45%, var(--bc-muted) 90%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bc-shimmer 2.2s linear infinite; }
+    .bc-run-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -6px; }
+    .bc-chip { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border: 1px solid var(--bc-border); border-radius: 999px; background: transparent; color: var(--bc-muted); font: inherit; font-size: 11px; cursor: pointer; }
+    .bc-chip:hover:not(:disabled) { color: var(--bc-text); border-color: var(--bc-border-strong); background: var(--bc-surface); }
+    .bc-chip:disabled { opacity: .55; cursor: default; }
+    .bc-chip-primary { border-color: transparent; background: var(--bc-accent); color: #fff; }
+    .bc-chip-primary:hover:not(:disabled) { background: var(--bc-accent); color: #fff; filter: brightness(1.08); }
+    .bc-pause { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--bc-border); border-radius: 10px; font-size: 11.5px; color: var(--bc-muted); }
+    .bc-pause > span { flex: 1; }
+    @keyframes bc-spin { to { transform: rotate(360deg); } }
+    @keyframes bc-step-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    @keyframes bc-live { 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+    @keyframes bc-shimmer { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+    @media (prefers-reduced-motion: reduce) { .bc-step, .bc-live-text, .bc-live-dot, .bc-run.is-running .bc-run-icon { animation: none; } .bc-live-text { color: var(--bc-muted); } }
+
+    .bc-composer { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--bc-border); border-radius: 12px; background: var(--bc-surface); padding: 10px 10px 8px 12px; cursor: text; transition: border-color .12s ease, box-shadow .12s ease; }
+    .bc-composer:focus-within { border-color: color-mix(in srgb, var(--bc-accent) 70%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bc-accent) 16%, transparent); }
+    .bc-composer .bc-prompt { min-height: 20px; max-height: 220px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: 12.5px; line-height: 1.55; overflow-y: auto; }
+    .bc-composer .bc-prompt:focus { box-shadow: none; }
+    .bc-composer-bar { display: flex; align-items: center; gap: 8px; }
+    .bc-composer .bc-composer-context { display: inline-flex; align-items: center; gap: 5px; max-width: 70%; margin: 0; padding: 2px 7px; border: 1px solid var(--bc-border); border-radius: 999px; color: var(--bc-muted); font-size: 10.5px; }
+    .bc-composer .bc-composer-context > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bc-composer .bc-status { flex: 1; }
+    .bc-send { display: grid; place-items: center; width: 28px; height: 28px; margin-left: auto; flex: none; border: 0; border-radius: 8px; background: var(--bc-accent); color: #fff; cursor: pointer; transition: filter .12s ease, transform .12s ease, background .12s ease; }
+    .bc-send:hover { filter: brightness(1.08); }
+    .bc-send:active { transform: scale(.94); }
+    .bc-send.is-stopping { background: var(--bc-text); color: var(--bc-bg); }
+    .bc-composer-hint { margin: 6px 2px 0; color: var(--bc-faint); font-size: 10px; }
+    .bc-composer-hint kbd { font: inherit; padding: 0 3px; border: 1px solid var(--bc-border); border-radius: 3px; }
   </style>
 
   <script type="module">
@@ -772,7 +855,7 @@
     }
 
     class BuilderCopilotController extends Controller {
-      static targets = ["fab", "window", "transcript", "prompt", "send", "status", "statusDot", "mode", "designView", "apply", "undoCheckpoint", "checkpoints", "brand", "scope"]
+      static targets = ["fab", "window", "transcript", "prompt", "send", "status", "statusDot", "mode", "designView", "apply", "undoCheckpoint", "checkpoints", "brand", "scope", "title"]
       static values = { context: String, site: String, recordId: String, recordType: String, mediaUrl: String, imageUrl: String, config: Object }
 
       connect() {
@@ -802,6 +885,7 @@
             visualReviewUrl: <%= raw((AiWriter::VisualReviewClient.new(site: Current.site).configured? ? "/plugins/ai_writer/visual_review" : nil).to_json) %> },
           this.configValue || {}
         )
+        this.emptyStateHtml = this.transcriptTarget.innerHTML
         this._selectionChanged = window.builder?.runtime?.events.on("selection:change", () => this.updateScope())
         this.updateScope()
         this.mode = "auto"
@@ -835,6 +919,7 @@
         this.dock?.removeEventListener("ink:tab-open", this._tabOpen)
         this.abortController?.abort()
         clearTimeout(this.requestTimer)
+        clearInterval(this.runTimer)
         if (this.copilotButton && this._copilotToggle) this.copilotButton.removeEventListener("click", this._copilotToggle)
         if (this.transcriptTarget && this._sectionClick) this.transcriptTarget.removeEventListener("click", this._sectionClick)
         if (this.checkpointsTarget && this._checkpointClick) this.checkpointsTarget.removeEventListener("click", this._checkpointClick)
@@ -884,6 +969,7 @@
       useSuggestion(event) {
         event.preventDefault()
         this.promptTarget.value = event.currentTarget.dataset.prompt || ""
+        this.autosize()
         this.promptTarget.focus()
       }
 
@@ -898,15 +984,14 @@
       updateScope() {
         const runtime = window.builder?.runtime
         const selected = [...(runtime?.selection?.selectedIds || [])]
-        const nameOf = (node) => node?.settings?.label || node?.settings?.text || runtime?.elements?.get(node?.type)?.title || "Layer"
+        const nameOf = (node) => this.layerName(node?.id) || "Layer"
         if (selected.length === 1) {
           const node = runtime?.document?.get(selected[0])
-          const trail = node ? runtime.document.pathTo(node.id).slice(0, -1).map(nameOf).concat(nameOf(node)).slice(-3).join(" / ") : ""
-          if (this.hasScopeTarget) this.scopeTarget.textContent = trail ? `Editing ${trail}` : "1 selected layer"
-          if (this.hasPromptTarget) this.promptTarget.placeholder = `Ask Inkwell to change ${nameOf(node)}…`
+          if (this.hasScopeTarget) { this.scopeTarget.textContent = nameOf(node); this.scopeTarget.parentElement.title = node ? runtime.document.pathTo(node.id).map(nameOf).join(" / ") : "" }
+          if (this.hasPromptTarget) this.promptTarget.placeholder = "Change this layer, or ask anything…"
           return
         }
-        if (this.hasScopeTarget) this.scopeTarget.textContent = selected.length ? `${selected.length} selected layers` : "Current page"
+        if (this.hasScopeTarget) { this.scopeTarget.textContent = selected.length ? `${selected.length} layers` : "Whole page"; this.scopeTarget.parentElement.title = "" }
         if (this.hasPromptTarget) this.promptTarget.placeholder = "Ask, design, or refine…"
       }
 
@@ -947,6 +1032,9 @@
         const baseJs = this.customJs || (document.getElementById("customJs") ? document.getElementById("customJs").value : "")
         this.addUserMessage(prompt)
         this.promptTarget.value = ""
+        this.autosize()
+        if (this.hasTitleTarget && !this.history.length) this.titleTarget.textContent = prompt.length > 42 ? prompt.slice(0, 40).trim() + "…" : prompt
+        try { this.runSnapshot = structuredClone(window.builder?.runtime?.document?.data) } catch (e) { this.runSnapshot = null }
         this.beginThinking()
         // Client-driven loop: the AI edits the LIVE v2 store through builder.copilotTools.
         if (window.builder && window.builder.copilotTools) {
@@ -1009,13 +1097,12 @@
       }
 
       setSendRunning(running) {
-        const label = this.sendTarget.querySelector("span")
-        if (label) label.textContent = running ? "Stop" : "Send"
-        this.sendTarget.setAttribute("aria-label", running ? "Stop response" : "Send message")
+        this.sendTarget.setAttribute("aria-label", running ? "Stop" : "Send message")
+        this.sendTarget.title = running ? "Stop" : "Send (Enter)"
         this.sendTarget.classList.toggle("is-stopping", running)
         this.sendTarget.disabled = false
         const icon = this.sendTarget.querySelector("svg")
-        if (icon) icon.innerHTML = running ? '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>' : '<path d="M5 12h14m-7-7 7 7-7 7"/>'
+        if (icon) icon.innerHTML = running ? '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/>' : '<path d="M12 19V5m-6 6 6-6 6 6"/>'
       }
 
       // Read the SSE stream. reasoning_content (the model's thinking) is shown in the
@@ -1048,9 +1135,10 @@
             const delta = evt.choice && evt.choice.delta
             const c = delta && (delta.content || "")
             const r = delta && (delta.reasoning_content || "")
-            if (r) reasoning += r
+            if (r) { reasoning += r; this.appendThinking(r) }
             if (c) content += c
             if (evt.tool) this.appendToolTurn(evt.tool.name, evt.tool.args)
+            if (evt.progress) this.onProgress(evt.progress)
             if (evt.tools) tools = evt.tools
             if (evt.design && evt.design.elementLists) {
               design = evt.design
@@ -1108,6 +1196,9 @@
               const execution = call.argument_error
                 ? { content: JSON.stringify({ ok: false, error: call.argument_error }), mutated: false, cutOff: call.argument_error }
                 : await this.executeTool(call.name, call.arguments)
+              if (execution.cutOff) this.recordStep(call.name, call.arguments || {}, execution)
+              // A beat between visible edits, so a batch reads as a sequence of moves, not one jump.
+              if (execution.mutated) await new Promise((resolve) => setTimeout(resolve, 160))
               if (execution.mutated) changed = true
               else if (execution.cutOff) this.noteCutPayload(execution.cutOff)
               else this.noteToolRejection(call.name, execution.content)
@@ -1117,6 +1208,7 @@
             }
             this.requestStartedAt = Date.now()
             this.armRequestTimeout()
+            this.setLive(results.some((result) => result.failed && !result.mutated) ? "Fixing that and continuing…" : "Deciding the next move…")
             url = "/plugins/ai_writer/tool_result"
             // `mutated` and the tree travel with the results: the server's completion judge needs to
             // know whether the canvas actually changed and what it now holds.
@@ -1137,31 +1229,22 @@
           // In-memory tools answer with { content, mutated }; the media tools answer with a
           // promise for the same shape because they cross the network. Awaited for both.
           const execution = await window.builder.copilotTools.execute(name, args || {})
-          this.appendToolTurn(name, args)
+          this.recordStep(name, args || {}, execution)
           return execution
-        } catch (e) { return { content: "tool error: " + e.message, mutated: false } }
+        } catch (e) {
+          const execution = { content: "tool error: " + e.message, mutated: false }
+          this.recordStep(name, args || {}, execution)
+          return execution
+        }
       }
 
       // A refused tool is the model's problem to fix, but saying nothing leaves the user watching an
       // unchanged canvas — "nothing happened" is the worst possible report when the page is fine and
       // only the model's payload was wrong. One quiet log line names what the builder refused.
-      noteToolRejection(name, content) {
-        if (typeof content !== "string" || content[0] !== "{") return
-        let payload = null
-        try { payload = JSON.parse(content) } catch (e) { return }
-        if (!payload || payload.ok !== false || !payload.error) return
-        const detail = String(payload.error)
-        this.logAction("The builder refused " + name + " — " + (detail.length > 200 ? detail.slice(0, 197) + "…" : detail))
-      }
-
-      // A payload the provider cut off mid-write is not a builder refusal — the builder never saw it
-      // — so it must not be reported as one. The line names what actually happened; the Copilot is
-      // already being told to split the work, and the next rounds either fix it or say why not.
-      noteCutPayload(message) {
-        const detail = String(message || "")
-        if (!detail) return
-        this.logAction(detail.length > 220 ? detail.slice(0, 217) + "…" : detail)
-      }
+      // Refusals and cut-off payloads are shown on the step itself (amber, with the reason on hover)
+      // and the model is told the reason, so a self-correcting run does not read as a failing one.
+      noteToolRejection() {}
+      noteCutPayload() {}
 
       // A refused or errored call answers `{ ok: false, error }` or "tool error: …". Everything else
       // is a usable result even when it changed nothing — reads never mutate, so "no change" alone
@@ -1179,21 +1262,47 @@
       // Client-tools path: edits already morphed the canvas live; checkpoint the v2 store only
       // when tools actually changed something (a plain chat reply gets no design checkpoint).
       handleClientReply(text, changed, prompt) {
-        this.endThinking()
+        this.endThinking({ changed })
         if (changed) {
           this.addAssistantMessage(text || "Updated the design.")
           this.designViewTarget.classList.add("hidden")
-          const undo = document.createElement("button")
-          undo.type = "button"; undo.className = "bc-inline-action"; undo.textContent = "Undo last change"
-          undo.addEventListener("click", () => { window.builder.runtime.history.undo(); undo.disabled = true; undo.textContent = "Undone" })
-          this.transcriptTarget.appendChild(undo)
+          this.addRunActions()
           if (typeof window.applyCustomCode === "function") window.applyCustomCode()
+          // Saved as a draft straight away: the result must never live only in this tab.
+          window.builder?.studio?.scheduleAutosave?.(300)
         } else {
           this.addAssistantMessage(text || "I didn’t receive a reply. Please try again.")
         }
         this.history.push({ role: "user", content: prompt })
         this.history.push({ role: "assistant", content: text || "" })
         if (this.promptTarget.value.trim() === prompt) this.promptTarget.value = ""
+      }
+
+      // One undo for the whole run (it is itself undoable), plus a way to look at the result.
+      addRunActions() {
+        const snapshot = this.runSnapshot
+        const runtime = window.builder?.runtime
+        const row = document.createElement("div")
+        row.className = "bc-run-actions"
+        if (snapshot && runtime) {
+          const undo = document.createElement("button")
+          undo.type = "button"; undo.className = "bc-chip"
+          undo.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span>Undo these changes</span>'
+          undo.addEventListener("click", () => {
+            const before = structuredClone(runtime.document.data)
+            const after = structuredClone(snapshot)
+            runtime.history.execute({ label: "Undo Agent changes", do: () => runtime.document.replace(structuredClone(after)), undo: () => runtime.document.replace(structuredClone(before)) })
+            undo.disabled = true; undo.querySelector("span").textContent = "Changes undone"
+          })
+          row.appendChild(undo)
+        }
+        const top = document.createElement("button")
+        top.type = "button"; top.className = "bc-chip"
+        top.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Review from the top</span>'
+        top.addEventListener("click", () => { const first = window.builder?.runtime?.document?.data?.children?.[0]; if (first) window.builder.revealAiChange?.(first.id) })
+        row.appendChild(top)
+        this.transcriptTarget.appendChild(row)
+        this.scrollTranscript()
       }
 
       // Apply a streamed design state to the canvas immediately (live editing). No checkpoint is
@@ -1741,63 +1850,226 @@
 
       addUserMessage(text) {
         this.transcriptTarget.querySelector("[data-copilot-empty]")?.remove()
-        this.transcriptTarget.insertAdjacentHTML("beforeend",
-          '<div class="bc-user"><div>' + esc(text) + "</div></div>")
+        const wrap = document.createElement("div")
+        wrap.className = "bc-user"
+        const body = document.createElement("div")
+        body.textContent = text
+        wrap.appendChild(body)
+        this.transcriptTarget.appendChild(wrap)
+        // Long prompts stay readable without pushing the run off screen.
+        if (body.scrollHeight > 110) {
+          body.classList.add("is-clamped")
+          const more = document.createElement("button")
+          more.type = "button"; more.className = "bc-more"; more.textContent = "Show more"
+          more.addEventListener("click", () => { const open = body.classList.toggle("is-clamped"); more.textContent = open ? "Show more" : "Show less" })
+          wrap.appendChild(more)
+        }
         this.scrollTranscript()
       }
 
       beginThinking() {
-        this.transcriptTarget.insertAdjacentHTML("beforeend",
-          '<div data-builder-copilot-target="thinking" class="bc-thinking"><div class="bc-thinking-dot"></div>' +
-          '<div class="bc-thinking-body"><div class="bc-thinking-label">Working…</div>' +
-          '<div class="bc-thinking-text"></div></div></div>')
+        this.endThinking({ silent: true })
+        this.runStartedAt = Date.now()
+        this.runSteps = 0
+        const run = document.createElement("div")
+        run.className = "bc-run is-running"
+        run.setAttribute("data-builder-copilot-target", "thinking")
+        run.innerHTML =
+          '<button type="button" class="bc-run-head" aria-expanded="true">' +
+            '<span class="bc-run-icon" aria-hidden="true"></span>' +
+            '<span class="bc-run-title">Working</span>' +
+            '<span class="bc-run-meta"></span>' +
+            '<svg class="bc-run-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+          '</button>' +
+          '<ol class="bc-steps"></ol>' +
+          '<div class="bc-live"><span class="bc-live-dot" aria-hidden="true"></span><span class="bc-live-text">Reading your request…</span></div>'
+        run.querySelector(".bc-run-head").addEventListener("click", () => {
+          if (run.classList.contains("is-running")) return
+          const open = run.classList.toggle("is-open")
+          run.querySelector(".bc-run-head").setAttribute("aria-expanded", String(open))
+        })
+        this.transcriptTarget.appendChild(run)
+        this.runTimer = setInterval(() => this.tickRun(), 1000)
+        this.tickRun()
         this.scrollTranscript()
       }
 
+      currentRun() { return this.transcriptTarget.querySelector("[data-builder-copilot-target='thinking']") }
+
+      elapsed() {
+        const seconds = Math.max(1, Math.round((Date.now() - (this.runStartedAt || Date.now())) / 1000))
+        return seconds < 60 ? seconds + "s" : Math.floor(seconds / 60) + "m " + String(seconds % 60).padStart(2, "0") + "s"
+      }
+
+      tickRun() {
+        const meta = this.currentRun()?.querySelector(".bc-run-meta")
+        if (meta) meta.textContent = this.elapsed()
+      }
+
+      setLive(text) {
+        const live = this.currentRun()?.querySelector(".bc-live-text")
+        if (live && text) { live.textContent = text; this.scrollTranscript() }
+      }
+
+      // The model's prose between tool calls is narration of its plan; it shows as the live line.
       appendThinking(delta) {
-        const el = this.transcriptTarget.querySelector("[data-builder-copilot-target='thinking']")
-        if (!el) return
-        const body = el.querySelector(".bc-thinking-text")
-        if (body) { body.textContent += delta; this.scrollTranscript() }
+        this._narration = ((this._narration || "") + delta).slice(-240)
+        const sentence = this._narration.split(/(?<=[.!?])\s+/).filter(Boolean).pop()
+        if (sentence && sentence.trim().length > 8) this.setLive(sentence.trim())
       }
 
-      // Show concise progress labels without leaking arguments, generated copy, or reasoning.
-      appendToolTurn(name, args) {
-        const el = this.transcriptTarget.querySelector("[data-builder-copilot-target='thinking']")
-        this._toolTurns = this._toolTurns || []
-        this._toolTurns.push({ name: name, args: args })
-        if (!el) return
-        const body = el.querySelector(".bc-thinking-text")
-        if (!body) return
-        const labels = {
-          get_capabilities: "Studying available elements",
-          read_design: "Reading the current page",
-          read_element: "Inspecting an element",
-          read_custom_code: "Reviewing page effects",
-          compose_landing_page: "Composing the art-directed page",
-          replace_page: "Composing the full page",
-          append_tree: "Adding the new section",
-          audit_design: "Checking the rendered result",
-          set_styles: "Refining responsive styles",
-          update_element: "Refining content",
-          set_custom_css: "Applying the art direction",
-          set_custom_js: "Adding progressive interaction",
-          list_media: "Looking through the media library",
-          search_images: "Searching free photo, logo and avatar libraries",
-          generate_image: "Generating an image",
-          fetch_web_page: "Reading a web page",
-          web_search: "Searching the web",
-          css_edit: "Polishing visual details"
+      // While a large edit is still being written: "Designing · Pricing…" with how far along it is.
+      onProgress(progress) {
+        const what = this.describeStep(progress.name, {}).verb
+        const label = progress.label ? " · " + progress.label : ""
+        const size = progress.bytes > 1500 ? " (" + (progress.bytes / 1000).toFixed(1) + " KB)" : ""
+        this.setLive((what || "Writing") + label + "…" + size)
+      }
+
+      // Server-side tools (web research) only report that they ran.
+      appendToolTurn(name, args) { this.recordStep(name, args || {}, { content: "", mutated: false }) }
+
+      layerName(id) {
+        const runtime = window.builder?.runtime
+        const node = id && runtime?.document?.get(id)
+        if (!node) return ""
+        const s = node.settings || {}
+        const text = String(s.label || s.text || s.title || "").replace(/<[^>]+>/g, "").trim()
+        return (text.length > 28 ? text.slice(0, 26).trim() + "…" : text) || runtime.elements?.get(node.type)?.title || node.type
+      }
+
+      // How each tool reads in the step list: a verb while it is being written, a past-tense line
+      // once it has run, and whether it is a quiet read (grouped) or a visible change.
+      describeStep(name, args, nodeId) {
+        const tree = args && (args.tree || args.spec)
+        const treeName = tree && (tree.settings?.label || tree.settings?.role || tree.settings?.tag || "")
+        const target = this.layerName(nodeId || args?.id) || ""
+        const named = (text) => text ? " · " + text : ""
+        const table = {
+          set_design_tokens: ["Setting the palette and type", "Set the palette and type"],
+          compose_landing_page: ["Composing the page", "Composed the page"],
+          compose_page: ["Composing the page", "Composed the page"],
+          compose_section: ["Building a section", "Built section" + named(args?.archetype || target)],
+          replace_page: ["Composing the page", "Composed the page"],
+          append_tree: ["Designing", "Built" + (treeName ? " · " + treeName : " a section")],
+          insert_element: ["Adding a layer", "Added " + (args?.type || "a layer") + named(target)],
+          update_element: ["Writing copy", "Edited" + named(target)],
+          set_styles: ["Styling", "Styled" + named(target)],
+          move_element: ["Rearranging", "Moved" + named(target)],
+          duplicate_element: ["Duplicating", "Duplicated" + named(target)],
+          remove_element: ["Removing", "Removed a layer"],
+          create_component: ["Making a component", "Made component" + named(args?.name || target)],
+          insert_component: ["Placing a component", "Placed a component copy"],
+          update_component_copies: ["Syncing components", "Updated every component copy"],
+          set_interactions: ["Adding interaction", "Added interaction" + named(target)],
+          set_motion_group: ["Choreographing motion", "Added motion" + named(target)],
+          set_sticky: ["Pinning", "Made sticky" + named(target)],
+          set_shader_fill: ["Painting a fill", "Added a shader fill" + named(target)],
+          set_custom_css: ["Writing CSS", "Wrote page CSS"],
+          set_custom_js: ["Writing a script", "Wrote page script"],
+          css_edit: ["Polishing CSS", "Polished page CSS"],
+          search_icons: ["Choosing icons", "Chose icons", true],
+          list_media: ["Looking through media", "Looked through the media library", true],
+          search_images: ["Finding images", "Found images", true],
+          generate_image: ["Generating an image", "Generated an image"],
+          web_search: ["Searching the web", "Searched the web", true],
+          fetch_web_page: ["Reading a web page", "Read a web page", true],
+          audit_design: ["Checking the result", "Checked the result", true],
+          review_design: ["Reviewing the design", "Reviewed the design", true],
+          undo: ["Undoing", "Undid a step"], redo: ["Redoing", "Redid a step"],
         }
-        body.textContent = labels[name] || (name.startsWith("get_") ? "Reading element options" : "Updating the page")
+        const row = table[name]
+        if (row) return { verb: row[0], done: row[1], quiet: !!row[2] }
+        if (/^(get_|read_|list_)/.test(name)) return { verb: "Reading the page", done: "Read the page and its elements", quiet: true }
+        return { verb: "Working", done: name.replace(/_/g, " "), quiet: false }
+      }
+
+      changedNodeId(name, args, content) {
+        let payload = null
+        if (typeof content === "string" && content[0] === "{") { try { payload = JSON.parse(content) } catch (e) {} }
+        const id = payload?.id || payload?.copyId || args?.id
+        if (id) return id
+        try { return args?.path ? window.builder.copilotTools.resolve(args.path)?.node?.id : null } catch (e) { return null }
+      }
+
+      recordStep(name, args, execution) {
+        const run = this.currentRun()
+        if (!run) return
+        const list = run.querySelector(".bc-steps")
+        const failed = !!execution.cutOff || this.toolFailed(execution.content)
+        const nodeId = execution.mutated ? this.changedNodeId(name, args, execution.content) : null
+        const step = this.describeStep(name, args, nodeId)
+        // Consecutive reads collapse into one quiet line with a count.
+        const last = [...list.querySelectorAll("[data-quiet]")].find((row) => row.dataset.quiet === step.done)
+        if (step.quiet && !failed && last) {
+          const count = Number(last.dataset.count || 1) + 1
+          last.dataset.count = count
+          last.querySelector(".bc-step-count").textContent = "×" + count
+          return
+        }
+        const li = document.createElement("li")
+        li.className = "bc-step" + (step.quiet ? " is-quiet" : "") + (failed ? " is-retry" : "")
+        if (step.quiet && !failed) li.dataset.quiet = step.done
+        let reason = ""
+        if (failed) {
+          try { reason = execution.cutOff || JSON.parse(execution.content).error || "" } catch (e) { reason = String(execution.content || "").replace(/^tool error:\s*/, "") }
+        }
+        li.innerHTML = '<span class="bc-step-icon" aria-hidden="true"></span><span class="bc-step-label"></span><span class="bc-step-count"></span>'
+        li.querySelector(".bc-step-label").textContent = failed ? step.verb + " — retrying" : step.done
+        if (reason) li.title = String(reason).slice(0, 400)
+        if (nodeId) {
+          li.classList.add("is-link")
+          li.addEventListener("click", () => { window.builder?.runtime?.selection?.select(nodeId); window.builder?.revealAiChange?.(nodeId) })
+        }
+        list.appendChild(li)
+        if (!step.quiet && !failed) this.runSteps = (this.runSteps || 0) + 1
+        if (execution.mutated) {
+          const entering = ["append_tree", "insert_component", "insert_element", "compose_section", "duplicate_element"].includes(name)
+          window.builder?.revealAiChange?.(nodeId, { entering })
+        }
+        this.setLive(failed ? "That edit did not apply; correcting it…" : "Deciding the next move…")
         this.scrollTranscript()
       }
 
-      endThinking() {
-        const box = this.transcriptTarget.querySelector("[data-builder-copilot-target='thinking']")
-        if (!box) return
-        box.remove()
+      endThinking({ changed = false, silent = false } = {}) {
+        const run = this.currentRun()
+        clearInterval(this.runTimer)
+        this._narration = ""
+        if (!run) return
+        run.removeAttribute("data-builder-copilot-target")
+        const steps = run.querySelectorAll(".bc-step").length
+        if (silent || !steps) { run.remove(); return }
+        run.classList.remove("is-running")
+        run.classList.add(this.stopReason ? "is-stopped" : "is-done")
+        run.querySelector(".bc-live")?.remove()
+        const changes = this.runSteps || 0
+        run.querySelector(".bc-run-title").textContent = (this.stopReason ? "Stopped after " : "Worked for ") + this.elapsed()
+        run.querySelector(".bc-run-meta").textContent = changes ? changes + (changes === 1 ? " change" : " changes") : (steps + (steps === 1 ? " step" : " steps"))
+        run.querySelector(".bc-run-head").setAttribute("aria-expanded", "false")
+        this.runSteps = 0
         this._toolTurns = []
+      }
+
+      newChat() {
+        if (this.busy) return
+        this.history = []
+        this.transcriptTarget.innerHTML = this.emptyStateHtml || ""
+        if (this.hasTitleTarget) this.titleTarget.textContent = "New chat"
+        this.promptTarget.value = ""
+        this.autosize()
+        this.promptTarget.focus()
+      }
+
+      focusPrompt(event) {
+        if (event.target.closest("button, textarea")) return
+        this.promptTarget.focus()
+      }
+
+      autosize() {
+        const field = this.promptTarget
+        if (!field) return
+        field.style.height = "auto"
+        field.style.height = Math.min(field.scrollHeight, 220) + "px"
       }
 
       addAssistantMessage(text) {
@@ -1809,6 +2081,18 @@
 
       addError(text) {
         let message = String(text || "Copilot could not complete the request.")
+        if (/round safety limit/i.test(message)) {
+          const note = document.createElement("div")
+          note.className = "bc-pause"
+          note.innerHTML = '<span>Paused after a long run. Everything so far is on the canvas and saved.</span>'
+          const go = document.createElement("button")
+          go.type = "button"; go.className = "bc-chip bc-chip-primary"; go.textContent = "Continue"
+          go.addEventListener("click", () => { note.remove(); this.promptTarget.value = "Continue from where you stopped and finish the remaining sections."; this.send() })
+          note.appendChild(go)
+          this.transcriptTarget.appendChild(note)
+          this.scrollTranscript()
+          return
+        }
         if (/deserialize|tools\[\d+\]|missing field [`']type/i.test(message)) {
           message = "The AI provider rejected the design-tool connection. Please retry; if it continues, check that the configured provider supports OpenAI-compatible function tools."
         } else if (message.length > 280 || /^\s*[\{\[]/.test(message)) {

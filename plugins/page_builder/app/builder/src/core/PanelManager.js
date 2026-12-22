@@ -1,3 +1,4 @@
+import { categoryRank } from './elementCatalog.js';
 import { pickMedia, uploadMedia } from './MediaPicker.js';
 import { resolveLocation } from './StyleValueModel.js';
 import { elementStateNames, elementStateLabels, stateKey } from './states.js';
@@ -382,7 +383,7 @@ export default class PanelManager {
             groups.replaceChildren();
             this.renderComponentLibrary(groups, query);
             this.renderSectionLibrary(groups, query);
-            const definitions = this.runtime.elements.list().filter((definition) => !definition.internal && !definition.legacy && !isElementHidden(definition.type) && `${definition.title} ${definition.keywords.join(' ')}`.toLowerCase().includes(query.toLowerCase()));
+            const definitions = this.runtime.elements.list().filter((definition) => !definition.internal && !definition.legacy && !definition.libraryHidden && !isElementHidden(definition.type) && `${definition.title} ${definition.keywords.join(' ')}`.toLowerCase().includes(query.toLowerCase())).sort((a, b) => categoryRank(a.category) - categoryRank(b.category));
             const categorized = Map.groupBy ? Map.groupBy(definitions, (definition) => definition.category) : definitions.reduce((map, definition) => map.set(definition.category, [...(map.get(definition.category) || []), definition]), new Map());
             categorized.forEach((items, category) => {
                 const section = document.createElement('details'); section.className = 'ink-v2-library-section'; section.open = true;

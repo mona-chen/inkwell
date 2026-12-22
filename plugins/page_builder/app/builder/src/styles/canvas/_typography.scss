@@ -33,14 +33,14 @@
 }
 .ink-el-text-editor :where(ul, ol) :where(ul, ol) { margin-block: .35em; }
 
-.ink-el-divider { width: 100%; max-width: 100%; border: 0; border-top: 1px solid #7a7a7a; height: 1px; }
+.ink-el-divider { width: 100%; max-width: 100%; border: 0; border-top: 1px solid var(--ink-t-border, #e5e7eb); height: 1px; }
 .ink-el-spacer { display: block; }
 
 .ink-el-read-more {
   display: inline-flex;
   align-items: center;
   gap: .35rem;
-  color: var(--ink-color-primary, #6ec1e4);
+  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));
   font-weight: 600;
   text-decoration: none;
 }

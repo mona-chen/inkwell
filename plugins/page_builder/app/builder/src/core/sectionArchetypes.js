@@ -31,19 +31,26 @@ const card = (children, extra = '') => container(`ink-arch-card${extra ? ` ${ext
 const list = (value, fallback) => (Array.isArray(value) && value.length ? value : fallback);
 const text = (value, fallback = '') => (value == null ? fallback : String(value));
 
+// The site's own name, so a navigation or footer starts with the author's brand, not the product's.
+function siteName() {
+    const name = typeof window !== 'undefined' ? window.inkBuilderClientConfig?.siteName : '';
+    return String(name || '').trim() || 'Your brand';
+}
+
 const DEFAULT_CONTENT = {
     eyebrow: 'Product',
     title: 'A calmer way through complex work',
     lede: 'Turn a fragmented workflow into one confident path — legible, fast, and built to scale with the team.',
     cta: { label: 'Start free', url: '#start' },
     secondary: { label: 'Book a walkthrough', url: '#demo' },
-    nav: { brand: 'Inkwell', links: [{ text: 'Product', url: '#product' }, { text: 'Pricing', url: '#pricing' }, { text: 'Blog', url: '/posts' }], cta: { label: 'Get started', url: '#start' } },
+    nav: { brand: siteName(), links: [{ text: 'Product', url: '#product' }, { text: 'Pricing', url: '#pricing' }, { text: 'Blog', url: '/posts' }], cta: { label: 'Get started', url: '#start' } },
     features: [
         { title: 'One source of truth', body: 'Every change lands where the team already looks, so nobody re-checks a stale copy.' },
         { title: 'Built for handover', body: 'Work moves between people without losing the reasoning behind it.' },
         { title: 'Legible by default', body: 'Dense information stays readable at the speed decisions actually happen.' },
     ],
-    stats: [{ number: '4.2', suffix: 'x', title: 'Faster handover' }, { number: '98', suffix: '%', title: 'On-time delivery' }, { number: '12', suffix: 'k', title: 'Teams onboarded' }],
+    // Placeholders, not claims: a template must never publish numbers nobody measured.
+    stats: [{ number: '00', suffix: '', title: 'A number you can prove' }, { number: '00', suffix: '%', title: 'Another measured result' }, { number: '00', suffix: '', title: 'One more worth showing' }],
     plans: [
         { name: 'Starter', monthly: '$0', yearly: '$0', note: 'For trying the workflow end to end.', features: ['3 projects', 'Community support', 'Core templates'], cta: { label: 'Start free', url: '#start' } },
         { name: 'Team', monthly: '$29', yearly: '$23', note: 'For teams who ship together.', features: ['Unlimited projects', 'Priority support', 'Shared libraries', 'Review flows'], cta: { label: 'Choose Team', url: '#start' }, featured: true },
@@ -55,14 +62,14 @@ const DEFAULT_CONTENT = {
         { question: 'What happens at the end of the trial?', answer: 'Nothing breaks. Your drafts stay editable and you choose a plan when you are ready to publish.' },
     ],
     testimonials: [
-        { quote: 'We replaced three tools and a standing meeting with one board everyone actually reads.', name: 'Alex Morgan', role: 'Head of Operations' },
-        { quote: 'The first week paid for the year. Handover stopped being a project of its own.', name: 'Priya Raman', role: 'Delivery Lead' },
+        { quote: 'Replace this with a real quote from a customer — specific words beat praise.', name: 'Customer name', role: 'Role, company' },
+        { quote: 'A second real quote, ideally about a different benefit than the first.', name: 'Customer name', role: 'Role, company' },
     ],
     team: [
-        { name: 'Ada Lovelace', role: 'Founder', src: '' },
-        { name: 'Grace Hopper', role: 'Engineering', src: '' },
-        { name: 'Katherine Johnson', role: 'Research', src: '' },
-        { name: 'Margaret Hamilton', role: 'Platform', src: '' },
+        { name: 'Team member', role: 'Role', src: '' },
+        { name: 'Team member', role: 'Role', src: '' },
+        { name: 'Team member', role: 'Role', src: '' },
+        { name: 'Team member', role: 'Role', src: '' },
     ],
     gallery: [
         { src: '', alt: 'Product overview' }, { src: '', alt: 'Workspace detail' }, { src: '', alt: 'Team planning' },
@@ -111,7 +118,7 @@ const ARCHETYPES = {
                 cssClasses: `ink-arch-nav ${options.uid}`,
                 ...(options.sticky ? { sticky: { enabled: true, top: 0, zIndex: 50 } } : {}),
             }, [container('ink-arch-shell ink-arch-row', [
-                heading(text(nav.brand, 'Inkwell'), 'div', 'ink-arch-subtitle'),
+                heading(text(nav.brand, siteName()), 'div', 'ink-arch-subtitle'),
                 container('ink-arch-nav-links', links),
                 button(nav.cta?.label, nav.cta?.url),
             ])]);
@@ -140,12 +147,9 @@ const ARCHETYPES = {
     logos: {
         label: 'Logo row', category: 'Social proof', role: 'content',
         description: 'A quiet row of customer or integration names.',
-        variants: ['marquee', 'row'],
+        variants: ['row'],
         build: (options) => {
-            const names = list(options.content.logos, ['Northwind', 'Contoso', 'Fabrikam', 'Globex', 'Initech']).map((name) => text(name));
-            if (options.variant === 'marquee') {
-                return sectionShell('logos', [node('marquee', { items: names.map((name) => ({ name, body: '' })), duration: 32, pauseOnHover: true })], options);
-            }
+            const names = list(options.content.logos, ['Your logo', 'Partner', 'Client', 'Integration', 'Press']).map((name) => text(name));
             return sectionShell('logos', [container('ink-arch-row', names.map((name) => heading(name, 'div', 'ink-arch-eyebrow')))], options);
         },
     },
@@ -157,7 +161,11 @@ const ARCHETYPES = {
             const items = list(options.content.features, DEFAULT_CONTENT.features);
             const body = [eyebrow(options.content.eyebrow), heading(options.content.featureTitle || 'Built for the work you actually do'), paragraph(options.content.featureLede || options.content.lede, 'ink-arch-lede')];
             if (options.variant === 'bento') {
-                return sectionShell('features', [...body, node('bento-grid', { features: items.map((item, index) => ({ name: text(item.title), description: text(item.body), icon: text(item.icon, 'auto_awesome'), visual: 'files', span: index % 3 === 1 ? 'is-wide' : 'is-narrow', cta: '' })) })], options);
+                // A bento is a grid whose first card spans two columns: ordinary, editable cards.
+                const bento = container('ink-arch-grid', items.map((item, index) => card([
+                    heading(text(item.title), 'h3', 'ink-arch-subtitle'), paragraph(text(item.body)),
+                ], index === 0 ? 'ink-arch-card--wide' : '')));
+                return sectionShell('features', [...body, bento], options);
             }
             const grid = container(options.variant === 'grid' ? 'ink-arch-grid ink-arch-grid--4' : 'ink-arch-grid', items.map((item) => card([heading(text(item.title), 'h3', 'ink-arch-subtitle'), paragraph(text(item.body))])));
             return sectionShell('features', [...body, grid], options);

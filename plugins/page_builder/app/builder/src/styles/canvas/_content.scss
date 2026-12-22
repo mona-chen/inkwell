@@ -10,7 +10,7 @@
   color: inherit;
   cursor: pointer;
 }
-.ink-el-tabs-nav button.is-active { border-bottom-color: var(--ink-color-primary, #6ec1e4); color: var(--ink-color-primary, #6ec1e4); }
+.ink-el-tabs-nav button.is-active { border-bottom-color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff)); color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff)); }
 .ink-el-tab-panel { padding: 1rem 0; line-height: 1.6; }
 /* Panel mode: the host only positions designed tab panels, it adds no chrome of its own. */
 .ink-el-tabs-panels { display: block; }

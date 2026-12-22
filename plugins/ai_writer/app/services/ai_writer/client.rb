@@ -304,6 +304,7 @@ module AiWriter
 
             entry["function"]["name"] ||= tc["function"]["name"]
             entry["function"]["arguments"] << tc["function"]["arguments"].to_s
+            report_tool_progress(entry, block)
           end
         end
         response.read_body do |chunk|
@@ -350,23 +351,93 @@ module AiWriter
       { role: "assistant", content: content.presence, finish_reason: finish_reason }
     end
 
+    # While a large call is still being written (a whole section can take the model a minute), the
+    # editor would otherwise show nothing. Every ~400 bytes it hears which tool is being written,
+    # how far along it is, and the first layer name in it, so it can say "Designing · Pricing…".
+    TOOL_PROGRESS_STEP = 400
+    def report_tool_progress(entry, block)
+      args = entry["function"]["arguments"]
+      reported = entry["_reported"].to_i
+      return if entry["function"]["name"].blank? || (args.bytesize - reported < TOOL_PROGRESS_STEP && reported.positive?)
+
+      entry["_reported"] = args.bytesize
+      label = args[/"(?:label|name)"\s*:\s*"((?:[^"\\]|\\.){1,60})"/, 1] || args[/"text"\s*:\s*"((?:[^"\\<]|\\.){1,48})/, 1]
+      block.call({ tool_progress: { name: entry["function"]["name"], bytes: args.bytesize, label: label&.gsub(/\\./, "") } })
+    end
+
     # Evidence about one tool call's arguments, so a failure can be described instead of guessed at.
     #   reason — :ok, :empty (nothing arrived), :unparseable (arrived, but is not valid JSON),
     #            :not_an_object (valid JSON that is not an argument object)
     # Never raises: the caller turns a failure into a tool result the model reads in the same request.
-    def self.parse_tool_arguments(raw)
+    def self.parse_tool_arguments(raw, complete: false)
       text = raw.to_s
       return { ok: false, reason: :empty, bytes: 0, tail: "", value: nil } if text.strip.empty?
 
-      value = JSON.parse(text)
+      value, repaired = parse_or_repair(text, complete: complete)
       unless value.is_a?(Hash)
         return { ok: false, reason: :not_an_object, bytes: text.bytesize, tail: argument_tail(text), value: nil }
       end
 
-      { ok: true, reason: :ok, bytes: text.bytesize, tail: "", value: value }
+      { ok: true, reason: :ok, bytes: text.bytesize, tail: "", value: value, repaired: repaired }
     rescue JSON::ParserError
       { ok: false, reason: :unparseable, bytes: text.bytesize, tail: argument_tail(text), value: nil }
     end
+
+    # Parses tool arguments, repairing the bracket slips mid-size models make in large trees: a closer
+    # with nothing to close (dropped), a closer that skips an open object or array (the skipped ones
+    # are closed first), and a trailing comma before a closer. `complete` says the provider finished
+    # the message (finish_reason is not "length"); only then are closers missing at the very end
+    # supplied. A payload cut off by the output limit is still refused: guessing where it ended would
+    # publish half a design as if it were whole.
+    def self.parse_or_repair(text, complete: false)
+      [JSON.parse(text), false]
+    rescue JSON::ParserError
+      repaired = repair_brackets(text, complete: complete)
+      raise if repaired.nil? || repaired == text
+
+      [JSON.parse(repaired), true]
+    end
+    private_class_method :parse_or_repair
+
+    CLOSER = { "{" => "}", "[" => "]" }.freeze
+    def self.repair_brackets(text, complete: false)
+      stack = []
+      in_string = false
+      escaped = false
+      out = +""
+      close = lambda do |char|
+        out.sub!(/,\s*\z/, "")
+        out << char
+      end
+      text.each_char do |char|
+        if in_string
+          out << char
+          if escaped then escaped = false
+          elsif char == "\\" then escaped = true
+          elsif char == '"' then in_string = false
+          end
+          next
+        end
+        case char
+        when '"' then in_string = true; out << char
+        when "{", "[" then stack << char; out << char
+        when "}", "]"
+          depth = stack.rindex { |opener| CLOSER[opener] == char }
+          next if depth.nil? # nothing open that this closes: a stray closer
+
+          close.call(CLOSER[stack.pop]) while stack.length > depth + 1
+          stack.pop
+          close.call(char)
+        else out << char
+        end
+      end
+      return nil if in_string
+      return nil if stack.any? && !complete
+
+      close.call(CLOSER[stack.pop]) while stack.any?
+      out
+    end
+    private_class_method :repair_brackets
 
     # Where a payload stopped, so a person reading the tool result can see it mid-value. `Slice` with a
     # negative start returns nil past the beginning of the string, which would quietly report "nothing
@@ -394,10 +465,13 @@ module AiWriter
         "#{tool} received JSON that is not an argument object#{evidence}, so the call was discarded " \
           "and NOTHING changed. Send the arguments as an object with the named fields."
       else
-        "#{tool} arguments are not valid JSON#{evidence}, so the call was discarded and NOTHING " \
-          "changed. This may be malformed generation or an incomplete response; do NOT resend the " \
-          "same call. Split the work into smaller calls — one section per append_tree call, each under " \
-          "the composition.maximumNodes limit from get_capabilities."
+        advice = if finish_reason.to_s == "length"
+          "The payload was cut off, so do NOT resend the same call. Split the work into smaller calls — " \
+            "one section per append_tree call, each under the composition.maximumNodes limit from get_capabilities."
+        else
+          "Do not resend the identical payload."
+        end
+        "#{tool} arguments are not valid JSON#{evidence}, so the call was discarded and NOTHING changed. #{advice}"
       end
     end
 

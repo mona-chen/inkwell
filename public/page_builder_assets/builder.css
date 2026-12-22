@@ -6959,58 +6959,13 @@ body:has([data-tab=copilot].active) #copilotButton {
 }
 
 #CopilotDock .bc-input-area {
-  padding: 12px;
-  gap: 8px;
+  padding: 10px 12px 12px;
+  gap: 0;
   background: var(--ink-editor-panel);
-}
-
-.bc-composer-context {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 10px;
-  color: var(--ink-editor-muted);
 }
 
 .bc-context-note {
   margin-left: auto;
-}
-
-#CopilotDock .bc-prompt {
-  min-height: 88px;
-  border-radius: 8px;
-  font-size: 12px;
-  padding: 10px;
-  background: var(--ink-editor-surface);
-  box-shadow: none;
-}
-
-#CopilotDock .bc-btn-send {
-  padding: 6px 10px;
-  border-radius: 6px;
-  box-shadow: none;
-  font-size: 11px;
-}
-
-#CopilotDock .bc-bubble {
-  font-size: 12px;
-  line-height: 1.6;
-  padding: 6px 0;
-  background: transparent;
-  border: 0;
-}
-
-#CopilotDock .bc-user > div {
-  background: var(--ink-editor-surface);
-  border: 0;
-  border-radius: 8px;
-  font-size: 12px;
-}
-
-#CopilotDock .bc-thinking-text {
-  max-height: 36px;
-  overflow: hidden;
-  font-size: 11px;
 }
 
 .ink-collaborate-button {
@@ -7158,75 +7113,8 @@ body:has([data-tab=copilot].active) #copilotButton {
   cursor: pointer;
 }
 
-#CopilotDock .bc-thinking {
-  border: 0;
-  background: transparent;
-  padding: 8px 0;
-  gap: 8px;
-}
-
-#CopilotDock .bc-thinking-label {
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--ink-editor-muted);
-}
-
-#CopilotDock .bc-thinking:has(.bc-thinking-text:not(:empty)) .bc-thinking-label {
-  display: none;
-}
-
-#CopilotDock .bc-thinking-text {
-  margin: 0;
-  font: 11px/1.6 var(--ink-editor-font);
-}
-
-#CopilotDock .bc-thinking-dot {
-  width: 5px;
-  height: 5px;
-  margin-top: 6px;
-  background: var(--ink-editor-muted);
-}
-
-#CopilotDock .bc-bubble::before {
-  display: none;
-}
-
-#CopilotDock .bc-input-row {
-  min-height: 28px;
-}
-
-#CopilotDock .bc-btn-send {
-  min-width: 64px;
-  min-height: 28px;
-  background: var(--ink-editor-accent);
-}
-
-#CopilotDock .bc-btn-send.is-stopping {
-  color: var(--ink-editor-text);
-  background: var(--ink-editor-surface);
-  border: 1px solid var(--ink-editor-border);
-}
-
 #CopilotDock .bc-dot {
   display: none;
-}
-
-#CopilotDock .bc-inline-action {
-  align-self: flex-start;
-  padding: 4px 0;
-  color: var(--ink-editor-muted);
-  background: transparent;
-  border: 0;
-  font: 10px var(--ink-editor-font);
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-#CopilotDock .bc-inline-action:disabled {
-  opacity: 0.5;
-  cursor: default;
 }
 
 .ink-v2-navigator, .ink-v2-navigator ul, .ink-v2-navigator li, .ink-v2-navigator-row {

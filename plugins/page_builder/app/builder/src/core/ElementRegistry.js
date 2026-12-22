@@ -55,7 +55,9 @@ export default class ElementRegistry {    constructor() { this.definitions = new
             }
         }
         const controls = [...(definition.controls || [])];
-        if (definition.interactive !== false && !definition.internal) controls.push(...INTERACTION_CONTROLS);
+        // Re-registering a curated definition must not add the shared controls twice.
+        const present = new Set(controls.map((control) => control.name));
+        if (definition.interactive !== false && !definition.internal) controls.push(...INTERACTION_CONTROLS.filter((control) => !present.has(control.name)));
         if (!definition.internal) {
             const declaredNames = new Set(controls.map((control) => control.name));
             const layer = [...LAYER_CONTROLS, ...(TEXT_TYPES.has(definition.type) ? TEXT_LAYER_CONTROLS : [])];

@@ -11,7 +11,9 @@ module AiWriter
     # with half a page: the model is not out of ideas, it is out of the allowance. So the allowance
     # is generous, the client loop keeps feeding it, and the completion judge below decides whether
     # the request is actually satisfied instead of counting rounds and stopping.
-    MAX_CLIENT_ROUNDS = 32
+    # A whole landing page from a mid-size model takes 30–50 rounds (reads, one section per call,
+    # retries); past this the run pauses and the editor offers to continue.
+    MAX_CLIENT_ROUNDS = 64
     # How many times one request may be sent back to the model because the judge found it unfinished.
     # Each interruption costs a model call, so this stays small; the judge is a correction, not a loop.
     MAX_CLIENT_JUDGMENTS = 3
@@ -619,6 +621,7 @@ module AiWriter
           # Completion prose is provisional until verification accepts it. Otherwise a rejected
           # "finished" claim leaks into the same response as another round's edits.
           stream_json(choice: { delta: piece }) if piece[:reasoning_content]
+          stream_json(progress: piece[:tool_progress]) if piece[:tool_progress]
         end
         # Stays out of the message history: an assistant turn carrying an unknown key is not
         # something every OpenAI-compatible provider accepts back.
@@ -665,17 +668,23 @@ module AiWriter
         name = call.dig("function", "name")
         raw = call.dig("function", "arguments").to_s
         session[:emitted] << "#{name}#{SIGNATURE_SEPARATOR}#{raw}"
-        problem = AiWriter::Client.parse_tool_arguments(raw)
+        problem = AiWriter::Client.parse_tool_arguments(raw, complete: finish_reason.to_s != "length")
         entry = { "id" => call["id"], "name" => name, "arguments" => problem[:value] }
         next entry if problem[:ok]
 
         entry["arguments"] = nil
         entry["argument_error"] = AiWriter::Client.argument_failure_message(name, problem, finish_reason: finish_reason)
         if %w[append_tree replace_page].include?(name)
-          # Advice alone did not prevent retries of 26KB recursive trees. Remove the failed
-          # transport shape for the rest of this request, while keeping every surgical tool.
-          session[:tools] = Array(session[:tools]).reject { |tool| %w[append_tree replace_page].include?(tool.dig(:function, :name) || tool.dig("function", "name")) }
-          entry["argument_error"] += " Recursive tree tools are unavailable for the remainder of this request. Use list_archetypes and compose_page/compose_section when appropriate, or insert_element with small settings and set_styles for custom layouts. Do not repeat the recursive payload."
+          # One malformed tree is a slip, not a pattern: losing the tree tools after it left the model
+          # building a page one layer per round, which is slow, burns the budget and looks broken.
+          # The model resends the section in two parts; only a second failure removes the tools.
+          session[:tree_failures] = session.fetch(:tree_failures, 0) + 1
+          if session[:tree_failures] >= 2
+            session[:tools] = Array(session[:tools]).reject { |tool| %w[append_tree replace_page].include?(tool.dig(:function, :name) || tool.dig("function", "name")) }
+            entry["argument_error"] += " Tree tools are now unavailable for this request. Use compose_section for standard sections, or insert_element plus set_styles for the rest."
+          else
+            entry["argument_error"] += " Resend this section as two append_tree calls: first the section with its outer layout and headings, then append_tree its inner content into it by the id the first call returns. Keep every tree tool call under about 4 KB and check that every { and [ is closed. Do not fall back to inserting single layers."
+          end
         end
         entry
       end
@@ -900,6 +909,13 @@ module AiWriter
           benefits, trust/proof, objection handling, and a closing CTA/footer. Vary density and
           silhouette; use asymmetry, editorial whitespace, bento layouts, or full-bleed moments
           only when they support the concept.
+        - GRIDS FILL THEIR ROWS. Count before choosing columns: 3 cards → 3 columns; 4 cards with
+          one wide (grid-column: "span 2") → 3 columns, so the rows read 2+1 and 1+1+1 with no hole;
+          6 → 3 columns. Never leave one card alone on the last row next to empty space.
+        - CARDS IN A ROW LINE UP. Sibling cards (plans, features with buttons) are flex columns with
+          align-self: stretch so they share a height, and their button or link gets margin-top: auto
+          so every call to action sits on the same line. Ticks and icons in lists stay at text size
+          (about 16px) in the accent colour; they mark items, they are not the items.
         - Use exactly one H1. Keep body copy readable (normally 16–20px), lines around 55–75
           characters, touch targets at least 44px, visible focus styles, semantic links/buttons,
           useful alt text, and sufficient contrast.

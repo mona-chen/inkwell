@@ -1,3 +1,4 @@
+import { curateCatalog } from './elementCatalog.js';
 import registerInkShaderElement from './inkShaderElement.js';
 import EventBus from './EventBus.js';
 import ElementRegistry from './ElementRegistry.js';
@@ -23,7 +24,7 @@ import { componentRootOf, designFrom, detached, instancesOf, instantiate, keyed,
 export default class EditorRuntime {
     constructor(data = {}) {
         this.events = new EventBus();
-        this.elements = registerInkShaderElement(registerInkMagicElements(registerInkElements(registerInkFoundationElements(new ElementRegistry()))));
+        this.elements = curateCatalog(registerInkShaderElement(registerInkMagicElements(registerInkElements(registerInkFoundationElements(new ElementRegistry())))));
         this.controls = new ControlRegistry();
         this.responsive = new ResponsiveManager({ events: this.events, breakpoints: data.settings?.breakpoints });
         this.document = new EditorDocument({ registry: this.elements, events: this.events, data });

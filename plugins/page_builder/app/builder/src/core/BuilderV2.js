@@ -31,12 +31,12 @@ body.ink-builder-design .ink-element[data-ink-kind="column"]:hover>.ink-editor-o
 body.ink-builder-design .ink-element[data-ink-kind="column"]:hover>.ink-editor-overlay::after{content:"";position:absolute;inset:1px;outline:1px dashed #6d7882}
 body.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}
 body.ink-builder-design .ink-element[data-ink-kind="column"].ink-is-selected>.ink-editor-overlay::after{display:none}
-body.ink-builder-design .ink-editor-toolbar{position:absolute;top:0;right:0;display:flex;height:24px;overflow:hidden;background:#54595f;color:#fff;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;transition:opacity .12s}
+body.ink-builder-design .ink-editor-toolbar{position:absolute;top:0;right:0;display:flex;height:24px;overflow:hidden;background:#17191c;color:#fff;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;transition:opacity .12s}
 body.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-editor-toolbar{opacity:1;pointer-events:auto}
 body.ink-builder-design .ink-element[data-ink-kind="widget"].ink-is-selected>.ink-editor-overlay>.ink-editor-toolbar{background:var(--ink-editor-accent,#0099ff)}
 body.ink-builder-design .ink-element[data-ink-kind="widget"]>.ink-editor-overlay>.ink-editor-toolbar{border-radius:0 0 0 3px}
 body.ink-builder-design .ink-element[data-ink-kind="section"]>.ink-editor-overlay>.ink-editor-toolbar{top:auto;right:auto;bottom:0;left:0;flex-direction:row-reverse;border-radius:0 5px 0 0;background:var(--ink-editor-accent,#0099ff)}
-body.ink-builder-design .ink-element[data-ink-kind="column"]>.ink-editor-overlay>.ink-editor-toolbar{top:auto;right:auto;bottom:0;left:0;flex-direction:row-reverse;border-radius:0 3px 0 0;background:#7a7a7a}
+body.ink-builder-design .ink-element[data-ink-kind="column"]>.ink-editor-overlay>.ink-editor-toolbar{top:auto;right:auto;bottom:0;left:0;flex-direction:row-reverse;border-radius:0 3px 0 0;background:#2a2d31}
 body.ink-builder-design .ink-element[data-ink-kind="container"]>.ink-editor-overlay{box-shadow:0 0 0 1px #0099ff}
 body.ink-builder-design .ink-element.ink-is-selected[data-ink-kind="container"]>.ink-editor-overlay{box-shadow:0 0 0 2px #0099ff}
 body.ink-builder-design .ink-element[data-ink-kind="container"]>.ink-editor-overlay>.ink-editor-toolbar{top:-24px;right:auto;left:50%;height:24px;transform:translateX(-50%);flex-direction:row;border-radius:0;background:#0099ff;color:#17191c;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);padding-inline:8px}
@@ -53,6 +53,13 @@ body.ink-builder-design .ink-imported-floating-chrome{position:fixed;z-index:999
 body.ink-builder-design .ink-imported-floating-chrome.is-container{border-color:#0099ff}
 body.ink-builder-design .ink-imported-floating-chrome>.ink-editor-toolbar{top:-24px;right:0;opacity:1;pointer-events:auto;background:var(--ink-editor-accent,#0099ff)}
 body.ink-builder-design .ink-imported-floating-chrome.is-container>.ink-editor-toolbar{left:50%;right:auto;padding-inline:8px;transform:translateX(-50%);background:#0099ff;color:#17191c;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%)}
+
+/* The AI at work: what it just built settles in, and what it touched glows once */
+body.ink-builder-design .ink-ai-enter{animation:ink-ai-enter .55s cubic-bezier(.2,.7,.2,1) both}
+body.ink-builder-design .ink-ai-touched{outline:2px solid rgba(124,92,255,.85);outline-offset:-2px;animation:ink-ai-glow 1.6s ease-out forwards}
+@keyframes ink-ai-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ink-ai-glow{0%{outline-color:rgba(124,92,255,.95);box-shadow:0 0 0 6px rgba(124,92,255,.16)}70%{outline-color:rgba(124,92,255,.6);box-shadow:0 0 0 0 rgba(124,92,255,0)}100%{outline-color:rgba(124,92,255,0)}}
+@media (prefers-reduced-motion:reduce){body.ink-builder-design .ink-ai-enter{animation:none}body.ink-builder-design .ink-ai-touched{animation-duration:.01s}}
 
 /* Empty frame — a quiet tinted slot with one clear way to fill it, not a dashed drop zone */
 body.ink-builder-design .ink-editor-empty,body.ink-builder-design .ink-editor-root-empty{position:relative;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid rgba(124,92,255,.18);background:rgba(124,92,255,.035);color:#8a8f98;font-family:Inter,system-ui,sans-serif;transition:background .15s,border-color .15s}
@@ -302,11 +309,30 @@ export default class BuilderV2 {
         this.iframeDoc.addEventListener('keydown', this.onKeyDown);
     }
 
+    // Lets the author watch the AI work: the canvas follows each change, a new section settles in,
+    // and an edited layer glows once. Scrolling is skipped while the author is dragging or typing.
+    revealAiChange(id, { entering = false } = {}) {
+        if (!id || !this.canvasRoot) return;
+        requestAnimationFrame(() => {
+            const element = this.canvasRoot.querySelector(`[data-ink-element-id="${CSS.escape(id)}"]`);
+            if (!element) return;
+            const busy = this.iframeDoc?.activeElement?.isContentEditable || this.runtime.drag?.active;
+            if (!busy) element.scrollIntoView({ behavior: 'smooth', block: element.offsetHeight > (this.iframeDoc?.defaultView?.innerHeight || 800) * 0.8 ? 'start' : 'center' });
+            const cls = entering ? 'ink-ai-enter' : 'ink-ai-touched';
+            element.classList.remove('ink-ai-enter', 'ink-ai-touched'); void element.offsetWidth; element.classList.add(cls);
+            setTimeout(() => element.classList.remove(cls), entering ? 700 : 1700);
+        });
+    }
+
     bindEditorState() {
         this.runtime.events.on('selection:change', ({ id, ids = id ? [id] : [] }) => {
             this.canvasRoot.querySelectorAll('.ink-is-selected').forEach((element) => element.classList.remove('ink-is-selected'));
             ids.forEach((selectedId) => this.canvasRoot.querySelector(`[data-ink-element-id="${CSS.escape(selectedId)}"]`)?.classList.add('ink-is-selected'));
-            if (id && window.sidebarTabManager) window.sidebarTabManager.openTab(document.querySelector('[data-tab="controls"]'));
+            // Selecting a layer opens its design controls, except while the Agent tab is open: the AI
+            // selects what it builds, and clicking a layer there points the AI at it. Neither should
+            // take the conversation away; Design is one click away.
+            const agentOpen = document.querySelector('[data-tab="copilot"]')?.getAttribute('aria-selected') === 'true';
+            if (id && !agentOpen && window.sidebarTabManager) window.sidebarTabManager.openTab(document.querySelector('[data-tab="controls"]'));
         });
         this.runtime.events.on('responsive:change', ({ device }) => this.applyDeviceWidth(device));
         this.runtime.events.on('document:settings', ({ settings }) => { const title = document.querySelector('.ink-appbar-document-name'); if (title) title.textContent = settings?.title || 'Untitled'; });
