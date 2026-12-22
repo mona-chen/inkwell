@@ -18,7 +18,7 @@ import ContextMenuManager from './ContextMenuManager.js';
 import { isElementHidden } from './clientConfig.js';
 import { childHostOf } from './childHost.js';
 import { layerName } from './layerNames.js';
-import { componentRootOf, designFrom, detached, instancesOf, instantiate, keyed } from './components.js';
+import { componentRootOf, designFrom, detached, instancesOf, instantiate, keyed, saveSiteComponent } from './components.js';
 
 export default class EditorRuntime {
     constructor(data = {}) {
@@ -380,6 +380,25 @@ export default class EditorRuntime {
 
     componentOf(id) { return componentRootOf(this.document, id); }
 
+    // Send a component's main design to the site library, then stamp the version the site gave it
+    // on the page entry and every copy here. Copies on other pages catch up when they open.
+    async publishComponent(componentId) {
+        const entry = this.document.data.settings.components?.[componentId];
+        if (!entry) return null;
+        try {
+            const saved = await saveSiteComponent(entry);
+            if (!saved) return null;
+            const current = this.document.data.settings.components?.[componentId];
+            if (current) current.version = saved.version;
+            instancesOf(this.document, componentId).forEach((copy) => { copy.settings.componentVersion = saved.version; });
+            this.events.emit('components:saved', { id: componentId, version: saved.version });
+            return saved;
+        } catch (error) {
+            this.events.emit('components:error', { id: componentId, message: error.message });
+            return null;
+        }
+    }
+
     createComponent(id = this.selection.selectedId, name = '') {
         const node = this.document.get(id);
         if (!node || this.componentOf(id)) return null;
@@ -395,13 +414,14 @@ export default class EditorRuntime {
             this.document.data.settings = { ...this.document.data.settings, components };
             Object.assign(live, instantiate(design, componentId, keyedRoot));
         });
+        this.publishComponent(componentId);
         return componentId;
     }
 
     insertComponent(componentId, target = {}) {
         const entry = this.document.data.settings.components?.[componentId];
         if (!entry) return null;
-        const node = instantiate(entry.tree, componentId);
+        const node = instantiate(entry.tree, componentId, null, entry.version || null);
         this.history.execute({ label: `Add ${entry.name}`, do: () => this.document.insert(node, target), undo: () => this.document.remove(node.id) });
         this.selection.select(node.id);
         return node;
@@ -420,6 +440,7 @@ export default class EditorRuntime {
             this.document.data.settings = { ...this.document.data.settings, components: { ...this.document.data.settings.components, [componentId]: { ...entry, tree: design } } };
             instancesOf(this.document, componentId).forEach((copy) => Object.assign(copy, instantiate(design, componentId, copy)));
         });
+        this.publishComponent(componentId);
         return true;
     }
 

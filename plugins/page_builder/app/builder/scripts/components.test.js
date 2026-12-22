@@ -23,3 +23,20 @@ test('components keep each copy\'s content and share the design', async () => {
     assert.equal(plain.settings.componentId, undefined);
     assert.equal(plain.children[0].settings.componentKey, undefined);
 });
+
+test('a page catches up with the site library and keeps each copy\'s content', async () => {
+    const { syncWithSite, instantiate } = await import('../src/core/components.js');
+    const oldDesign = { type: 'container', settings: { componentKey: 'r' }, styles: { desktop: { base: { padding: '8px' } } }, children: [{ type: 'heading', settings: { componentKey: 'h', text: 'Default' }, styles: {} }] };
+    const copy = instantiate(oldDesign, 'cmp_a', null, 1);
+    copy.children[0].settings.text = 'This page’s words';
+    const data = { settings: { components: { cmp_a: { id: 'cmp_a', name: 'Card', tree: oldDesign, version: 1 }, cmp_local: { id: 'cmp_local', name: 'Mine', tree: oldDesign } } }, children: [{ id: 's', type: 'section', settings: {}, styles: {}, children: [copy] }] };
+    const newDesign = structuredClone(oldDesign); newDesign.styles.desktop.base.padding = '40px';
+    const unshared = syncWithSite(data, [{ id: 'cmp_a', name: 'Card', tree: newDesign, version: 3 }]);
+    const synced = data.children[0].children[0];
+    assert.deepEqual(unshared, ['cmp_local']);
+    assert.equal(synced.styles.desktop.base.padding, '40px');
+    assert.equal(synced.children[0].settings.text, 'This page’s words');
+    assert.equal(synced.settings.componentVersion, 3);
+    assert.equal(synced.id, copy.id);
+    assert.equal(data.settings.components.cmp_a.version, 3);
+});

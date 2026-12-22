@@ -14,6 +14,7 @@ import { installLucideIcons } from './editorIcons.js';
 import inkCanvasCss from '../styles/canvas.scss?asString';
 import inkCanvasEditorCss from '../styles/canvas-editor.scss?asString';
 import inkMagicCss from '../styles/canvas-magic.scss?asString';
+import { siteComponentsFromHost, syncWithSite } from './components.js';
 
 const CANVAS_BASE_CSS = `
 :root{--ink-color-primary:#6750ff;--ink-color-secondary:#64748b;--ink-color-text:#1f2328;--ink-color-accent:#8b5cf6;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink-color-text);background:#fff}
@@ -219,6 +220,14 @@ export default class BuilderV2 {
         (this.runtime.document.data.children || []).forEach(visit);
     }
 
+    // Copies of a site component made out of date by an edit on another page take the newer design
+    // when this page opens; each keeps its own text, images and links.
+    syncSiteComponents() {
+        const unshared = syncWithSite(this.runtime.document.data, siteComponentsFromHost());
+        this.runtime.document.reindex();
+        return unshared;
+    }
+
     migrateInstalledDesignCss() {
         const { css, tokens } = extractInstalledDesignCss(this.customCode.getCss());
         if (!tokens) return;
@@ -234,6 +243,7 @@ export default class BuilderV2 {
         this.runtime = new EditorRuntime(store);
         this.migrateInstalledDesignCss();
         this.migrateArchetypeLayers();
+        const unsharedComponents = this.syncSiteComponents();
         this.runtime.siteParts = this.siteParts;
         this.runtime.siteStyleDefaults = this.options.siteStyleDefaults || {};
         this.bindSitePartSync();
@@ -243,6 +253,8 @@ export default class BuilderV2 {
         if (documentTitle) documentTitle.textContent = this.runtime.document.data.settings.title || 'Untitled';
         this.bindEditorState();
         this.initEditorChrome();
+        // Components made on this page before the site library existed join it now.
+        unsharedComponents.forEach((id) => this.runtime.publishComponent(id));
         this.initHotkeys();
         this.navigator = new NavigatorManager(this.runtime).mount();
         this.navigator.onVisibilityChange = (open) => {
@@ -251,6 +263,7 @@ export default class BuilderV2 {
         };
         this.finder = new FinderManager(this.runtime).mount();
         this.studio = new StudioManager(this).mount();
+        this.runtime.events.on('components:error', ({ message }) => this.studio.showSaveError(new Error(`Component not shared with the site: ${message}`)));
         if (this.options.collaboration) this.collaboration = new CollaborationManager(this, this.options.collaboration).mount();
         this.copilotTools = createCopilotTools(this.runtime, this);
         // One entry point for both the Elements library and section drag & drop, so a dropped

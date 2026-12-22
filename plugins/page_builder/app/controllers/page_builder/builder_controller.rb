@@ -22,6 +22,7 @@ module PageBuilder
       @saved_html_body = @html.to_s[/<body[^>]*>(.*?)<\/body>/m, 1].presence || @html.to_s
       @public_record_url = public_record_url
       @site_parts = Current.site.builder_site_parts
+      @site_components = SiteComponents.new(Current.site).all
       draft_parts = builder_block&.dig("data", "site_parts")
       @site_parts = @site_parts.merge(draft_parts) if draft_parts.is_a?(Hash)
       # Builder v2 intentionally starts from its normalized recursive store. The email-era

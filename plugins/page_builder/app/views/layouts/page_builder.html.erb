@@ -226,6 +226,7 @@
     window.inkDataSources = inkDataSources;
     window.inkSampleData = <%= raw PageBuilder::DataSources.sample_data(Current.site).to_json %>;
     window.inkBuilderClientConfig = <%= raw(json_escape(Inkwell::Hooks.filter(:builder_client_config, {}).to_json)) %>;
+    window.inkBuilderSiteComponents = <%= raw(json_escape(Array(@site_components).to_json)) %>;
 
     document.addEventListener('DOMContentLoaded', () => {
       window.builder = new InkBuilderV2({

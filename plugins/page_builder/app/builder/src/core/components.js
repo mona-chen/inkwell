@@ -40,7 +40,7 @@ export function keyed(root) {
 
 // Build a placed copy from the main design. With `previous` (an existing copy), layers whose key
 // matches keep their id and their content, so selection, comments and overrides survive.
-export function instantiate(design, componentId, previous = null) {
+export function instantiate(design, componentId, previous = null, version = null) {
     const before = new Map();
     if (previous) walk(previous, (node) => { if (node.settings?.componentKey) before.set(node.settings.componentKey, node); });
     const build = (node, isRoot) => {
@@ -48,6 +48,7 @@ export function instantiate(design, componentId, previous = null) {
         const settings = { ...structuredClone(node.settings || {}) };
         if (old) CONTENT_FIELDS.forEach((field) => { if (field in (old.settings || {})) settings[field] = structuredClone(old.settings[field]); });
         if (isRoot) settings.componentId = componentId; else delete settings.componentId;
+        if (isRoot && version) settings.componentVersion = version; else if (!isRoot) delete settings.componentVersion;
         if (isRoot && old?.settings?.label) settings.label = old.settings.label;
         return {
             ...structuredClone(node), id: old?.id || crypto.randomUUID(), settings,
@@ -68,4 +69,52 @@ export function instancesOf(document, componentId) {
     const visit = (nodes) => nodes.forEach((node) => { if (node.settings?.componentId === componentId) found.push(node); else visit(node.children || []); });
     visit(document.data.children);
     return found;
+}
+
+// ---- Site library -------------------------------------------------------------------------------
+// The site keeps one main design per component (PageBuilder::SiteComponents). A page brings its
+// copies up to date when it opens, and sends a design to the site whenever one is created or pushed.
+
+export function siteComponentsFromHost() {
+    if (typeof window === 'undefined') return [];
+    const list = window.inkBuilderSiteComponents;
+    return Array.isArray(list) ? list.filter((entry) => entry && typeof entry.id === 'string' && entry.tree && typeof entry.tree === 'object') : [];
+}
+
+// Bring a page in line with the site library. Mutates `data` (the document's raw store) and returns
+// the ids of page components the site does not know yet, so the caller can upload them.
+export function syncWithSite(data, siteComponents) {
+    const settings = data.settings || (data.settings = {});
+    const local = { ...(settings.components || {}) };
+    const site = new Map(siteComponents.map((entry) => [entry.id, entry]));
+    site.forEach((entry, id) => {
+        const mine = local[id];
+        if (!mine || Number(mine.version || 0) < Number(entry.version || 0)) local[id] = { id, name: entry.name, tree: entry.tree, version: entry.version };
+    });
+    settings.components = local;
+    const visit = (nodes) => nodes.forEach((node, index) => {
+        const id = node.settings?.componentId;
+        const entry = id && site.get(id);
+        if (entry && Number(node.settings.componentVersion || 0) < Number(entry.version || 0)) {
+            nodes[index] = instantiate(entry.tree, id, node, entry.version);
+            return;
+        }
+        visit(node.children || []);
+    });
+    visit(data.children || []);
+    return Object.keys(local).filter((id) => !site.has(id));
+}
+
+const csrfToken = () => (typeof document === 'undefined' ? null : document.querySelector('meta[name="csrf-token"]')?.content);
+
+export async function saveSiteComponent(entry, fetchImpl = (typeof fetch === 'undefined' ? null : fetch)) {
+    if (!fetchImpl) return null;
+    const response = await fetchImpl(`/builder/components/${encodeURIComponent(entry.id)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-Token': csrfToken() || '' },
+        body: JSON.stringify({ name: entry.name, tree: entry.tree }),
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body.error || `Could not save the component (${response.status}).`);
+    return body.component;
 }
