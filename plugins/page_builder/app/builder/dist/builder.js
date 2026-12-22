@@ -6174,7 +6174,7 @@ function createCopilotTools(runtime, builder) {
             }
           }
         },
-        guidance: 'Any layer can be a state provider: name its variants in settings.stateNames and pick the authored one in settings.state. Style a variant with the reserved style bucket `state:<name>` (desktop/tablet/mobile × state:<name>), which compiles to [data-ink-state="<name>"] on that layer and its parts.'
+        guidance: 'Any layer can be a state provider: name its variants in settings.stateNames and pick the authored one in settings.state. Style a variant with the reserved style bucket `state:<name>` (desktop/tablet/mobile × state:<name>), which compiles to [data-ink-state="<name>"] on that layer and its parts. Variants reach the whole subtree: any layer INSIDE a provider can also carry a `state:<name>` bucket for one of the provider\'s states, and it changes when the provider switches (the provider\'s copy root is usually a component). Changes ease in automatically (opacity, transform, colours, size, radius), so a setState/toggleState interaction on the provider animates like a Framer variant. For a component, put stateNames on its root, then each copy picks its variant with settings.state on that copy\'s root; pushes keep each copy\'s choice.'
       },
       interactions: {
         setting: 'interactions',
@@ -11759,8 +11759,14 @@ var EditorRuntime = /*#__PURE__*/function () {
       var entry = (_this$document$data$s4 = this.document.data.settings.components) === null || _this$document$data$s4 === void 0 ? void 0 : _this$document$data$s4[componentId];
       if (!entry) return false;
       this.snapshotStep("Update all \u201C".concat(entry.name, "\u201D"), function () {
+        var _entry$tree;
         var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.designFrom)((0,_components_js__WEBPACK_IMPORTED_MODULE_22__.keyed)(_this19.document.get(root.id)));
         delete design.settings.componentId;
+        // Which variant this copy shows is its own choice, not the design's: new copies keep
+        // starting on the design's variant (its first, unless one was set before).
+        var names = Array.isArray(design.settings.stateNames) ? design.settings.stateNames : [];
+        var start = (_entry$tree = entry.tree) === null || _entry$tree === void 0 || (_entry$tree = _entry$tree.settings) === null || _entry$tree === void 0 ? void 0 : _entry$tree.state;
+        if (names.length) design.settings.state = names.includes(start) ? start : names[0];else delete design.settings.state;
         _this19.document.data.settings = _objectSpread(_objectSpread({}, _this19.document.data.settings), {}, {
           components: _objectSpread(_objectSpread({}, _this19.document.data.settings.components), {}, _defineProperty({}, componentId, _objectSpread(_objectSpread({}, entry), {}, {
             tree: design
@@ -13837,13 +13843,83 @@ var PanelManager = /*#__PURE__*/function () {
       var badge = document.createElement('span');
       badge.className = 'ink-inspector-component-name';
       badge.textContent = "".concat((entry === null || entry === void 0 ? void 0 : entry.name) || 'Component').concat(copies > 1 ? " \xB7 ".concat(copies, " copies") : '');
-      bar.append(badge, button('Update all', 'Apply this copy’s design to the component and every copy (each keeps its own text and images)', 'push-component'), button('Reset', 'Drop this copy’s design changes', 'reset-component'), button('Detach', 'Turn this copy back into ordinary layers', 'detach-component'));
+      bar.append(badge, this.renderVariantPicker(root), button('Update all', 'Apply this copy’s design to the component and every copy (each keeps its own text and images)', 'push-component'), button('Reset', 'Drop this copy’s design changes', 'reset-component'), button('Detach', 'Turn this copy back into ordinary layers', 'detach-component'));
       return bar;
+    }
+
+    // Variants of a component, picked per copy. The copy's root carries the choice in
+    // settings.state, so the published page paints it without any script; layers inside style
+    // themselves per variant through the State switcher. "+ Variant" names a new one (the first
+    // also adds "Default", the design as it is).
+  }, {
+    key: "renderVariantPicker",
+    value: function renderVariantPicker(root) {
+      var _this6 = this;
+      var wrap = document.createElement('span');
+      wrap.className = 'ink-inspector-variants';
+      var definition = this.runtime.elements.get(root.type);
+      var names = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.elementStateNames)(definition, root.settings);
+      var labels = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.elementStateLabels)(definition, root.settings);
+      if (names.length) {
+        var select = document.createElement('select');
+        select.setAttribute('aria-label', 'Variant');
+        select.title = 'Which variant this copy shows';
+        names.forEach(function (name) {
+          return select.add(new Option(labels[name] || name, name));
+        });
+        select.value = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.initialState)(definition, root.settings) || names[0];
+        select.addEventListener('change', function () {
+          return _this6.runtime.update(root.id, {
+            settings: {
+              state: select.value
+            }
+          }, 'Change variant');
+        });
+        wrap.appendChild(select);
+      }
+      var add = document.createElement('button');
+      add.type = 'button';
+      add.textContent = '+ Variant';
+      add.title = 'Add a variant to this component';
+      add.addEventListener('click', function () {
+        var input = document.createElement('input');
+        input.type = 'text';
+        input.placeholder = 'Variant name';
+        input.className = 'ink-inspector-variant-name';
+        var done = false;
+        var commit = function commit() {
+          if (done) return;
+          done = true;
+          var name = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.normalizeStateName)(input.value);
+          if (!(0,_states_js__WEBPACK_IMPORTED_MODULE_3__.isValidStateName)(name)) {
+            input.replaceWith(add);
+            return;
+          }
+          var list = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.normalizeStateList)([].concat(_toConsumableArray(names.length ? names : ['default']), [name]));
+          _this6.runtime.update(root.id, {
+            settings: {
+              stateNames: list,
+              state: names.length ? root.settings.state || names[0] : 'default'
+            }
+          }, 'Add variant');
+        };
+        input.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') commit();
+          if (event.key === 'Escape') input.replaceWith(add);
+        });
+        input.addEventListener('blur', commit, {
+          once: true
+        });
+        add.replaceWith(input);
+        input.focus();
+      });
+      wrap.appendChild(add);
+      return wrap;
     }
   }, {
     key: "renderComponentLibrary",
     value: function renderComponentLibrary(host) {
-      var _this6 = this;
+      var _this7 = this;
       var query = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
       var search = String(query || '').toLowerCase();
       var entries = (0,_components_js__WEBPACK_IMPORTED_MODULE_13__.listComponents)(this.runtime.document.data.settings).filter(function (entry) {
@@ -13863,16 +13939,16 @@ var PanelManager = /*#__PURE__*/function () {
         item.lastElementChild.textContent = entry.name;
         item.title = "Add a copy of ".concat(entry.name);
         item.addEventListener('click', function () {
-          var selected = _this6.runtime.selection.selectedId ? _this6.runtime.document.get(_this6.runtime.selection.selectedId) : null;
-          var parent = selected && _this6.runtime.document.parentOf(selected.id);
-          var siblings = parent ? parent.children : _this6.runtime.document.data.children;
+          var selected = _this7.runtime.selection.selectedId ? _this7.runtime.document.get(_this7.runtime.selection.selectedId) : null;
+          var parent = selected && _this7.runtime.document.parentOf(selected.id);
+          var siblings = parent ? parent.children : _this7.runtime.document.data.children;
           var target = selected ? {
             parentId: (parent === null || parent === void 0 ? void 0 : parent.id) || null,
             index: siblings.findIndex(function (child) {
               return child.id === selected.id;
             }) + 1
           } : {};
-          _this6.runtime.insertComponent(entry.id, target);
+          _this7.runtime.insertComponent(entry.id, target);
         });
         grid.appendChild(item);
       });
@@ -13881,7 +13957,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderSectionLibrary",
     value: function renderSectionLibrary(host) {
-      var _this7 = this;
+      var _this8 = this;
       var query = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
       var search = String(query || '').toLowerCase();
       var entries = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__.listArchetypes)().filter(function (entry) {
@@ -13903,7 +13979,7 @@ var PanelManager = /*#__PURE__*/function () {
         item.title = "".concat(entry.label, " \u2014 ").concat(entry.description);
         item.innerHTML = "<span class=\"material-symbols-rounded\">".concat(_editorIcons_js__WEBPACK_IMPORTED_MODULE_7__.SECTION_ICONS[entry.category] || 'view_quilt', "</span><span>").concat(entry.label, "</span>");
         item.addEventListener('click', function () {
-          return _this7.insertArchetype(entry.name, entry.variants[0]);
+          return _this8.insertArchetype(entry.name, entry.variants[0]);
         });
         grid.appendChild(item);
       });
@@ -13969,7 +14045,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderSettings",
     value: function renderSettings() {
-      var _this8 = this;
+      var _this9 = this;
       var node = this.runtime.document.get(this.runtime.selection.selectedId);
       if (!node) {
         var _empty = document.createElement('div');
@@ -13977,7 +14053,7 @@ var PanelManager = /*#__PURE__*/function () {
         _empty.innerHTML = '<span class="material-symbols-rounded">touch_app</span><h2>Make it yours</h2><p>Select a layer to adjust its layout, appearance, and behavior. Double-click text to write directly on the canvas.</p><button type="button" data-start="frame">Draw a frame <kbd>F</kbd></button><button type="button" data-start="heading">Add text <kbd>T</kbd></button><button type="button" data-start="elements">Explore elements <kbd>I</kbd></button>';
         _empty.querySelectorAll('[data-start]').forEach(function (button) {
           return button.addEventListener('click', function () {
-            if (button.dataset.start === 'elements') _this8.runtime.events.emit('library:open', {});else _this8.runtime.panel.insertDefinition(button.dataset.start);
+            if (button.dataset.start === 'elements') _this9.runtime.events.emit('library:open', {});else _this9.runtime.panel.insertDefinition(button.dataset.start);
           });
         });
         return _empty;
@@ -13988,9 +14064,9 @@ var PanelManager = /*#__PURE__*/function () {
       var wrapper = document.createElement('div');
       wrapper.innerHTML = "<div class=\"ink-v2-element-title\"><button type=\"button\" data-back aria-label=\"Back to elements\"><span class=\"material-symbols-rounded\">arrow_back</span></button><span class=\"ink-v2-edit-label\">Edit</span><strong>".concat(definition.title).concat(titleSuffix, "</strong></div><div class=\"ink-v2-control-tabs\"></div><div class=\"ink-v2-controls\"></div>");
       wrapper.querySelector('[data-back]').addEventListener('click', function () {
-        _this8.runtime.selection.clear();
+        _this9.runtime.selection.clear();
         if (window.sidebarTabManager) window.sidebarTabManager.openTab(document.querySelector('[data-tab="widgets"]'));
-        var main = _this8.runtime.panel;
+        var main = _this9.runtime.panel;
         if (main) {
           main.route = 'elements';
           main.render();
@@ -14003,7 +14079,7 @@ var PanelManager = /*#__PURE__*/function () {
       name.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_12__.layerName)(node, definition);
       name.setAttribute('aria-label', 'Layer name');
       name.addEventListener('change', function () {
-        return _this8.runtime.update(node.id, {
+        return _this9.runtime.update(node.id, {
           settings: {
             label: name.value.trim() || definition.title
           }
@@ -14014,7 +14090,7 @@ var PanelManager = /*#__PURE__*/function () {
       path.setAttribute('aria-label', 'Selection ancestors');
       var ancestors = this.runtime.document.pathTo(node.id).slice(0, -1);
       var labelOf = function labelOf(ancestor) {
-        return (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_12__.layerName)(ancestor, _this8.runtime.elements.get(ancestor.type));
+        return (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_12__.layerName)(ancestor, _this9.runtime.elements.get(ancestor.type));
       };
       var crumb = function crumb(label, onClick) {
         var button = document.createElement('button');
@@ -14025,7 +14101,7 @@ var PanelManager = /*#__PURE__*/function () {
         return button;
       };
       path.appendChild(crumb('Page', function () {
-        return _this8.runtime.selection.clear();
+        return _this9.runtime.selection.clear();
       }));
       // A deep tree rendered a row of equally-truncated crumbs that read as noise. Keep the root and
       // the branch the selection actually lives in, and fold the middle behind an ellipsis the
@@ -14034,12 +14110,12 @@ var PanelManager = /*#__PURE__*/function () {
       var folded = !unfolded && ancestors.length > 3;
       if (folded) {
         path.append('›', crumb(labelOf(ancestors[0]), function () {
-          return _this8.runtime.selection.select(ancestors[0].id);
+          return _this9.runtime.selection.select(ancestors[0].id);
         }));
         var hiddenCount = ancestors.length - 3;
         var more = crumb('…', function () {
-          _this8.pathExpandedFor = node.id;
-          _this8.render();
+          _this9.pathExpandedFor = node.id;
+          _this9.render();
         });
         more.classList.add('ink-inspector-path-more');
         more.title = "Show ".concat(hiddenCount, " hidden level").concat(hiddenCount === 1 ? '' : 's');
@@ -14047,13 +14123,13 @@ var PanelManager = /*#__PURE__*/function () {
         path.append('›', more);
         ancestors.slice(-2).forEach(function (ancestor) {
           return path.append('›', crumb(labelOf(ancestor), function () {
-            return _this8.runtime.selection.select(ancestor.id);
+            return _this9.runtime.selection.select(ancestor.id);
           }));
         });
       } else {
         ancestors.forEach(function (ancestor) {
           return path.append('›', crumb(labelOf(ancestor), function () {
-            return _this8.runtime.selection.select(ancestor.id);
+            return _this9.runtime.selection.select(ancestor.id);
           }));
         });
       }
@@ -14065,8 +14141,20 @@ var PanelManager = /*#__PURE__*/function () {
       var declaredStates = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.elementStateNames)(definition, node.settings).map(function (name) {
         return (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.stateKey)(name);
       });
+      // A layer inside a component with variants can be styled for each of them: the switcher
+      // also lists the variants of the nearest provider above, and previews them there.
+      this.stateOwners = {};
+      var provider = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.stateProvidersAbove)(this.runtime.document, this.runtime.elements, node.id)[0];
+      var providerLabels = {};
+      if (provider) provider.names.forEach(function (name) {
+        var key = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.stateKey)(name);
+        if (declaredStates.includes(key)) return;
+        declaredStates.push(key);
+        _this9.stateOwners[key] = provider.node.id;
+        providerLabels[key] = "".concat(provider.labels[name] || name, " \xB7 variant");
+      });
       var stateAware = _toConsumableArray(new Set([].concat(_toConsumableArray(definition.controls.filter(function (control) {
-        return (_this8.activeTab === 'all' || control.tab === _this8.activeTab) && control.states;
+        return (_this9.activeTab === 'all' || control.tab === _this9.activeTab) && control.states;
       }).flatMap(function (control) {
         return Array.isArray(control.states) ? control.states : ['base', 'hover'];
       })), _toConsumableArray(declaredStates))));
@@ -14077,12 +14165,12 @@ var PanelManager = /*#__PURE__*/function () {
         var caption = document.createElement('span');
         caption.className = 'ink-inspector-states-label';
         caption.textContent = 'State';
-        var labels = _objectSpread({
+        var labels = _objectSpread(_objectSpread({
           base: 'Default',
           hover: 'Hover',
           focus: 'Focus',
           active: 'Active'
-        }, Object.fromEntries(Object.entries((0,_states_js__WEBPACK_IMPORTED_MODULE_3__.elementStateLabels)(definition, node.settings)).map(function (_ref15) {
+        }, providerLabels), Object.fromEntries(Object.entries((0,_states_js__WEBPACK_IMPORTED_MODULE_3__.elementStateLabels)(definition, node.settings)).map(function (_ref15) {
           var _ref16 = _slicedToArray(_ref15, 2),
             name = _ref16[0],
             label = _ref16[1];
@@ -14095,9 +14183,9 @@ var PanelManager = /*#__PURE__*/function () {
         });
         select.value = this.activeState;
         select.addEventListener('change', function () {
-          _this8.activeState = select.value;
-          _this8.previewComponentState(node, select.value);
-          _this8.render();
+          _this9.activeState = select.value;
+          _this9.previewComponentState(node, select.value);
+          _this9.render();
         });
         bar.append(caption, select);
         identity.appendChild(bar);
@@ -14132,7 +14220,7 @@ var PanelManager = /*#__PURE__*/function () {
           button.textContent = label;
           button.setAttribute('aria-pressed', String(active === label));
           button.addEventListener('click', function () {
-            return _this8.runtime.update(node.id, {
+            return _this9.runtime.update(node.id, {
               styles: _defineProperty({}, device, {
                 base: patch
               })
@@ -14164,11 +14252,11 @@ var PanelManager = /*#__PURE__*/function () {
         }, definition.tabIcons || {});
         var button = document.createElement('button');
         button.type = 'button';
-        button.className = tab === _this8.activeTab ? 'is-active' : '';
+        button.className = tab === _this9.activeTab ? 'is-active' : '';
         button.innerHTML = "<span class=\"material-symbols-rounded\" aria-hidden=\"true\">".concat(icons[tab], "</span><span>").concat(labels[tab], "</span>");
         button.addEventListener('click', function () {
-          _this8.activeTab = tab;
-          _this8.render();
+          _this9.activeTab = tab;
+          _this9.render();
         });
         tabs.appendChild(button);
       });
@@ -14206,7 +14294,7 @@ var PanelManager = /*#__PURE__*/function () {
       };
       var applyFilter = function applyFilter() {
         var query = searchInput.value.trim().toLowerCase();
-        _this8.controlFilter = query;
+        _this9.controlFilter = query;
         var shown = 0;
         rows.forEach(function (entry) {
           var match = !query || entry.text.includes(query);
@@ -14229,7 +14317,7 @@ var PanelManager = /*#__PURE__*/function () {
         });
         searchCount.textContent = query ? "".concat(shown, " of ").concat(rows.length) : '';
         var elsewhere = query && !shown ? ['content', 'style', 'advanced'].filter(function (tab) {
-          return tab !== _this8.activeTab && definition.controls.some(function (candidate) {
+          return tab !== _this9.activeTab && definition.controls.some(function (candidate) {
             return candidate.tab === tab && matchText(candidate).includes(query);
           });
         }) : [];
@@ -14249,7 +14337,7 @@ var PanelManager = /*#__PURE__*/function () {
       var sections = new Map();
       var groups = new Map();
       var tabControls = definition.controls.filter(function (control) {
-        return (_this8.activeTab === 'all' || control.tab === _this8.activeTab) && _this8.controlIsActive(control, node);
+        return (_this9.activeTab === 'all' || control.tab === _this9.activeTab) && _this9.controlIsActive(control, node);
       });
       if (['all', 'style'].includes(this.activeTab) && node.type !== 'shader' && !tabControls.some(function (control) {
         return control.type === 'background';
@@ -14332,10 +14420,10 @@ var PanelManager = /*#__PURE__*/function () {
               return entry.key === groupKey;
             })) === null || _SECTION_GROUPS$find === void 0 ? void 0 : _SECTION_GROUPS$find.label) || 'Properties';
             group.innerHTML = "<summary><span>".concat(_groupLabel, "</span><span class=\"ink-v2-section-chevron\" aria-hidden=\"true\">\u2304</span></summary><div class=\"ink-v2-section-list\"></div>");
-            var store = "".concat(node.type, ":").concat(_this8.activeTab, ":").concat(groupKey);
-            group.open = _this8.openGroups.has(store) ? _this8.openGroups.get(store) : (OPEN_GROUPS[_this8.activeTab] || OPEN_GROUPS.all).includes(groupKey);
+            var store = "".concat(node.type, ":").concat(_this9.activeTab, ":").concat(groupKey);
+            group.open = _this9.openGroups.has(store) ? _this9.openGroups.get(store) : (OPEN_GROUPS[_this9.activeTab] || OPEN_GROUPS.all).includes(groupKey);
             group.addEventListener('toggle', function () {
-              if (group.isConnected) _this8.openGroups.set(store, group.open);
+              if (group.isConnected) _this9.openGroups.set(store, group.open);
             });
             groups.set(groupKey, group);
             groupNodes.push(group);
@@ -14356,10 +14444,10 @@ var PanelManager = /*#__PURE__*/function () {
           if (redundant) _section.dataset.redundant = '1';
           // The group carries the collapse decision, so a section opens with it and only
           // remembers its own toggle once the author closes it deliberately.
-          var key = "".concat(node.type, ":").concat(_this8.activeTab, ":").concat(sectionKey);
-          _section.open = redundant ? true : _this8.openSections.has(key) ? _this8.openSections.get(key) : true;
+          var key = "".concat(node.type, ":").concat(_this9.activeTab, ":").concat(sectionKey);
+          _section.open = redundant ? true : _this9.openSections.has(key) ? _this9.openSections.get(key) : true;
           _section.addEventListener('toggle', function () {
-            if (_section.isConnected) _this8.openSections.set(key, _section.open);
+            if (_section.isConnected) _this9.openSections.set(key, _section.open);
           });
           sections.set(sectionKey, _section);
           groups.get(groupKey).querySelector('.ink-v2-section-list').appendChild(_section);
@@ -14368,8 +14456,8 @@ var PanelManager = /*#__PURE__*/function () {
         // State-capable controls follow the inspector's one state selector, as long as the
         // element actually declares the state being previewed.
         var stateList = Array.isArray(control.states) ? control.states : ['base', 'hover'];
-        var state = control.states ? [].concat(_toConsumableArray(stateList), _toConsumableArray(declaredStates)).includes(_this8.activeState) ? _this8.activeState : 'base' : control.state;
-        var controlRow = _this8.renderControl(state ? _objectSpread(_objectSpread({}, control), {}, {
+        var state = control.states ? [].concat(_toConsumableArray(stateList), _toConsumableArray(declaredStates)).includes(_this9.activeState) ? _this9.activeState : 'base' : control.state;
+        var controlRow = _this9.renderControl(state ? _objectSpread(_objectSpread({}, control), {}, {
           state: state
         }) : control, node);
         rows.push({
@@ -14397,7 +14485,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "controlIsActive",
     value: function controlIsActive(control, node) {
-      var _this9 = this;
+      var _this10 = this;
       if (!control.condition) return true;
       var test = function test(conditions) {
         return Object.entries(conditions).every(function (_ref19) {
@@ -14405,7 +14493,7 @@ var PanelManager = /*#__PURE__*/function () {
           var _ref20 = _slicedToArray(_ref19, 2),
             name = _ref20[0],
             expected = _ref20[1];
-          var device = _this9.runtime.responsive.device;
+          var device = _this10.runtime.responsive.device;
           var styles = _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, node.styles.base), (_node$styles$desktop2 = node.styles.desktop) === null || _node$styles$desktop2 === void 0 ? void 0 : _node$styles$desktop2.base), device !== 'desktop' ? (_node$styles$tablet2 = node.styles.tablet) === null || _node$styles$tablet2 === void 0 ? void 0 : _node$styles$tablet2.base : {}), device === 'mobile' ? (_node$styles$mobile2 = node.styles.mobile) === null || _node$styles$mobile2 === void 0 ? void 0 : _node$styles$mobile2.base : {});
           // `children` is a structural predicate, not a style value: controls can show or hide
           // based on whether the element holds child elements (e.g. Tabs switches from its text
@@ -14429,8 +14517,29 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "previewComponentState",
     value: function previewComponentState(node, state) {
-      var _this$runtime;
+      var _this$runtime,
+        _this11 = this,
+        _this$stateOwners;
       if (!node || !((_this$runtime = this.runtime) !== null && _this$runtime !== void 0 && _this$runtime.events)) return;
+      // Clear any variant previewed on a provider above, then preview on whoever owns the state.
+      Object.values(this.stateOwners || {}).forEach(function (id) {
+        return _this11.runtime.events.emit('element:preview-state', {
+          id: id,
+          state: null
+        });
+      });
+      var owner = state && ((_this$stateOwners = this.stateOwners) === null || _this$stateOwners === void 0 ? void 0 : _this$stateOwners[state]);
+      if (owner) {
+        this.runtime.events.emit('element:preview-state', {
+          id: node.id,
+          state: null
+        });
+        this.runtime.events.emit('element:preview-state', {
+          id: owner,
+          state: state
+        });
+        return;
+      }
       this.runtime.events.emit('element:preview-state', {
         id: node.id,
         state: state && state.startsWith('state:') ? state : null
@@ -14487,7 +14596,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "setValue",
     value: function setValue(control, node, value) {
-      var _this10 = this;
+      var _this12 = this;
       var live = this.runtime.document.get(node.id);
       if (!live) return;
       // Batch edit: when multiple elements are selected, apply to all that share
@@ -14495,19 +14604,19 @@ var PanelManager = /*#__PURE__*/function () {
       // to a heading).
       var ids = _toConsumableArray(this.runtime.selection.selectedIds);
       var targets = ids.length > 1 ? ids.map(function (id) {
-        return _this10.runtime.document.get(id);
+        return _this12.runtime.document.get(id);
       }).filter(function (n) {
         return n && n.type === node.type;
       }) : [node];
       targets.forEach(function (target) {
         if (control.target === 'settings' || control.target !== 'styles' && control.tab === 'content') {
-          _this10.runtime.update(target.id, {
+          _this12.runtime.update(target.id, {
             settings: _defineProperty({}, control.name, value)
           }, "Change ".concat(control.label));
         } else {
-          var device = _this10.runtime.responsive.device;
+          var device = _this12.runtime.responsive.device;
           var location = (0,_StyleValueModel_js__WEBPACK_IMPORTED_MODULE_2__.resolveLocation)(control, device);
-          _this10.runtime.update(target.id, {
+          _this12.runtime.update(target.id, {
             styles: _defineProperty({}, location.device, _defineProperty({}, location.state, _defineProperty({}, control.name, value)))
           }, "Change ".concat(control.label));
         }
@@ -14519,20 +14628,20 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "mixedValueFor",
     value: function mixedValueFor(control, node) {
-      var _this11 = this,
+      var _this13 = this,
         _this$currentValue;
       var ids = _toConsumableArray(this.runtime.selection.selectedIds);
       if (ids.length < 2) return false;
       var targets = ids.map(function (id) {
-        return _this11.runtime.document.get(id);
+        return _this13.runtime.document.get(id);
       }).filter(function (candidate) {
         return candidate && candidate.type === node.type;
       });
       if (targets.length < 2) return false;
       var first = JSON.stringify((_this$currentValue = this.currentValue(control, targets[0])) !== null && _this$currentValue !== void 0 ? _this$currentValue : null);
       return targets.some(function (target) {
-        var _this11$currentValue;
-        return JSON.stringify((_this11$currentValue = _this11.currentValue(control, target)) !== null && _this11$currentValue !== void 0 ? _this11$currentValue : null) !== first;
+        var _this13$currentValue;
+        return JSON.stringify((_this13$currentValue = _this13.currentValue(control, target)) !== null && _this13$currentValue !== void 0 ? _this13$currentValue : null) !== first;
       });
     }
 
@@ -14540,15 +14649,15 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "resetSection",
     value: function resetSection(control, node) {
-      var _this12 = this;
+      var _this14 = this;
       var definition = this.runtime.elements.get(node.type);
       var siblings = definition.controls.filter(function (candidate) {
-        return candidate.section === control.section && (_this12.activeTab === 'all' || candidate.tab === _this12.activeTab);
+        return candidate.section === control.section && (_this14.activeTab === 'all' || candidate.tab === _this14.activeTab);
       });
       this.runtime.history.begin("Reset ".concat(control.section || 'settings'));
       siblings.forEach(function (candidate) {
         var _candidate$default;
-        return _this12.setValue(candidate, node, (_candidate$default = candidate["default"]) !== null && _candidate$default !== void 0 ? _candidate$default : '');
+        return _this14.setValue(candidate, node, (_candidate$default = candidate["default"]) !== null && _candidate$default !== void 0 ? _candidate$default : '');
       });
       this.runtime.history.commit();
       this.render();
@@ -14560,7 +14669,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "attachControlMenu",
     value: function attachControlMenu(row, control, node) {
-      var _this13 = this;
+      var _this15 = this;
       var trigger = document.createElement('button');
       trigger.type = 'button';
       trigger.className = 'ink-v2-control-menu-trigger';
@@ -14596,25 +14705,25 @@ var PanelManager = /*#__PURE__*/function () {
           });
           menu.appendChild(button);
         };
-        var copied = _this13.controlClipboard && _this13.controlClipboard.name === control.name ? _this13.controlClipboard : null;
+        var copied = _this15.controlClipboard && _this15.controlClipboard.name === control.name ? _this15.controlClipboard : null;
         entry('Copy value', function () {
-          _this13.controlClipboard = {
+          _this15.controlClipboard = {
             name: control.name,
-            value: structuredClone(_this13.currentValue(control, node))
+            value: structuredClone(_this15.currentValue(control, node))
           };
         });
         entry('Paste value', function () {
-          return _this13.setValue(control, node, structuredClone(copied.value));
+          return _this15.setValue(control, node, structuredClone(copied.value));
         }, {
           disabled: !copied
         });
         entry('Reset to default', function () {
           var _control$default;
-          _this13.setValue(control, node, (_control$default = control["default"]) !== null && _control$default !== void 0 ? _control$default : '');
-          _this13.render();
+          _this15.setValue(control, node, (_control$default = control["default"]) !== null && _control$default !== void 0 ? _control$default : '');
+          _this15.render();
         });
         entry("Reset ".concat(control.section || 'section'), function () {
-          return _this13.resetSection(control, node);
+          return _this15.resetSection(control, node);
         });
         menu.hidden = false;
         trigger.setAttribute('aria-expanded', 'true');
@@ -14675,7 +14784,7 @@ var PanelManager = /*#__PURE__*/function () {
     key: "renderResponsiveSwitcher",
     value: function renderResponsiveSwitcher(control, node) {
       var _node$styles,
-        _this14 = this;
+        _this16 = this;
       var device = this.runtime.responsive.device;
       var icons = {
         desktop: 'desktop_windows',
@@ -14706,9 +14815,9 @@ var PanelManager = /*#__PURE__*/function () {
         button.setAttribute('role', 'menuitem');
         button.innerHTML = "<span class=\"material-symbols-rounded\">".concat(icons[name], "</span><span>").concat(name[0].toUpperCase() + name.slice(1), "</span>");
         button.addEventListener('click', function () {
-          _this14.setDevice(name);
+          _this16.setDevice(name);
           holder.classList.remove('is-open');
-          _this14.render();
+          _this16.render();
         });
         popover.appendChild(button);
       });
@@ -14817,7 +14926,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderControl",
     value: function renderControl(control, node) {
-      var _this15 = this;
+      var _this17 = this;
       var row = document.createElement('div');
       row.className = 'ink-v2-control';
       // Stable identifier so render() can restore focus to the same control after a live edit.
@@ -14892,7 +15001,7 @@ var PanelManager = /*#__PURE__*/function () {
           button.setAttribute('role', 'radio');
           button.setAttribute('aria-checked', value === valueFor(option) ? 'true' : 'false');
           button.addEventListener('click', function () {
-            return _this15.setValue(control, node, valueFor(option));
+            return _this17.setValue(control, node, valueFor(option));
           });
           input.appendChild(button);
         });
@@ -14916,7 +15025,7 @@ var PanelManager = /*#__PURE__*/function () {
         unit.value = (value === null || value === void 0 ? void 0 : value.unit) || ((_control$units = control.units) === null || _control$units === void 0 ? void 0 : _control$units[0]) || 'px';
         input.append(number, unit);
         var _commit = function _commit() {
-          return _this15.setValue(control, node, number.value === '' ? '' : {
+          return _this17.setValue(control, node, number.value === '' ? '' : {
             size: Number(number.value),
             unit: unit.value
           });
@@ -14943,7 +15052,7 @@ var PanelManager = /*#__PURE__*/function () {
       }
       var commit = function commit() {
         var next = input.value;
-        _this15.setValue(control, node, next);
+        _this17.setValue(control, node, next);
       };
       input.addEventListener('change', commit);
       input.addEventListener('blur', commit);
@@ -14961,7 +15070,7 @@ var PanelManager = /*#__PURE__*/function () {
         reset.title = 'Inherit from wider device';
         reset.innerHTML = '<span class="material-symbols-rounded">restart_alt</span>';
         reset.addEventListener('click', function () {
-          return _this15.setValue(control, node, '');
+          return _this17.setValue(control, node, '');
         });
         row.appendChild(reset);
       }
@@ -14970,7 +15079,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderNavigator",
     value: function renderNavigator() {
-      var _this16 = this;
+      var _this18 = this;
       var wrapper = document.createElement('div');
       wrapper.className = 'ink-v2-navigator';
       var list = document.createElement('ul');
@@ -14981,18 +15090,18 @@ var PanelManager = /*#__PURE__*/function () {
         var row = document.createElement('div');
         row.className = 'ink-v2-navigator-row';
         row.setAttribute('role', 'treeitem');
-        if ((_node$children = node.children) !== null && _node$children !== void 0 && _node$children.length) row.setAttribute('aria-expanded', _this16.expandedNodes.has(node.id) ? 'true' : 'false');
-        var definition = _this16.runtime.elements.get(node.type);
+        if ((_node$children = node.children) !== null && _node$children !== void 0 && _node$children.length) row.setAttribute('aria-expanded', _this18.expandedNodes.has(node.id) ? 'true' : 'false');
+        var definition = _this18.runtime.elements.get(node.type);
         var toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'ink-v2-navigator-toggle';
-        toggle.textContent = (_node$children2 = node.children) !== null && _node$children2 !== void 0 && _node$children2.length ? _this16.expandedNodes.has(node.id) ? '⌄' : '›' : '';
+        toggle.textContent = (_node$children2 = node.children) !== null && _node$children2 !== void 0 && _node$children2.length ? _this18.expandedNodes.has(node.id) ? '⌄' : '›' : '';
         toggle.disabled = !((_node$children3 = node.children) !== null && _node$children3 !== void 0 && _node$children3.length);
         toggle.setAttribute('aria-label', (_node$children4 = node.children) !== null && _node$children4 !== void 0 && _node$children4.length ? 'Toggle children' : '');
         toggle.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          _this16.toggleNavigatorCollapse(node.id);
+          _this18.toggleNavigatorCollapse(node.id);
         });
         row.appendChild(toggle);
         var button = document.createElement('button');
@@ -15008,30 +15117,30 @@ var PanelManager = /*#__PURE__*/function () {
         button.title = elementLabel.textContent;
         button.append(elementIcon, elementLabel);
         if (node.settings.componentId) button.classList.add('is-component');
-        if (node.id === _this16.runtime.selection.selectedId) button.classList.add('is-active');
+        if (node.id === _this18.runtime.selection.selectedId) button.classList.add('is-active');
         if (node.settings.hidden) button.classList.add('is-hidden');
         if (node.settings.locked) button.classList.add('is-locked');
         button.addEventListener('click', function (event) {
-          _this16.runtime.selection.select(node.id, {
+          _this18.runtime.selection.select(node.id, {
             additive: event.shiftKey || event.metaKey || event.ctrlKey
           });
-          _this16.route = 'navigator';
-          _this16.render();
-          _this16.scrollCanvasTo(node.id);
+          _this18.route = 'navigator';
+          _this18.render();
+          _this18.scrollCanvasTo(node.id);
         });
         button.addEventListener('pointerenter', function () {
-          return _this16.runtime.selection.hover(node.id);
+          return _this18.runtime.selection.hover(node.id);
         });
         button.addEventListener('pointerleave', function () {
-          return _this16.runtime.selection.hover(null);
+          return _this18.runtime.selection.hover(null);
         });
         button.addEventListener('dblclick', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          _this16.renameNavigatorNode(node, button);
+          _this18.renameNavigatorNode(node, button);
         });
         button.addEventListener('dragstart', function () {
-          _this16.navigatorDragId = node.id;
+          _this18.navigatorDragId = node.id;
         });
         row.appendChild(button);
         var tools = document.createElement('span');
@@ -15045,7 +15154,7 @@ var PanelManager = /*#__PURE__*/function () {
         visibility.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          _this16.runtime.update(node.id, {
+          _this18.runtime.update(node.id, {
             settings: {
               hidden: !node.settings.hidden
             }
@@ -15061,7 +15170,7 @@ var PanelManager = /*#__PURE__*/function () {
         lock.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          _this16.runtime.update(node.id, {
+          _this18.runtime.update(node.id, {
             settings: {
               locked: !node.settings.locked
             }
@@ -15070,25 +15179,25 @@ var PanelManager = /*#__PURE__*/function () {
         tools.appendChild(lock);
         row.appendChild(tools);
         row.addEventListener('dragover', function (event) {
-          return _this16.navigatorDragOver(event, row, node);
+          return _this18.navigatorDragOver(event, row, node);
         });
         row.addEventListener('dragleave', function () {
           row.classList.remove('is-drop-target');
           delete row.dataset.inkNavDrop;
         });
         row.addEventListener('drop', function (event) {
-          return _this16.navigatorDrop(event, row, node);
+          return _this18.navigatorDrop(event, row, node);
         });
         row.addEventListener('contextmenu', function (event) {
           event.preventDefault();
           event.stopPropagation();
           // Preserve an existing multi-selection when opening its context menu so the
           // user can group those layers just like in a design tool.
-          if (!_this16.runtime.selection.selectedIds.has(node.id)) _this16.runtime.selection.select(node.id);
-          _this16.openNavigatorMenu(event, node, button);
+          if (!_this18.runtime.selection.selectedIds.has(node.id)) _this18.runtime.selection.select(node.id);
+          _this18.openNavigatorMenu(event, node, button);
         });
         item.appendChild(row);
-        if ((_node$children5 = node.children) !== null && _node$children5 !== void 0 && _node$children5.length && _this16.expandedNodes.has(node.id)) {
+        if ((_node$children5 = node.children) !== null && _node$children5 !== void 0 && _node$children5.length && _this18.expandedNodes.has(node.id)) {
           var children = document.createElement('ul');
           node.children.forEach(function (child) {
             return children.appendChild(_renderNode(child));
@@ -15103,7 +15212,7 @@ var PanelManager = /*#__PURE__*/function () {
       wrapper.appendChild(list);
       wrapper.setAttribute('role', 'tree');
       wrapper.addEventListener('keydown', function (event) {
-        return _this16.navigatorKeydown(event, wrapper);
+        return _this18.navigatorKeydown(event, wrapper);
       });
       return wrapper;
     }
@@ -15117,12 +15226,12 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "revealNavigatorSelection",
     value: function revealNavigatorSelection() {
-      var _this17 = this;
+      var _this19 = this;
       var selectedId = this.runtime.selection.selectedId;
       if (!selectedId) return;
       var path = this.runtime.document.pathTo(selectedId) || [];
       path.slice(0, -1).forEach(function (ancestor) {
-        return _this17.expandedNodes.add(ancestor.id);
+        return _this19.expandedNodes.add(ancestor.id);
       });
       this.persistNavigatorExpansion();
     }
@@ -15150,7 +15259,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renameNavigatorNode",
     value: function renameNavigatorNode(node, button) {
-      var _this18 = this;
+      var _this20 = this;
       var label = button.querySelector('[data-ink-navigator-label]');
       var definition = this.runtime.elements.get(node.type);
       var input = document.createElement('input');
@@ -15160,7 +15269,7 @@ var PanelManager = /*#__PURE__*/function () {
       input.focus();
       input.select();
       var commit = function commit() {
-        return _this18.runtime.update(node.id, {
+        return _this20.runtime.update(node.id, {
           settings: {
             label: input.value.trim()
           }
@@ -15171,7 +15280,7 @@ var PanelManager = /*#__PURE__*/function () {
       });
       input.addEventListener('keydown', function (key) {
         if (key.key === 'Enter') input.blur();
-        if (key.key === 'Escape') _this18.render();
+        if (key.key === 'Escape') _this20.render();
       });
     }
   }, {
@@ -15224,7 +15333,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "openNavigatorMenu",
     value: function openNavigatorMenu(event, node, button) {
-      var _this19 = this,
+      var _this21 = this,
         _node$settings2,
         _node$settings3;
       this.closeNavigatorMenu();
@@ -15234,25 +15343,25 @@ var PanelManager = /*#__PURE__*/function () {
       var selectedIds = _toConsumableArray(this.runtime.selection.selectedIds);
       var canGroup = this.runtime.canGroupSelection(selectedIds);
       var actions = [['edit', 'edit', 'Edit', function () {
-        return _this19.runtime.selection.select(node.id);
+        return _this21.runtime.selection.select(node.id);
       }]].concat(_toConsumableArray(canGroup ? [['frame', 'crop', 'Frame selected layers', function () {
-        return _this19.runtime.frameSelection(selectedIds);
+        return _this21.runtime.frameSelection(selectedIds);
       }]] : []), _toConsumableArray(node.type === 'frame' && (_node$settings2 = node.settings) !== null && _node$settings2 !== void 0 && _node$settings2.frameSelection ? [['unframe', 'ungroup', 'Unframe', function () {
-        return _this19.runtime.unframe(node.id);
+        return _this21.runtime.unframe(node.id);
       }]] : []), _toConsumableArray(canGroup ? [['group', 'group', 'Group selected layers', function () {
-        return _this19.runtime.groupSelection(selectedIds);
+        return _this21.runtime.groupSelection(selectedIds);
       }]] : []), _toConsumableArray(node.type === 'group' && (_node$settings3 = node.settings) !== null && _node$settings3 !== void 0 && _node$settings3.grouping ? [['ungroup', 'ungroup', 'Ungroup', function () {
-        return _this19.runtime.ungroup(node.id);
+        return _this21.runtime.ungroup(node.id);
       }]] : []), [['duplicate', 'content_copy', 'Duplicate', function () {
-        return _this19.runtime.duplicate(node.id);
+        return _this21.runtime.duplicate(node.id);
       }], ['copy', 'content_copy', 'Copy', function () {
-        return _this19.runtime.copy(node.id);
+        return _this21.runtime.copy(node.id);
       }], ['paste', 'content_paste', 'Paste', function () {
-        return _this19.runtime.paste(node.id);
+        return _this21.runtime.paste(node.id);
       }], ['rename', 'edit_note', 'Rename', function () {
-        return _this19.renameNavigatorNode(node, button);
+        return _this21.renameNavigatorNode(node, button);
       }], ['delete', 'delete', 'Delete', function () {
-        return _this19.runtime.remove(node.id);
+        return _this21.runtime.remove(node.id);
       }]]);
       actions.forEach(function (_ref22) {
         var _ref23 = _slicedToArray(_ref22, 4),
@@ -15269,7 +15378,7 @@ var PanelManager = /*#__PURE__*/function () {
         item.append(actionIcon, actionLabel);
         item.addEventListener('click', function () {
           run();
-          _this19.closeNavigatorMenu();
+          _this21.closeNavigatorMenu();
         });
         menu.appendChild(item);
       });
@@ -16505,7 +16614,11 @@ var StyleEngine = /*#__PURE__*/function () {
     key: "nodeRules",
     value: function nodeRules(node) {
       var _this3 = this;
+      var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var definition = this.registry.get(node.type);
+      var own = new Set((0,_states_js__WEBPACK_IMPORTED_MODULE_0__.elementStateNames)(definition, node.settings));
+      var providers = context.providers || [];
+      var variantStyled = false;
       var map = definition.styleMap || {};
       var meta = this.controlMeta(definition);
       var css = '';
@@ -16545,6 +16658,13 @@ var StyleEngine = /*#__PURE__*/function () {
             bySelector.set(suffix, target);
           });
           var pseudo = STATE_PSEUDOS[state] ? ":".concat(state) : (0,_states_js__WEBPACK_IMPORTED_MODULE_0__.isComponentStateKey)(state) ? componentStateSelector(state) : '';
+          // A state this layer does not offer itself belongs to the nearest provider above it
+          // that does: the layer changes when that provider (a component's root) switches.
+          var stateName = (0,_states_js__WEBPACK_IMPORTED_MODULE_0__.isComponentStateKey)(state) ? (0,_states_js__WEBPACK_IMPORTED_MODULE_0__.stateNameFromKey)(state) : null;
+          var provider = stateName && !own.has(stateName) ? providers.find(function (entry) {
+            return entry.names.includes(stateName);
+          }) : null;
+          if (stateName) variantStyled = true;
           bySelector.forEach(function (values, selector) {
             var declarations = _this3.declarations(values, {
               id: node.id,
@@ -16553,7 +16673,7 @@ var StyleEngine = /*#__PURE__*/function () {
               state: state
             });
             if (!declarations) return;
-            var rule = "".concat(_this3.selector(node.id, "".concat(pseudo).concat(selector)), "{").concat(declarations, "}");
+            var rule = provider ? "".concat(_this3.selector(provider.id, pseudo), " .ink-el-").concat(CSS.escape(node.id)).concat(selector, "{").concat(declarations, "}") : "".concat(_this3.selector(node.id, "".concat(pseudo).concat(selector)), "{").concat(declarations, "}");
             css += width ? "@media(max-width:".concat(width, "px){").concat(rule, "}") : rule;
           });
         };
@@ -16563,6 +16683,15 @@ var StyleEngine = /*#__PURE__*/function () {
       };
       for (var _i = 0, _arr = ['desktop', 'tablet', 'mobile']; _i < _arr.length; _i++) {
         _loop();
+      }
+      // Layers that change between variants ease into the new one, as Framer's do, unless the
+      // author set their own transition. Never for people who asked for less motion.
+      var authored = ['desktop', 'tablet', 'mobile'].some(function (device) {
+        var _node$styles2;
+        return (_node$styles2 = node.styles) === null || _node$styles2 === void 0 || (_node$styles2 = _node$styles2[device]) === null || _node$styles2 === void 0 || (_node$styles2 = _node$styles2.base) === null || _node$styles2 === void 0 ? void 0 : _node$styles2.transition;
+      });
+      if (variantStyled && !authored) {
+        css += "".concat(this.selector(node.id), "{transition-property:opacity,transform,translate,scale,rotate,background-color,color,border-color,box-shadow,filter,width,height,max-height,padding,gap,border-radius;transition-duration:var(--ink-variant-duration,.35s);transition-timing-function:cubic-bezier(.22,1,.36,1)}@media(prefers-reduced-motion:reduce){").concat(this.selector(node.id), "{transition:none}}");
       }
       return css;
     }
@@ -16667,7 +16796,7 @@ var StyleEngine = /*#__PURE__*/function () {
       var _visit = function visit(node) {
         var _node$settings4;
         var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-        css += _this4.nodeRules(node);
+        css += _this4.nodeRules(node, context);
         css += _this4.stickyRules(node);
         css += _this4.pinRules(node);
         css += _this4.motionRules(node, context);
@@ -16675,12 +16804,19 @@ var StyleEngine = /*#__PURE__*/function () {
         // nesting a group inside a group stays explicit and each timeline has one owner.
         var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_2__.normalizeMotionGroup)((_node$settings4 = node.settings) === null || _node$settings4 === void 0 ? void 0 : _node$settings4.motionGroup);
         var children = node.children || [];
+        var names = (0,_states_js__WEBPACK_IMPORTED_MODULE_0__.elementStateNames)(_this4.registry.get(node.type), node.settings);
+        var providers = names.length ? [{
+          id: node.id,
+          names: names
+        }].concat(_toConsumableArray(context.providers || [])) : context.providers || [];
         children.forEach(function (child, index) {
-          return _visit(child, group ? {
+          return _visit(child, _objectSpread(_objectSpread({}, group ? {
             group: group,
             index: index,
             groupSelector: _this4.selector(node.id)
-          } : {});
+          } : {}), {}, {
+            providers: providers
+          }));
         });
       };
       document.data.children.forEach(function (node) {
@@ -17546,6 +17682,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   siteComponentsFromHost: () => (/* binding */ siteComponentsFromHost),
 /* harmony export */   syncWithSite: () => (/* binding */ syncWithSite)
 /* harmony export */ });
+/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./states.js */ "./src/core/states.js");
 var _excluded = ["id"];
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
@@ -17564,6 +17701,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
 // Reusable components, the way Framer and Figma have them: turn a layer into a component, place
 // copies of it anywhere on the page, and push a design change to every copy at once. Each copy
 // keeps its own words, pictures and links (its overrides) when the shared design changes.
@@ -17632,7 +17770,7 @@ function instantiate(design, componentId) {
     if ((_node$settings2 = node.settings) !== null && _node$settings2 !== void 0 && _node$settings2.componentKey) before.set(node.settings.componentKey, node);
   });
   var _build = function build(node, isRoot) {
-    var _node$settings3, _old$settings;
+    var _node$settings3, _old$settings, _old$settings2;
     var old = before.get((_node$settings3 = node.settings) === null || _node$settings3 === void 0 ? void 0 : _node$settings3.componentKey);
     var settings = _objectSpread({}, structuredClone(node.settings || {}));
     if (old) CONTENT_FIELDS.forEach(function (field) {
@@ -17641,6 +17779,8 @@ function instantiate(design, componentId) {
     if (isRoot) settings.componentId = componentId;else delete settings.componentId;
     if (isRoot && version) settings.componentVersion = version;else if (!isRoot) delete settings.componentVersion;
     if (isRoot && old !== null && old !== void 0 && (_old$settings = old.settings) !== null && _old$settings !== void 0 && _old$settings.label) settings.label = old.settings.label;
+    // Which variant a copy shows is the copy's choice, like its text: a push keeps it.
+    if (isRoot && old !== null && old !== void 0 && (_old$settings2 = old.settings) !== null && _old$settings2 !== void 0 && _old$settings2.state && (0,_states_js__WEBPACK_IMPORTED_MODULE_0__.normalizeStateList)(settings.stateNames).includes(old.settings.state)) settings.state = old.settings.state;
     return _objectSpread(_objectSpread({}, structuredClone(node)), {}, {
       id: (old === null || old === void 0 ? void 0 : old.id) || crypto.randomUUID(),
       settings: settings
@@ -35180,7 +35320,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   normalizeStateList: () => (/* binding */ normalizeStateList),
 /* harmony export */   normalizeStateName: () => (/* binding */ normalizeStateName),
 /* harmony export */   stateKey: () => (/* binding */ stateKey),
-/* harmony export */   stateNameFromKey: () => (/* binding */ stateNameFromKey)
+/* harmony export */   stateNameFromKey: () => (/* binding */ stateNameFromKey),
+/* harmony export */   stateProvidersAbove: () => (/* binding */ stateProvidersAbove)
 /* harmony export */ });
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
@@ -35381,6 +35522,26 @@ function describeInteraction(record) {
   var target = record.target === 'query' ? record.selector : (INTERACTION_TARGET_LABELS[record.target] || record.target).toLowerCase();
   var suffix = record.state || record.className || '';
   return "".concat(event, " \u2192 ").concat(action).concat(suffix ? " ".concat(suffix) : '', " (").concat(target, ")");
+}
+
+// Variants, the way Framer components have them: a state provider (any layer that names states,
+// usually a component's root) switches its whole subtree. A layer inside it styles itself for one
+// of those states with the same `state:<name>` bucket, and the rule is scoped to the provider:
+// `.ink-el-<provider>[data-ink-state="yearly"] .ink-el-<layer>`. This returns the providers above
+// a layer, nearest first, with the states each offers. The layer's own states are not included.
+function stateProvidersAbove(document, registry, id) {
+  var path = typeof (document === null || document === void 0 ? void 0 : document.pathTo) === 'function' ? _toConsumableArray(document.pathTo(id)) : [];
+  return path.slice(0, -1).reverse().map(function (node) {
+    var _registry$get;
+    var definition = registry === null || registry === void 0 || (_registry$get = registry.get) === null || _registry$get === void 0 ? void 0 : _registry$get.call(registry, node.type);
+    return {
+      node: node,
+      names: elementStateNames(definition, node.settings),
+      labels: elementStateLabels(definition, node.settings)
+    };
+  }).filter(function (provider) {
+    return provider.names.length;
+  });
 }
 
 /***/ }),

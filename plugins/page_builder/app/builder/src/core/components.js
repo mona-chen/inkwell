@@ -1,3 +1,4 @@
+import { normalizeStateList } from './states.js';
 // Reusable components, the way Framer and Figma have them: turn a layer into a component, place
 // copies of it anywhere on the page, and push a design change to every copy at once. Each copy
 // keeps its own words, pictures and links (its overrides) when the shared design changes.
@@ -50,6 +51,8 @@ export function instantiate(design, componentId, previous = null, version = null
         if (isRoot) settings.componentId = componentId; else delete settings.componentId;
         if (isRoot && version) settings.componentVersion = version; else if (!isRoot) delete settings.componentVersion;
         if (isRoot && old?.settings?.label) settings.label = old.settings.label;
+        // Which variant a copy shows is the copy's choice, like its text: a push keeps it.
+        if (isRoot && old?.settings?.state && normalizeStateList(settings.stateNames).includes(old.settings.state)) settings.state = old.settings.state;
         return {
             ...structuredClone(node), id: old?.id || crypto.randomUUID(), settings,
             ...(node.children ? { children: node.children.map((child) => build(child, false)) } : {}),

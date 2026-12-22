@@ -1,4 +1,4 @@
-import { isComponentStateKey, stateNameFromKey } from './states.js';
+import { isComponentStateKey, stateNameFromKey, elementStateNames } from './states.js';
 import { EASING_CSS_PATTERN } from './easing.js';
 import { normalizeMotionGroup, effectiveMotion } from './motionGroups.js';
 
@@ -161,8 +161,11 @@ export default class StyleEngine {
         });
     }
 
-    nodeRules(node) {
+    nodeRules(node, context = {}) {
         const definition = this.registry.get(node.type);
+        const own = new Set(elementStateNames(definition, node.settings));
+        const providers = context.providers || [];
+        let variantStyled = false;
         const map = definition.styleMap || {};
         const meta = this.controlMeta(definition);
         let css = '';
@@ -194,13 +197,26 @@ export default class StyleEngine {
                     bySelector.set(suffix, target);
                 });
                 const pseudo = STATE_PSEUDOS[state] ? `:${state}` : (isComponentStateKey(state) ? componentStateSelector(state) : '');
+                // A state this layer does not offer itself belongs to the nearest provider above it
+                // that does: the layer changes when that provider (a component's root) switches.
+                const stateName = isComponentStateKey(state) ? stateNameFromKey(state) : null;
+                const provider = stateName && !own.has(stateName) ? providers.find((entry) => entry.names.includes(stateName)) : null;
+                if (stateName) variantStyled = true;
                 bySelector.forEach((values, selector) => {
                     const declarations = this.declarations(values, { id: node.id, type: node.type, device, state });
                     if (!declarations) return;
-                    const rule = `${this.selector(node.id, `${pseudo}${selector}`)}{${declarations}}`;
+                    const rule = provider
+                        ? `${this.selector(provider.id, pseudo)} .ink-el-${CSS.escape(node.id)}${selector}{${declarations}}`
+                        : `${this.selector(node.id, `${pseudo}${selector}`)}{${declarations}}`;
                     css += width ? `@media(max-width:${width}px){${rule}}` : rule;
                 });
             }
+        }
+        // Layers that change between variants ease into the new one, as Framer's do, unless the
+        // author set their own transition. Never for people who asked for less motion.
+        const authored = ['desktop', 'tablet', 'mobile'].some((device) => node.styles?.[device]?.base?.transition);
+        if (variantStyled && !authored) {
+            css += `${this.selector(node.id)}{transition-property:opacity,transform,translate,scale,rotate,background-color,color,border-color,box-shadow,filter,width,height,max-height,padding,gap,border-radius;transition-duration:var(--ink-variant-duration,.35s);transition-timing-function:cubic-bezier(.22,1,.36,1)}@media(prefers-reduced-motion:reduce){${this.selector(node.id)}{transition:none}}`;
         }
         return css;
     }
@@ -276,7 +292,7 @@ export default class StyleEngine {
         // node rules, so a node's own style always wins over the shared vocabulary.
         css += designSystemCss(settings);
         const visit = (node, context = {}) => {
-            css += this.nodeRules(node);
+            css += this.nodeRules(node, context);
             css += this.stickyRules(node);
             css += this.pinRules(node);
             css += this.motionRules(node, context);
@@ -284,7 +300,9 @@ export default class StyleEngine {
             // nesting a group inside a group stays explicit and each timeline has one owner.
             const group = normalizeMotionGroup(node.settings?.motionGroup);
             const children = node.children || [];
-            children.forEach((child, index) => visit(child, group ? { group, index, groupSelector: this.selector(node.id) } : {}));
+            const names = elementStateNames(this.registry.get(node.type), node.settings);
+            const providers = names.length ? [{ id: node.id, names }, ...(context.providers || [])] : (context.providers || []);
+            children.forEach((child, index) => visit(child, { ...(group ? { group, index, groupSelector: this.selector(node.id) } : {}), providers }));
         };
         document.data.children.forEach((node) => visit(node, {}));
         css += document.data.settings.customCss || '';

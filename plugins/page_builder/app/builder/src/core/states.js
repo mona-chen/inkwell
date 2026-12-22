@@ -163,3 +163,18 @@ export function describeInteraction(record) {
     const suffix = record.state || record.className || '';
     return `${event} → ${action}${suffix ? ` ${suffix}` : ''} (${target})`;
 }
+
+// Variants, the way Framer components have them: a state provider (any layer that names states,
+// usually a component's root) switches its whole subtree. A layer inside it styles itself for one
+// of those states with the same `state:<name>` bucket, and the rule is scoped to the provider:
+// `.ink-el-<provider>[data-ink-state="yearly"] .ink-el-<layer>`. This returns the providers above
+// a layer, nearest first, with the states each offers. The layer's own states are not included.
+export function stateProvidersAbove(document, registry, id) {
+    const path = typeof document?.pathTo === 'function' ? [...document.pathTo(id)] : [];
+    return path.slice(0, -1).reverse()
+        .map((node) => {
+            const definition = registry?.get?.(node.type);
+            return { node, names: elementStateNames(definition, node.settings), labels: elementStateLabels(definition, node.settings) };
+        })
+        .filter((provider) => provider.names.length);
+}

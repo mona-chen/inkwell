@@ -324,3 +324,6 @@
 .ink-inspector-component button:hover { border-color: var(--ink-editor-accent-bright); }
 .ink-inspector-component.is-plain button { color: var(--ink-editor-muted); background: transparent; }
 .ink-v2-navigator-row button.is-component, .ink-v2-navigator-row button.is-component .ink-v2-navigator-icon { color: #c4b5fd; }
+.ink-inspector-variants { display: inline-flex; gap: 4px; align-items: center; }
+.ink-inspector-variants select, .ink-inspector-variant-name { height: 22px; max-width: 120px; padding: 0 6px; border: 1px solid var(--ink-editor-border); border-radius: 5px; background: var(--ink-editor-surface); color: var(--ink-editor-text); font-size: 11px; }
+.ink-inspector-variant-name:focus { outline: none; border-color: var(--ink-editor-accent-bright); }

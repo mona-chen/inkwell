@@ -119,7 +119,7 @@ export function createCopilotTools(runtime, builder) {
             componentStates: {
                 setting: 'stateNames', instanceState: 'state', styleState: 'state:<name>',
                 example: { settings: { stateNames: ['monthly', 'yearly'], state: 'monthly' }, styles: { desktop: { base: { opacity: 1 }, 'state:yearly': { opacity: 1 } } } },
-                guidance: 'Any layer can be a state provider: name its variants in settings.stateNames and pick the authored one in settings.state. Style a variant with the reserved style bucket `state:<name>` (desktop/tablet/mobile × state:<name>), which compiles to [data-ink-state="<name>"] on that layer and its parts.',
+                guidance: 'Any layer can be a state provider: name its variants in settings.stateNames and pick the authored one in settings.state. Style a variant with the reserved style bucket `state:<name>` (desktop/tablet/mobile × state:<name>), which compiles to [data-ink-state="<name>"] on that layer and its parts. Variants reach the whole subtree: any layer INSIDE a provider can also carry a `state:<name>` bucket for one of the provider\'s states, and it changes when the provider switches (the provider\'s copy root is usually a component). Changes ease in automatically (opacity, transform, colours, size, radius), so a setState/toggleState interaction on the provider animates like a Framer variant. For a component, put stateNames on its root, then each copy picks its variant with settings.state on that copy\'s root; pushes keep each copy\'s choice.',
             },
             interactions: {
                 setting: 'interactions', events: INTERACTION_EVENTS, actions: INTERACTION_ACTIONS, targets: INTERACTION_TARGETS,

@@ -1,7 +1,7 @@
 import { categoryRank } from './elementCatalog.js';
 import { pickMedia, uploadMedia } from './MediaPicker.js';
 import { resolveLocation } from './StyleValueModel.js';
-import { elementStateNames, elementStateLabels, stateKey } from './states.js';
+import { elementStateNames, elementStateLabels, stateKey, normalizeStateList, normalizeStateName, isValidStateName, initialState, stateProvidersAbove } from './states.js';
 import { RichTextAdapter } from './RichTextAdapter.js';
 import { availableFonts } from './fonts.js';
 import { renderIcon } from './icons.js';
@@ -427,11 +427,46 @@ export default class PanelManager {
         const copies = entry ? this.runtime.document.data.children && instancesCount(this.runtime.document, entry.id) : 0;
         const badge = document.createElement('span'); badge.className = 'ink-inspector-component-name';
         badge.textContent = `${entry?.name || 'Component'}${copies > 1 ? ` · ${copies} copies` : ''}`;
-        bar.append(badge,
+        bar.append(badge, this.renderVariantPicker(root),
             button('Update all', 'Apply this copy’s design to the component and every copy (each keeps its own text and images)', 'push-component'),
             button('Reset', 'Drop this copy’s design changes', 'reset-component'),
             button('Detach', 'Turn this copy back into ordinary layers', 'detach-component'));
         return bar;
+    }
+
+    // Variants of a component, picked per copy. The copy's root carries the choice in
+    // settings.state, so the published page paints it without any script; layers inside style
+    // themselves per variant through the State switcher. "+ Variant" names a new one (the first
+    // also adds "Default", the design as it is).
+    renderVariantPicker(root) {
+        const wrap = document.createElement('span'); wrap.className = 'ink-inspector-variants';
+        const definition = this.runtime.elements.get(root.type);
+        const names = elementStateNames(definition, root.settings);
+        const labels = elementStateLabels(definition, root.settings);
+        if (names.length) {
+            const select = document.createElement('select'); select.setAttribute('aria-label', 'Variant'); select.title = 'Which variant this copy shows';
+            names.forEach((name) => select.add(new Option(labels[name] || name, name)));
+            select.value = initialState(definition, root.settings) || names[0];
+            select.addEventListener('change', () => this.runtime.update(root.id, { settings: { state: select.value } }, 'Change variant'));
+            wrap.appendChild(select);
+        }
+        const add = document.createElement('button'); add.type = 'button'; add.textContent = '+ Variant'; add.title = 'Add a variant to this component';
+        add.addEventListener('click', () => {
+            const input = document.createElement('input'); input.type = 'text'; input.placeholder = 'Variant name'; input.className = 'ink-inspector-variant-name';
+            let done = false;
+            const commit = () => {
+                if (done) return; done = true;
+                const name = normalizeStateName(input.value);
+                if (!isValidStateName(name)) { input.replaceWith(add); return; }
+                const list = normalizeStateList([...(names.length ? names : ['default']), name]);
+                this.runtime.update(root.id, { settings: { stateNames: list, state: names.length ? (root.settings.state || names[0]) : 'default' } }, 'Add variant');
+            };
+            input.addEventListener('keydown', (event) => { if (event.key === 'Enter') commit(); if (event.key === 'Escape') input.replaceWith(add); });
+            input.addEventListener('blur', commit, { once: true });
+            add.replaceWith(input); input.focus();
+        });
+        wrap.appendChild(add);
+        return wrap;
     }
 
     renderComponentLibrary(host, query = '') {
@@ -568,6 +603,17 @@ export default class PanelManager {
         // section read as form noise; the author picks the state once and every state-aware section
         // below follows it.
         const declaredStates = elementStateNames(definition, node.settings).map((name) => stateKey(name));
+        // A layer inside a component with variants can be styled for each of them: the switcher
+        // also lists the variants of the nearest provider above, and previews them there.
+        this.stateOwners = {};
+        const provider = stateProvidersAbove(this.runtime.document, this.runtime.elements, node.id)[0];
+        const providerLabels = {};
+        if (provider) provider.names.forEach((name) => {
+            const key = stateKey(name);
+            if (declaredStates.includes(key)) return;
+            declaredStates.push(key); this.stateOwners[key] = provider.node.id;
+            providerLabels[key] = `${provider.labels[name] || name} · variant`;
+        });
         const stateAware = [...new Set([
             ...definition.controls.filter((control) => (this.activeTab === 'all' || control.tab === this.activeTab) && control.states).flatMap((control) => Array.isArray(control.states) ? control.states : ['base', 'hover']),
             ...declaredStates,
@@ -576,7 +622,7 @@ export default class PanelManager {
             if (!stateAware.includes(this.activeState)) this.activeState = stateAware[0];
             const bar = document.createElement('div'); bar.className = 'ink-inspector-states';
             const caption = document.createElement('span'); caption.className = 'ink-inspector-states-label'; caption.textContent = 'State';
-            const labels = { base: 'Default', hover: 'Hover', focus: 'Focus', active: 'Active', ...Object.fromEntries(Object.entries(elementStateLabels(definition, node.settings)).map(([name, label]) => [stateKey(name), label])) };
+            const labels = { base: 'Default', hover: 'Hover', focus: 'Focus', active: 'Active', ...providerLabels, ...Object.fromEntries(Object.entries(elementStateLabels(definition, node.settings)).map(([name, label]) => [stateKey(name), label])) };
             const select = document.createElement('select'); select.setAttribute('aria-label', 'Preview state');
             stateAware.forEach((state) => select.add(new Option(labels[state] || state, state)));
             select.value = this.activeState;
@@ -776,6 +822,10 @@ export default class PanelManager {
     // rewritten on every canvas render from the store, so this never touches saved data.
     previewComponentState(node, state) {
         if (!node || !this.runtime?.events) return;
+        // Clear any variant previewed on a provider above, then preview on whoever owns the state.
+        Object.values(this.stateOwners || {}).forEach((id) => this.runtime.events.emit('element:preview-state', { id, state: null }));
+        const owner = state && this.stateOwners?.[state];
+        if (owner) { this.runtime.events.emit('element:preview-state', { id: node.id, state: null }); this.runtime.events.emit('element:preview-state', { id: owner, state }); return; }
         this.runtime.events.emit('element:preview-state', { id: node.id, state: state && state.startsWith('state:') ? state : null });
     }
 

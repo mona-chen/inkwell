@@ -451,6 +451,11 @@ export default class EditorRuntime {
         this.snapshotStep(`Update all “${entry.name}”`, () => {
             const design = designFrom(keyed(this.document.get(root.id)));
             delete design.settings.componentId;
+            // Which variant this copy shows is its own choice, not the design's: new copies keep
+            // starting on the design's variant (its first, unless one was set before).
+            const names = Array.isArray(design.settings.stateNames) ? design.settings.stateNames : [];
+            const start = entry.tree?.settings?.state;
+            if (names.length) design.settings.state = names.includes(start) ? start : names[0]; else delete design.settings.state;
             this.document.data.settings = { ...this.document.data.settings, components: { ...this.document.data.settings.components, [componentId]: { ...entry, tree: design } } };
             instancesOf(this.document, componentId).forEach((copy) => Object.assign(copy, instantiate(design, componentId, copy)));
         });
