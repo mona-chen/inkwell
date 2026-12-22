@@ -33,6 +33,7 @@ module AiWriter
 
     def model = @site.setting("ai_review_model").to_s
     def base_url = (@site.setting("ai_review_base_url").presence || super).to_s.sub(%r{/+\z}, "")
-    def api_key = @site.setting("ai_review_api_key").presence || super
+    # The reviewer's model and address are site settings, so it only gets a key that may go with them.
+    def api_key = @site.setting("ai_review_api_key").presence || connection.key_for_own_address
   end
 end

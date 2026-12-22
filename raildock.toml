@@ -24,6 +24,10 @@ PUBLIC_HOST = "${{ RAILDOCK_PUBLIC_DOMAIN }}"
 
 # Set per install in Raildock's Variables tab. They must be listed here: a deploy removes any
 # variable this file does not name. Installs that leave one unset simply go without it.
+OPENAI_API_KEY = "${{ env.OPENAI_API_KEY }}"
+OPENAI_BASE_URL = "${{ env.OPENAI_BASE_URL }}"
+OPENAI_MODEL = "${{ env.OPENAI_MODEL }}"
+AI_SHARED_MONTHLY_REQUESTS = "${{ env.AI_SHARED_MONTHLY_REQUESTS }}"
 CONVERT_PLATFORM_SECRET = "${{ env.CONVERT_PLATFORM_SECRET }}"
 CONVERT_URL = "${{ env.CONVERT_URL }}"
 CONVERT_SITES_DOMAIN = "${{ env.CONVERT_SITES_DOMAIN }}"

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -91,6 +91,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_000001) do
     t.index ["site_id"], name: "index_agent_credentials_on_site_id"
     t.index ["token_digest"], name: "index_agent_credentials_on_token_digest", unique: true
     t.index ["user_id"], name: "index_agent_credentials_on_user_id"
+  end
+
+  create_table "ai_writer_usages", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.date "month", null: false
+    t.integer "requests", default: 0, null: false
+    t.bigint "site_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["site_id", "month"], name: "index_ai_writer_usages_on_site_id_and_month", unique: true
   end
 
   create_table "api_tokens", force: :cascade do |t|
@@ -866,6 +875,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_000001) do
   add_foreign_key "agent_activities", "sites"
   add_foreign_key "agent_credentials", "sites"
   add_foreign_key "agent_credentials", "users"
+  add_foreign_key "ai_writer_usages", "sites", on_delete: :cascade
   add_foreign_key "api_tokens", "sites"
   add_foreign_key "builder_workspaces", "sites"
   add_foreign_key "comments", "posts"

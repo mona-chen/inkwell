@@ -500,17 +500,10 @@ module AiWriter
       "AI request failed (#{response.code}): #{detail.presence || 'the provider gave no reason.'}"
     end
 
-    def base_url
-      (@site.setting("ai_base_url").presence || ENV["OPENAI_BASE_URL"] || DEFAULT_BASE_URL).to_s.sub(%r{/+\z}, "")
-    end
-
-    def model
-      @site.setting("ai_model").presence || ENV["OPENAI_MODEL"] || DEFAULT_MODEL
-    end
-
-    def api_key
-      @site.setting("ai_api_key").presence || ENV["OPENAI_API_KEY"]
-    end
+    def connection = @connection ||= Connection.new(@site)
+    def base_url = connection.base_url
+    def model = connection.model
+    def api_key = connection.api_key
 
     def http
       @http ||= begin

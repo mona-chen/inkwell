@@ -105,7 +105,7 @@ module AiWriter
     end
 
     def api_key
-      @site.setting("ai_image_api_key").presence || @site.setting("ai_api_key").presence || ENV["OPENAI_API_KEY"]
+      @site.setting("ai_image_api_key").presence || Connection.new(@site).key_for_own_address
     end
 
     def http

@@ -14,7 +14,7 @@ module Convert
       /admin/posts /admin/comments /admin/taxonomies /admin/users /admin/templates /admin/widgets
       /admin/themes /admin/plugins /admin/website_imports /admin/api_tokens /admin/agent_credentials
       /admin/live_plugins /admin/github_connections /admin/theme_repository_sources
-      /docs /plugins/convert
+      /docs /plugins/convert /plugins/ai_writer/settings
     ].freeze
 
     # Plan details stay reachable from the Pages home; the sidebar doesn't need them.

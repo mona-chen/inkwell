@@ -78,6 +78,8 @@ module AiWriter
         render json: { error: "Copilot is not configured — add an API key in Settings → Copilot." }, status: :unprocessable_entity
         return
       end
+      return render json: { error: AiWriter::Usage.limit_message }, status: :too_many_requests unless AiWriter::Usage.consume!(Current.site)
+
       render json: { markdown: client.generate(build_prompt) }
     rescue AiWriter::Client::Error => e
       render json: { error: e.message }, status: :unprocessable_entity
@@ -89,6 +91,10 @@ module AiWriter
       client = AiWriter::Client.new(site: Current.site)
       unless client.configured?
         stream_json(error: "Copilot is not configured — add an API key in Settings → Copilot.")
+        return
+      end
+      unless AiWriter::Usage.consume!(Current.site)
+        stream_json(error: AiWriter::Usage.limit_message)
         return
       end
 
