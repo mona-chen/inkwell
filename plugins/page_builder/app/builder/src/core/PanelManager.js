@@ -321,10 +321,7 @@ export default class PanelManager {
 
     // Applying a preset writes the token root block AND the page theme, as one undoable change.
     applyDesignPreset(name) {
-        const builder = window.builder;
-        const customCode = builder?.customCode;
-        if (!customCode) return;
-        applyDesignTokens({ runtime: this.runtime, customCode }, presetTokens(name), { label: `Apply ${THEME_PRESETS[name]?.label || name} theme` });
+        applyDesignTokens({ runtime: this.runtime }, presetTokens(name), { label: `Apply ${THEME_PRESETS[name]?.label || name} theme` });
         this.render();
     }
 

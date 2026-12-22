@@ -36,6 +36,10 @@ module PageBuilder
       @record.title = draft_title if draft_title.is_a?(String) && draft_title.present?
       ThemeManager.activate_for_request!(self, Current.site.active_theme, preview: true)
       return preview_content_template if @record.is_a?(Page) && @record.template_for.present?
+      if @record.is_a?(Page) && @record.builder_canvas?
+        @page = @record
+        return render(template: "pages/canvas", locals: { page: @record }, layout: "canvas")
+      end
       if @record.is_a?(Page)
         @page = @record
         template = "pages/#{@record.template}"

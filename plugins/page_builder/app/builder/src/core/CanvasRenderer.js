@@ -6,6 +6,7 @@ import { INTERACTION_RUNTIME } from './interactionRuntime.js';
 import { elementStateNames, initialState, normalizeInteractions } from './states.js';
 import { renderIcon } from './icons.js';
 import { previewNode } from './DynamicData.js';
+import { childHostOf } from './childHost.js';
 
 // Inline widget-behavior runtime. Emitted once per canvas render inside the canvas root so it
 // ships in published output (getHtml clones the body). Uses event delegation on the iframe's
@@ -302,7 +303,7 @@ export default class CanvasRenderer {
         element.addEventListener('pointerenter', () => this.selection.hover(node.id));
         element.addEventListener('pointerleave', () => this.selection.hover(null));
         if (definition.inlineEditable && !node.settings.locked) element.addEventListener('dblclick', (event) => this.startInlineEditing(event, element, node, definition));
-        const childrenRoot = element.querySelector('[data-ink-children]') || element;
+        const childrenRoot = childHostOf(element);
         if (imported) this.appendImportedChildren(element, node);
         else if (definition.appendChildren) definition.appendChildren({ element, childrenRoot, node, create: (child) => this.create(child), domDocument: this.root.ownerDocument });
         else (node.children || []).forEach((child) => childrenRoot.appendChild(this.create(child)));

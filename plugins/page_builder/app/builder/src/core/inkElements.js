@@ -2,6 +2,7 @@ const make = (document, tag, className = '', text = null) => {
     const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node;
 };
 import { renderIcon } from './icons.js';
+import { boxedLayerStyleMap, renderShell } from './inkFoundationElements.js';
 const icon = (document, name, className = '') => renderIcon(document, name, className);
 const url = (value) => typeof value === 'object' ? value.url : value;
 
@@ -65,17 +66,6 @@ const structureChoices = Object.entries(STRUCTURE_PRESETS).map(([value, label]) 
 
 function register(registry, definition) { registry.register({ category: 'General', controls: [], defaults: { settings: {}, styles: { base: {} } }, ...definition }); }
 
-// Renders a section/container that can be boxed (inner content limited to the site
-// content width) or full-width/stretched. The inner wrapper is the drop target.
-function renderShell(domDocument, node, rootClass, tag = 'div') {
-    const root = make(domDocument, node.settings.tag || tag, rootClass);
-    const layout = node.settings.layout || 'boxed';
-    root.classList.add(`is-${layout}`);
-    const inner = make(domDocument, 'div', `${rootClass}-inner`);
-    inner.dataset.inkChildren = '';
-    root.appendChild(inner);
-    return root;
-}
 
 export default function registerInkElements(registry) {
     register(registry, {
@@ -127,6 +117,10 @@ export default function registerInkElements(registry) {
             { tab: 'style', target: 'styles', section: 'Border', name: 'border-radius', type: 'dimensions', label: 'Radius', units: ['px', 'rem', '%'], responsive: true },
             ...spacing,
         ],
+        selectors: { root: '&', overlay: '::before' },
+        styleMap: { ...boxedLayerStyleMap },
+        selectors: { root: '&', overlay: '::before' },
+        styleMap: { ...boxedLayerStyleMap },
         render: ({ domDocument }, node) => renderShell(domDocument, node, 'ink-el-section', 'section'),
     });
 
@@ -744,7 +738,8 @@ export default function registerInkElements(registry) {
                 const article = make(domDocument, 'article', 'ink-el-timeline-item');
                 const question = make(domDocument, 'button', 'ink-el-timeline-question'); question.type = 'button';
                 const copy = make(domDocument, 'span', 'ink-el-timeline-copy');
-                copy.append(make(domDocument, 'span', 'ink-el-timeline-eyebrow', item.eyebrow), make(domDocument, 'strong', 'ink-el-timeline-title', item.title));
+                if (item.eyebrow) copy.append(make(domDocument, 'span', 'ink-el-timeline-eyebrow', item.eyebrow));
+                copy.append(make(domDocument, 'strong', 'ink-el-timeline-title', item.title));
                 const glyph = make(domDocument, 'span', 'ink-el-timeline-glyph', '+'); glyph.setAttribute('aria-hidden', 'true');
                 question.append(copy, glyph);
                 const content = make(domDocument, 'div', 'ink-el-timeline-content', item.content);

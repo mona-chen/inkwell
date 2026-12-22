@@ -2,21 +2,10 @@ var BuilderBundle;
 /******/ (() => { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
-/***/ "../../themes/standard/1_column_layout/ink-design-kit.css":
-/*!****************************************************************!*\
-  !*** ../../themes/standard/1_column_layout/ink-design-kit.css ***!
-  \****************************************************************/
-/***/ ((module) => {
-
-"use strict";
-module.exports = "/* Ink Builder design kit — canonical CSS (THE single source of truth for the .cp-* vocabulary).\n   Imported by the builder (webpack asset/source) and injected INLINE into the canvas + panel;\n   copied to public/page_builder_theme/ink-design-kit.css and linked on published pages +\n   classic previews. --cp-* tokens alias --pb-* for legacy page CSS. */\n/* The default icon library is Material Symbols: icons are font ligatures, so published output and\n   classic previews need the font the canvas already loads. Lucide and Phosphor ship as vendored\n   inline SVGs and need nothing. */\n@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&display=block');\n:root {\n  --pb-accent: var(--cp-accent, #2563eb);\n  --pb-accent-2: var(--cp-accent-2, #7c3aed);\n  --pb-text: var(--cp-text, #111827);\n  --pb-muted: var(--cp-muted, #6b7280);\n  --pb-lead: var(--cp-lead, #4b5563);\n  --pb-surface: var(--cp-surface, #ffffff);\n  --pb-dark: #0b0f1a;\n  --pb-card: #1e293b;\n  --pb-border: var(--cp-border, rgba(148, 163, 184, 0.18));\n  --pb-font: var(--cp-display-font, inherit);\n  --pb-btn-bg: var(--cp-btn-bg, #2563eb);\n  --pb-btn-text: var(--cp-btn-text, #ffffff);\n}\n.ink-builder-content { width:100%; min-width:0; color:#18181b; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif; line-height:1.5; isolation:isolate; }\n.ink-builder-content *,.ink-builder-content *::before,.ink-builder-content *::after { box-sizing:border-box; }\n.ink-builder-content h1,.ink-builder-content h2,.ink-builder-content h3,.ink-builder-content h4,.ink-builder-content h5,.ink-builder-content h6,.ink-builder-content p,.ink-builder-content figure,.ink-builder-content blockquote { margin:0; }\n.ink-builder-content img,.ink-builder-content svg,.ink-builder-content video,.ink-builder-content canvas { display:block; max-width:100%; }\n.ink-builder-content [builder-element] { min-width:0; }\n.ink-builder-content [builder-element=\"BlockElement\"] { container-type:inline-size; }\n.pb-container { display:var(--pb-display,flex); width:min(var(--pb-width-d,100%),100%); min-height:var(--pb-min-height-d,auto); margin-inline:auto; flex-direction:var(--pb-direction-d,row); flex-wrap:var(--pb-wrap-d,nowrap); align-items:var(--pb-align-d,stretch); align-content:var(--pb-align-content-d,stretch); justify-content:var(--pb-justify-d,flex-start); gap:var(--pb-gap-d,0); overflow:var(--pb-overflow,visible); }\n.pb-container > [builder-element=\"BlockElement\"] { min-width:0; }\n@container (max-width:1024px) { .pb-container { width:min(var(--pb-width-t,var(--pb-width-d,100%)),100%); min-height:var(--pb-min-height-t,var(--pb-min-height-d,auto)); flex-direction:var(--pb-direction-t,var(--pb-direction-d,row)); flex-wrap:var(--pb-wrap-t,var(--pb-wrap-d,nowrap)); align-items:var(--pb-align-t,var(--pb-align-d,stretch)); align-content:var(--pb-align-content-t,var(--pb-align-content-d,stretch)); justify-content:var(--pb-justify-t,var(--pb-justify-d,flex-start)); gap:var(--pb-gap-t,var(--pb-gap-d,0)); } }\n@container (max-width:767px) { .pb-container { width:min(var(--pb-width-m,var(--pb-width-t,var(--pb-width-d,100%))),100%); min-height:var(--pb-min-height-m,var(--pb-min-height-t,var(--pb-min-height-d,auto))); flex-direction:var(--pb-direction-m,var(--pb-direction-t,var(--pb-direction-d,row))); flex-wrap:var(--pb-wrap-m,var(--pb-wrap-t,var(--pb-wrap-d,nowrap))); align-items:var(--pb-align-m,var(--pb-align-t,var(--pb-align-d,stretch))); align-content:var(--pb-align-content-m,var(--pb-align-content-t,var(--pb-align-content-d,stretch))); justify-content:var(--pb-justify-m,var(--pb-justify-t,var(--pb-justify-d,flex-start))); gap:var(--pb-gap-m,var(--pb-gap-t,var(--pb-gap-d,0))); } }\n.cp-section { display: flex; justify-content: center; width: 100%; container-type:inline-size; }\n.cp-section > div { width: 100%; max-width: 1100px; margin-inline: auto; }\n.cp-container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }\n.cp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }\n.cp-bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }\n.cp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }\n.cp-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }\n.cp-dark { color: #cbd5e1; }\n.cp-dark .cp-title, .cp-dark .cp-lead, .cp-dark .cp-eyebrow { color: #f8fafc; }\n.cp-dark .cp-lead, .cp-dark .cp-eyebrow { color: #cbd5e1; }\n.cp-eyebrow { font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pb-muted); text-align: center; margin: 0 0 0.5rem; }\n.cp-title { font-size: 2.5rem; line-height: 1.2; color: var(--pb-text); font-family: var(--pb-font); text-align: center; margin: 0 0 0.5rem; }\n.cp-lead { font-size: 1.125rem; line-height: 1.6; color: var(--pb-lead); text-align: center; margin: 0 0 1rem; }\n.cp-gradient-text { background-image: linear-gradient(90deg, var(--pb-accent), var(--pb-accent-2), var(--pb-accent)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: pb-gradient 8s linear infinite; }\n.cp-shiny-text { background-image: linear-gradient(90deg, var(--pb-accent), var(--pb-accent-2), var(--pb-accent), var(--pb-accent-2)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: pb-shine-text 4s linear infinite; }\n.cp-btn, .cp-btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border: 1px solid color-mix(in srgb, var(--pb-accent) 30%, transparent); border-radius: 9999px; cursor: pointer; color: var(--pb-btn-text); background-color: var(--pb-btn-bg); text-decoration: none; font-size: 16px; line-height: 1.4; transition: transform 300ms ease, box-shadow 300ms ease; }\n.cp-btn:hover, .cp-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px color-mix(in srgb, var(--pb-accent) 25%, transparent); }\n.cp-link-button { border: 0; background: transparent; color: var(--pb-text); padding: 0; box-shadow: none; font-size: 0.875rem; font-weight: 500; }\n.cp-link-button::after { content: '→'; margin-left: 0.5rem; transition: transform 300ms ease; }\n.cp-link-button:hover { color: var(--pb-accent); box-shadow: none; }\n.cp-link-button:hover::after { transform: translateX(0.25rem); }\n.cp-btn-ghost { display: inline-block; padding: 12px 24px; border: 1px solid color-mix(in srgb, var(--pb-accent) 40%, transparent); border-radius: 9999px; cursor: pointer; color: var(--pb-accent); background: transparent; text-decoration: none; font-size: 16px; line-height: 1.4; }\n.cp-shimmer-button { position: relative; isolation: isolate; overflow: hidden; border-color: rgba(255,255,255,.1); background: #000; box-shadow: inset 0 -8px 10px rgba(255,255,255,.12); animation: none; }\n.cp-shimmer-button::before { content: ''; position: absolute; z-index: -2; inset: -150%; background: conic-gradient(from 270deg, transparent 0deg, rgba(255,255,255,.95) 90deg, transparent 90deg); animation: pb-spin 3s linear infinite; }\n.cp-shimmer-button::after { content: ''; position: absolute; z-index: -1; inset: .05em; border-radius: inherit; background: #000; }\n.cp-shimmer-button:hover { box-shadow: inset 0 -6px 10px rgba(255,255,255,.25); }\n.cp-pulsating-button { animation: pb-pulse 2s ease-out infinite; }\n.cp-card { border-radius: 16px; background: var(--pb-surface); border: 1px solid var(--pb-border); padding: 24px; box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 2px 4px rgba(0,0,0,.05), 0 12px 24px rgba(0,0,0,.05); }\n.cp-cell { flex: 1 1 0; min-width: 240px; }\n.cp-spotlight-card { position: relative; overflow: hidden; min-height: 220px; border-radius: 16px; padding: 24px; background: linear-gradient(var(--pb-surface), var(--pb-surface)) padding-box, linear-gradient(135deg, var(--pb-accent), var(--pb-accent-2)) border-box; border: 1px solid transparent; box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 12px 24px rgba(15,23,42,.05); transition: transform 300ms ease, box-shadow 300ms ease; }\n.cp-spotlight-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(15,23,42,.12); }\n.cp-shine-border { position: relative; }\n.cp-bento-card { position: relative; overflow: hidden; min-height: 352px; border-radius: 12px; background: var(--pb-surface); border: 1px solid var(--pb-border); padding: 16px; box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 2px 4px rgba(0,0,0,.05), 0 12px 24px rgba(0,0,0,.05); transition: transform 300ms ease, box-shadow 300ms ease; }\n.cp-bento-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: rgba(0,0,0,0); transition: background 300ms ease; }\n.cp-bento-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 12px 24px rgba(0,0,0,.08); }\n.cp-bento-card:hover::after { background: rgba(0,0,0,.03); }\n.cp-bento-card .cp-link-button { position: absolute; z-index: 2; bottom: 16px; left: 16px; opacity: 0; transform: translateY(10px); transition: opacity 300ms ease, transform 300ms ease; }\n.cp-bento-card:hover .cp-link-button { opacity: 1; transform: translateY(0); }\n.cp-bento-wide { grid-column: span 2; }\n.cp-bento-tall { grid-row: span 2; }\n.cp-card-dot { width: 8px; height: 8px; border-radius: 9999px; background: linear-gradient(135deg, var(--pb-accent), var(--pb-accent-2)); margin-bottom: 12px; }\n.cp-stat { border-radius: 14px; background: var(--pb-card); padding: 24px; text-align: center; }\n.cp-stat .cp-stat-num { font-size: 2rem; font-weight: 700; color: #fff; }\n.cp-stat .cp-stat-label { color: var(--pb-muted); margin-top: 4px; }\n.cp-list { margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.7; }\n.cp-marquee { overflow: hidden; }\n.cp-marquee-track { display: flex; width: max-content; gap: 16px; padding: 8px; animation: pb-marquee 40s linear infinite; }\n.cp-marquee-track:hover { animation-play-state: paused; }\n.cp-marquee-item { display: inline-flex; align-items: center; padding: 12px 20px; white-space: nowrap; color: var(--pb-muted); font-size: 1.125rem; font-weight: 600; }\n.cp-aurora { position: relative; overflow: hidden; background-image: radial-gradient(1200px 800px at 20% 20%, color-mix(in srgb, var(--pb-accent) 35%, transparent), transparent 60%), radial-gradient(1000px 700px at 80% 30%, color-mix(in srgb, var(--pb-accent-2) 35%, transparent), transparent 55%), radial-gradient(900px 700px at 50% 90%, color-mix(in srgb, #0ea5e9 22%, transparent), transparent 60%); background-size: 200% 200%; background-position: 0% 50%; animation: pb-aurora 14s ease-in-out infinite alternate; }\n.cp-grid-bg { background-image: linear-gradient(color-mix(in srgb, var(--pb-muted) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--pb-muted) 14%, transparent) 1px, transparent 1px); background-size: 40px 40px; }\n.cp-dot-bg { background-image: radial-gradient(color-mix(in srgb, var(--pb-muted) 35%, transparent) 1px, transparent 1px); background-size: 22px 22px; }\n.cp-noise { background-image: url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27120%27 height=%27120%27 filter=%27url(%23n)%27 opacity=%270.35%27/%3E%3C/svg%3E\"); }\n@keyframes pb-aurora { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }\n@keyframes pb-shine-text { 0% { background-position: 200% 50%; } 100% { background-position: -200% 50%; } }\n@keyframes pb-gradient { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }\n@keyframes pb-spin { to { transform: rotate(360deg); } }\n@keyframes pb-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }\n@keyframes pb-pulse { 0% { box-shadow: 0 0 0 0 var(--pb-pulse-ring, rgba(37, 99, 235, 0.45)); } 70% { box-shadow: 0 0 0 16px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }\n@keyframes pb-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }\n@media (prefers-reduced-motion: reduce) {\n  [class*=\"cp-aurora\"], [class*=\"cp-gradient-text\"], [class*=\"cp-shiny-text\"], [class*=\"cp-shimmer-button\"], [class*=\"cp-pulsating-button\"], [class*=\"cp-marquee-track\"] { animation: none !important; }\n}\n@container (max-width: 720px) {\n  .cp-section > div { max-width: none; }\n  .cp-bento-card { min-height: 240px; }\n  .cp-bento-card .cp-link-button { opacity: 1; transform: none; }\n  .cp-spotlight-card { min-height: 0; }\n}\n\n/* Magic UI fidelity pass: source-level CSS equivalents of the registry components. */\n.cp-section { position:relative; isolation:isolate; }\n.cp-section > div { position:relative; z-index:1; width:min(100%,1100px); }\n.cp-eyebrow { font-size:.75rem; font-weight:600; letter-spacing:.12em; }\n.cp-title { color:#18181b; font-size:clamp(2rem,4vw,4.25rem); font-weight:700; letter-spacing:-.055em; line-height:1.02; }\n.cp-lead { color:#52525b; }\n.cp-gradient-text { display:inline-block; background-image:linear-gradient(90deg,#ffaa40,#9c40ff,#ffaa40); }\n\n/* Animated Gradient Text plus Grid Pattern hero. */\n.cp-layout-magic-hero { overflow:hidden; }\n.cp-layout-magic-hero > div { max-width:820px; }\n.cp-layout-magic-hero .cp-hero-panel { text-align:center; }\n.cp-layout-magic-hero .cp-eyebrow { display:inline-flex; padding:.42rem .7rem; border:1px solid rgba(24,24,27,.1); border-radius:999px; background:rgba(255,255,255,.72); box-shadow:0 1px 2px rgba(0,0,0,.04); }\n.cp-layout-magic-hero .cp-title { max-width:780px; margin-inline:auto; }\n.cp-layout-magic-hero .cp-lead { max-width:570px; margin-inline:auto; color:#52525b !important; }\n.cp-layout-magic-hero .cp-eyebrow { color:#71717a !important; }\n.cp-layout-magic-hero.cp-grid-bg { background-image:linear-gradient(rgba(24,24,27,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(24,24,27,.055) 1px,transparent 1px); background-size:32px 32px; mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent); }\n\n/* Direct translation of BentoGrid/BentoCard: three columns, 22rem rows, visual backgrounds. */\n.cp-layout-bento > div { grid-template-columns:repeat(3,minmax(0,1fr)) !important; grid-auto-rows:22rem !important; }\n.cp-bento-card { display:flex; min-width:0; flex-direction:column; justify-content:flex-end; padding:1rem; border:1px solid rgba(24,24,27,.03); border-radius:.75rem; background:#fff; }\n.cp-bento-card::before { position:absolute; inset:0; z-index:-1; content:''; opacity:.9; background:radial-gradient(circle at 20% 20%,rgba(156,64,255,.2),transparent 34%),radial-gradient(circle at 82% 78%,rgba(255,170,64,.22),transparent 38%),linear-gradient(135deg,#fafafa,#fff); transition:transform .35s ease,opacity .35s ease; }\n.cp-bento-card:nth-child(2)::before { background:repeating-linear-gradient(45deg,rgba(24,24,27,.04) 0 1px,transparent 1px 12px),#fff; }\n.cp-bento-card:nth-child(3)::before { background:radial-gradient(circle at 50% 28%,rgba(156,64,255,.16) 0 2px,transparent 2.5px) 0 0/20px 20px,#fff; }\n.cp-bento-card:nth-child(4)::before { background:linear-gradient(140deg,transparent 48%,rgba(255,170,64,.22) 49% 51%,transparent 52%) 0 0/32px 32px,#fff; }\n.cp-bento-card:hover::before { transform:scale(1.07); opacity:1; }\n.cp-bento-card .cp-title { margin-bottom:.2rem; font-size:1.25rem !important; letter-spacing:-.025em; line-height:1.25; }\n.cp-bento-card .cp-lead { margin:0; color:#a1a1aa !important; font-size:.875rem; line-height:1.45; }\n.cp-bento-card .cp-eyebrow { position:absolute; top:1.25rem; left:1.25rem; margin:0; color:#3f3f46 !important; font-size:1.5rem; letter-spacing:0; }\n\n/* MagicCard-style spotlight, using a neutral surface and a coloured radial highlight. */\n.cp-layout-spotlight > div { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }\n.cp-spotlight-card { background:radial-gradient(340px circle at 50% 0%,rgba(156,64,255,.16),transparent 42%),#fff; border:1px solid rgba(24,24,27,.09); }\n.cp-spotlight-card::after { position:absolute; inset:0; pointer-events:none; content:''; background:linear-gradient(135deg,transparent 58%,rgba(255,170,64,.16)); opacity:0; transition:opacity .25s ease; }\n.cp-spotlight-card:hover::after { opacity:1; }\n.cp-spotlight-card .cp-title { font-size:1.25rem !important; letter-spacing:-.025em; line-height:1.25; }\n.cp-spotlight-card .cp-lead { margin-bottom:0; color:#71717a !important; font-size:.95rem; }\n\n/* NumberTicker-inspired stats; quiet white cards instead of a navy band. */\n.cp-layout-stats > div { gap:0 !important; overflow:hidden; border:1px solid rgba(24,24,27,.1); border-radius:.75rem; background:rgba(255,255,255,.84); box-shadow:0 10px 30px rgba(24,24,27,.04); }\n.cp-stat { padding:2rem 1.25rem; border-right:1px solid rgba(24,24,27,.1); border-radius:0; background:transparent; }\n.cp-stat:last-child { border-right:0; }\n.cp-stat .cp-title { margin-bottom:.4rem; color:#18181b !important; font-size:clamp(1.85rem,3.3vw,3rem); font-variant-numeric:tabular-nums; letter-spacing:-.06em; }\n.cp-stat .cp-eyebrow { margin:0; color:#71717a !important; font-size:.69rem; }\n.cp-dot-bg { background-image:radial-gradient(rgba(24,24,27,.17) 1px,transparent 1px); background-size:16px 16px; }\n\n/* Magic UI Marquee: repeated masked track. */\n.cp-layout-marquee > div { width:100%; max-width:none; mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent); }\n.cp-marquee-track { gap:1rem; padding:.5rem; }\n.cp-marquee-item { padding:.75rem 1.1rem; border:1px solid rgba(24,24,27,.08); border-radius:.5rem; color:#52525b; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.03); font-size:.875rem; }\n.cp-marquee-item .cp-lead { margin:0; color:inherit !important; font-size:inherit; }\n\n/* Aurora is contained in a single CTA card, rather than washing the entire page blue. */\n.cp-layout-magic-cta > div { max-width:900px; }\n.cp-aurora { overflow:hidden; background-color:#09090b !important; background-image:none !important; animation:none !important; }\n.cp-cta-panel { position:relative; overflow:hidden; padding:clamp(2.5rem,6vw,5rem) 1.5rem; border:1px solid rgba(255,255,255,.11); border-radius:1rem; background:#09090b; text-align:center; box-shadow:0 24px 80px rgba(24,24,27,.25); }\n.cp-cta-panel::before, .cp-aurora::before { position:absolute; z-index:0; inset:-50%; content:''; background:conic-gradient(from 90deg at 50% 50%,#09090b 0deg,#9c40ff 85deg,#ffaa40 145deg,#09090b 230deg,#3b0764 310deg,#09090b 360deg); filter:blur(58px); opacity:.7; animation:pb-aurora 14s ease-in-out infinite alternate; }\n.cp-cta-panel .cp-title { color:#fff; }\n.cp-cta-panel .cp-lead { color:#d4d4d8 !important; }\n.cp-cta-panel .cp-gradient-text { background-image:linear-gradient(90deg,#fff,#e9d5ff,#fdba74,#fff); }\n\n/* Compatibility styling for the first saved CTA preset (before named layouts existed). */\n.cp-section.cp-dark.cp-aurora:not(.cp-layout-magic-cta) { width:calc(100% - 48px); max-width:900px; margin:3rem auto; border:1px solid rgba(255,255,255,.11); border-radius:1rem; box-shadow:0 24px 80px rgba(24,24,27,.25); }\n.cp-section.cp-dark.cp-aurora:not(.cp-layout-magic-cta) .cp-title { color:#fff !important; text-align:center !important; }\n.cp-section.cp-dark.cp-aurora:not(.cp-layout-magic-cta) .cp-title.cp-gradient-text { display:block; }\n.cp-section.cp-dark.cp-aurora:not(.cp-layout-magic-cta) .cp-lead { color:#d4d4d8 !important; text-align:center !important; }\n\n.cp-pricing-card,.cp-testimonial-card,.cp-team-card,.cp-faq-item,.cp-split-panel { min-width:0; border:1px solid rgba(24,24,27,.09); border-radius:.75rem; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.03); }\n.cp-layout-pricing > div,.cp-layout-testimonials > div,.cp-layout-team > div,.cp-layout-faq > div { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem !important; }\n.cp-pricing-card { padding:1.75rem; }\n.cp-pricing-card:nth-child(2) { border-color:rgba(156,64,255,.4); box-shadow:0 18px 45px rgba(156,64,255,.13); transform:translateY(-.5rem); }\n.cp-pricing-card .cp-title { font-size:2.75rem !important; }\n.cp-testimonial-card { padding:1.5rem; }\n.cp-testimonial-card .cp-lead { min-height:5rem; color:#27272a !important; font-size:1rem; }\n.cp-testimonial-card .cp-eyebrow { margin:1rem 0 0; color:#71717a !important; }\n.cp-team-card { padding:1.5rem; text-align:center; }\n.cp-team-card::before { display:block; width:3.5rem; height:3.5rem; margin:0 auto 1rem; border-radius:999px; content:''; background:linear-gradient(135deg,#e9d5ff,#fdba74); }\n.cp-team-card .cp-title { font-size:1.125rem !important; }\n.cp-team-card .cp-eyebrow { margin:0; }\n.cp-faq-item { padding:1.25rem; box-shadow:none; }\n.cp-faq-item .cp-eyebrow { margin-bottom:.45rem; color:#18181b !important; font-size:.9rem; letter-spacing:0; text-transform:none; }\n.cp-faq-item .cp-lead { margin:0; font-size:.9rem; }\n.cp-layout-split > div { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); align-items:center; gap:4rem !important; }\n.cp-split-panel { padding:0; border:0; background:transparent; box-shadow:none; }\n.cp-split-panel .cp-title { font-size:clamp(2rem,4vw,3.75rem); }\n.cp-split-panel:nth-child(2) { min-height:330px; border:1px solid rgba(24,24,27,.09); border-radius:1rem; background:radial-gradient(circle at 24% 24%,#fdba74 0 2px,transparent 2.5px) 0 0/22px 22px,radial-gradient(ellipse at 70% 40%,rgba(156,64,255,.5),transparent 47%),#18181b; box-shadow:0 22px 50px rgba(24,24,27,.16); }\n\n@keyframes pb-aurora { from { transform:translate3d(-4%,-3%,0) rotate(-10deg) scale(1.05); } to { transform:translate3d(5%,4%,0) rotate(13deg) scale(1.2); } }\n@container (max-width:720px) {\n  .cp-layout-bento > div,.cp-layout-spotlight > div,.cp-layout-pricing > div,.cp-layout-testimonials > div,.cp-layout-team > div,.cp-layout-faq > div { grid-template-columns:1fr !important; grid-auto-rows:auto !important; }\n  .cp-bento-card { min-height:16rem; }\n  .cp-bento-wide,.cp-bento-tall { grid-column:auto; grid-row:auto; }\n  .cp-layout-stats > div { grid-template-columns:repeat(2,1fr) !important; }\n  .cp-stat:nth-child(2) { border-right:0; }\n  .cp-stat:nth-child(-n+2) { border-bottom:1px solid rgba(24,24,27,.1); }\n  .cp-layout-split > div { grid-template-columns:1fr !important; gap:2rem !important; }\n}\n\n/* Exact registry demos ----------------------------------------------------- */\n.cp-layout-magic-hero > div { max-width:none; }\n.cp-magic-aurora-text { display:flex; align-items:baseline; justify-content:center; gap:.18em; width:100%; margin:0; color:#202020; font-family:var(--pb-font); font-size:clamp(2.25rem,5vw,4.5rem); font-weight:700; letter-spacing:-.05em; line-height:1; white-space:nowrap; }\n.cp-magic-aurora-text strong { color:transparent; background:linear-gradient(135deg,var(--cp-aurora-colors,#FF0080,#7928CA,#0070F3,#38bdf8,#FF0080)) 0 50%/200% auto; -webkit-background-clip:text; background-clip:text; animation:pb-aurora-text var(--cp-aurora-duration,10s) linear infinite; }\n\n.cp-layout-bento > div { max-width:1024px; }\n.cp-bento-card { isolation:isolate; min-height:22rem; background:#fff !important; }\n.cp-bento-card::before { display:none; }\n.cp-bento-card > [builder-element=\"BlockElement\"]:first-child { position:absolute; z-index:0; inset:0; }\n.cp-bento-card > [builder-element=\"BlockElement\"]:not(:first-child) { position:relative; z-index:2; }\n.cp-bento-card > [builder-element=\"BlockElement\"]:nth-last-child(3) { margin-top:auto; }\n.cp-bento-visual { position:absolute; inset:0; overflow:hidden; pointer-events:none; }\n.cp-feature-icon { position:absolute; z-index:3; bottom:9.2rem; left:2rem; display:flex; width:3rem; height:3rem; align-items:center; justify-content:center; color:#3f3f46; }\n.cp-feature-icon svg { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }\n\n.cp-file-marquee { top:2.5rem; bottom:auto; display:flex; height:13rem; gap:.75rem; padding:.5rem; mask-image:linear-gradient(to top,transparent 2%,#000 62%); }\n.cp-file-track { display:flex; flex-shrink:0; justify-content:space-around; gap:.75rem; animation:cp-magic-marquee var(--cp-marquee-duration,40s) linear infinite; }\n.cp-file-track.is-reverse { animation-direction:reverse; }\n.cp-file-marquee.pause-on-hover:hover .cp-file-track { animation-play-state:paused; }\n.cp-file-marquee.is-vertical { flex-direction:column; }\n.cp-file-marquee.is-vertical .cp-file-track { flex-direction:column; animation-name:cp-magic-marquee-vertical; }\n.cp-file-card { width:8rem; min-height:10rem; margin:0; padding:1rem; overflow:hidden; border:1px solid rgba(9,9,11,.1); border-radius:.75rem; background:rgba(9,9,11,.015); filter:blur(1px); transition:filter .3s ease,background .3s ease; }\n.cp-file-card:hover { background:rgba(9,9,11,.05); filter:none; }\n.cp-file-card figcaption { color:#3f3f46; font-size:.8rem; font-weight:600; }\n.cp-file-card blockquote { margin:.55rem 0 0; color:#a1a1aa; font-size:.68rem; line-height:1.4; }\n\n.cp-notification-list { top:1rem; right:.5rem; left:auto; width:78%; height:14rem; padding:.75rem; mask-image:linear-gradient(to top,transparent 4%,#000 56%); transform:scale(.86); transform-origin:top right; transition:transform .3s ease; }\n.cp-bento-card:hover .cp-notification-list { transform:scale(.98); }\n.cp-notification { display:flex; gap:.75rem; align-items:center; margin-bottom:.65rem; padding:.85rem 1rem; border:1px solid rgba(9,9,11,.08); border-radius:1rem; background:rgba(255,255,255,.96); box-shadow:0 0 0 1px rgba(0,0,0,.03),0 2px 4px rgba(0,0,0,.05),0 12px 24px rgba(0,0,0,.05); opacity:0; transform:scale(0); transform-origin:center top; animation:cp-animated-list-in .55s cubic-bezier(.16,1,.3,1) calc(var(--cp-list-index,0) * var(--cp-list-delay,1000ms)) forwards; }\n.cp-notification-icon { display:flex; flex:0 0 2.25rem; height:2.25rem; align-items:center; justify-content:center; border-radius:.65rem; background:#60a5fa; color:#fff; font-size:.85rem; }\n.cp-notification strong { display:inline; color:#52525b; font-size:.82rem; font-style:normal; }\n.cp-notification small { color:#a1a1aa; font-size:.65rem; }\n.cp-notification em { display:block; margin-top:.15rem; color:#71717a; font-size:.72rem; font-style:normal; }\n\n.cp-beam-demo { top:.75rem; right:.5rem; left:.5rem; bottom:auto; height:15rem; mask-image:linear-gradient(to top,transparent 1%,#000 52%); transform:scale(.92); transition:transform .3s ease; }\n.cp-bento-card:hover .cp-beam-demo { transform:scale(1); }\n.cp-beams { position:absolute; z-index:0; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }\n.cp-beams path { fill:none; stroke-linecap:round; stroke-width:var(--cp-beam-width,2); }\n.cp-beam-path { stroke:var(--cp-beam-path,#a1a1aa); stroke-opacity:var(--cp-beam-opacity,.2); }\n.cp-beams .cp-beam-pulse { stroke-opacity:1; }\n.cp-beam-network { position:relative; z-index:1; display:flex; width:100%; height:100%; max-width:32rem; margin:auto; align-items:stretch; justify-content:space-between; gap:2.5rem; padding:.5rem 1rem; }\n.cp-beam-column { display:flex; flex-direction:column; justify-content:center; }\n.cp-beam-outputs { gap:.45rem; }\n.cp-beam-node { display:flex; width:3rem; height:3rem; flex:0 0 3rem; align-items:center; justify-content:center; padding:.7rem; border:2px solid #e4e4e7; border-radius:999px; background:#fff; box-shadow:0 0 20px -12px rgba(0,0,0,.8); color:#18181b; }\n.cp-beam-node-large { width:4rem; height:4rem; flex-basis:4rem; padding:.85rem; }\n.cp-beam-node svg { display:block; width:100%; height:100%; }\n\n.cp-calendar-demo { top:2.5rem; right:0; left:auto; bottom:auto; width:92%; height:13rem; mask-image:linear-gradient(to top,transparent 2%,#000 58%); transform:scale(.78); transform-origin:top right; transition:transform .3s ease; }\n.cp-bento-card:hover .cp-calendar-demo { transform:scale(.9); }\n.cp-calendar-card { width:17.5rem; padding:.75rem; border:1px solid rgba(9,9,11,.1); border-radius:.5rem; background:#fff; box-shadow:0 8px 24px rgba(24,24,27,.06); color:#18181b; }\n.cp-calendar-caption { position:relative; display:flex; height:1.75rem; margin-bottom:.5rem; align-items:center; justify-content:center; }\n.cp-calendar-caption strong { font-size:.875rem; font-weight:500; }\n.cp-calendar-caption button { position:absolute; display:flex; width:1.75rem; height:1.75rem; padding:0; align-items:center; justify-content:center; border:1px solid #e4e4e7; border-radius:.375rem; background:transparent; color:#71717a; font:inherit; font-size:1.1rem; opacity:.65; }\n.cp-calendar-caption button:first-child { left:0; }.cp-calendar-caption button:last-child { right:0; }\n.cp-calendar-week,.cp-calendar-days { display:grid; grid-template-columns:repeat(7,2rem); gap:0; }\n.cp-calendar-week span,.cp-calendar-days span { display:flex; width:2rem; height:2rem; align-items:center; justify-content:center; border-radius:.375rem; color:#18181b; font-size:.75rem; }\n.cp-calendar-week span { color:#71717a; font-weight:400; }\n.cp-calendar-days .is-selected { color:#fafafa; background:#18181b; }\n\n@keyframes pb-aurora-text { to { background-position:300% 50%; } }\n@keyframes cp-magic-marquee { from { transform:translateX(0); } to { transform:translateX(calc(-100% - .75rem)); } }\n@keyframes cp-magic-marquee-vertical { from { transform:translateY(0); } to { transform:translateY(calc(-100% - .75rem)); } }\n@keyframes cp-animated-list-in { 0% { opacity:0; transform:scale(0); } 70% { opacity:1; transform:scale(1.035); } 100% { opacity:1; transform:scale(1); } }\n@media (prefers-reduced-motion:reduce) { .cp-magic-aurora-text strong,.cp-file-track { animation:none !important; } .cp-beams animate { display:none; } .cp-notification { animation:none !important; opacity:1; transform:none; } }\n@container (max-width:720px) { .cp-magic-aurora-text { font-size:clamp(2.25rem,11cqw,4rem); white-space:normal; } }\n\n/* Magic UI RetroGrid demo: exact intrinsic 500px component frame and configurable registry props. */\n.cp-retro-grid-demo { position:relative; display:flex; width:100%; height:var(--cp-retro-height,500px); min-width:0; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; border:1px solid #e4e4e7; border-radius:.5rem; background:#fff; container-type:inline-size; }\n.cp-retro-grid-title { position:relative; z-index:10; pointer-events:none; color:transparent; background:linear-gradient(to bottom,#ffd319,#ff2975,#8c1eff); -webkit-background-clip:text; background-clip:text; font-size:4.5rem; font-weight:700; letter-spacing:-.05em; line-height:1; text-align:center; white-space:pre-wrap; }\n.cp-retro-grid { position:absolute; inset:0; overflow:hidden; opacity:var(--cp-retro-opacity,.5); perspective:200px; }\n.cp-retro-grid-rotation { position:absolute; inset:0; transform:rotateX(var(--cp-retro-angle,65deg)); }\n.cp-retro-grid-scroll { position:absolute; inset:0; width:600vw; height:300vh; margin-left:-200%; transform:translateY(-50%); transform-origin:100% 0 0; background-image:linear-gradient(to right,var(--cp-retro-light,#808080) 1px,transparent 0),linear-gradient(to bottom,var(--cp-retro-light,#808080) 1px,transparent 0); background-repeat:repeat; background-size:var(--cp-retro-cell,60px) var(--cp-retro-cell,60px); animation:cp-retro-grid-scroll 15s linear infinite; }\n.cp-retro-grid-fade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.94) 24%,transparent 90%); }\n@keyframes cp-retro-grid-scroll { from { transform:translateY(-50%); } to { transform:translateY(0); } }\n@container (max-width:640px) { .cp-retro-grid-title { font-size:clamp(3rem,14cqw,4.5rem); } }\n@media (prefers-color-scheme:dark) { .cp-retro-grid-scroll { background-image:linear-gradient(to right,var(--cp-retro-dark,#808080) 1px,transparent 0),linear-gradient(to bottom,var(--cp-retro-dark,#808080) 1px,transparent 0); } }\n@media (prefers-reduced-motion:reduce) { .cp-retro-grid-scroll { animation:none; transform:translateY(-50%); } }\n";
-
-/***/ }),
-
-/***/ "./node_modules/html-to-image/es/apply-style.js":
-/*!******************************************************!*\
-  !*** ./node_modules/html-to-image/es/apply-style.js ***!
-  \******************************************************/
+/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/apply-style.js":
+/*!************************************************************************************************************************!*\
+  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/apply-style.js ***!
+  \************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -47,10 +36,10 @@ function applyStyle(node, options) {
 
 /***/ }),
 
-/***/ "./node_modules/html-to-image/es/clone-node.js":
-/*!*****************************************************!*\
-  !*** ./node_modules/html-to-image/es/clone-node.js ***!
-  \*****************************************************/
+/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-node.js":
+/*!***********************************************************************************************************************!*\
+  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-node.js ***!
+  \***********************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -58,10 +47,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   cloneNode: () => (/* binding */ cloneNode)
 /* harmony export */ });
-/* harmony import */ var _clone_pseudos__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./clone-pseudos */ "./node_modules/html-to-image/es/clone-pseudos.js");
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util */ "./node_modules/html-to-image/es/util.js");
-/* harmony import */ var _mimes__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./mimes */ "./node_modules/html-to-image/es/mimes.js");
-/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./dataurl */ "./node_modules/html-to-image/es/dataurl.js");
+/* harmony import */ var _clone_pseudos__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./clone-pseudos */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-pseudos.js");
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
+/* harmony import */ var _mimes__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./mimes */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js");
+/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./dataurl */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js");
 
 
 
@@ -249,10 +238,10 @@ async function cloneNode(node, options, isRoot) {
 
 /***/ }),
 
-/***/ "./node_modules/html-to-image/es/clone-pseudos.js":
-/*!********************************************************!*\
-  !*** ./node_modules/html-to-image/es/clone-pseudos.js ***!
-  \********************************************************/
+/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-pseudos.js":
+/*!**************************************************************************************************************************!*\
+  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-pseudos.js ***!
+  \**************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -260,7 +249,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   clonePseudoElements: () => (/* binding */ clonePseudoElements)
 /* harmony export */ });
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./util */ "./node_modules/html-to-image/es/util.js");
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./util */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
 
 function formatCSSText(style) {
     const content = style.getPropertyValue('content');
@@ -307,10 +296,10 @@ function clonePseudoElements(nativeNode, clonedNode, options) {
 
 /***/ }),
 
-/***/ "./node_modules/html-to-image/es/dataurl.js":
-/*!**************************************************!*\
-  !*** ./node_modules/html-to-image/es/dataurl.js ***!
-  \**************************************************/
+/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js":
+/*!********************************************************************************************************************!*\
+  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js ***!
+  \********************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -400,10 +389,10 @@ async function resourceToDataURL(resourceUrl, contentType, options) {
 
 /***/ }),
 
-/***/ "./node_modules/html-to-image/es/embed-images.js":
-/*!*******************************************************!*\
-  !*** ./node_modules/html-to-image/es/embed-images.js ***!
-  \*******************************************************/
+/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-images.js":
+/*!*************************************************************************************************************************!*\
+  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-images.js ***!
+  \*************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -411,10 +400,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   embedImages: () => (/* binding */ embedImages)
 /* harmony export */ });
-/* harmony import */ var _embed_resources__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./embed-resources */ "./node_modules/html-to-image/es/embed-resources.js");
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util */ "./node_modules/html-to-image/es/util.js");
-/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./dataurl */ "./node_modules/html-to-image/es/dataurl.js");
-/* harmony import */ var _mimes__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./mimes */ "./node_modules/html-to-image/es/mimes.js");
+/* harmony import */ var _embed_resources__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./embed-resources */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-resources.js");
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./util */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
+/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./dataurl */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js");
+/* harmony import */ var _mimes__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./mimes */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js");
 
 
 
@@ -491,10 +480,10 @@ async function embedImages(clonedNode, options) {
 
 /***/ }),
 
-/***/ "./node_modules/html-to-image/es/embed-resources.js":
-/*!**********************************************************!*\
-  !*** ./node_modules/html-to-image/es/embed-resources.js ***!
-  \**********************************************************/
+/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-resources.js":
+/*!****************************************************************************************************************************!*\
+  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-resources.js ***!
+  \****************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -505,9 +494,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   parseURLs: () => (/* binding */ parseURLs),
 /* harmony export */   shouldEmbed: () => (/* binding */ shouldEmbed)
 /* harmony export */ });
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./util */ "./node_modules/html-to-image/es/util.js");
-/* harmony import */ var _mimes__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./mimes */ "./node_modules/html-to-image/es/mimes.js");
-/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./dataurl */ "./node_modules/html-to-image/es/dataurl.js");
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./util */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
+/* harmony import */ var _mimes__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./mimes */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js");
+/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./dataurl */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js");
 
 
 
@@ -577,10 +566,10 @@ async function embedResources(cssText, baseUrl, options) {
 
 /***/ }),
 
-/***/ "./node_modules/html-to-image/es/embed-webfonts.js":
-/*!*********************************************************!*\
-  !*** ./node_modules/html-to-image/es/embed-webfonts.js ***!
-  \*********************************************************/
+/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-webfonts.js":
+/*!***************************************************************************************************************************!*\
+  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-webfonts.js ***!
+  \***************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -589,9 +578,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   embedWebFonts: () => (/* binding */ embedWebFonts),
 /* harmony export */   getWebFontCSS: () => (/* binding */ getWebFontCSS)
 /* harmony export */ });
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./util */ "./node_modules/html-to-image/es/util.js");
-/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./dataurl */ "./node_modules/html-to-image/es/dataurl.js");
-/* harmony import */ var _embed_resources__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./embed-resources */ "./node_modules/html-to-image/es/embed-resources.js");
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./util */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
+/* harmony import */ var _dataurl__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./dataurl */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/dataurl.js");
+/* harmony import */ var _embed_resources__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./embed-resources */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-resources.js");
 
 
 
@@ -800,10 +789,10 @@ async function embedWebFonts(clonedNode, options) {
 
 /***/ }),
 
-/***/ "./node_modules/html-to-image/es/index.js":
-/*!************************************************!*\
-  !*** ./node_modules/html-to-image/es/index.js ***!
-  \************************************************/
+/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/index.js":
+/*!******************************************************************************************************************!*\
+  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/index.js ***!
+  \******************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -817,11 +806,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   toPng: () => (/* binding */ toPng),
 /* harmony export */   toSvg: () => (/* binding */ toSvg)
 /* harmony export */ });
-/* harmony import */ var _clone_node__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./clone-node */ "./node_modules/html-to-image/es/clone-node.js");
-/* harmony import */ var _embed_images__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./embed-images */ "./node_modules/html-to-image/es/embed-images.js");
-/* harmony import */ var _apply_style__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./apply-style */ "./node_modules/html-to-image/es/apply-style.js");
-/* harmony import */ var _embed_webfonts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./embed-webfonts */ "./node_modules/html-to-image/es/embed-webfonts.js");
-/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./util */ "./node_modules/html-to-image/es/util.js");
+/* harmony import */ var _clone_node__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./clone-node */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/clone-node.js");
+/* harmony import */ var _embed_images__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./embed-images */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-images.js");
+/* harmony import */ var _apply_style__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./apply-style */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/apply-style.js");
+/* harmony import */ var _embed_webfonts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./embed-webfonts */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/embed-webfonts.js");
+/* harmony import */ var _util__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./util */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js");
 
 
 
@@ -885,10 +874,10 @@ async function getFontEmbedCSS(node, options = {}) {
 
 /***/ }),
 
-/***/ "./node_modules/html-to-image/es/mimes.js":
-/*!************************************************!*\
-  !*** ./node_modules/html-to-image/es/mimes.js ***!
-  \************************************************/
+/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js":
+/*!******************************************************************************************************************!*\
+  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/mimes.js ***!
+  \******************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -923,10 +912,10 @@ function getMimeType(url) {
 
 /***/ }),
 
-/***/ "./node_modules/html-to-image/es/util.js":
-/*!***********************************************!*\
-  !*** ./node_modules/html-to-image/es/util.js ***!
-  \***********************************************/
+/***/ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js":
+/*!*****************************************************************************************************************!*\
+  !*** ../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/util.js ***!
+  \*****************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -1139,6 +1128,17 @@ const isInstanceOfElement = (node, instance) => {
         isInstanceOfElement(nodePrototype, instance));
 };
 //# sourceMappingURL=util.js.map
+
+/***/ }),
+
+/***/ "../../themes/standard/1_column_layout/ink-design-kit.css":
+/*!****************************************************************!*\
+  !*** ../../themes/standard/1_column_layout/ink-design-kit.css ***!
+  \****************************************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = "/* Ink Builder design kit — canonical CSS (THE single source of truth for the .cp-* vocabulary).\n   Imported by the builder (webpack asset/source) and injected INLINE into the canvas + panel;\n   copied to public/page_builder_theme/ink-design-kit.css and linked on published pages +\n   classic previews. --cp-* tokens alias --pb-* for legacy page CSS. */\n/* The default icon library is Material Symbols: icons are font ligatures, so published output and\n   classic previews need the font the canvas already loads. Lucide and Phosphor ship as vendored\n   inline SVGs and need nothing. */\n@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&display=block');\n:root {\n  --pb-accent: var(--cp-accent, #2563eb);\n  --pb-accent-2: var(--cp-accent-2, #7c3aed);\n  --pb-text: var(--cp-text, #111827);\n  --pb-muted: var(--cp-muted, #6b7280);\n  --pb-lead: var(--cp-lead, #4b5563);\n  --pb-surface: var(--cp-surface, #ffffff);\n  --pb-dark: #0b0f1a;\n  --pb-card: #1e293b;\n  --pb-border: var(--cp-border, rgba(148, 163, 184, 0.18));\n  --pb-font: var(--cp-display-font, inherit);\n  --pb-btn-bg: var(--cp-btn-bg, #2563eb);\n  --pb-btn-text: var(--cp-btn-text, #ffffff);\n}\n.ink-builder-content { width:100%; min-width:0; color:#18181b; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif; line-height:1.5; isolation:isolate; }\n.ink-builder-content *,.ink-builder-content *::before,.ink-builder-content *::after { box-sizing:border-box; }\n.ink-builder-content h1,.ink-builder-content h2,.ink-builder-content h3,.ink-builder-content h4,.ink-builder-content h5,.ink-builder-content h6,.ink-builder-content p,.ink-builder-content figure,.ink-builder-content blockquote { margin:0; }\n.ink-builder-content img,.ink-builder-content svg,.ink-builder-content video,.ink-builder-content canvas { display:block; max-width:100%; }\n.ink-builder-content [builder-element] { min-width:0; }\n.ink-builder-content [builder-element=\"BlockElement\"] { container-type:inline-size; }\n.pb-container { display:var(--pb-display,flex); width:min(var(--pb-width-d,100%),100%); min-height:var(--pb-min-height-d,auto); margin-inline:auto; flex-direction:var(--pb-direction-d,row); flex-wrap:var(--pb-wrap-d,nowrap); align-items:var(--pb-align-d,stretch); align-content:var(--pb-align-content-d,stretch); justify-content:var(--pb-justify-d,flex-start); gap:var(--pb-gap-d,0); overflow:var(--pb-overflow,visible); }\n.pb-container > [builder-element=\"BlockElement\"] { min-width:0; }\n@container (max-width:1024px) { .pb-container { width:min(var(--pb-width-t,var(--pb-width-d,100%)),100%); min-height:var(--pb-min-height-t,var(--pb-min-height-d,auto)); flex-direction:var(--pb-direction-t,var(--pb-direction-d,row)); flex-wrap:var(--pb-wrap-t,var(--pb-wrap-d,nowrap)); align-items:var(--pb-align-t,var(--pb-align-d,stretch)); align-content:var(--pb-align-content-t,var(--pb-align-content-d,stretch)); justify-content:var(--pb-justify-t,var(--pb-justify-d,flex-start)); gap:var(--pb-gap-t,var(--pb-gap-d,0)); } }\n@container (max-width:767px) { .pb-container { width:min(var(--pb-width-m,var(--pb-width-t,var(--pb-width-d,100%))),100%); min-height:var(--pb-min-height-m,var(--pb-min-height-t,var(--pb-min-height-d,auto))); flex-direction:var(--pb-direction-m,var(--pb-direction-t,var(--pb-direction-d,row))); flex-wrap:var(--pb-wrap-m,var(--pb-wrap-t,var(--pb-wrap-d,nowrap))); align-items:var(--pb-align-m,var(--pb-align-t,var(--pb-align-d,stretch))); align-content:var(--pb-align-content-m,var(--pb-align-content-t,var(--pb-align-content-d,stretch))); justify-content:var(--pb-justify-m,var(--pb-justify-t,var(--pb-justify-d,flex-start))); gap:var(--pb-gap-m,var(--pb-gap-t,var(--pb-gap-d,0))); } }\n.cp-section { display: flex; justify-content: center; width: 100%; container-type:inline-size; }\n.cp-section > div { width: 100%; max-width: 1100px; margin-inline: auto; }\n.cp-container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }\n.cp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }\n.cp-bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }\n.cp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }\n.cp-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }\n.cp-dark { color: #cbd5e1; }\n.cp-dark .cp-title, .cp-dark .cp-lead, .cp-dark .cp-eyebrow { color: #f8fafc; }\n.cp-dark .cp-lead, .cp-dark .cp-eyebrow { color: #cbd5e1; }\n.cp-eyebrow { font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pb-muted); text-align: center; margin: 0 0 0.5rem; }\n.cp-title { font-size: 2.5rem; line-height: 1.2; color: var(--pb-text); font-family: var(--pb-font); text-align: center; margin: 0 0 0.5rem; }\n.cp-lead { font-size: 1.125rem; line-height: 1.6; color: var(--pb-lead); text-align: center; margin: 0 0 1rem; }\n.cp-gradient-text { background-image: linear-gradient(90deg, var(--pb-accent), var(--pb-accent-2), var(--pb-accent)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: pb-gradient 8s linear infinite; }\n.cp-shiny-text { background-image: linear-gradient(90deg, var(--pb-accent), var(--pb-accent-2), var(--pb-accent), var(--pb-accent-2)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: pb-shine-text 4s linear infinite; }\n.cp-btn, .cp-btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border: 1px solid color-mix(in srgb, var(--pb-accent) 30%, transparent); border-radius: 9999px; cursor: pointer; color: var(--pb-btn-text); background-color: var(--pb-btn-bg); text-decoration: none; font-size: 16px; line-height: 1.4; transition: transform 300ms ease, box-shadow 300ms ease; }\n.cp-btn:hover, .cp-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px color-mix(in srgb, var(--pb-accent) 25%, transparent); }\n.cp-link-button { border: 0; background: transparent; color: var(--pb-text); padding: 0; box-shadow: none; font-size: 0.875rem; font-weight: 500; }\n.cp-link-button::after { content: '→'; margin-left: 0.5rem; transition: transform 300ms ease; }\n.cp-link-button:hover { color: var(--pb-accent); box-shadow: none; }\n.cp-link-button:hover::after { transform: translateX(0.25rem); }\n.cp-btn-ghost { display: inline-block; padding: 12px 24px; border: 1px solid color-mix(in srgb, var(--pb-accent) 40%, transparent); border-radius: 9999px; cursor: pointer; color: var(--pb-accent); background: transparent; text-decoration: none; font-size: 16px; line-height: 1.4; }\n.cp-shimmer-button { position: relative; isolation: isolate; overflow: hidden; border-color: rgba(255,255,255,.1); background: #000; box-shadow: inset 0 -8px 10px rgba(255,255,255,.12); animation: none; }\n.cp-shimmer-button::before { content: ''; position: absolute; z-index: -2; inset: -150%; background: conic-gradient(from 270deg, transparent 0deg, rgba(255,255,255,.95) 90deg, transparent 90deg); animation: pb-spin 3s linear infinite; }\n.cp-shimmer-button::after { content: ''; position: absolute; z-index: -1; inset: .05em; border-radius: inherit; background: #000; }\n.cp-shimmer-button:hover { box-shadow: inset 0 -6px 10px rgba(255,255,255,.25); }\n.cp-pulsating-button { animation: pb-pulse 2s ease-out infinite; }\n.cp-card { border-radius: 16px; background: var(--pb-surface); border: 1px solid var(--pb-border); padding: 24px; box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 2px 4px rgba(0,0,0,.05), 0 12px 24px rgba(0,0,0,.05); }\n.cp-cell { flex: 1 1 0; min-width: 240px; }\n.cp-spotlight-card { position: relative; overflow: hidden; min-height: 220px; border-radius: 16px; padding: 24px; background: linear-gradient(var(--pb-surface), var(--pb-surface)) padding-box, linear-gradient(135deg, var(--pb-accent), var(--pb-accent-2)) border-box; border: 1px solid transparent; box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 12px 24px rgba(15,23,42,.05); transition: transform 300ms ease, box-shadow 300ms ease; }\n.cp-spotlight-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(15,23,42,.12); }\n.cp-shine-border { position: relative; }\n.cp-bento-card { position: relative; overflow: hidden; min-height: 352px; border-radius: 12px; background: var(--pb-surface); border: 1px solid var(--pb-border); padding: 16px; box-shadow: 0 0 0 1px rgba(0,0,0,.03), 0 2px 4px rgba(0,0,0,.05), 0 12px 24px rgba(0,0,0,.05); transition: transform 300ms ease, box-shadow 300ms ease; }\n.cp-bento-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: rgba(0,0,0,0); transition: background 300ms ease; }\n.cp-bento-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(0,0,0,.04), 0 12px 24px rgba(0,0,0,.08); }\n.cp-bento-card:hover::after { background: rgba(0,0,0,.03); }\n.cp-bento-card .cp-link-button { position: absolute; z-index: 2; bottom: 16px; left: 16px; opacity: 0; transform: translateY(10px); transition: opacity 300ms ease, transform 300ms ease; }\n.cp-bento-card:hover .cp-link-button { opacity: 1; transform: translateY(0); }\n.cp-bento-wide { grid-column: span 2; }\n.cp-bento-tall { grid-row: span 2; }\n.cp-card-dot { width: 8px; height: 8px; border-radius: 9999px; background: linear-gradient(135deg, var(--pb-accent), var(--pb-accent-2)); margin-bottom: 12px; }\n.cp-stat { border-radius: 14px; background: var(--pb-card); padding: 24px; text-align: center; }\n.cp-stat .cp-stat-num { font-size: 2rem; font-weight: 700; color: #fff; }\n.cp-stat .cp-stat-label { color: var(--pb-muted); margin-top: 4px; }\n.cp-list { margin: 0 0 1rem; padding-left: 1.25rem; line-height: 1.7; }\n.cp-marquee { overflow: hidden; }\n.cp-marquee-track { display: flex; width: max-content; gap: 16px; padding: 8px; animation: pb-marquee 40s linear infinite; }\n.cp-marquee-track:hover { animation-play-state: paused; }\n.cp-marquee-item { display: inline-flex; align-items: center; padding: 12px 20px; white-space: nowrap; color: var(--pb-muted); font-size: 1.125rem; font-weight: 600; }\n.cp-aurora { position: relative; overflow: hidden; background-image: radial-gradient(1200px 800px at 20% 20%, color-mix(in srgb, var(--pb-accent) 35%, transparent), transparent 60%), radial-gradient(1000px 700px at 80% 30%, color-mix(in srgb, var(--pb-accent-2) 35%, transparent), transparent 55%), radial-gradient(900px 700px at 50% 90%, color-mix(in srgb, #0ea5e9 22%, transparent), transparent 60%); background-size: 200% 200%; background-position: 0% 50%; animation: pb-aurora 14s ease-in-out infinite alternate; }\n.cp-grid-bg { background-image: linear-gradient(color-mix(in srgb, var(--pb-muted) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--pb-muted) 14%, transparent) 1px, transparent 1px); background-size: 40px 40px; }\n.cp-dot-bg { background-image: radial-gradient(color-mix(in srgb, var(--pb-muted) 35%, transparent) 1px, transparent 1px); background-size: 22px 22px; }\n.cp-noise { background-image: url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27120%27 height=%27120%27 filter=%27url(%23n)%27 opacity=%270.35%27/%3E%3C/svg%3E\"); }\n@keyframes pb-aurora { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }\n@keyframes pb-shine-text { 0% { background-position: 200% 50%; } 100% { background-position: -200% 50%; } }\n@keyframes pb-gradient { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }\n@keyframes pb-spin { to { transform: rotate(360deg); } }\n@keyframes pb-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }\n@keyframes pb-pulse { 0% { box-shadow: 0 0 0 0 var(--pb-pulse-ring, rgba(37, 99, 235, 0.45)); } 70% { box-shadow: 0 0 0 16px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }\n@keyframes pb-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }\n@media (prefers-reduced-motion: reduce) {\n  [class*=\"cp-aurora\"], [class*=\"cp-gradient-text\"], [class*=\"cp-shiny-text\"], [class*=\"cp-shimmer-button\"], [class*=\"cp-pulsating-button\"], [class*=\"cp-marquee-track\"] { animation: none !important; }\n}\n@container (max-width: 720px) {\n  .cp-section > div { max-width: none; }\n  .cp-bento-card { min-height: 240px; }\n  .cp-bento-card .cp-link-button { opacity: 1; transform: none; }\n  .cp-spotlight-card { min-height: 0; }\n}\n\n/* Magic UI fidelity pass: source-level CSS equivalents of the registry components. */\n.cp-section { position:relative; isolation:isolate; }\n.cp-section > div { position:relative; z-index:1; width:min(100%,1100px); }\n.cp-eyebrow { font-size:.75rem; font-weight:600; letter-spacing:.12em; }\n.cp-title { color:#18181b; font-size:clamp(2rem,4vw,4.25rem); font-weight:700; letter-spacing:-.055em; line-height:1.02; }\n.cp-lead { color:#52525b; }\n.cp-gradient-text { display:inline-block; background-image:linear-gradient(90deg,#ffaa40,#9c40ff,#ffaa40); }\n\n/* Animated Gradient Text plus Grid Pattern hero. */\n.cp-layout-magic-hero { overflow:hidden; }\n.cp-layout-magic-hero > div { max-width:820px; }\n.cp-layout-magic-hero .cp-hero-panel { text-align:center; }\n.cp-layout-magic-hero .cp-eyebrow { display:inline-flex; padding:.42rem .7rem; border:1px solid rgba(24,24,27,.1); border-radius:999px; background:rgba(255,255,255,.72); box-shadow:0 1px 2px rgba(0,0,0,.04); }\n.cp-layout-magic-hero .cp-title { max-width:780px; margin-inline:auto; }\n.cp-layout-magic-hero .cp-lead { max-width:570px; margin-inline:auto; color:#52525b !important; }\n.cp-layout-magic-hero .cp-eyebrow { color:#71717a !important; }\n.cp-layout-magic-hero.cp-grid-bg { background-image:linear-gradient(rgba(24,24,27,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(24,24,27,.055) 1px,transparent 1px); background-size:32px 32px; mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent); }\n\n/* Direct translation of BentoGrid/BentoCard: three columns, 22rem rows, visual backgrounds. */\n.cp-layout-bento > div { grid-template-columns:repeat(3,minmax(0,1fr)) !important; grid-auto-rows:22rem !important; }\n.cp-bento-card { display:flex; min-width:0; flex-direction:column; justify-content:flex-end; padding:1rem; border:1px solid rgba(24,24,27,.03); border-radius:.75rem; background:#fff; }\n.cp-bento-card::before { position:absolute; inset:0; z-index:-1; content:''; opacity:.9; background:radial-gradient(circle at 20% 20%,rgba(156,64,255,.2),transparent 34%),radial-gradient(circle at 82% 78%,rgba(255,170,64,.22),transparent 38%),linear-gradient(135deg,#fafafa,#fff); transition:transform .35s ease,opacity .35s ease; }\n.cp-bento-card:nth-child(2)::before { background:repeating-linear-gradient(45deg,rgba(24,24,27,.04) 0 1px,transparent 1px 12px),#fff; }\n.cp-bento-card:nth-child(3)::before { background:radial-gradient(circle at 50% 28%,rgba(156,64,255,.16) 0 2px,transparent 2.5px) 0 0/20px 20px,#fff; }\n.cp-bento-card:nth-child(4)::before { background:linear-gradient(140deg,transparent 48%,rgba(255,170,64,.22) 49% 51%,transparent 52%) 0 0/32px 32px,#fff; }\n.cp-bento-card:hover::before { transform:scale(1.07); opacity:1; }\n.cp-bento-card .cp-title { margin-bottom:.2rem; font-size:1.25rem !important; letter-spacing:-.025em; line-height:1.25; }\n.cp-bento-card .cp-lead { margin:0; color:#a1a1aa !important; font-size:.875rem; line-height:1.45; }\n.cp-bento-card .cp-eyebrow { position:absolute; top:1.25rem; left:1.25rem; margin:0; color:#3f3f46 !important; font-size:1.5rem; letter-spacing:0; }\n\n/* MagicCard-style spotlight, using a neutral surface and a coloured radial highlight. */\n.cp-layout-spotlight > div { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }\n.cp-spotlight-card { background:radial-gradient(340px circle at 50% 0%,rgba(156,64,255,.16),transparent 42%),#fff; border:1px solid rgba(24,24,27,.09); }\n.cp-spotlight-card::after { position:absolute; inset:0; pointer-events:none; content:''; background:linear-gradient(135deg,transparent 58%,rgba(255,170,64,.16)); opacity:0; transition:opacity .25s ease; }\n.cp-spotlight-card:hover::after { opacity:1; }\n.cp-spotlight-card .cp-title { font-size:1.25rem !important; letter-spacing:-.025em; line-height:1.25; }\n.cp-spotlight-card .cp-lead { margin-bottom:0; color:#71717a !important; font-size:.95rem; }\n\n/* NumberTicker-inspired stats; quiet white cards instead of a navy band. */\n.cp-layout-stats > div { gap:0 !important; overflow:hidden; border:1px solid rgba(24,24,27,.1); border-radius:.75rem; background:rgba(255,255,255,.84); box-shadow:0 10px 30px rgba(24,24,27,.04); }\n.cp-stat { padding:2rem 1.25rem; border-right:1px solid rgba(24,24,27,.1); border-radius:0; background:transparent; }\n.cp-stat:last-child { border-right:0; }\n.cp-stat .cp-title { margin-bottom:.4rem; color:#18181b !important; font-size:clamp(1.85rem,3.3vw,3rem); font-variant-numeric:tabular-nums; letter-spacing:-.06em; }\n.cp-stat .cp-eyebrow { margin:0; color:#71717a !important; font-size:.69rem; }\n.cp-dot-bg { background-image:radial-gradient(rgba(24,24,27,.17) 1px,transparent 1px); background-size:16px 16px; }\n\n/* Magic UI Marquee: repeated masked track. */\n.cp-layout-marquee > div { width:100%; max-width:none; mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent); }\n.cp-marquee-track { gap:1rem; padding:.5rem; }\n.cp-marquee-item { padding:.75rem 1.1rem; border:1px solid rgba(24,24,27,.08); border-radius:.5rem; color:#52525b; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.03); font-size:.875rem; }\n.cp-marquee-item .cp-lead { margin:0; color:inherit !important; font-size:inherit; }\n\n/* Aurora is contained in a single CTA card, rather than washing the entire page blue. */\n.cp-layout-magic-cta > div { max-width:900px; }\n.cp-aurora { overflow:hidden; background-color:#09090b !important; background-image:none !important; animation:none !important; }\n.cp-cta-panel { position:relative; overflow:hidden; padding:clamp(2.5rem,6vw,5rem) 1.5rem; border:1px solid rgba(255,255,255,.11); border-radius:1rem; background:#09090b; text-align:center; box-shadow:0 24px 80px rgba(24,24,27,.25); }\n.cp-cta-panel::before, .cp-aurora::before { position:absolute; z-index:0; inset:-50%; content:''; background:conic-gradient(from 90deg at 50% 50%,#09090b 0deg,#9c40ff 85deg,#ffaa40 145deg,#09090b 230deg,#3b0764 310deg,#09090b 360deg); filter:blur(58px); opacity:.7; animation:pb-aurora 14s ease-in-out infinite alternate; }\n.cp-cta-panel .cp-title { color:#fff; }\n.cp-cta-panel .cp-lead { color:#d4d4d8 !important; }\n.cp-cta-panel .cp-gradient-text { background-image:linear-gradient(90deg,#fff,#e9d5ff,#fdba74,#fff); }\n\n/* Compatibility styling for the first saved CTA preset (before named layouts existed). */\n.cp-section.cp-dark.cp-aurora:not(.cp-layout-magic-cta) { width:calc(100% - 48px); max-width:900px; margin:3rem auto; border:1px solid rgba(255,255,255,.11); border-radius:1rem; box-shadow:0 24px 80px rgba(24,24,27,.25); }\n.cp-section.cp-dark.cp-aurora:not(.cp-layout-magic-cta) .cp-title { color:#fff !important; text-align:center !important; }\n.cp-section.cp-dark.cp-aurora:not(.cp-layout-magic-cta) .cp-title.cp-gradient-text { display:block; }\n.cp-section.cp-dark.cp-aurora:not(.cp-layout-magic-cta) .cp-lead { color:#d4d4d8 !important; text-align:center !important; }\n\n.cp-pricing-card,.cp-testimonial-card,.cp-team-card,.cp-faq-item,.cp-split-panel { min-width:0; border:1px solid rgba(24,24,27,.09); border-radius:.75rem; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.03); }\n.cp-layout-pricing > div,.cp-layout-testimonials > div,.cp-layout-team > div,.cp-layout-faq > div { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem !important; }\n.cp-pricing-card { padding:1.75rem; }\n.cp-pricing-card:nth-child(2) { border-color:rgba(156,64,255,.4); box-shadow:0 18px 45px rgba(156,64,255,.13); transform:translateY(-.5rem); }\n.cp-pricing-card .cp-title { font-size:2.75rem !important; }\n.cp-testimonial-card { padding:1.5rem; }\n.cp-testimonial-card .cp-lead { min-height:5rem; color:#27272a !important; font-size:1rem; }\n.cp-testimonial-card .cp-eyebrow { margin:1rem 0 0; color:#71717a !important; }\n.cp-team-card { padding:1.5rem; text-align:center; }\n.cp-team-card::before { display:block; width:3.5rem; height:3.5rem; margin:0 auto 1rem; border-radius:999px; content:''; background:linear-gradient(135deg,#e9d5ff,#fdba74); }\n.cp-team-card .cp-title { font-size:1.125rem !important; }\n.cp-team-card .cp-eyebrow { margin:0; }\n.cp-faq-item { padding:1.25rem; box-shadow:none; }\n.cp-faq-item .cp-eyebrow { margin-bottom:.45rem; color:#18181b !important; font-size:.9rem; letter-spacing:0; text-transform:none; }\n.cp-faq-item .cp-lead { margin:0; font-size:.9rem; }\n.cp-layout-split > div { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); align-items:center; gap:4rem !important; }\n.cp-split-panel { padding:0; border:0; background:transparent; box-shadow:none; }\n.cp-split-panel .cp-title { font-size:clamp(2rem,4vw,3.75rem); }\n.cp-split-panel:nth-child(2) { min-height:330px; border:1px solid rgba(24,24,27,.09); border-radius:1rem; background:radial-gradient(circle at 24% 24%,#fdba74 0 2px,transparent 2.5px) 0 0/22px 22px,radial-gradient(ellipse at 70% 40%,rgba(156,64,255,.5),transparent 47%),#18181b; box-shadow:0 22px 50px rgba(24,24,27,.16); }\n\n@keyframes pb-aurora { from { transform:translate3d(-4%,-3%,0) rotate(-10deg) scale(1.05); } to { transform:translate3d(5%,4%,0) rotate(13deg) scale(1.2); } }\n@container (max-width:720px) {\n  .cp-layout-bento > div,.cp-layout-spotlight > div,.cp-layout-pricing > div,.cp-layout-testimonials > div,.cp-layout-team > div,.cp-layout-faq > div { grid-template-columns:1fr !important; grid-auto-rows:auto !important; }\n  .cp-bento-card { min-height:16rem; }\n  .cp-bento-wide,.cp-bento-tall { grid-column:auto; grid-row:auto; }\n  .cp-layout-stats > div { grid-template-columns:repeat(2,1fr) !important; }\n  .cp-stat:nth-child(2) { border-right:0; }\n  .cp-stat:nth-child(-n+2) { border-bottom:1px solid rgba(24,24,27,.1); }\n  .cp-layout-split > div { grid-template-columns:1fr !important; gap:2rem !important; }\n}\n\n/* Exact registry demos ----------------------------------------------------- */\n.cp-layout-magic-hero > div { max-width:none; }\n.cp-magic-aurora-text { display:flex; align-items:baseline; justify-content:center; gap:.18em; width:100%; margin:0; color:#202020; font-family:var(--pb-font); font-size:clamp(2.25rem,5vw,4.5rem); font-weight:700; letter-spacing:-.05em; line-height:1; white-space:nowrap; }\n.cp-magic-aurora-text strong { color:transparent; background:linear-gradient(135deg,var(--cp-aurora-colors,#FF0080,#7928CA,#0070F3,#38bdf8,#FF0080)) 0 50%/200% auto; -webkit-background-clip:text; background-clip:text; animation:pb-aurora-text var(--cp-aurora-duration,10s) linear infinite; }\n\n.cp-layout-bento > div { max-width:1024px; }\n.cp-bento-card { isolation:isolate; min-height:22rem; background:#fff !important; }\n.cp-bento-card::before { display:none; }\n.cp-bento-card > [builder-element=\"BlockElement\"]:first-child { position:absolute; z-index:0; inset:0; }\n.cp-bento-card > [builder-element=\"BlockElement\"]:not(:first-child) { position:relative; z-index:2; }\n.cp-bento-card > [builder-element=\"BlockElement\"]:nth-last-child(3) { margin-top:auto; }\n.cp-bento-visual { position:absolute; inset:0; overflow:hidden; pointer-events:none; }\n.cp-feature-icon { position:absolute; z-index:3; bottom:9.2rem; left:2rem; display:flex; width:3rem; height:3rem; align-items:center; justify-content:center; color:#3f3f46; }\n.cp-feature-icon svg { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }\n\n.cp-file-marquee { top:2.5rem; bottom:auto; display:flex; height:13rem; gap:.75rem; padding:.5rem; mask-image:linear-gradient(to top,transparent 2%,#000 62%); }\n.cp-file-track { display:flex; flex-shrink:0; justify-content:space-around; gap:.75rem; animation:cp-magic-marquee var(--cp-marquee-duration,40s) linear infinite; }\n.cp-file-track.is-reverse { animation-direction:reverse; }\n.cp-file-marquee.pause-on-hover:hover .cp-file-track { animation-play-state:paused; }\n.cp-file-marquee.is-vertical { flex-direction:column; }\n.cp-file-marquee.is-vertical .cp-file-track { flex-direction:column; animation-name:cp-magic-marquee-vertical; }\n.cp-file-card { width:8rem; min-height:10rem; margin:0; padding:1rem; overflow:hidden; border:1px solid rgba(9,9,11,.1); border-radius:.75rem; background:rgba(9,9,11,.015); filter:blur(1px); transition:filter .3s ease,background .3s ease; }\n.cp-file-card:hover { background:rgba(9,9,11,.05); filter:none; }\n.cp-file-card figcaption { color:#3f3f46; font-size:.8rem; font-weight:600; }\n.cp-file-card blockquote { margin:.55rem 0 0; color:#a1a1aa; font-size:.68rem; line-height:1.4; }\n\n.cp-notification-list { top:1rem; right:.5rem; left:auto; width:78%; height:14rem; padding:.75rem; mask-image:linear-gradient(to top,transparent 4%,#000 56%); transform:scale(.86); transform-origin:top right; transition:transform .3s ease; }\n.cp-bento-card:hover .cp-notification-list { transform:scale(.98); }\n.cp-notification { display:flex; gap:.75rem; align-items:center; margin-bottom:.65rem; padding:.85rem 1rem; border:1px solid rgba(9,9,11,.08); border-radius:1rem; background:rgba(255,255,255,.96); box-shadow:0 0 0 1px rgba(0,0,0,.03),0 2px 4px rgba(0,0,0,.05),0 12px 24px rgba(0,0,0,.05); opacity:0; transform:scale(0); transform-origin:center top; animation:cp-animated-list-in .55s cubic-bezier(.16,1,.3,1) calc(var(--cp-list-index,0) * var(--cp-list-delay,1000ms)) forwards; }\n.cp-notification-icon { display:flex; flex:0 0 2.25rem; height:2.25rem; align-items:center; justify-content:center; border-radius:.65rem; background:#60a5fa; color:#fff; font-size:.85rem; }\n.cp-notification strong { display:inline; color:#52525b; font-size:.82rem; font-style:normal; }\n.cp-notification small { color:#a1a1aa; font-size:.65rem; }\n.cp-notification em { display:block; margin-top:.15rem; color:#71717a; font-size:.72rem; font-style:normal; }\n\n.cp-beam-demo { top:.75rem; right:.5rem; left:.5rem; bottom:auto; height:15rem; mask-image:linear-gradient(to top,transparent 1%,#000 52%); transform:scale(.92); transition:transform .3s ease; }\n.cp-bento-card:hover .cp-beam-demo { transform:scale(1); }\n.cp-beams { position:absolute; z-index:0; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }\n.cp-beams path { fill:none; stroke-linecap:round; stroke-width:var(--cp-beam-width,2); }\n.cp-beam-path { stroke:var(--cp-beam-path,#a1a1aa); stroke-opacity:var(--cp-beam-opacity,.2); }\n.cp-beams .cp-beam-pulse { stroke-opacity:1; }\n.cp-beam-network { position:relative; z-index:1; display:flex; width:100%; height:100%; max-width:32rem; margin:auto; align-items:stretch; justify-content:space-between; gap:2.5rem; padding:.5rem 1rem; }\n.cp-beam-column { display:flex; flex-direction:column; justify-content:center; }\n.cp-beam-outputs { gap:.45rem; }\n.cp-beam-node { display:flex; width:3rem; height:3rem; flex:0 0 3rem; align-items:center; justify-content:center; padding:.7rem; border:2px solid #e4e4e7; border-radius:999px; background:#fff; box-shadow:0 0 20px -12px rgba(0,0,0,.8); color:#18181b; }\n.cp-beam-node-large { width:4rem; height:4rem; flex-basis:4rem; padding:.85rem; }\n.cp-beam-node svg { display:block; width:100%; height:100%; }\n\n.cp-calendar-demo { top:2.5rem; right:0; left:auto; bottom:auto; width:92%; height:13rem; mask-image:linear-gradient(to top,transparent 2%,#000 58%); transform:scale(.78); transform-origin:top right; transition:transform .3s ease; }\n.cp-bento-card:hover .cp-calendar-demo { transform:scale(.9); }\n.cp-calendar-card { width:17.5rem; padding:.75rem; border:1px solid rgba(9,9,11,.1); border-radius:.5rem; background:#fff; box-shadow:0 8px 24px rgba(24,24,27,.06); color:#18181b; }\n.cp-calendar-caption { position:relative; display:flex; height:1.75rem; margin-bottom:.5rem; align-items:center; justify-content:center; }\n.cp-calendar-caption strong { font-size:.875rem; font-weight:500; }\n.cp-calendar-caption button { position:absolute; display:flex; width:1.75rem; height:1.75rem; padding:0; align-items:center; justify-content:center; border:1px solid #e4e4e7; border-radius:.375rem; background:transparent; color:#71717a; font:inherit; font-size:1.1rem; opacity:.65; }\n.cp-calendar-caption button:first-child { left:0; }.cp-calendar-caption button:last-child { right:0; }\n.cp-calendar-week,.cp-calendar-days { display:grid; grid-template-columns:repeat(7,2rem); gap:0; }\n.cp-calendar-week span,.cp-calendar-days span { display:flex; width:2rem; height:2rem; align-items:center; justify-content:center; border-radius:.375rem; color:#18181b; font-size:.75rem; }\n.cp-calendar-week span { color:#71717a; font-weight:400; }\n.cp-calendar-days .is-selected { color:#fafafa; background:#18181b; }\n\n@keyframes pb-aurora-text { to { background-position:300% 50%; } }\n@keyframes cp-magic-marquee { from { transform:translateX(0); } to { transform:translateX(calc(-100% - .75rem)); } }\n@keyframes cp-magic-marquee-vertical { from { transform:translateY(0); } to { transform:translateY(calc(-100% - .75rem)); } }\n@keyframes cp-animated-list-in { 0% { opacity:0; transform:scale(0); } 70% { opacity:1; transform:scale(1.035); } 100% { opacity:1; transform:scale(1); } }\n@media (prefers-reduced-motion:reduce) { .cp-magic-aurora-text strong,.cp-file-track { animation:none !important; } .cp-beams animate { display:none; } .cp-notification { animation:none !important; opacity:1; transform:none; } }\n@container (max-width:720px) { .cp-magic-aurora-text { font-size:clamp(2.25rem,11cqw,4rem); white-space:normal; } }\n\n/* Magic UI RetroGrid demo: exact intrinsic 500px component frame and configurable registry props. */\n.cp-retro-grid-demo { position:relative; display:flex; width:100%; height:var(--cp-retro-height,500px); min-width:0; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; border:1px solid #e4e4e7; border-radius:.5rem; background:#fff; container-type:inline-size; }\n.cp-retro-grid-title { position:relative; z-index:10; pointer-events:none; color:transparent; background:linear-gradient(to bottom,#ffd319,#ff2975,#8c1eff); -webkit-background-clip:text; background-clip:text; font-size:4.5rem; font-weight:700; letter-spacing:-.05em; line-height:1; text-align:center; white-space:pre-wrap; }\n.cp-retro-grid { position:absolute; inset:0; overflow:hidden; opacity:var(--cp-retro-opacity,.5); perspective:200px; }\n.cp-retro-grid-rotation { position:absolute; inset:0; transform:rotateX(var(--cp-retro-angle,65deg)); }\n.cp-retro-grid-scroll { position:absolute; inset:0; width:600vw; height:300vh; margin-left:-200%; transform:translateY(-50%); transform-origin:100% 0 0; background-image:linear-gradient(to right,var(--cp-retro-light,#808080) 1px,transparent 0),linear-gradient(to bottom,var(--cp-retro-light,#808080) 1px,transparent 0); background-repeat:repeat; background-size:var(--cp-retro-cell,60px) var(--cp-retro-cell,60px); animation:cp-retro-grid-scroll 15s linear infinite; }\n.cp-retro-grid-fade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.94) 24%,transparent 90%); }\n@keyframes cp-retro-grid-scroll { from { transform:translateY(-50%); } to { transform:translateY(0); } }\n@container (max-width:640px) { .cp-retro-grid-title { font-size:clamp(3rem,14cqw,4.5rem); } }\n@media (prefers-color-scheme:dark) { .cp-retro-grid-scroll { background-image:linear-gradient(to right,var(--cp-retro-dark,#808080) 1px,transparent 0),linear-gradient(to bottom,var(--cp-retro-dark,#808080) 1px,transparent 0); } }\n@media (prefers-reduced-motion:reduce) { .cp-retro-grid-scroll { animation:none; transform:translateY(-50%); } }\n";
 
 /***/ }),
 
@@ -1411,7 +1411,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../styles/canvas.scss?asString */ "./src/styles/canvas.scss?asString");
 /* harmony import */ var _styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../styles/canvas-editor.scss?asString */ "./src/styles/canvas-editor.scss?asString");
 /* harmony import */ var _styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../styles/canvas-magic.scss?asString */ "./src/styles/canvas-magic.scss?asString");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -1429,6 +1428,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
@@ -1473,11 +1473,70 @@ var BuilderV2 = /*#__PURE__*/function () {
     });
     this.onKeyDown = this.onKeyDown.bind(this);
   }
+
+  // Pages saved by older builders carry the design system inside custom CSS. Lift it into page
+  // settings once, so the author's custom code is only what they wrote.
   return _createClass(BuilderV2, [{
+    key: "migrateArchetypeLayers",
+    value: function migrateArchetypeLayers() {
+      var _this = this;
+      var canonical = function canonical(value) {
+        return JSON.stringify(value, function (key, entry) {
+          return entry && _typeof(entry) === 'object' && !Array.isArray(entry) ? Object.fromEntries(Object.keys(entry).sort().map(function (name) {
+            return [name, entry[name]];
+          })) : entry;
+        });
+      };
+      var defaults = new Map(['container', 'button', 'heading', 'paragraph', 'link'].map(function (type) {
+        var _this$runtime$element;
+        return [type, canonical(((_this$runtime$element = _this.runtime.elements.create(type).styles) === null || _this$runtime$element === void 0 || (_this$runtime$element = _this$runtime$element.desktop) === null || _this$runtime$element === void 0 ? void 0 : _this$runtime$element.base) || {})];
+      }));
+      var _visit = function visit(node) {
+        var _node$settings, _node$settings2, _node$children, _node$settings3, _node$styles;
+        // FAQ sections saved before the accordion took `items` carried their questions as child
+        // layers the accordion never drew; lift them into rows.
+        if (node.type === 'timeline-accordion' && /\bink-arch-faq(?:-list)*(?![\w-])/.test(((_node$settings = node.settings) === null || _node$settings === void 0 ? void 0 : _node$settings.cssClasses) || '')) {
+          node.settings.cssClasses = node.settings.cssClasses.replace(/\bink-arch-faq(?:-list)*(?![\w-])/, 'ink-arch-faq-list');
+        }
+        if (node.type === 'timeline-accordion' && /\bink-arch-faq-list\b/.test(((_node$settings2 = node.settings) === null || _node$settings2 === void 0 ? void 0 : _node$settings2.cssClasses) || '') && (_node$children = node.children) !== null && _node$children !== void 0 && _node$children.length) {
+          var textOf = function textOf(child, type) {
+            var _find;
+            return ((_find = (child.children || []).find(function (entry) {
+              return entry.type === type;
+            })) === null || _find === void 0 || (_find = _find.settings) === null || _find === void 0 ? void 0 : _find.text) || '';
+          };
+          node.settings.items = node.children.map(function (child) {
+            return {
+              eyebrow: '',
+              title: textOf(child, 'heading'),
+              content: textOf(child, 'paragraph')
+            };
+          });
+          node.children = [];
+        }
+        if (defaults.has(node.type) && /\bink-arch-/.test(((_node$settings3 = node.settings) === null || _node$settings3 === void 0 ? void 0 : _node$settings3.cssClasses) || '') && canonical(((_node$styles = node.styles) === null || _node$styles === void 0 || (_node$styles = _node$styles.desktop) === null || _node$styles === void 0 ? void 0 : _node$styles.base) || {}) === defaults.get(node.type)) {
+          node.styles.desktop.base = {};
+        }
+        (node.children || []).forEach(_visit);
+      };
+      (this.runtime.document.data.children || []).forEach(_visit);
+    }
+  }, {
+    key: "migrateInstalledDesignCss",
+    value: function migrateInstalledDesignCss() {
+      var _extractInstalledDesi = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_8__.extractInstalledDesignCss)(this.customCode.getCss()),
+        css = _extractInstalledDesi.css,
+        tokens = _extractInstalledDesi.tokens;
+      if (!tokens) return;
+      var settings = this.runtime.document.data.settings;
+      if (!settings.designTokens) settings.designTokens = tokens;
+      this.customCode.update(css, this.customCode.getJs());
+    }
+  }, {
     key: "load",
     value: function () {
       var _load = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _this = this;
+        var _this2 = this;
         var data,
           _themeUrl,
           callback,
@@ -1502,6 +1561,8 @@ var BuilderV2 = /*#__PURE__*/function () {
               };
               store = this.hydrateSiteParts(sourceStore);
               this.runtime = new _EditorRuntime_js__WEBPACK_IMPORTED_MODULE_0__["default"](store);
+              this.migrateInstalledDesignCss();
+              this.migrateArchetypeLayers();
               this.runtime.siteParts = this.siteParts;
               this.runtime.siteStyleDefaults = this.options.siteStyleDefaults || {};
               this.bindSitePartSync();
@@ -1538,7 +1599,7 @@ var BuilderV2 = /*#__PURE__*/function () {
                   media = _ref.media,
                   sticky = _ref.sticky;
                 try {
-                  _this.insertArchetype(name, {
+                  _this2.insertArchetype(name, {
                     variant: variant,
                     parentId: parentId,
                     index: index,
@@ -1557,7 +1618,7 @@ var BuilderV2 = /*#__PURE__*/function () {
               this.setDevice(this.pendingDevice);
               document.addEventListener('keydown', this.onKeyDown);
               callback === null || callback === void 0 || callback();
-            case 31:
+            case 33:
             case "end":
               return _context.stop();
           }
@@ -1571,7 +1632,7 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "initIframe",
     value: function initIframe() {
-      var _this2 = this;
+      var _this3 = this;
       this.mainContainer.replaceChildren();
       this.iframe = document.createElement('iframe');
       this.iframe.title = 'Ink Builder canvas';
@@ -1589,8 +1650,8 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.viewport = new _ViewportManager_js__WEBPACK_IMPORTED_MODULE_2__["default"](this).mount(this.mainContainer);
       this.canvasRoot = this.iframeDoc.querySelector('[data-ink-canvas-root]');
       this.canvasRoot.addEventListener('click', function (event) {
-        var _this2$runtime;
-        if (event.target === _this2.canvasRoot) (_this2$runtime = _this2.runtime) === null || _this2$runtime === void 0 || _this2$runtime.selection.clear();
+        var _this3$runtime;
+        if (event.target === _this3.canvasRoot) (_this3$runtime = _this3.runtime) === null || _this3$runtime === void 0 || _this3$runtime.selection.clear();
       });
       // Canvas focus lives inside the iframe; mirror the document hotkeys here so Group /
       // Ungroup works while users are actively arranging layers on the canvas.
@@ -1599,23 +1660,23 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "bindEditorState",
     value: function bindEditorState() {
-      var _this3 = this;
+      var _this4 = this;
       this.runtime.events.on('selection:change', function (_ref2) {
         var id = _ref2.id,
           _ref2$ids = _ref2.ids,
           ids = _ref2$ids === void 0 ? id ? [id] : [] : _ref2$ids;
-        _this3.canvasRoot.querySelectorAll('.ink-is-selected').forEach(function (element) {
+        _this4.canvasRoot.querySelectorAll('.ink-is-selected').forEach(function (element) {
           return element.classList.remove('ink-is-selected');
         });
         ids.forEach(function (selectedId) {
-          var _this3$canvasRoot$que;
-          return (_this3$canvasRoot$que = _this3.canvasRoot.querySelector("[data-ink-element-id=\"".concat(CSS.escape(selectedId), "\"]"))) === null || _this3$canvasRoot$que === void 0 ? void 0 : _this3$canvasRoot$que.classList.add('ink-is-selected');
+          var _this4$canvasRoot$que;
+          return (_this4$canvasRoot$que = _this4.canvasRoot.querySelector("[data-ink-element-id=\"".concat(CSS.escape(selectedId), "\"]"))) === null || _this4$canvasRoot$que === void 0 ? void 0 : _this4$canvasRoot$que.classList.add('ink-is-selected');
         });
         if (id && window.sidebarTabManager) window.sidebarTabManager.openTab(document.querySelector('[data-tab="controls"]'));
       });
       this.runtime.events.on('responsive:change', function (_ref3) {
         var device = _ref3.device;
-        return _this3.applyDeviceWidth(device);
+        return _this4.applyDeviceWidth(device);
       });
       this.runtime.events.on('document:settings', function (_ref4) {
         var settings = _ref4.settings;
@@ -1625,7 +1686,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.runtime.events.on('library:open', function () {
         var _ref5 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
           parentId = _ref5.parentId;
-        return _this3.openPanelScreen('elements', {
+        return _this4.openPanelScreen('elements', {
           preserveSelection: Boolean(parentId)
         });
       });
@@ -1638,23 +1699,23 @@ var BuilderV2 = /*#__PURE__*/function () {
         if (redo) redo.disabled = !canRedo;
       });
       this.runtime.events.on('canvas:render', function () {
-        _this3.runtime.selection.selectedIds.forEach(function (id) {
-          var _this3$canvasRoot$que2;
-          return (_this3$canvasRoot$que2 = _this3.canvasRoot.querySelector("[data-ink-element-id=\"".concat(CSS.escape(id), "\"]"))) === null || _this3$canvasRoot$que2 === void 0 ? void 0 : _this3$canvasRoot$que2.classList.add('ink-is-selected');
+        _this4.runtime.selection.selectedIds.forEach(function (id) {
+          var _this4$canvasRoot$que2;
+          return (_this4$canvasRoot$que2 = _this4.canvasRoot.querySelector("[data-ink-element-id=\"".concat(CSS.escape(id), "\"]"))) === null || _this4$canvasRoot$que2 === void 0 ? void 0 : _this4$canvasRoot$que2.classList.add('ink-is-selected');
         });
       });
       // The frame height follows the design, so a section added below the fold is visible without
       // dragging the frame grip. Structural edits sync after the render; style edits are debounced
       // so live typing never resizes the frame mid-keystroke. A pinned frame is left alone.
       var syncFrameHeight = function syncFrameHeight() {
-        var _this3$viewport;
-        return (_this3$viewport = _this3.viewport) === null || _this3$viewport === void 0 ? void 0 : _this3$viewport.syncHeightToContent();
+        var _this4$viewport;
+        return (_this4$viewport = _this4.viewport) === null || _this4$viewport === void 0 ? void 0 : _this4$viewport.syncHeightToContent();
       };
       this.runtime.events.on('canvas:render', function () {
         return requestAnimationFrame(syncFrameHeight);
       });
       ['document:insert', 'document:remove', 'document:move', 'document:replace'].forEach(function (event) {
-        return _this3.runtime.events.on(event, function () {
+        return _this4.runtime.events.on(event, function () {
           return requestAnimationFrame(syncFrameHeight);
         });
       });
@@ -1796,7 +1857,7 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "initHotkeys",
     value: function initHotkeys() {
-      var _this4 = this;
+      var _this5 = this;
       this.hotkeys = document.createElement('div');
       this.hotkeys.className = 'ink-hotkeys';
       this.hotkeys.hidden = true;
@@ -1808,10 +1869,10 @@ var BuilderV2 = /*#__PURE__*/function () {
         return "<div><dt><kbd>".concat(keys, "</kbd></dt><dd>").concat(action, "</dd></div>");
       }).join(''), "</dl><p>History is available from the toolbar and <kbd>\u2318/Ctrl + Z</kbd>.</p></div>");
       this.hotkeys.addEventListener('pointerdown', function (event) {
-        if (event.target === _this4.hotkeys) _this4.hotkeys.hidden = true;
+        if (event.target === _this5.hotkeys) _this5.hotkeys.hidden = true;
       });
       this.hotkeys.querySelector('[data-close]').addEventListener('click', function () {
-        _this4.hotkeys.hidden = true;
+        _this5.hotkeys.hidden = true;
       });
       document.body.appendChild(this.hotkeys);
     }
@@ -1828,7 +1889,7 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "clear",
     value: function clear() {
-      var _this5 = this;
+      var _this6 = this;
       var before = this.runtime.serialize();
       var empty = {
         version: 2,
@@ -1839,10 +1900,10 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.runtime.history.execute({
         label: 'Clear page',
         "do": function _do() {
-          return _this5.runtime.document.replace(empty);
+          return _this6.runtime.document.replace(empty);
         },
         undo: function undo() {
-          return _this5.runtime.document.replace(before);
+          return _this6.runtime.document.replace(before);
         }
       });
       this.runtime.selection.clear();
@@ -1941,9 +2002,7 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "insertArchetype",
     value: function insertArchetype(name) {
-      var _parent,
-        _parent$children,
-        _this6 = this;
+      var _parent, _parent$children;
       var _ref10 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
         variant = _ref10.variant,
         _ref10$parentId = _ref10.parentId,
@@ -1978,22 +2037,25 @@ var BuilderV2 = /*#__PURE__*/function () {
         parentId: ((_parent = parent) === null || _parent === void 0 ? void 0 : _parent.id) || null,
         index: index == null ? parent ? ((_parent$children = parent.children) === null || _parent$children === void 0 ? void 0 : _parent$children.length) || 0 : runtime.document.data.children.length : index
       };
-      var cssBefore = this.customCode.getCss();
-      var js = this.customCode.getJs();
-      var cssAfter = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_8__.ensureDesignCss)(cssBefore, tokens);
+      // The design system rides in page settings (compiled by StyleEngine), in the same undoable
+      // step, so a section dropped into an empty page cannot render unstyled and undo removes both.
+      var settingsBefore = structuredClone(runtime.document.data.settings);
+      var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_8__.designSystemPatch)(settingsBefore, tokens);
       runtime.history.execute({
         label: "Add ".concat(definition.label, " section"),
         "do": function _do() {
           runtime.document.insert(node, insertion);
-          if (cssAfter !== cssBefore) _this6.customCode.update(cssAfter, js);
+          if (patch) runtime.document.updateSettings(patch);
         },
         undo: function undo() {
           runtime.document.remove(node.id);
-          if (cssAfter !== cssBefore) _this6.customCode.update(cssBefore, js);
+          if (patch) {
+            runtime.document.data.settings = structuredClone(settingsBefore);
+            runtime.events.emit('document:settings', {
+              settings: structuredClone(settingsBefore)
+            });
+          }
         }
-      });
-      this.customCode.inject(this.iframeDoc, {
-        executeJs: this.mode === 'preview'
       });
       runtime.selection.select(node.id);
       return {
@@ -2090,14 +2152,14 @@ var BuilderV2 = /*#__PURE__*/function () {
         var instanceId = (root === null || root === void 0 ? void 0 : root.id) || candidate._sitePartInstanceId;
         var instanceRoot = null;
         if (!root && instanceId) {
-          var _find = function find(nodes) {
+          var _find2 = function find(nodes) {
             var _iterator = _createForOfIteratorHelper(nodes),
               _step;
             try {
               for (_iterator.s(); !(_step = _iterator.n()).done;) {
                 var item = _step.value;
                 if (item.type === 'site-part' && item.id === instanceId) return item;
-                var nested = _find(item.children || []);
+                var nested = _find2(item.children || []);
                 if (nested) return nested;
               }
             } catch (err) {
@@ -2107,7 +2169,7 @@ var BuilderV2 = /*#__PURE__*/function () {
             }
             return null;
           };
-          instanceRoot = _find(_this10.runtime.document.data.children || []);
+          instanceRoot = _find2(_this10.runtime.document.data.children || []);
         }
         var key = (root === null || root === void 0 || (_root$settings = root.settings) === null || _root$settings === void 0 ? void 0 : _root$settings.partKey) || ((_instanceRoot = instanceRoot) === null || _instanceRoot === void 0 || (_instanceRoot = _instanceRoot.settings) === null || _instanceRoot === void 0 ? void 0 : _instanceRoot.partKey) || ((_candidate$settings = candidate.settings) === null || _candidate$settings === void 0 ? void 0 : _candidate$settings.partKey);
         return key && instanceId ? {
@@ -2144,8 +2206,8 @@ var BuilderV2 = /*#__PURE__*/function () {
       var roots = [];
       var _collect = function collect(nodes) {
         return nodes.forEach(function (node) {
-          var _node$settings;
-          if (node.type === 'site-part' && ((_node$settings = node.settings) === null || _node$settings === void 0 ? void 0 : _node$settings.partKey) === key) roots.push(node);
+          var _node$settings4;
+          if (node.type === 'site-part' && ((_node$settings4 = node.settings) === null || _node$settings4 === void 0 ? void 0 : _node$settings4.partKey) === key) roots.push(node);
           (node.children || []).forEach(function (child) {
             return _collect([child]);
           });
@@ -2167,8 +2229,8 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.runtime.siteParts = this.siteParts;
       var _replace = function replace(nodes) {
         return nodes.forEach(function (node, index) {
-          var _node$settings2;
-          if (node.type === 'site-part' && ((_node$settings2 = node.settings) === null || _node$settings2 === void 0 ? void 0 : _node$settings2.partKey) === key && node.id !== source.id) {
+          var _node$settings5;
+          if (node.type === 'site-part' && ((_node$settings5 = node.settings) === null || _node$settings5 === void 0 ? void 0 : _node$settings5.partKey) === key && node.id !== source.id) {
             nodes[index] = _this11.cloneSitePartInstance(canonical, {
               id: node.id,
               settings: node.settings
@@ -2188,14 +2250,14 @@ var BuilderV2 = /*#__PURE__*/function () {
       var _this12 = this,
         _this$runtime4;
       var parts = {};
-      var _visit = function visit(node) {
-        var _node$settings3;
-        if (node.type === 'site-part' && (_node$settings3 = node.settings) !== null && _node$settings3 !== void 0 && _node$settings3.partKey && !parts[node.settings.partKey]) {
+      var _visit2 = function visit(node) {
+        var _node$settings6;
+        if (node.type === 'site-part' && (_node$settings6 = node.settings) !== null && _node$settings6 !== void 0 && _node$settings6.partKey && !parts[node.settings.partKey]) {
           parts[node.settings.partKey] = _this12.cloneData(_this12.siteParts[node.settings.partKey] || _this12.canonicalSitePart(node));
         }
-        (node.children || []).forEach(_visit);
+        (node.children || []).forEach(_visit2);
       };
-      (((_this$runtime4 = this.runtime) === null || _this$runtime4 === void 0 || (_this$runtime4 = _this$runtime4.serialize()) === null || _this$runtime4 === void 0 ? void 0 : _this$runtime4.children) || []).forEach(_visit);
+      (((_this$runtime4 = this.runtime) === null || _this$runtime4 === void 0 || (_this$runtime4 = _this$runtime4.serialize()) === null || _this$runtime4 === void 0 ? void 0 : _this$runtime4.children) || []).forEach(_visit2);
       return parts;
     }
   }, {
@@ -2203,12 +2265,12 @@ var BuilderV2 = /*#__PURE__*/function () {
     value: function getData() {
       var data = this.runtime.serialize();
       var _dehydrate = function dehydrate(node) {
-        var _node$settings4;
+        var _node$settings7;
         if (node.type === 'site-part') return {
           id: node.id,
           type: 'site-part',
           settings: {
-            partKey: (_node$settings4 = node.settings) === null || _node$settings4 === void 0 ? void 0 : _node$settings4.partKey
+            partKey: (_node$settings7 = node.settings) === null || _node$settings7 === void 0 ? void 0 : _node$settings7.partKey
           },
           styles: {},
           children: []
@@ -2240,7 +2302,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.customCode.injectIntoClone(clone);
       (_clone$querySelector = clone.querySelector('#ink-editor-canvas-styles')) === null || _clone$querySelector === void 0 || _clone$querySelector.remove();
       clone.style.removeProperty('--ink-editor-canvas-scale');
-      clone.querySelectorAll('[data-ink-editor-only]').forEach(function (element) {
+      clone.querySelectorAll('[data-ink-editor-only], .ink-editor-overlay, .ink-editor-empty, .ink-editor-root-empty, .ink-editor-drop-line, .ink-editor-context-menu').forEach(function (element) {
         return element.remove();
       });
       clone.querySelectorAll('[data-ink-hidden]').forEach(function (element) {
@@ -2290,6 +2352,17 @@ var BuilderV2 = /*#__PURE__*/function () {
       if (body && root) {
         var holder = this.iframeDoc.createElement('div');
         holder.dataset.inkPublishStyles = '';
+        // The fonts the canvas loads in its <head> ship with the body too, so a published page
+        // sets the same type the author saw: Inter (the canvas default) and, when the page still
+        // uses ligature icons, the icon font they need to draw as glyphs instead of words.
+        var families = ['Inter:wght@400;500;600;700;800'];
+        if (clone.querySelector('.material-symbols-rounded')) families.push('Material+Symbols+Rounded');
+        var fonts = this.iframeDoc.createElement('link');
+        fonts.rel = 'stylesheet';
+        fonts.href = "https://fonts.googleapis.com/css2?".concat(families.map(function (family) {
+          return "family=".concat(family);
+        }).join('&'), "&display=swap");
+        holder.appendChild(fonts);
         ['#ink-canvas-base', '#ink-canvas-styles', '#ink-magic-canvas-styles', '#ink-builder-v2-styles'].map(function (selector) {
           return clone.querySelector(selector);
         }).filter(Boolean).forEach(function (style) {
@@ -2527,6 +2600,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./states.js */ "./src/core/states.js");
 /* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
 /* harmony import */ var _DynamicData_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./DynamicData.js */ "./src/core/DynamicData.js");
+/* harmony import */ var _childHost_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./childHost.js */ "./src/core/childHost.js");
 function _readOnlyError(r) { throw new TypeError('"' + r + '" is read-only'); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -2547,6 +2621,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 
 
 
@@ -2730,7 +2805,7 @@ var CanvasRenderer = /*#__PURE__*/function () {
       if (definition.inlineEditable && !node.settings.locked) element.addEventListener('dblclick', function (event) {
         return _this2.startInlineEditing(event, element, node, definition);
       });
-      var childrenRoot = element.querySelector('[data-ink-children]') || element;
+      var childrenRoot = (0,_childHost_js__WEBPACK_IMPORTED_MODULE_8__.childHostOf)(element);
       if (imported) this.appendImportedChildren(element, node);else if (definition.appendChildren) definition.appendChildren({
         element: element,
         childrenRoot: childrenRoot,
@@ -5856,13 +5931,6 @@ function createCopilotTools(runtime, builder) {
     });
     return merged;
   };
-
-  // The design system (token variables, archetype vocabulary, section rhythm, component states)
-  // lives in the page's custom CSS. Install it on demand so a section composed into a hand-built
-  // page still renders, and never duplicate it.
-  var ensureArchetypeCss = function ensureArchetypeCss(tokens) {
-    return (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.ensureDesignCss)(builder.customCode.getCss(), tokens);
-  };
   var assertVisibleSections = function assertVisibleSections(sections) {
     var requested = Array.isArray(sections) ? sections : [];
     requested.forEach(function (entry) {
@@ -5880,11 +5948,10 @@ function createCopilotTools(runtime, builder) {
     });
     return replacePage({
       settings: {
-        backgroundColor: tokens.colors.background
+        backgroundColor: tokens.colors.background,
+        designTokens: tokens
       },
-      children: composed.children,
-      customCss: composed.css,
-      customJs: ''
+      children: composed.children
     });
   };
   var composeArchetypePage = function composeArchetypePage(args) {
@@ -5897,11 +5964,11 @@ function createCopilotTools(runtime, builder) {
     });
     var result = replacePage({
       settings: {
-        backgroundColor: tokens.colors.background
+        backgroundColor: tokens.colors.background,
+        designTokens: tokens
       },
       children: composed.children,
-      customCss: composed.css,
-      customJs: args.customJs == null ? builder.customCode.getJs() : args.customJs
+      customJs: args.customJs == null ? undefined : args.customJs
     });
     return _objectSpread(_objectSpread({}, result), {}, {
       sections: composed.children.map(function (child) {
@@ -5933,17 +6000,22 @@ function createCopilotTools(runtime, builder) {
       parentId: (parent === null || parent === void 0 ? void 0 : parent.id) || null,
       index: parent ? ((_parent$children2 = parent.children) === null || _parent$children2 === void 0 ? void 0 : _parent$children2.length) || 0 : runtime.document.data.children.length
     };
-    var cssBefore = builder.customCode.getCss();
-    var cssAfter = ensureArchetypeCss(tokens);
+    var settingsBefore = clone(runtime.document.data.settings);
+    var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.designSystemPatch)(settingsBefore, tokens);
     runtime.history.execute({
       label: "AI add ".concat(name, " section"),
       "do": function _do() {
         runtime.document.insert(node, insertion);
-        builder.customCode.update(cssAfter, builder.customCode.getJs());
+        if (patch) runtime.document.updateSettings(patch);
       },
       undo: function undo() {
         runtime.document.remove(node.id);
-        builder.customCode.update(cssBefore, builder.customCode.getJs());
+        if (patch) {
+          runtime.document.data.settings = clone(settingsBefore);
+          runtime.events.emit('document:settings', {
+            settings: clone(settingsBefore)
+          });
+        }
       }
     });
     runtime.selection.select(node.id);
@@ -6069,7 +6141,7 @@ function createCopilotTools(runtime, builder) {
       var _element$textContent2, _element$parentElemen;
       if (element.dataset.inkElementType !== 'container' || (((_element$textContent2 = element.textContent) === null || _element$textContent2 === void 0 ? void 0 : _element$textContent2.trim().length) || 0) < 100) return false;
       var parentElement = (_element$parentElemen = element.parentElement) === null || _element$parentElemen === void 0 ? void 0 : _element$parentElemen.closest('[data-ink-element-id]');
-      var parentInner = parentElement === null || parentElement === void 0 ? void 0 : parentElement.querySelector(':scope > .ink-el-container-inner');
+      var parentInner = (parentElement === null || parentElement === void 0 ? void 0 : parentElement.dataset.inkElementType) === 'container' ? parentElement : null;
       if (!parentInner || parentInner === element) return false;
       var parentStyles = parentInner.ownerDocument.defaultView.getComputedStyle(parentInner);
       var parentRect = parentInner.getBoundingClientRect();
@@ -7235,6 +7307,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ DragDropManager)
 /* harmony export */ });
+/* harmony import */ var _childHost_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./childHost.js */ "./src/core/childHost.js");
 function _readOnlyError(r) { throw new TypeError('"' + r + '" is read-only'); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -7253,6 +7326,7 @@ function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), 
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+
 // Cross-document drag & drop.
 //
 // The library lives in the parent document while the canvas is an <iframe>, and HTML5 drag
@@ -7561,8 +7635,7 @@ var DragDropManager = /*#__PURE__*/function () {
     value: function resolveFrameDrawParent(event) {
       var _this$frameDraw, _this$runtime$element, _this$iframeDoc$eleme;
       var childHost = function childHost(element) {
-        var _element$querySelecto, _element$querySelecto2;
-        return (element === null || element === void 0 || (_element$querySelecto = element.querySelector) === null || _element$querySelecto === void 0 ? void 0 : _element$querySelecto.call(element, ':scope > [data-ink-children]')) || (element === null || element === void 0 || (_element$querySelecto2 = element.querySelector) === null || _element$querySelecto2 === void 0 ? void 0 : _element$querySelecto2.call(element, '[data-ink-children]')) || element;
+        return (0,_childHost_js__WEBPACK_IMPORTED_MODULE_0__.childHostOf)(element);
       };
       var requested = ((_this$frameDraw = this.frameDraw) === null || _this$frameDraw === void 0 ? void 0 : _this$frameDraw.requestedParentId) && this.runtime.document.get(this.frameDraw.requestedParentId);
       if (requested && (_this$runtime$element = this.runtime.elements.get(requested.type)) !== null && _this$runtime$element !== void 0 && _this$runtime$element.acceptsChildren) {
@@ -8490,7 +8563,7 @@ var DragDropManager = /*#__PURE__*/function () {
       drag.element.style.height = "".concat(newH).concat(drag.baseH.unit);
       // For fit-content elements (buttons), also stretch the visual surface so it fills the
       // explicit root size. Without this, the root grows but the surface stays content-sized.
-      var surface = drag.element.querySelector('.ink-el-button-surface, .ink-el-frame-inner, .ink-el-container-inner');
+      var surface = drag.element.querySelector(':scope > .ink-el-button-surface');
       if (surface) {
         surface.style.minHeight = '0';
         surface.style.height = '100%';
@@ -8536,7 +8609,7 @@ var DragDropManager = /*#__PURE__*/function () {
       drag.element.style.removeProperty('width');
       drag.element.style.removeProperty('height');
       // Clean up any surface stretch applied during drag.
-      var surface = drag.element.querySelector('.ink-el-button-surface, .ink-el-frame-inner, .ink-el-container-inner');
+      var surface = drag.element.querySelector(':scope > .ink-el-button-surface');
       if (surface) {
         surface.style.removeProperty('min-height');
         surface.style.removeProperty('height');
@@ -9558,6 +9631,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _DragDropManager_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./DragDropManager.js */ "./src/core/DragDropManager.js");
 /* harmony import */ var _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./ContextMenuManager.js */ "./src/core/ContextMenuManager.js");
 /* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _childHost_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./childHost.js */ "./src/core/childHost.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
@@ -9574,6 +9648,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 
 
 
@@ -10099,9 +10174,7 @@ var EditorRuntime = /*#__PURE__*/function () {
     key: "frameSelection",
     value: function frameSelection() {
       var _this13 = this,
-        _this$canvas$instance,
-        _parentElement$queryS,
-        _parentElement$queryS2;
+        _this$canvas$instance;
       var ids = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : _toConsumableArray(this.selection.selectedIds);
       if (!this.canFrameSelection(ids)) return null;
       var selected = _toConsumableArray(new Set(ids)).map(function (id) {
@@ -10124,7 +10197,7 @@ var EditorRuntime = /*#__PURE__*/function () {
         return (_this13$canvas$instan = _this13.canvas.instances.get(node.id)) === null || _this13$canvas$instan === void 0 ? void 0 : _this13$canvas$instan.element;
       }).filter(Boolean);
       var parentElement = parent ? (_this$canvas$instance = this.canvas.instances.get(parent.id)) === null || _this$canvas$instance === void 0 ? void 0 : _this$canvas$instance.element : this.canvas.root;
-      var childHost = (parentElement === null || parentElement === void 0 || (_parentElement$queryS = parentElement.querySelector) === null || _parentElement$queryS === void 0 ? void 0 : _parentElement$queryS.call(parentElement, ':scope > [data-ink-children]')) || (parentElement === null || parentElement === void 0 || (_parentElement$queryS2 = parentElement.querySelector) === null || _parentElement$queryS2 === void 0 ? void 0 : _parentElement$queryS2.call(parentElement, '[data-ink-children]')) || parentElement;
+      var childHost = (0,_childHost_js__WEBPACK_IMPORTED_MODULE_18__.childHostOf)(parentElement);
       if (nodes.length !== ordered.length || !parentElement || !childHost) return null;
       var rects = nodes.map(function (element) {
         return element.getBoundingClientRect();
@@ -11954,12 +12027,8 @@ var PanelManager = /*#__PURE__*/function () {
     key: "applyDesignPreset",
     value: function applyDesignPreset(name) {
       var _THEME_PRESETS$name;
-      var builder = window.builder;
-      var customCode = builder === null || builder === void 0 ? void 0 : builder.customCode;
-      if (!customCode) return;
       (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.applyDesignTokens)({
-        runtime: this.runtime,
-        customCode: customCode
+        runtime: this.runtime
       }, (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.presetTokens)(name), {
         label: "Apply ".concat(((_THEME_PRESETS$name = _designTokens_js__WEBPACK_IMPORTED_MODULE_9__.THEME_PRESETS[name]) === null || _THEME_PRESETS$name === void 0 ? void 0 : _THEME_PRESETS$name.label) || name, " theme")
       });
@@ -14255,6 +14324,31 @@ var StudioManager = /*#__PURE__*/function () {
       if (status) status.textContent = state || (this.revision === this.savedRevision ? 'Saved' : 'Save draft');
       (_document$getElementB2 = document.getElementById('draftSaveButton')) === null || _document$getElementB2 === void 0 || _document$getElementB2.classList.toggle('is-unsaved', this.revision !== this.savedRevision);
     }
+
+    // A save that fails must say so where the author is looking, with the server's reason, and stay
+    // until they act on it. A silent "Retry save" reads like a saved page.
+  }, {
+    key: "showSaveError",
+    value: function showSaveError(error) {
+      var _this5 = this;
+      var notice = document.getElementById('inkSaveError');
+      if (!notice) {
+        notice = document.createElement('div');
+        notice.id = 'inkSaveError';
+        notice.className = 'ink-save-error';
+        notice.setAttribute('role', 'alert');
+        notice.innerHTML = '<strong>Your changes are not saved.</strong><span data-reason></span><button type="button" data-retry>Try again</button><button type="button" data-dismiss aria-label="Dismiss">×</button>';
+        notice.querySelector('[data-retry]').addEventListener('click', function () {
+          notice.remove();
+          _this5.saveDraft();
+        });
+        notice.querySelector('[data-dismiss]').addEventListener('click', function () {
+          return notice.remove();
+        });
+        document.body.appendChild(notice);
+      }
+      notice.querySelector('[data-reason]').textContent = String((error === null || error === void 0 ? void 0 : error.message) || 'The server did not accept the save.').replace(/^Forbidden:\s*/, '');
+    }
   }, {
     key: "saveDraft",
     value: function () {
@@ -14289,17 +14383,22 @@ var StudioManager = /*#__PURE__*/function () {
               _context.prev = 18;
               _context.t0 = _context["catch"](8);
               this.renderSaveStatus('Retry save');
+              this.showSaveError(_context.t0);
               console.error(_context.t0);
-            case 22:
-              _context.prev = 22;
+              return _context.abrupt("return", {
+                ok: false,
+                error: (_context.t0 === null || _context.t0 === void 0 ? void 0 : _context.t0.message) || 'Save failed'
+              });
+            case 24:
+              _context.prev = 24;
               this.saving = false;
               if (button) button.disabled = false;
-              return _context.finish(22);
-            case 26:
+              return _context.finish(24);
+            case 28:
             case "end":
               return _context.stop();
           }
-        }, _callee, this, [[8, 18, 22, 26]]);
+        }, _callee, this, [[8, 18, 24, 28]]);
       }));
       function saveDraft() {
         return _saveDraft.apply(this, arguments);
@@ -14327,8 +14426,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _easing_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./easing.js */ "./src/core/easing.js");
 /* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./motionGroups.js */ "./src/core/motionGroups.js");
 /* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./fonts.js */ "./src/core/fonts.js");
-/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
-/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
+/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
+/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -14368,6 +14468,7 @@ var DEVICE_WIDTHS = {
   tablet: 'tablet',
   mobile: 'mobile'
 };
+
 
 
 
@@ -14433,7 +14534,8 @@ var StyleEngine = /*#__PURE__*/function () {
         console.error("[Ink Builder] element \"".concat(definition.type, "\" has no part selector for \"").concat(part, "\"; style dropped"));
         return null;
       }
-      return " ".concat(selector);
+      // A pseudo-element part (`::before`) belongs to the element itself, not a descendant.
+      return selector.startsWith(':') ? selector : " ".concat(selector);
     }
   }, {
     key: "value",
@@ -14445,8 +14547,8 @@ var StyleEngine = /*#__PURE__*/function () {
       // `{ value, unit }` is the CSS-native spelling of the canonical `{ size, unit }`. Normalizing
       // it here means a payload that says "7px" renders as 7px instead of falling back to whatever
       // the element's default size was.
-      if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.isRecord)(_value) && !Object.hasOwn(_value, 'size') && (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.shapeOf)(_value) === 'size') {
-        var converted = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.sizeCss)(_value);
+      if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.isRecord)(_value) && !Object.hasOwn(_value, 'size') && (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.shapeOf)(_value) === 'size') {
+        var converted = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.sizeCss)(_value);
         if (converted) return converted;
       }
       // Shadow records also have a blur field. They must reach the x/y branch below;
@@ -14455,7 +14557,7 @@ var StyleEngine = /*#__PURE__*/function () {
         return key in _value;
       })) return "blur(".concat(Number(_value.blur) || 0, "px) brightness(").concat(Number(_value.brightness) || 100, "%) contrast(").concat(Number(_value.contrast) || 100, "%) saturate(").concat(Number(_value.saturate) || 100, "%) hue-rotate(").concat(Number(_value.hue) || 0, "deg)");
       if (_value && _typeof(_value) === 'object' && 'strokeWidth' in _value) return "".concat(Number(_value.strokeWidth) || 0).concat(_value.unit || 'px', " ").concat(_value.color || 'currentColor');
-      if (_value && _typeof(_value) === 'object' && 'size' in _value) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.sizeCss)(_value);
+      if (_value && _typeof(_value) === 'object' && 'size' in _value) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.sizeCss)(_value);
       if (_value && _typeof(_value) === 'object' && ['top', 'right', 'bottom', 'left'].some(function (side) {
         return side in _value;
       })) {
@@ -14478,7 +14580,7 @@ var StyleEngine = /*#__PURE__*/function () {
       }
       // An object the compiler cannot express is dropped by `declarations` and reported there.
       // Stringifying it would publish "[object Object]" as a real declaration.
-      return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.isRecord)(_value) ? null : _value;
+      return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.isRecord)(_value) ? null : _value;
     }
   }, {
     key: "declarations",
@@ -14515,8 +14617,8 @@ var StyleEngine = /*#__PURE__*/function () {
         device: (context === null || context === void 0 ? void 0 : context.device) || null,
         state: (context === null || context === void 0 ? void 0 : context.state) || null,
         property: property,
-        problem: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.shapeOf)(value) === 'unknown' ? 'unrecognized value shape' : 'unrecognized value',
-        value: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.previewValue)(value)
+        problem: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.shapeOf)(value) === 'unknown' ? 'unrecognized value shape' : 'unrecognized value',
+        value: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.previewValue)(value)
       });
     }
   }, {
@@ -14669,16 +14771,19 @@ var StyleEngine = /*#__PURE__*/function () {
       this.diagnostics = [];
       var settings = document.data.settings || {};
       var theme = settings.theme || {};
-      var colors = Object.fromEntries(Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_THEME_COLORS).map(function (_ref12) {
+      var colors = Object.fromEntries(Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_COLORS).map(function (_ref12) {
         var _theme$colors;
         var _ref13 = _slicedToArray(_ref12, 2),
           key = _ref13[0],
           fallback = _ref13[1];
         return [key, ((_theme$colors = theme.colors) === null || _theme$colors === void 0 ? void 0 : _theme$colors[key]) || "var(--ink-site-color-".concat(key, ",").concat(fallback, ")")];
       }));
-      var typography = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_THEME_TYPOGRAPHY), theme.typography || {});
-      var spacing = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_THEME_SPACING), theme.spacing || {});
-      var css = ":root{--ink-color-primary:".concat(colors.primary, ";--ink-color-secondary:").concat(colors.secondary, ";--ink-color-text:").concat(colors.text, ";--ink-color-accent:").concat(colors.accent, ";--ink-content-width:").concat((_theme$spacing = theme.spacing) !== null && _theme$spacing !== void 0 && _theme$spacing.contentWidth ? "".concat(Number(spacing.contentWidth), "px") : "var(--ink-site-content-width,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_THEME_SPACING.contentWidth, "px)"), ";--ink-page-gutter:").concat(((_theme$spacing2 = theme.spacing) === null || _theme$spacing2 === void 0 ? void 0 : _theme$spacing2.pageGutter) != null ? "".concat(Number(spacing.pageGutter) || 0, "px") : "var(--ink-site-page-gutter,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_THEME_SPACING.pageGutter, "px)"), ";--ink-section-gap:").concat(((_theme$spacing3 = theme.spacing) === null || _theme$spacing3 === void 0 ? void 0 : _theme$spacing3.sectionGap) != null ? "".concat(Number(spacing.sectionGap) || 0, "px") : "var(--ink-site-section-gap,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_THEME_SPACING.sectionGap, "px)"), "}body{background:").concat(settings.backgroundColor || '#ffffff', ";color:var(--ink-color-text);font-family:").concat(((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || "var(--ink-site-font-family,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, ")"), ";font-size:").concat((_theme$typography2 = theme.typography) !== null && _theme$typography2 !== void 0 && _theme$typography2.baseSize ? "".concat(Number(typography.baseSize), "px") : "var(--ink-site-base-size,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_THEME_TYPOGRAPHY.baseSize, "px)"), ";line-height:").concat(((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || "var(--ink-site-line-height,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, ")"), "}.ink-canvas-root{display:flex;flex-direction:column;gap:var(--ink-section-gap);padding-inline:var(--ink-page-gutter);color:inherit}");
+      var typography = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_TYPOGRAPHY), theme.typography || {});
+      var spacing = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_SPACING), theme.spacing || {});
+      var css = ":root{--ink-color-primary:".concat(colors.primary, ";--ink-color-secondary:").concat(colors.secondary, ";--ink-color-text:").concat(colors.text, ";--ink-color-accent:").concat(colors.accent, ";--ink-content-width:").concat((_theme$spacing = theme.spacing) !== null && _theme$spacing !== void 0 && _theme$spacing.contentWidth ? "".concat(Number(spacing.contentWidth), "px") : "var(--ink-site-content-width,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_SPACING.contentWidth, "px)"), ";--ink-page-gutter:").concat(((_theme$spacing2 = theme.spacing) === null || _theme$spacing2 === void 0 ? void 0 : _theme$spacing2.pageGutter) != null ? "".concat(Number(spacing.pageGutter) || 0, "px") : "var(--ink-site-page-gutter,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_SPACING.pageGutter, "px)"), ";--ink-section-gap:").concat(((_theme$spacing3 = theme.spacing) === null || _theme$spacing3 === void 0 ? void 0 : _theme$spacing3.sectionGap) != null ? "".concat(Number(spacing.sectionGap) || 0, "px") : "var(--ink-site-section-gap,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_SPACING.sectionGap, "px)"), "}body{background:").concat(settings.backgroundColor || '#ffffff', ";color:var(--ink-color-text);font-family:").concat(((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || "var(--ink-site-font-family,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, ")"), ";font-size:").concat((_theme$typography2 = theme.typography) !== null && _theme$typography2 !== void 0 && _theme$typography2.baseSize ? "".concat(Number(typography.baseSize), "px") : "var(--ink-site-base-size,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_TYPOGRAPHY.baseSize, "px)"), ";line-height:").concat(((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || "var(--ink-site-line-height,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, ")"), "}.ink-canvas-root{display:flex;flex-direction:column;gap:var(--ink-section-gap);padding-inline:var(--ink-page-gutter);color:inherit}");
+      // Token variables + section vocabulary, for pages that opted into the design system. Ahead of
+      // node rules, so a node's own style always wins over the shared vocabulary.
+      css += (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.designSystemCss)(settings);
       var _visit = function visit(node) {
         var _node$settings4;
         var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
@@ -15449,6 +15554,31 @@ var ViewportManager = /*#__PURE__*/function () {
   }]);
 }();
 
+
+/***/ }),
+
+/***/ "./src/core/childHost.js":
+/*!*******************************!*\
+  !*** ./src/core/childHost.js ***!
+  \*******************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   childHostOf: () => (/* binding */ childHostOf)
+/* harmony export */ });
+// Where an element's children live in the canvas DOM. Layout layers (Frame, Container, Section,
+// Div) are one node: the element itself is the child host. A few composites keep a dedicated host
+// (a button's surface, a query loop's item list, a pinned layer's sticky stage); they mark it with
+// `data-ink-children`. Searching only direct children first keeps a nested layer's host from being
+// mistaken for this one.
+function childHostOf(element) {
+  var _element$hasAttribute, _element$querySelecto, _element$querySelecto2;
+  if (!element) return element;
+  if ((_element$hasAttribute = element.hasAttribute) !== null && _element$hasAttribute !== void 0 && _element$hasAttribute.call(element, 'data-ink-children')) return element;
+  return ((_element$querySelecto = element.querySelector) === null || _element$querySelecto === void 0 ? void 0 : _element$querySelecto.call(element, ':scope > [data-ink-children]')) || ((_element$querySelecto2 = element.querySelector) === null || _element$querySelecto2 === void 0 ? void 0 : _element$querySelecto2.call(element, ':scope > :not([data-ink-element-id]) [data-ink-children]')) || element;
+}
 
 /***/ }),
 
@@ -20825,14 +20955,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   describeTokens: () => (/* binding */ describeTokens),
 /* harmony export */   designCss: () => (/* binding */ designCss),
 /* harmony export */   designRuleCss: () => (/* binding */ designRuleCss),
-/* harmony export */   ensureDesignCss: () => (/* binding */ ensureDesignCss),
-/* harmony export */   ensureDesignRules: () => (/* binding */ ensureDesignRules),
+/* harmony export */   designSystemCss: () => (/* binding */ designSystemCss),
+/* harmony export */   designSystemPatch: () => (/* binding */ designSystemPatch),
+/* harmony export */   extractInstalledDesignCss: () => (/* binding */ extractInstalledDesignCss),
 /* harmony export */   normalizeTokens: () => (/* binding */ normalizeTokens),
 /* harmony export */   presetNames: () => (/* binding */ presetNames),
 /* harmony export */   presetTokens: () => (/* binding */ presetTokens),
 /* harmony export */   themeSettings: () => (/* binding */ themeSettings),
 /* harmony export */   tokenCssBlock: () => (/* binding */ tokenCssBlock),
 /* harmony export */   tokenVariables: () => (/* binding */ tokenVariables),
+/* harmony export */   tokensFromCssBlock: () => (/* binding */ tokensFromCssBlock),
 /* harmony export */   tokensFromEvidence: () => (/* binding */ tokensFromEvidence),
 /* harmony export */   tokensFromPageSettings: () => (/* binding */ tokensFromPageSettings)
 /* harmony export */ });
@@ -21214,6 +21346,7 @@ function themeSettings(tokens) {
 // Read tokens back off a page's settings so the Copilot and the importer can start from whatever the
 // page already is instead of resetting it.
 function tokensFromPageSettings(settings) {
+  if (settings !== null && settings !== void 0 && settings.designTokens && _typeof(settings.designTokens) === 'object') return normalizeTokens(settings.designTokens);
   var theme = (settings === null || settings === void 0 ? void 0 : settings.theme) || {};
   var colors = theme.colors || {};
   var typography = theme.typography || {};
@@ -21627,12 +21760,12 @@ function tokenVariables(raw) {
 // The archetype component vocabulary. Every class an archetype emits is defined here, once, from
 // tokens -- so a section and the design system can never drift apart, and a human restyling the
 // page edits a token rather than a one-off rule.
-var ARCHETYPE_CSS = "/* Ink design system \u2014 archetype vocabulary (token driven) */\n.ink-canvas-root .ink-arch-section{position:relative;padding-block:var(--ink-t-section-pad);padding-inline:var(--ink-t-gutter)}\n.ink-canvas-root .ink-arch-shell{width:100%;max-width:var(--ink-t-content);margin-inline:auto;display:flex;flex-direction:column;gap:var(--ink-t-gap)}\n.ink-canvas-root .ink-arch-stack{display:flex;flex-direction:column;gap:calc(var(--ink-t-gap) * .66)}\n.ink-canvas-root .ink-arch-row{display:flex;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .66);align-items:center}\n.ink-canvas-root .ink-arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--ink-t-gap) * .9)}\n.ink-canvas-root .ink-arch-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}\n.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}\n.ink-canvas-root .ink-arch-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}\n.ink-canvas-root .ink-arch-eyebrow{margin:0;color:var(--ink-t-muted);font:700 var(--ink-t-micro)/1.4 var(--ink-t-font);letter-spacing:.14em;text-transform:uppercase}\n.ink-canvas-root .ink-arch-display{margin:0;max-width:18ch;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h1);font-weight:var(--ink-t-heading-weight);line-height:1.02;letter-spacing:var(--ink-t-heading-tracking);text-wrap:balance}\n.ink-canvas-root .ink-arch-title{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1.12;letter-spacing:var(--ink-t-heading-tracking)}\n.ink-canvas-root .ink-arch-subtitle{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);font-weight:var(--ink-t-heading-weight);line-height:1.25}\n.ink-canvas-root .ink-arch-lede{margin:0;max-width:var(--ink-t-text-width);color:var(--ink-t-text);font-size:var(--ink-t-h5);line-height:1.55}\n.ink-canvas-root .ink-arch-body{margin:0;color:var(--ink-t-muted);font-size:var(--ink-t-base);line-height:var(--ink-t-line)}\n.ink-canvas-root .ink-arch-card{padding:calc(var(--ink-t-gap) * 1.1);border:var(--ink-t-border-width) solid var(--ink-t-border);border-radius:var(--ink-t-radius);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-card--plain{border-color:transparent;background:transparent;padding:0}\n.ink-canvas-root .ink-arch-media{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-media--wide{aspect-ratio:16/9}\n.ink-canvas-root .ink-arch-media--portrait{aspect-ratio:3/4}\n.ink-canvas-root .ink-arch-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px calc(var(--ink-t-gap) * .85);border:var(--ink-t-border-width) solid transparent;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-accent);color:var(--ink-t-accent-contrast);font:600 var(--ink-t-base)/1 var(--ink-t-font);text-decoration:none}\n.ink-canvas-root .ink-arch-button--ghost{background:transparent;color:var(--ink-t-text);border-color:var(--ink-t-border)}\n.ink-canvas-root .ink-arch-price{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h2);font-weight:var(--ink-t-heading-weight);line-height:1}\n.ink-canvas-root .ink-arch-stat{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1}\n.ink-canvas-root .ink-arch-quote{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);line-height:1.4}\n.ink-canvas-root .ink-arch-nav-links{display:flex;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .75);align-items:center}\n.ink-canvas-root .ink-arch-nav-link{color:var(--ink-t-text);font:500 var(--ink-t-small)/1 var(--ink-t-font);text-decoration:none}\n.ink-canvas-root .ink-arch-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:var(--ink-t-border-width) solid var(--ink-t-border);color:var(--ink-t-muted);font:600 var(--ink-t-micro)/1 var(--ink-t-font);letter-spacing:.06em;text-transform:uppercase}\n.ink-canvas-root .ink-arch-faq-item{padding-block:calc(var(--ink-t-gap) * .7);border-bottom:var(--ink-t-border-width) solid var(--ink-t-border)}\n.ink-canvas-root .ink-arch-divider{margin:0;border:0;border-top:var(--ink-t-border-width) solid var(--ink-t-border)}\n@media(max-width:991px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}.ink-canvas-root .ink-arch-split{grid-template-columns:minmax(0,1fr)}}\n@media(max-width:640px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--2,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:minmax(0,1fr)}.ink-canvas-root .ink-arch-display{font-size:var(--ink-t-h2)}}";
+var ARCHETYPE_CSS = "/* Ink design system \u2014 archetype vocabulary (token driven) */\n.ink-canvas-root .ink-arch-section{position:relative;padding-block:var(--ink-t-section-pad);padding-inline:var(--ink-t-gutter)}\n.ink-canvas-root .ink-arch-shell{width:100%;max-width:var(--ink-t-content);margin-inline:auto;display:flex;flex-direction:column;gap:var(--ink-t-gap)}\n.ink-canvas-root .ink-arch-stack{display:flex;flex-direction:column;gap:calc(var(--ink-t-gap) * .66)}\n.ink-canvas-root .ink-arch-row{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .66);align-items:center}\n.ink-canvas-root .ink-arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--ink-t-gap) * .9)}\n.ink-canvas-root .ink-arch-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}\n.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}\n.ink-canvas-root .ink-arch-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}\n.ink-canvas-root .ink-arch-eyebrow{margin:0;color:var(--ink-t-muted);font:700 var(--ink-t-micro)/1.4 var(--ink-t-font);letter-spacing:.14em;text-transform:uppercase}\n.ink-canvas-root .ink-arch-display{margin:0;max-width:18ch;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h1);font-weight:var(--ink-t-heading-weight);line-height:1.02;letter-spacing:var(--ink-t-heading-tracking);text-wrap:balance}\n.ink-canvas-root .ink-arch-title{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1.12;letter-spacing:var(--ink-t-heading-tracking)}\n.ink-canvas-root .ink-arch-subtitle{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);font-weight:var(--ink-t-heading-weight);line-height:1.25}\n.ink-canvas-root .ink-arch-lede{margin:0;max-width:var(--ink-t-text-width);color:var(--ink-t-text);font-size:var(--ink-t-h5);line-height:1.55}\n.ink-canvas-root .ink-arch-body{margin:0;color:var(--ink-t-muted);font-size:var(--ink-t-base);line-height:var(--ink-t-line)}\n.ink-canvas-root .ink-arch-card{padding:calc(var(--ink-t-gap) * 1.1);border:var(--ink-t-border-width) solid var(--ink-t-border);border-radius:var(--ink-t-radius);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-card--plain{border-color:transparent;background:transparent;padding:0}\n.ink-canvas-root .ink-arch-media{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-media--wide{aspect-ratio:16/9}\n.ink-canvas-root .ink-arch-media--portrait{aspect-ratio:3/4}\n.ink-canvas-root .ink-arch-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px calc(var(--ink-t-gap) * .85);border:var(--ink-t-border-width) solid transparent;border-radius:var(--ink-t-radius-sm);background:var(--ink-t-accent);color:var(--ink-t-accent-contrast);font:600 var(--ink-t-base)/1 var(--ink-t-font);text-decoration:none}\n.ink-canvas-root .ink-arch-button--ghost{background:transparent;color:var(--ink-t-text);border-color:var(--ink-t-border)}\n.ink-canvas-root .ink-arch-price{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h2);font-weight:var(--ink-t-heading-weight);line-height:1}\n.ink-canvas-root .ink-arch-stat{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1}\n.ink-canvas-root .ink-arch-quote{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);line-height:1.4}\n.ink-canvas-root .ink-arch-nav-links{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .75);align-items:center}\n.ink-canvas-root .ink-arch-nav-link{color:var(--ink-t-text);font:500 var(--ink-t-small)/1 var(--ink-t-font);text-decoration:none}\n.ink-canvas-root .ink-arch-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:var(--ink-t-border-width) solid var(--ink-t-border);color:var(--ink-t-muted);font:600 var(--ink-t-micro)/1 var(--ink-t-font);letter-spacing:.06em;text-transform:uppercase}\n\n.ink-canvas-root .ink-arch-divider{margin:0;border:0;border-top:var(--ink-t-border-width) solid var(--ink-t-border)}\n@media(max-width:991px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}.ink-canvas-root .ink-arch-split{grid-template-columns:minmax(0,1fr)}}\n@media(max-width:640px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--2,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:minmax(0,1fr)}.ink-canvas-root .ink-arch-display{font-size:var(--ink-t-h2)}}";
 
 // Section modifiers: one hook per archetype, so a composed page reads as a rhythm (background,
 // density, padding) rather than a uniform stack of boxes. Every section class an archetype emits
 // is defined here -- the vocabulary test proves there is no class without CSS behind it.
-var SECTION_CSS = "/* Ink design system \u2014 section rhythm (token driven) */\n.ink-canvas-root .ink-arch-nav{position:relative;z-index:5;padding-block:calc(var(--ink-t-gap) * .6);padding-inline:var(--ink-t-gutter);border-bottom:var(--ink-t-border-width) solid var(--ink-t-border);background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-hero{padding-block:calc(var(--ink-t-section-pad) * 1.4)}\n.ink-canvas-root .ink-arch-logos{padding-block:calc(var(--ink-t-section-pad) * .55);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-features{background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-stats{padding-block:calc(var(--ink-t-section-pad) * .6)}\n.ink-canvas-root .ink-arch-gallery{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-testimonials{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-pricing{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-faq{padding-block:calc(var(--ink-t-section-pad) * .75)}\n.ink-canvas-root .ink-arch-team{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-blog-list{background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-blog-post{padding-block:calc(var(--ink-t-section-pad) * .8);background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-profile{padding-block:calc(var(--ink-t-section-pad) * .8)}\n.ink-canvas-root .ink-arch-cta{padding-block:calc(var(--ink-t-section-pad) * 1.2);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-contact{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-footer{padding-block:calc(var(--ink-t-section-pad) * .5);padding-inline:var(--ink-t-gutter);border-top:var(--ink-t-border-width) solid var(--ink-t-border);background:var(--ink-t-surface)}";
+var SECTION_CSS = "/* Ink design system \u2014 section rhythm (token driven) */\n.ink-canvas-root .ink-arch-nav{position:relative;z-index:5;padding-block:calc(var(--ink-t-gap) * .6);padding-inline:var(--ink-t-gutter);border-bottom:var(--ink-t-border-width) solid var(--ink-t-border);background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-hero{padding-block:calc(var(--ink-t-section-pad) * 1.4)}\n.ink-canvas-root .ink-arch-logos{padding-block:calc(var(--ink-t-section-pad) * .55);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-features{background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-stats{padding-block:calc(var(--ink-t-section-pad) * .6)}\n.ink-canvas-root .ink-arch-gallery{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-testimonials{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-pricing{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-faq-list{display:flex;flex-direction:column;gap:0;width:100%;max-width:880px;border-top:var(--ink-t-border-width) solid var(--ink-t-border)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-item{background:transparent;color:var(--ink-t-text);border-radius:0;border-bottom:var(--ink-t-border-width) solid var(--ink-t-border)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-question{padding:calc(var(--ink-t-gap) * .9) 0;gap:var(--ink-t-gap);color:inherit;font-family:var(--ink-t-heading-font)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-title{font-size:var(--ink-t-h5);font-weight:var(--ink-t-heading-weight);letter-spacing:var(--ink-t-heading-tracking);line-height:1.35}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-glyph{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:999px;border:var(--ink-t-border-width) solid var(--ink-t-border);font-size:1.1rem;color:var(--ink-t-muted)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-item.is-open .ink-el-timeline-glyph{color:var(--ink-t-accent);border-color:var(--ink-t-accent)}\n.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-content{padding:0 48px calc(var(--ink-t-gap) * .9) 0;color:var(--ink-t-muted);font-size:var(--ink-t-base);line-height:var(--ink-t-line);max-width:var(--ink-t-text-width)}\n.ink-canvas-root .ink-arch-team{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-blog-list{background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-blog-post{padding-block:calc(var(--ink-t-section-pad) * .8);background:var(--ink-t-bg)}\n.ink-canvas-root .ink-arch-profile{padding-block:calc(var(--ink-t-section-pad) * .8)}\n.ink-canvas-root .ink-arch-cta{padding-block:calc(var(--ink-t-section-pad) * 1.2);background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-contact{background:var(--ink-t-surface)}\n.ink-canvas-root .ink-arch-footer{padding-block:calc(var(--ink-t-section-pad) * .5);padding-inline:var(--ink-t-gutter);border-top:var(--ink-t-border-width) solid var(--ink-t-border);background:var(--ink-t-surface)}";
 
 // Component states: behaviour that is pure CSS, so it survives Design, Preview and published
 // output with no script -- the monthly/yearly price switch reads a `data-ink-state` on its own
@@ -21672,49 +21805,120 @@ function tokenCssBlock(raw) {
   return ":root{".concat(variables, "}");
 }
 
-// Install the design system into a page's custom CSS exactly once. Both the Copilot and the human
-// Sections library go through here, so a hand-built page and an AI-composed page share one sheet.
-function ensureDesignCss(css, raw) {
-  var text = String(css || '');
-  if (/\.ink-arch-section\b/.test(text)) return text;
-  var installed = designCss(raw);
-  return text ? "".concat(installed, "\n").concat(text) : installed;
+// The design system is platform CSS, not the author's custom code. A page opts in by carrying
+// `settings.designTokens`; StyleEngine compiles the token variables and every rule that reads them
+// into the page stylesheet, exactly like node styles. Custom code stays the author's own, which is
+// what lets a site without custom-code rights still use sections, presets and the Copilot.
+function designSystemCss(settings) {
+  var tokens = settings === null || settings === void 0 ? void 0 : settings.designTokens;
+  if (!tokens || _typeof(tokens) !== 'object') return '';
+  return "".concat(tokenCssBlock(tokens), "\n").concat(designRuleCss());
 }
 
-// Install only the consuming rules, for callers that write the token variables themselves (a token
-// edit replaces the `:root` block in place, and must not leave the page with variables nothing
-// reads).
-function ensureDesignRules(css) {
-  var text = String(css || '');
-  if (/\.ink-arch-section\b/.test(text)) return text;
-  return text ? "".concat(designRuleCss(), "\n").concat(text) : designRuleCss();
+// Opt a page into the design system (idempotent). Returns the settings patch, or null when the page
+// already carries tokens.
+function designSystemPatch(settings, raw) {
+  if (settings !== null && settings !== void 0 && settings.designTokens && _typeof(settings.designTokens) === 'object') return null;
+  return {
+    designTokens: normalizeTokens(raw || tokensFromPageSettings(settings))
+  };
+}
+var TOKEN_ROOT_PATTERN = /:root\{--ink-t-bg:[^}]*\}\n?/g;
+
+// Read a `:root{--ink-t-*}` block back into tokens, so pages saved before the design system moved
+// out of custom CSS keep their exact look.
+function tokensFromCssBlock(css) {
+  var block = String(css || '').match(/:root\{(--ink-t-bg:[^}]*)\}/);
+  if (!block) return null;
+  var vars = Object.fromEntries(block[1].split(';').map(function (pair) {
+    var at = pair.indexOf(':');
+    return at > 0 ? [pair.slice(0, at).trim(), pair.slice(at + 1).trim()] : null;
+  }).filter(Boolean));
+  var px = function px(name) {
+    return Number.parseFloat(vars[name]);
+  };
+  var base = px('--ink-t-base');
+  var h4 = px('--ink-t-h4');
+  return normalizeTokens({
+    colors: {
+      background: vars['--ink-t-bg'],
+      surface: vars['--ink-t-surface'],
+      text: vars['--ink-t-text'],
+      muted: vars['--ink-t-muted'],
+      accent: vars['--ink-t-accent'],
+      accentContrast: vars['--ink-t-accent-contrast'],
+      border: vars['--ink-t-border']
+    },
+    typography: {
+      fontFamily: vars['--ink-t-font'],
+      headingFamily: vars['--ink-t-heading-font'],
+      baseSize: base,
+      scale: base && h4 ? h4 / base : undefined,
+      lineHeight: Number.parseFloat(vars['--ink-t-line']),
+      headingWeight: Number.parseFloat(vars['--ink-t-heading-weight']),
+      headingTracking: Number.parseFloat(vars['--ink-t-heading-tracking']),
+      textWidth: Number.parseFloat(vars['--ink-t-text-width'])
+    },
+    shape: {
+      radius: px('--ink-t-radius'),
+      radiusSmall: px('--ink-t-radius-sm'),
+      borderWidth: px('--ink-t-border-width')
+    },
+    spacing: {
+      contentWidth: px('--ink-t-content'),
+      pageGutter: px('--ink-t-gutter'),
+      blockGap: px('--ink-t-gap'),
+      sectionPadding: px('--ink-t-section-pad'),
+      sectionGap: px('--ink-section-gap')
+    },
+    motion: {
+      duration: px('--ink-t-duration'),
+      easing: vars['--ink-t-ease'],
+      stagger: px('--ink-t-stagger')
+    }
+  });
 }
 
-// Apply a design language to the live document: theme settings + the token variables in custom CSS.
-// History-aware (both calls are undoable), and shared by `set_design_tokens` and Site Settings.
+// One-time migration: lift a design system that an older builder pasted into custom CSS back out
+// of it. Returns the author's remaining CSS and the tokens it carried (null when there was none).
+function extractInstalledDesignCss(css) {
+  var text = String(css || '');
+  // Only a sheet the builder installed (it always carries the section vocabulary) is lifted; an
+  // imported page's own token block is the author's CSS and stays where it is.
+  if (!/\.ink-arch-section\b/.test(text)) return {
+    css: text,
+    tokens: null
+  };
+  var tokens = tokensFromCssBlock(text);
+  var rules = designRuleCss();
+  var rest = text.split(rules).join('').replace(TOKEN_ROOT_PATTERN, '');
+  // Builders before this one wrote the same sheet under a header comment; drop any block that starts
+  // with it, up to the author's first rule after it.
+  var marker = '/* Ink design system — archetype vocabulary';
+  if (rest.includes(marker) && /\.ink-arch-section\b/.test(rest)) {
+    var start = rest.indexOf(marker);
+    var authored = rest.indexOf('/* author */', start);
+    rest = authored >= 0 ? rest.slice(0, start) + rest.slice(authored) : rest.slice(0, start);
+  }
+  return {
+    css: rest.replace(/^\s+/, ''),
+    tokens: tokens || normalizeTokens({})
+  };
+}
+
+// Apply a design language to the live document: theme settings + design tokens, as one undoable
+// settings change. Shared by `set_design_tokens`, Site Settings presets and the Copilot.
 function applyDesignTokens(_ref7, raw) {
-  var runtime = _ref7.runtime,
-    customCode = _ref7.customCode;
+  var runtime = _ref7.runtime;
   var _ref8 = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {},
     _ref8$label = _ref8.label,
-    label = _ref8$label === void 0 ? 'Apply design tokens' : _ref8$label,
-    commit = _ref8.commit;
+    label = _ref8$label === void 0 ? 'Apply design tokens' : _ref8$label;
   var tokens = normalizeTokens(raw);
   runtime.updateDocumentSettings({
     theme: themeSettings(tokens),
-    backgroundColor: tokens.colors.background
+    backgroundColor: tokens.colors.background,
+    designTokens: tokens
   }, label);
-  var existing = customCode.getCss();
-  var block = tokenCssBlock(tokens);
-  // `g`: an imported page can carry a token block from the capture AND the one the design system
-  // installed, and a token edit has to win in both places.
-  var withTokens = /:root\{--ink-t-bg:/.test(existing) ? existing.replace(/:root\{--ink-t-bg:[^}]*\}/g, block) : "".concat(block, "\n").concat(existing);
-  // A token is only real once a rule reads it. Installing the consuming sheet here is what makes
-  // `set_design_tokens` style a page on its own, instead of leaving `--ink-t-*` on `:root` with
-  // nothing on screen following it.
-  var nextCss = ensureDesignRules(withTokens);
-  // The Copilot passes a history-recording commit; the panel writes straight through.
-  if (typeof commit === 'function') commit(nextCss, customCode.getJs(), label);else customCode.update(nextCss, customCode.getJs());
   return tokens;
 }
 function describeTokens(raw) {
@@ -23154,6 +23358,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ registerInkElements)
 /* harmony export */ });
 /* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
+/* harmony import */ var _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./inkFoundationElements.js */ "./src/core/inkFoundationElements.js");
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
@@ -23178,6 +23383,7 @@ var make = function make(document, tag) {
   if (text != null) node.textContent = text;
   return node;
 };
+
 
 var icon = function icon(document, name) {
   var className = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
@@ -23496,19 +23702,6 @@ function register(registry, definition) {
     }
   }, definition));
 }
-
-// Renders a section/container that can be boxed (inner content limited to the site
-// content width) or full-width/stretched. The inner wrapper is the drop target.
-function renderShell(domDocument, node, rootClass) {
-  var tag = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'div';
-  var root = make(domDocument, node.settings.tag || tag, rootClass);
-  var layout = node.settings.layout || 'boxed';
-  root.classList.add("is-".concat(layout));
-  var inner = make(domDocument, 'div', "".concat(rootClass, "-inner"));
-  inner.dataset.inkChildren = '';
-  root.appendChild(inner);
-  return root;
-}
 function registerInkElements(registry) {
   register(registry, {
     type: 'site-part',
@@ -23577,7 +23770,7 @@ function registerInkElements(registry) {
     }
   });
   // Section: full-width bar, optional inner content width, vertical stack, accepts columns.
-  register(registry, {
+  register(registry, _defineProperty(_defineProperty(_defineProperty({
     type: 'section',
     title: 'Section',
     icon: 'crop_landscape',
@@ -23701,11 +23894,18 @@ function registerInkElements(registry) {
       units: ['px', 'rem', '%'],
       responsive: true
     }].concat(spacing),
-    render: function render(_ref4, node) {
-      var domDocument = _ref4.domDocument;
-      return renderShell(domDocument, node, 'ink-el-section', 'section');
-    }
-  });
+    selectors: {
+      root: '&',
+      overlay: '::before'
+    },
+    styleMap: _objectSpread({}, _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_1__.boxedLayerStyleMap)
+  }, "selectors", {
+    root: '&',
+    overlay: '::before'
+  }), "styleMap", _objectSpread({}, _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_1__.boxedLayerStyleMap)), "render", function render(_ref4, node) {
+    var domDocument = _ref4.domDocument;
+    return (0,_inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_1__.renderShell)(domDocument, node, 'ink-el-section', 'section');
+  }));
 
   // Columns: a flex row that only accepts columns. Structure presets drive widths.
   register(registry, {
@@ -25853,7 +26053,8 @@ function registerInkElements(registry) {
         var question = make(domDocument, 'button', 'ink-el-timeline-question');
         question.type = 'button';
         var copy = make(domDocument, 'span', 'ink-el-timeline-copy');
-        copy.append(make(domDocument, 'span', 'ink-el-timeline-eyebrow', item.eyebrow), make(domDocument, 'strong', 'ink-el-timeline-title', item.title));
+        if (item.eyebrow) copy.append(make(domDocument, 'span', 'ink-el-timeline-eyebrow', item.eyebrow));
+        copy.append(make(domDocument, 'strong', 'ink-el-timeline-title', item.title));
         var glyph = make(domDocument, 'span', 'ink-el-timeline-glyph', '+');
         glyph.setAttribute('aria-hidden', 'true');
         question.append(copy, glyph);
@@ -26413,22 +26614,25 @@ function registerInkElements(registry) {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* binding */ registerInkFoundationElements)
+/* harmony export */   boxedLayerStyleMap: () => (/* binding */ boxedLayerStyleMap),
+/* harmony export */   "default": () => (/* binding */ registerInkFoundationElements),
+/* harmony export */   pinnedStage: () => (/* binding */ pinnedStage),
+/* harmony export */   renderShell: () => (/* binding */ renderShell)
 /* harmony export */ });
 /* harmony import */ var _elementorShapes_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./elementorShapes.js */ "./src/core/elementorShapes.js");
 /* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
 /* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 
 
@@ -26553,27 +26757,36 @@ function renderBackgroundMedia(domDocument, node) {
   return null;
 }
 
-// Ink-style shell: boxed (inner content limited to the site content width) or full-width.
-// The inner wrapper is the drop target for child elements.
+// A layout layer is ONE element: its own flex/grid settings lay out its children directly, the way
+// a Framer stack or a Webflow div does. "Boxed" keeps content at the site width with inline padding
+// (canvas/_base.scss), the overlay fill is the element's ::before, and background media and shape
+// dividers sit behind the children in the element's own stacking context. Only a pinned layer gets
+// an extra node: the sticky stage its scroll timeline needs.
+function pinnedStage(domDocument, node, root) {
+  var _node$settings;
+  if (!((_node$settings = node.settings) !== null && _node$settings !== void 0 && (_node$settings = _node$settings.motionGroup) !== null && _node$settings !== void 0 && (_node$settings = _node$settings.pin) !== null && _node$settings !== void 0 && _node$settings.enabled)) {
+    root.dataset.inkChildren = '';
+    return root;
+  }
+  var stage = domDocument.createElement('div');
+  stage.className = 'ink-el-stage';
+  stage.dataset.inkChildren = '';
+  root.appendChild(stage);
+  return stage;
+}
 function renderShell(domDocument, node, rootClass) {
   var tag = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'div';
   var root = domDocument.createElement(node.settings.tag || tag);
-  root.className = rootClass;
+  root.className = "".concat(rootClass, " ink-layer");
   var layout = node.settings.layout || 'boxed';
   root.classList.add("is-".concat(layout));
-  var overlay = domDocument.createElement('div');
-  overlay.className = "".concat(rootClass, "-overlay");
-  overlay.setAttribute('aria-hidden', 'true');
-  var inner = domDocument.createElement('div');
-  inner.className = "".concat(rootClass, "-inner");
-  inner.dataset.inkChildren = '';
   var topShape = renderShapeDivider(domDocument, 'top', node.settings);
   var bottomShape = renderShapeDivider(domDocument, 'bottom', node.settings);
   var backgroundMedia = renderBackgroundMedia(domDocument, node);
-  if (topShape) root.appendChild(topShape);
   if (backgroundMedia) root.appendChild(backgroundMedia);
-  root.append(overlay, inner);
+  if (topShape) root.appendChild(topShape);
   if (bottomShape) root.appendChild(bottomShape);
+  pinnedStage(domDocument, node, root);
   return root;
 }
 
@@ -26581,9 +26794,9 @@ function renderShell(domDocument, node, rootClass) {
 // a page-width contract, but they do own a surface, an optional overlay, and a child-layout
 // root so Freeform, Stack, and Grid remain interchangeable without changing the tree.
 function renderFrame(domDocument, node) {
-  var _node$settings, _node$settings2, _node$children;
-  var link = _typeof((_node$settings = node.settings) === null || _node$settings === void 0 ? void 0 : _node$settings.link) === 'object' ? node.settings.link : {
-    url: (_node$settings2 = node.settings) === null || _node$settings2 === void 0 ? void 0 : _node$settings2.link
+  var _node$settings2, _node$settings3, _node$children;
+  var link = _typeof((_node$settings2 = node.settings) === null || _node$settings2 === void 0 ? void 0 : _node$settings2.link) === 'object' ? node.settings.link : {
+    url: (_node$settings3 = node.settings) === null || _node$settings3 === void 0 ? void 0 : _node$settings3.link
   };
   var root = domDocument.createElement(link !== null && link !== void 0 && link.url ? 'a' : node.settings.tag || 'div');
   root.className = 'ink-el-frame';
@@ -26592,13 +26805,8 @@ function renderFrame(domDocument, node) {
     root.target = link.isExternal ? '_blank' : '_self';
     if (link.nofollow) root.rel = 'nofollow';
   }
-  var overlay = domDocument.createElement('div');
-  overlay.className = 'ink-el-frame-overlay';
-  overlay.setAttribute('aria-hidden', 'true');
-  var inner = domDocument.createElement('div');
-  inner.className = 'ink-el-frame-inner';
-  inner.dataset.inkChildren = '';
-  root.append(overlay, inner);
+  root.classList.add('ink-layer');
+  pinnedStage(domDocument, node, root);
   // An empty Frame keeps a discoverable footprint in the editor, per axis, exactly where the
   // content decides the size. It is chrome (see canvas-editor.scss), never a stored style: a
   // persisted 120x80 minimum would publish, and would pin a Frame that hugs, or that the author
@@ -26611,6 +26819,35 @@ function renderFrame(domDocument, node) {
   }
   return root;
 }
+
+// Boxed layers keep their content at the site width without a wrapper: the inline padding is the
+// larger of the author's padding and half the space outside the content width. The author's left and
+// right padding travel as variables so canvas/_base.scss can compute that per breakpoint.
+var paddingSide = function paddingSide(value, side) {
+  if (!value || _typeof(value) !== 'object') return undefined;
+  var size = value[side];
+  if (size === undefined || size === null || size === '') return undefined;
+  return "".concat(Number(size) || 0).concat(value.unit || 'px');
+};
+var boxedLayerStyleMap = {
+  'boxed-width': {
+    property: '--ink-boxed-width',
+    transform: function transform(value) {
+      return value && _typeof(value) === 'object' ? "".concat(Number(value.size) || 0).concat(value.unit || 'px') : Number.isFinite(Number(value)) ? "".concat(Number(value), "px") : value;
+    }
+  },
+  padding: function padding(value) {
+    var left = paddingSide(value, 'left');
+    var right = paddingSide(value, 'right');
+    return _objectSpread(_objectSpread({
+      padding: value
+    }, left ? {
+      '--ink-pad-l': left
+    } : {}), right ? {
+      '--ink-pad-r': right
+    } : {});
+  }
+};
 var layoutControls = [{
   tab: 'content',
   target: 'styles',
@@ -27275,47 +27512,9 @@ function registerInkFoundationElements(registry) {
     },
     selectors: {
       root: '&',
-      inner: '.ink-el-container-inner',
-      overlay: '.ink-el-container-overlay'
+      overlay: '::before'
     },
-    styleMap: {
-      display: {
-        part: 'inner'
-      },
-      'flex-direction': {
-        part: 'inner'
-      },
-      'flex-wrap': {
-        part: 'inner'
-      },
-      'justify-content': {
-        part: 'inner'
-      },
-      'align-items': {
-        part: 'inner'
-      },
-      'align-content': {
-        part: 'inner'
-      },
-      gap: {
-        part: 'inner'
-      },
-      'grid-template-columns': {
-        part: 'inner'
-      },
-      'grid-template-rows': {
-        part: 'inner'
-      },
-      'grid-auto-flow': {
-        part: 'inner'
-      },
-      'justify-items': {
-        part: 'inner'
-      },
-      'boxed-width': {
-        part: 'inner',
-        property: 'max-width'
-      },
+    styleMap: _objectSpread(_objectSpread({}, boxedLayerStyleMap), {}, {
       '--ink-background-type': function inkBackgroundType() {
         return {};
       },
@@ -27380,7 +27579,7 @@ function registerInkFoundationElements(registry) {
           return "".concat(Number((_value$size3 = value === null || value === void 0 ? void 0 : value.size) !== null && _value$size3 !== void 0 ? _value$size3 : value) || 0, "s");
         }
       }
-    },
+    }),
     controls: [].concat(containerLayoutControls, _toConsumableArray(containerSurfaceControls), _toConsumableArray(advancedControls.filter(function (control) {
       return !['__resizing', 'overflow'].includes(control.name);
     }))),
@@ -27441,43 +27640,9 @@ function registerInkFoundationElements(registry) {
     showEmptyView: false,
     selectors: {
       root: '&',
-      inner: '.ink-el-frame-inner',
-      overlay: '.ink-el-frame-overlay'
+      overlay: '::before'
     },
     styleMap: {
-      display: {
-        part: 'inner'
-      },
-      'flex-direction': {
-        part: 'inner'
-      },
-      'flex-wrap': {
-        part: 'inner'
-      },
-      'justify-content': {
-        part: 'inner'
-      },
-      'align-items': {
-        part: 'inner'
-      },
-      'align-content': {
-        part: 'inner'
-      },
-      gap: {
-        part: 'inner'
-      },
-      'grid-template-columns': {
-        part: 'inner'
-      },
-      'grid-template-rows': {
-        part: 'inner'
-      },
-      'grid-auto-flow': {
-        part: 'inner'
-      },
-      'justify-items': {
-        part: 'inner'
-      },
       'overlay-background-color': {
         part: 'overlay',
         property: 'background-color'
@@ -30136,7 +30301,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   createReviewTools: () => (/* binding */ createReviewTools),
 /* harmony export */   visualReviewUrl: () => (/* binding */ visualReviewUrl)
 /* harmony export */ });
-/* harmony import */ var html_to_image__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! html-to-image */ "./node_modules/html-to-image/es/index.js");
+/* harmony import */ var html_to_image__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! html-to-image */ "../../../../../inkwell-platform-ui/plugins/page_builder/app/builder/node_modules/html-to-image/es/index.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -30685,13 +30850,22 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 // is 100% editable with the raw builder.
 
 
+
+// Layers the section vocabulary styles completely start with an empty base bucket, so the element's
+// generic defaults (a Container's column flex and 10px padding, a Button's dark fill and padding)
+// never sit on top of `.ink-arch-*` and fight it.
+var VOCABULARY_STYLED = new Set(['container', 'button', 'heading', 'paragraph', 'link']);
 var node = function node(type) {
   var settings = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
   var children = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : [];
-  return _objectSpread({
+  return _objectSpread(_objectSpread({
     type: type,
     settings: settings
-  }, children.length ? {
+  }, VOCABULARY_STYLED.has(type) ? {
+    styles: {
+      base: {}
+    }
+  } : {}), children.length ? {
     children: children
   } : {});
 };
@@ -30733,6 +30907,9 @@ var image = function image(src, alt) {
     cssClasses: className
   });
 };
+// Archetype layers take their layout from the section vocabulary, not from the Container
+// element's generic defaults (column flex, 10px padding, 20px gap): an empty base bucket keeps those
+// defaults off, so `.ink-arch-split` is the grid it says it is.
 var container = function container(className, children) {
   var tag = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'div';
   return node('container', {
@@ -31152,16 +31329,21 @@ var ARCHETYPES = {
     description: 'Questions that open in place, as a native accordion.',
     variants: ['accordion'],
     build: function build(options) {
-      return sectionShell('faq', [eyebrow('Answers'), heading(options.content.faqTitle || 'Questions we get asked'), node('timeline-accordion', {
+      return sectionShell('faq', [eyebrow('Answers'), heading(options.content.faqTitle || 'Questions we get asked'),
+      // The accordion draws its rows from `items`; questions passed as child layers were ignored and
+      // the element's sample milestones showed instead.
+      node('timeline-accordion', {
         behavior: 'single',
-        cssClasses: 'ink-arch-faq'
-      }, list(options.content.faq, DEFAULT_CONTENT.faq).map(function (entry) {
-        return node('container', {
-          tag: 'div',
-          layout: 'full',
-          cssClasses: 'ink-arch-faq-item'
-        }, [heading(text(entry.question), 'h3', 'ink-arch-subtitle'), paragraph(text(entry.answer))]);
-      }))], options);
+        defaultOpen: 0,
+        cssClasses: 'ink-arch-faq-list',
+        items: list(options.content.faq, DEFAULT_CONTENT.faq).map(function (entry) {
+          return {
+            eyebrow: '',
+            title: text(entry.question),
+            content: text(entry.answer)
+          };
+        })
+      })], options);
     }
   },
   team: {
@@ -31436,7 +31618,7 @@ function composePage(names) {
   });
   return {
     children: children,
-    css: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_0__.designCss)(tokens)
+    tokens: tokens
   };
 }
 
@@ -32758,7 +32940,7 @@ module.exports = ".ink-magic-aurora-text {\n  display: flex;\n  align-items: bas
 /***/ ((module) => {
 
 "use strict";
-module.exports = ".ink-icon-svg {\n  width: 1em;\n  height: 1em;\n  flex: none;\n  vertical-align: middle;\n}\n\n.ink-element[data-ink-kind=container] {\n  position: relative;\n}\n\n.ink-el-frame {\n  position: relative;\n  min-width: 0;\n  isolation: isolate;\n}\n\n.ink-el-frame-inner {\n  position: relative;\n  z-index: 1;\n  min-width: 0;\n  height: inherit;\n  min-height: inherit;\n}\n\n.ink-el-frame-overlay {\n  position: absolute;\n  z-index: 0;\n  inset: 0;\n  pointer-events: none;\n  border-radius: inherit;\n  transition: background-color var(--ink-overlay-transition, 0s) ease, background-image var(--ink-overlay-transition, 0s) ease, opacity var(--ink-overlay-transition, 0s) ease, filter var(--ink-overlay-transition, 0s) ease;\n}\n\n.ink-el-group {\n  display: contents;\n}\n\n.ink-el-section {\n  position: relative;\n  width: 100%;\n}\n\n.ink-el-section-inner {\n  width: 100%;\n  max-width: min(100%, var(--ink-content-width, 1140px));\n  margin-inline: auto;\n  display: flex;\n  flex-direction: column;\n}\n\n.ink-el-section.is-full .ink-el-section-inner,\n.ink-el-section.is-stretched .ink-el-section-inner {\n  max-width: none;\n}\n\n.ink-el-container {\n  position: relative;\n  display: flex;\n  width: 100%;\n  flex-direction: column;\n  isolation: isolate;\n  transition: background-color var(--ink-background-transition, 0s) ease, background-image var(--ink-background-transition, 0s) ease, border-color var(--ink-border-transition, 0s) ease, border-width var(--ink-border-transition, 0s) ease, border-radius var(--ink-border-transition, 0s) ease, box-shadow var(--ink-border-transition, 0s) ease;\n}\n\n.ink-el-background-media {\n  position: absolute;\n  z-index: 0;\n  inset: 0;\n  overflow: hidden;\n  border-radius: inherit;\n  background-position: center;\n  background-size: cover;\n  pointer-events: none;\n}\n\n.ink-el-background-video video {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.ink-el-background-video iframe {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 177.78vh;\n  min-width: 100%;\n  height: 56.25vw;\n  min-height: 100%;\n  border: 0;\n  transform: translate(-50%, -50%);\n}\n\n.ink-el-background-slide {\n  position: absolute;\n  inset: -1px;\n  opacity: 0;\n  overflow: hidden;\n  transition: opacity var(--ink-slide-transition, 500ms) ease, transform var(--ink-slide-transition, 500ms) ease;\n}\n\n.ink-el-background-slide > img {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n.ink-el-background-slide.is-active {\n  z-index: 1;\n  opacity: 1;\n  transform: translate(0);\n}\n\n.ink-el-background-slideshow.is-slide_right .ink-el-background-slide {\n  transform: translateX(-8%);\n}\n\n.ink-el-background-slideshow.is-slide_left .ink-el-background-slide {\n  transform: translateX(8%);\n}\n\n.ink-el-background-slideshow.is-slide_up .ink-el-background-slide {\n  transform: translateY(8%);\n}\n\n.ink-el-background-slideshow.is-slide_down .ink-el-background-slide {\n  transform: translateY(-8%);\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns {\n  animation-duration: var(--ink-slide-duration, 5000ms);\n  animation-timing-function: ease-in-out;\n  animation-fill-mode: both;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-in {\n  animation-name: ink-ken-burns-in;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-out {\n  animation-name: ink-ken-burns-out;\n}\n\n@keyframes ink-ken-burns-in {\n  from {\n    transform: scale(1);\n  }\n  to {\n    transform: scale(1.15);\n  }\n}\n@keyframes ink-ken-burns-out {\n  from {\n    transform: scale(1.15);\n  }\n  to {\n    transform: scale(1);\n  }\n}\n.ink-el-container-overlay {\n  position: absolute;\n  z-index: 1;\n  inset: 0;\n  border-radius: inherit;\n  pointer-events: none;\n  transition: opacity var(--ink-overlay-transition, 0s) ease, filter var(--ink-overlay-transition, 0s) ease, background-color var(--ink-overlay-transition, 0s) ease, background-image var(--ink-overlay-transition, 0s) ease;\n}\n\n.ink-el-container-inner {\n  position: relative;\n  z-index: 2;\n  min-width: 0;\n  min-height: 0;\n  flex: 1 1 auto;\n  width: 100%;\n  max-width: min(100%, var(--ink-content-width, 1140px));\n  margin-inline: auto;\n  display: flex;\n  flex-direction: column;\n}\n\n.ink-el-container-inner > * {\n  min-width: 0;\n  max-width: 100%;\n}\n\n.ink-el-container.is-full .ink-el-container-inner {\n  max-width: none;\n}\n\n.ink-el-shape-divider {\n  position: absolute;\n  z-index: 0;\n  left: 0;\n  width: 100%;\n  overflow: hidden;\n  line-height: 0;\n  pointer-events: none;\n}\n\n.ink-el-shape-divider-top {\n  top: 0;\n}\n\n.ink-el-shape-divider-bottom {\n  bottom: 0;\n}\n\n.ink-el-shape-divider svg {\n  position: relative;\n  left: 50%;\n  display: block;\n  width: var(--ink-shape-width, 100%);\n  height: var(--ink-shape-height, 100px);\n  transform: translateX(-50%);\n  fill: var(--ink-shape-color, #fff);\n}\n\n.ink-el-shape-divider-top svg {\n  transform: translateX(-50%) rotate(180deg);\n}\n\n.ink-el-shape-divider.is-flipped svg {\n  transform: translateX(-50%) rotateY(180deg);\n}\n\n.ink-el-shape-divider-top.is-flipped svg {\n  transform: translateX(-50%) rotate(180deg) rotateY(180deg);\n}\n\n.ink-el-shape-divider.is-front {\n  z-index: 3;\n}\n\n.ink-el-columns {\n  display: flex;\n  flex-wrap: nowrap;\n  width: 100%;\n  gap: var(--ink-column-gap, 20px);\n}\n\n.ink-el-column {\n  display: flex;\n  min-width: 0;\n  flex: 1 1 0%;\n  flex-direction: column;\n}\n\n.ink-el-columns.is-50-50 > .ink-el-column {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-33-33-33 > .ink-el-column {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-25-25-25-25 > .ink-el-column {\n  flex: 1 1 25%;\n}\n\n.ink-el-columns.is-20-20-20-20-20 > .ink-el-column {\n  flex: 1 1 20%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:first-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:last-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:first-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:last-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:first-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:last-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:nth-child(2) {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:not(:nth-child(2)) {\n  flex: 1 1 25%;\n}\n\n@media (max-width: 767px) {\n  .ink-el-background-video.is-desktop-only {\n    display: none;\n  }\n  .ink-el-columns {\n    flex-wrap: wrap;\n  }\n  .ink-el-columns.is-50-50 > .ink-el-column,\n  .ink-el-columns.is-33-33-33 > .ink-el-column,\n  .ink-el-columns.is-25-25-25-25 > .ink-el-column,\n  .ink-el-columns.is-20-20-20-20-20 > .ink-el-column,\n  .ink-el-columns.is-60-40 > .ink-el-column,\n  .ink-el-columns.is-40-60 > .ink-el-column,\n  .ink-el-columns.is-66-34 > .ink-el-column,\n  .ink-el-columns.is-34-66 > .ink-el-column,\n  .ink-el-columns.is-33-67 > .ink-el-column,\n  .ink-el-columns.is-25-50-25 > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n  .ink-el-columns > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n}\n.ink-el-heading, .ink-el-heading a {\n  line-height: 1.2;\n  padding: 0;\n  margin: 0;\n}\n\n.ink-el-heading.ink-size-small {\n  font-size: 15px;\n}\n\n.ink-el-heading.ink-size-medium {\n  font-size: 19px;\n}\n\n.ink-el-heading.ink-size-large {\n  font-size: 29px;\n}\n\n.ink-el-heading.ink-size-xl {\n  font-size: 39px;\n}\n\n.ink-el-heading.ink-size-xxl {\n  font-size: 59px;\n}\n\n.ink-el-paragraph {\n  margin: 0;\n}\n\n.ink-el-paragraph p {\n  margin: 0 0 1em;\n}\n\n.ink-el-paragraph p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor {\n  line-height: 1.6;\n}\n\n.ink-el-text-editor p:first-child {\n  margin-top: 0;\n}\n\n.ink-el-text-editor p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor :where(ul, ol),\n.ink-el-unordered-list,\n.ink-el-ordered-list {\n  margin: 0 0 1em;\n  padding-inline-start: 1.5em;\n}\n\n.ink-el-text-editor ul,\n.ink-el-unordered-list {\n  list-style: disc outside;\n}\n\n.ink-el-text-editor ol,\n.ink-el-ordered-list {\n  list-style: decimal outside;\n}\n\n.ink-el-text-editor li,\n.ink-el-list-item {\n  display: list-item;\n  padding-inline-start: 0.2em;\n}\n\n.ink-el-text-editor :where(ul, ol) :where(ul, ol) {\n  margin-block: 0.35em;\n}\n\n.ink-el-divider {\n  width: 100%;\n  max-width: 100%;\n  border: 0;\n  border-top: 1px solid #7a7a7a;\n  height: 1px;\n}\n\n.ink-el-spacer {\n  display: block;\n}\n\n.ink-el-read-more {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.35rem;\n  color: var(--ink-color-primary, #6ec1e4);\n  font-weight: 600;\n  text-decoration: none;\n}\n\n.ink-el-read-more:hover {\n  color: #4054b2;\n}\n\n.ink-el-anchor {\n  display: block;\n  position: relative;\n  top: calc(-1 * var(--anchor-offset, 0px));\n  visibility: hidden;\n}\n\n.ink-el-button {\n  display: inline-flex;\n  width: fit-content;\n  height: fit-content;\n  align-items: flex-end;\n  padding: 0 0 var(--ink-button-depth, 0);\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-decoration: none;\n  cursor: pointer;\n  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;\n}\n\n.ink-el-button-surface {\n  display: inline-flex;\n  width: 100%;\n  min-width: 0;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ink-icon-gap, 8px);\n  overflow: hidden;\n  color: inherit;\n  fill: currentColor;\n  text-align: center;\n  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;\n}\n\n.ink-el-button:hover, .ink-el-button:focus, .ink-el-button:visited {\n  color: inherit;\n}\n\n.ink-el-button:active .ink-el-button-surface {\n  transform: translateY(min(var(--ink-button-depth, 0px), 3px));\n}\n\n.ink-el-button:focus-visible {\n  outline: 2px solid var(--ink-color-primary);\n  outline-offset: 2px;\n}\n\n.ink-el-button.is-align-left, .ink-el-button.is-align-center, .ink-el-button.is-align-right {\n  display: flex;\n  width: fit-content;\n}\n\n.ink-el-button.is-align-left {\n  margin-right: auto;\n}\n\n.ink-el-button.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-button.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-button-icon {\n  display: inline-flex;\n  align-items: center;\n}\n\n.ink-el-button-icon .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-image {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\n.ink-el-image-link {\n  display: block;\n  max-width: 100%;\n}\n\n.ink-el-image-figure {\n  margin: 0;\n  max-width: 100%;\n}\n\n.ink-el-image-figure img {\n  display: block;\n  width: 100%;\n  height: auto;\n}\n\n.ink-el-image-figure figcaption {\n  margin-top: 0.5em;\n  color: #7a7a7a;\n  font-size: 0.9em;\n  text-align: center;\n}\n\n.ink-el-image.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-image.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-icon {\n  display: inline-grid;\n  place-items: center;\n  font-size: 2.5rem;\n  line-height: 1;\n}\n\n.ink-el-icon-box {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n  gap: 0;\n}\n\n.ink-el-icon-box .ink-el-icon {\n  margin-bottom: 15px;\n  color: var(--ink-color-primary, #6ec1e4);\n  font-size: 40px;\n  transition: color 0.3s;\n}\n\n.ink-el-icon-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-icon-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: #7a7a7a;\n  line-height: 1.5;\n}\n\n.ink-el-image-box {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  text-align: left;\n}\n\n.ink-el-image-box > img {\n  width: 100%;\n  margin-bottom: 15px;\n  object-fit: cover;\n}\n\n.ink-el-image-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-image-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: #7a7a7a;\n  line-height: 1.5;\n}\n\n.ink-el-icon-list {\n  display: grid;\n  gap: 0.6rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.ink-el-icon-list li {\n  display: flex;\n  gap: 0.7rem;\n  align-items: center;\n}\n\n.ink-el-icon-list .material-symbols-rounded {\n  flex: none;\n  font-size: 1.2em;\n  color: var(--ink-color-primary, #6ec1e4);\n}\n\n.ink-el-icon-list a {\n  color: inherit;\n  text-decoration: none;\n}\n\n.ink-el-social {\n  display: flex;\n  gap: 0.5rem;\n}\n\n.ink-el-social a {\n  display: grid;\n  width: 40px;\n  height: 40px;\n  place-items: center;\n  border-radius: 50%;\n  background: #54595f;\n  color: #fff;\n  text-decoration: none;\n  transition: background 0.3s;\n}\n\n.ink-el-social a:hover {\n  background: #7a7a7a;\n}\n\n.ink-el-social .material-symbols-rounded {\n  font-size: 20px;\n}\n\n.ink-el-counter {\n  display: flex;\n  justify-content: center;\n  align-items: stretch;\n  flex-direction: column-reverse;\n}\n\n.ink-el-counter-number {\n  display: flex;\n  justify-content: center;\n  font-size: 69px;\n  font-weight: 600;\n  line-height: 1;\n  text-align: center;\n}\n\n.ink-el-counter-title {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 0;\n  padding: 0;\n  font-size: 19px;\n  font-weight: 400;\n  line-height: 2.5;\n  text-align: center;\n}\n\n.ink-el-progress {\n  text-align: left;\n}\n\n.ink-el-progress-track {\n  position: relative;\n  height: 30px;\n  overflow: hidden;\n  border-radius: 2px;\n  background: #e8eaeb;\n}\n\n.ink-el-progress-value {\n  display: flex;\n  height: 100%;\n  align-items: center;\n  background: #818a91;\n  border-radius: 2px;\n  font-size: 11px;\n  line-height: 30px;\n  color: #fff;\n  transition: width 1s ease-in-out;\n}\n\n.ink-el-progress-value span {\n  flex: 1;\n  padding-inline-start: 15px;\n}\n\n.ink-el-progress-value b {\n  padding-inline-end: 15px;\n  font-weight: 400;\n}\n\n.ink-el-rating {\n  display: flex;\n  gap: 0.1em;\n  font-size: 1.5rem;\n  line-height: 1;\n  color: #818a91;\n}\n\n.ink-el-rating .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-rating .is-rated {\n  color: #f0ad4e;\n}\n\n.ink-el-testimonial {\n  display: flex;\n  flex-direction: column;\n  gap: 1rem;\n}\n\n.ink-el-testimonial blockquote {\n  margin: 0;\n  font-size: 1.1rem;\n  line-height: 1.6;\n}\n\n.ink-el-testimonial figcaption {\n  display: flex;\n  gap: 0.75rem;\n  align-items: center;\n}\n\n.ink-el-testimonial img, .ink-el-avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.ink-el-testimonial-name {\n  font-weight: 600;\n}\n\n.ink-el-testimonial-role {\n  color: #7a7a7a;\n  font-size: 0.9rem;\n}\n\n.ink-builder-design .ink-el-query-loop {\n  outline: 1px dashed rgba(127, 127, 127, 0.35);\n  outline-offset: 3px;\n}\n\n.ink-builder-design .ink-el-post-content {\n  display: flex;\n  min-height: 96px;\n  align-items: center;\n  justify-content: center;\n  border: 1px dashed rgba(127, 127, 127, 0.5);\n  border-radius: 8px;\n  color: #8a8a8a;\n  font-size: 12px;\n  font-weight: 500;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n}\n\n.ink-el-tabs-nav {\n  display: flex;\n  gap: 0;\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-tabs-nav button {\n  position: relative;\n  padding: 0.75rem 1rem;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\n\n.ink-el-tabs-nav button.is-active {\n  border-bottom-color: var(--ink-color-primary, #6ec1e4);\n  color: var(--ink-color-primary, #6ec1e4);\n}\n\n.ink-el-tab-panel {\n  padding: 1rem 0;\n  line-height: 1.6;\n}\n\n/* Panel mode: the host only positions designed tab panels, it adds no chrome of its own. */\n.ink-el-tabs-panels {\n  display: block;\n}\n\n.ink-el-tabs-panels > .ink-el-tab-panel {\n  padding: 1rem 0;\n}\n\n.ink-el-tab-panel[hidden] {\n  display: none;\n}\n\n.ink-el-accordion {\n  display: grid;\n}\n\n.ink-el-accordion details {\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-accordion summary {\n  padding: 1rem 0;\n  font-weight: 600;\n  cursor: pointer;\n  list-style: none;\n}\n\n.ink-el-accordion summary::-webkit-details-marker {\n  display: none;\n}\n\n.ink-el-accordion details > div {\n  padding: 0 0 1rem;\n  line-height: 1.6;\n}\n\n.ink-el-timeline-accordion {\n  display: grid;\n  gap: 1rem;\n}\n\n.ink-el-timeline-item {\n  overflow: hidden;\n  border-radius: 1.5rem;\n  background: #111;\n  color: #fff;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-question {\n  display: flex;\n  width: 100%;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 1.35rem 1.5rem;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.ink-el-timeline-copy, .ink-el-timeline-eyebrow, .ink-el-timeline-title {\n  display: block;\n}\n\n.ink-el-timeline-eyebrow {\n  margin-bottom: 0.35rem;\n  color: #a970ff;\n  font-size: 0.75rem;\n  font-weight: 700;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n}\n\n.ink-el-timeline-title {\n  font-size: clamp(1rem, 2vw, 1.35rem);\n}\n\n.ink-el-timeline-glyph {\n  font-size: 1.6rem;\n  font-weight: 300;\n  transition: transform var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-content {\n  padding: 0 1.5rem 1.5rem;\n  color: #aaa;\n  line-height: 1.65;\n}\n\n.ink-el-timeline-item:not(.is-open) > .ink-el-timeline-content {\n  display: none;\n}\n\n.ink-el-timeline-item.is-open .ink-el-timeline-glyph {\n  transform: rotate(45deg);\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item] {\n  overflow: hidden !important;\n  height: auto !important;\n  min-height: 0 !important;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item]:not(.is-open) [data-ink-timeline-content] {\n  display: none !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-question] {\n  cursor: pointer;\n}\n\n.ink-el-alert {\n  display: flex;\n  gap: 0.75rem;\n  padding: 1rem;\n  border: 1px solid color-mix(in srgb, var(--alert-color) 35%, transparent);\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--alert-color) 8%, white);\n}\n\n.ink-el-alert > .material-symbols-rounded {\n  flex: none;\n  color: var(--alert-color);\n}\n\n.ink-el-alert strong, .ink-el-alert span {\n  display: block;\n}\n\n.ink-el-audio {\n  width: 100%;\n}\n\n.ink-el-video {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-map {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-gallery {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 0.75rem;\n}\n\n.ink-el-gallery img {\n  width: 100%;\n  aspect-ratio: 1;\n  object-fit: cover;\n}\n\n.ink-el-gallery[data-lightbox=true] img {\n  cursor: zoom-in;\n}\n\n.ink-el-carousel {\n  position: relative;\n  overflow: hidden;\n}\n\n.ink-el-carousel-track {\n  display: flex;\n  transition: transform 0.45s ease;\n}\n\n.ink-el-carousel-slide {\n  flex: 0 0 100%;\n  min-width: 0;\n}\n\n.ink-el-carousel-slide img {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  object-fit: cover;\n}\n\n.ink-el-carousel-nav {\n  position: absolute;\n  z-index: 2;\n  top: 50%;\n  display: flex;\n  width: 40px;\n  height: 40px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(0, 0, 0, 0.45);\n  color: #fff;\n  cursor: pointer;\n  transform: translateY(-50%);\n  transition: background 0.15s;\n}\n\n.ink-el-carousel-nav:hover {\n  background: rgba(0, 0, 0, 0.65);\n}\n\n.ink-el-carousel-nav:disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n\n.ink-el-carousel-nav.is-prev {\n  left: 10px;\n}\n\n.ink-el-carousel-nav.is-next {\n  right: 10px;\n}\n\n.ink-el-carousel-nav .material-symbols-rounded, .ink-el-carousel-nav .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-carousel-dots {\n  position: absolute;\n  z-index: 2;\n  right: 0;\n  bottom: 10px;\n  left: 0;\n  display: flex;\n  gap: 7px;\n  justify-content: center;\n}\n\n.ink-el-carousel-dot {\n  width: 9px;\n  height: 9px;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.6);\n  cursor: pointer;\n  transition: background 0.15s, transform 0.15s;\n}\n\n.ink-el-carousel-dot.is-active, .ink-el-carousel-dot:hover {\n  background: #fff;\n}\n\n.ink-el-carousel-dot.is-active {\n  transform: scale(1.25);\n}\n\n/* Gallery lightbox (ephemeral overlay created by the widget runtime) */\n.ink-lightbox {\n  position: fixed;\n  inset: 0;\n  z-index: 100000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: rgba(0, 0, 0, 0.92);\n}\n\n.ink-lightbox-image {\n  max-width: 86vw;\n  max-height: 82vh;\n  box-shadow: 0 8px 50px rgba(0, 0, 0, 0.55);\n}\n\n.ink-lightbox-close, .ink-lightbox-prev, .ink-lightbox-next {\n  position: absolute;\n  z-index: 2;\n  display: flex;\n  width: 42px;\n  height: 42px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.15);\n  color: #fff;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.ink-lightbox-close:hover, .ink-lightbox-prev:hover, .ink-lightbox-next:hover {\n  background: rgba(255, 255, 255, 0.3);\n}\n\n.ink-lightbox-close {\n  top: 14px;\n  right: 14px;\n}\n\n.ink-lightbox-prev {\n  top: 50%;\n  left: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox-next {\n  top: 50%;\n  right: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox .material-symbols-rounded, .ink-lightbox .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-plugin {\n  padding: 1rem;\n  border: 1px dashed #a4afb7;\n  background: #f8fafc;\n  color: #54595f;\n  font: 13px ui-monospace, monospace;\n}\n\n@media (max-width: 767px) {\n  .ink-el-gallery {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .ink-el-icon-box, .ink-el-image-box {\n    align-items: center;\n    text-align: center;\n  }\n  .ink-el-image-box > img {\n    width: 100%;\n  }\n}";
+module.exports = ".ink-icon-svg {\n  width: 1em;\n  height: 1em;\n  flex: none;\n  vertical-align: middle;\n}\n\n.ink-element[data-ink-kind=container] {\n  position: relative;\n}\n\n.ink-layer {\n  position: relative;\n  min-width: 0;\n  isolation: isolate;\n}\n\n.ink-layer::before {\n  content: \"\";\n  position: absolute;\n  z-index: -1;\n  inset: 0;\n  border-radius: inherit;\n  pointer-events: none;\n  transition: opacity var(--ink-overlay-transition, 0s) ease, filter var(--ink-overlay-transition, 0s) ease, background-color var(--ink-overlay-transition, 0s) ease, background-image var(--ink-overlay-transition, 0s) ease;\n}\n\n.ink-layer.is-boxed {\n  padding-left: max(var(--ink-pad-l, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n  padding-right: max(var(--ink-pad-r, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n}\n\n.ink-el-stage {\n  position: sticky;\n  top: 0;\n  width: 100%;\n  min-height: 100vh;\n  display: inherit;\n  flex-direction: inherit;\n  flex-wrap: inherit;\n  justify-content: inherit;\n  align-items: inherit;\n  align-content: inherit;\n  gap: inherit;\n  grid-template-columns: inherit;\n  grid-template-rows: inherit;\n  grid-auto-flow: inherit;\n  justify-items: inherit;\n}\n\n.ink-el-frame {\n  min-width: 0;\n}\n\n.ink-el-group {\n  display: contents;\n}\n\n.ink-el-section {\n  width: 100%;\n  display: flex;\n  flex-direction: column;\n}\n\n.ink-el-container {\n  display: flex;\n  width: 100%;\n  flex-direction: column;\n  transition: background-color var(--ink-background-transition, 0s) ease, background-image var(--ink-background-transition, 0s) ease, border-color var(--ink-border-transition, 0s) ease, border-width var(--ink-border-transition, 0s) ease, border-radius var(--ink-border-transition, 0s) ease, box-shadow var(--ink-border-transition, 0s) ease;\n}\n\n.ink-el-container > *, .ink-el-section > * {\n  min-width: 0;\n  max-width: 100%;\n}\n\n.ink-el-background-media {\n  position: absolute;\n  z-index: -2;\n  inset: 0;\n  overflow: hidden;\n  border-radius: inherit;\n  background-position: center;\n  background-size: cover;\n  pointer-events: none;\n}\n\n.ink-el-background-video video {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.ink-el-background-video iframe {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 177.78vh;\n  min-width: 100%;\n  height: 56.25vw;\n  min-height: 100%;\n  border: 0;\n  transform: translate(-50%, -50%);\n}\n\n.ink-el-background-slide {\n  position: absolute;\n  inset: -1px;\n  opacity: 0;\n  overflow: hidden;\n  transition: opacity var(--ink-slide-transition, 500ms) ease, transform var(--ink-slide-transition, 500ms) ease;\n}\n\n.ink-el-background-slide > img {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n.ink-el-background-slide.is-active {\n  z-index: 1;\n  opacity: 1;\n  transform: translate(0);\n}\n\n.ink-el-background-slideshow.is-slide_right .ink-el-background-slide {\n  transform: translateX(-8%);\n}\n\n.ink-el-background-slideshow.is-slide_left .ink-el-background-slide {\n  transform: translateX(8%);\n}\n\n.ink-el-background-slideshow.is-slide_up .ink-el-background-slide {\n  transform: translateY(8%);\n}\n\n.ink-el-background-slideshow.is-slide_down .ink-el-background-slide {\n  transform: translateY(-8%);\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns {\n  animation-duration: var(--ink-slide-duration, 5000ms);\n  animation-timing-function: ease-in-out;\n  animation-fill-mode: both;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-in {\n  animation-name: ink-ken-burns-in;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-out {\n  animation-name: ink-ken-burns-out;\n}\n\n@keyframes ink-ken-burns-in {\n  from {\n    transform: scale(1);\n  }\n  to {\n    transform: scale(1.15);\n  }\n}\n@keyframes ink-ken-burns-out {\n  from {\n    transform: scale(1.15);\n  }\n  to {\n    transform: scale(1);\n  }\n}\n.ink-el-shape-divider {\n  position: absolute;\n  z-index: -1;\n  left: 0;\n  width: 100%;\n  overflow: hidden;\n  line-height: 0;\n  pointer-events: none;\n}\n\n.ink-el-shape-divider-top {\n  top: 0;\n}\n\n.ink-el-shape-divider-bottom {\n  bottom: 0;\n}\n\n.ink-el-shape-divider svg {\n  position: relative;\n  left: 50%;\n  display: block;\n  width: var(--ink-shape-width, 100%);\n  height: var(--ink-shape-height, 100px);\n  transform: translateX(-50%);\n  fill: var(--ink-shape-color, #fff);\n}\n\n.ink-el-shape-divider-top svg {\n  transform: translateX(-50%) rotate(180deg);\n}\n\n.ink-el-shape-divider.is-flipped svg {\n  transform: translateX(-50%) rotateY(180deg);\n}\n\n.ink-el-shape-divider-top.is-flipped svg {\n  transform: translateX(-50%) rotate(180deg) rotateY(180deg);\n}\n\n.ink-el-shape-divider.is-front {\n  z-index: 3;\n}\n\n.ink-el-columns {\n  display: flex;\n  flex-wrap: nowrap;\n  width: 100%;\n  gap: var(--ink-column-gap, 20px);\n}\n\n.ink-el-column {\n  display: flex;\n  min-width: 0;\n  flex: 1 1 0%;\n  flex-direction: column;\n}\n\n.ink-el-columns.is-50-50 > .ink-el-column {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-33-33-33 > .ink-el-column {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-25-25-25-25 > .ink-el-column {\n  flex: 1 1 25%;\n}\n\n.ink-el-columns.is-20-20-20-20-20 > .ink-el-column {\n  flex: 1 1 20%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:first-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:last-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:first-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:last-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:first-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:last-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:nth-child(2) {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:not(:nth-child(2)) {\n  flex: 1 1 25%;\n}\n\n@media (max-width: 767px) {\n  .ink-el-background-video.is-desktop-only {\n    display: none;\n  }\n  .ink-el-columns {\n    flex-wrap: wrap;\n  }\n  .ink-el-columns.is-50-50 > .ink-el-column,\n  .ink-el-columns.is-33-33-33 > .ink-el-column,\n  .ink-el-columns.is-25-25-25-25 > .ink-el-column,\n  .ink-el-columns.is-20-20-20-20-20 > .ink-el-column,\n  .ink-el-columns.is-60-40 > .ink-el-column,\n  .ink-el-columns.is-40-60 > .ink-el-column,\n  .ink-el-columns.is-66-34 > .ink-el-column,\n  .ink-el-columns.is-34-66 > .ink-el-column,\n  .ink-el-columns.is-33-67 > .ink-el-column,\n  .ink-el-columns.is-25-50-25 > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n  .ink-el-columns > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n}\n.ink-el-heading, .ink-el-heading a {\n  line-height: 1.2;\n  padding: 0;\n  margin: 0;\n}\n\n.ink-el-heading.ink-size-small {\n  font-size: 15px;\n}\n\n.ink-el-heading.ink-size-medium {\n  font-size: 19px;\n}\n\n.ink-el-heading.ink-size-large {\n  font-size: 29px;\n}\n\n.ink-el-heading.ink-size-xl {\n  font-size: 39px;\n}\n\n.ink-el-heading.ink-size-xxl {\n  font-size: 59px;\n}\n\n.ink-el-paragraph {\n  margin: 0;\n}\n\n.ink-el-paragraph p {\n  margin: 0 0 1em;\n}\n\n.ink-el-paragraph p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor {\n  line-height: 1.6;\n}\n\n.ink-el-text-editor p:first-child {\n  margin-top: 0;\n}\n\n.ink-el-text-editor p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor :where(ul, ol),\n.ink-el-unordered-list,\n.ink-el-ordered-list {\n  margin: 0 0 1em;\n  padding-inline-start: 1.5em;\n}\n\n.ink-el-text-editor ul,\n.ink-el-unordered-list {\n  list-style: disc outside;\n}\n\n.ink-el-text-editor ol,\n.ink-el-ordered-list {\n  list-style: decimal outside;\n}\n\n.ink-el-text-editor li,\n.ink-el-list-item {\n  display: list-item;\n  padding-inline-start: 0.2em;\n}\n\n.ink-el-text-editor :where(ul, ol) :where(ul, ol) {\n  margin-block: 0.35em;\n}\n\n.ink-el-divider {\n  width: 100%;\n  max-width: 100%;\n  border: 0;\n  border-top: 1px solid #7a7a7a;\n  height: 1px;\n}\n\n.ink-el-spacer {\n  display: block;\n}\n\n.ink-el-read-more {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.35rem;\n  color: var(--ink-color-primary, #6ec1e4);\n  font-weight: 600;\n  text-decoration: none;\n}\n\n.ink-el-read-more:hover {\n  color: #4054b2;\n}\n\n.ink-el-anchor {\n  display: block;\n  position: relative;\n  top: calc(-1 * var(--anchor-offset, 0px));\n  visibility: hidden;\n}\n\n.ink-el-button {\n  display: inline-flex;\n  width: fit-content;\n  height: fit-content;\n  align-items: flex-end;\n  padding: 0 0 var(--ink-button-depth, 0);\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-decoration: none;\n  cursor: pointer;\n  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;\n}\n\n.ink-el-button-surface {\n  display: inline-flex;\n  width: 100%;\n  min-width: 0;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ink-icon-gap, 8px);\n  overflow: hidden;\n  color: inherit;\n  fill: currentColor;\n  text-align: center;\n  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;\n}\n\n.ink-el-button:hover, .ink-el-button:focus, .ink-el-button:visited {\n  color: inherit;\n}\n\n.ink-el-button:active .ink-el-button-surface {\n  transform: translateY(min(var(--ink-button-depth, 0px), 3px));\n}\n\n.ink-el-button:focus-visible {\n  outline: 2px solid var(--ink-color-primary);\n  outline-offset: 2px;\n}\n\n.ink-el-button.is-align-left, .ink-el-button.is-align-center, .ink-el-button.is-align-right {\n  display: flex;\n  width: fit-content;\n}\n\n.ink-el-button.is-align-left {\n  margin-right: auto;\n}\n\n.ink-el-button.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-button.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-button-icon {\n  display: inline-flex;\n  align-items: center;\n}\n\n.ink-el-button-icon .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-image {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\n.ink-el-image-link {\n  display: block;\n  max-width: 100%;\n}\n\n.ink-el-image-figure {\n  margin: 0;\n  max-width: 100%;\n}\n\n.ink-el-image-figure img {\n  display: block;\n  width: 100%;\n  height: auto;\n}\n\n.ink-el-image-figure figcaption {\n  margin-top: 0.5em;\n  color: #7a7a7a;\n  font-size: 0.9em;\n  text-align: center;\n}\n\n.ink-el-image.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-image.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-icon {\n  display: inline-grid;\n  place-items: center;\n  font-size: 2.5rem;\n  line-height: 1;\n}\n\n.ink-el-icon-box {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n  gap: 0;\n}\n\n.ink-el-icon-box .ink-el-icon {\n  margin-bottom: 15px;\n  color: var(--ink-color-primary, #6ec1e4);\n  font-size: 40px;\n  transition: color 0.3s;\n}\n\n.ink-el-icon-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-icon-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: #7a7a7a;\n  line-height: 1.5;\n}\n\n.ink-el-image-box {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  text-align: left;\n}\n\n.ink-el-image-box > img {\n  width: 100%;\n  margin-bottom: 15px;\n  object-fit: cover;\n}\n\n.ink-el-image-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-image-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: #7a7a7a;\n  line-height: 1.5;\n}\n\n.ink-el-icon-list {\n  display: grid;\n  gap: 0.6rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.ink-el-icon-list li {\n  display: flex;\n  gap: 0.7rem;\n  align-items: center;\n}\n\n.ink-el-icon-list .material-symbols-rounded {\n  flex: none;\n  font-size: 1.2em;\n  color: var(--ink-color-primary, #6ec1e4);\n}\n\n.ink-el-icon-list a {\n  color: inherit;\n  text-decoration: none;\n}\n\n.ink-el-social {\n  display: flex;\n  gap: 0.5rem;\n}\n\n.ink-el-social a {\n  display: grid;\n  width: 40px;\n  height: 40px;\n  place-items: center;\n  border-radius: 50%;\n  background: #54595f;\n  color: #fff;\n  text-decoration: none;\n  transition: background 0.3s;\n}\n\n.ink-el-social a:hover {\n  background: #7a7a7a;\n}\n\n.ink-el-social .material-symbols-rounded {\n  font-size: 20px;\n}\n\n.ink-el-counter {\n  display: flex;\n  justify-content: center;\n  align-items: stretch;\n  flex-direction: column-reverse;\n}\n\n.ink-el-counter-number {\n  display: flex;\n  justify-content: center;\n  font-size: 69px;\n  font-weight: 600;\n  line-height: 1;\n  text-align: center;\n}\n\n.ink-el-counter-title {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 0;\n  padding: 0;\n  font-size: 19px;\n  font-weight: 400;\n  line-height: 2.5;\n  text-align: center;\n}\n\n.ink-el-progress {\n  text-align: left;\n}\n\n.ink-el-progress-track {\n  position: relative;\n  height: 30px;\n  overflow: hidden;\n  border-radius: 2px;\n  background: #e8eaeb;\n}\n\n.ink-el-progress-value {\n  display: flex;\n  height: 100%;\n  align-items: center;\n  background: #818a91;\n  border-radius: 2px;\n  font-size: 11px;\n  line-height: 30px;\n  color: #fff;\n  transition: width 1s ease-in-out;\n}\n\n.ink-el-progress-value span {\n  flex: 1;\n  padding-inline-start: 15px;\n}\n\n.ink-el-progress-value b {\n  padding-inline-end: 15px;\n  font-weight: 400;\n}\n\n.ink-el-rating {\n  display: flex;\n  gap: 0.1em;\n  font-size: 1.5rem;\n  line-height: 1;\n  color: #818a91;\n}\n\n.ink-el-rating .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-rating .is-rated {\n  color: #f0ad4e;\n}\n\n.ink-el-testimonial {\n  display: flex;\n  flex-direction: column;\n  gap: 1rem;\n}\n\n.ink-el-testimonial blockquote {\n  margin: 0;\n  font-size: 1.1rem;\n  line-height: 1.6;\n}\n\n.ink-el-testimonial figcaption {\n  display: flex;\n  gap: 0.75rem;\n  align-items: center;\n}\n\n.ink-el-testimonial img, .ink-el-avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.ink-el-testimonial-name {\n  font-weight: 600;\n}\n\n.ink-el-testimonial-role {\n  color: #7a7a7a;\n  font-size: 0.9rem;\n}\n\n.ink-builder-design .ink-el-query-loop {\n  outline: 1px dashed rgba(127, 127, 127, 0.35);\n  outline-offset: 3px;\n}\n\n.ink-builder-design .ink-el-post-content {\n  display: flex;\n  min-height: 96px;\n  align-items: center;\n  justify-content: center;\n  border: 1px dashed rgba(127, 127, 127, 0.5);\n  border-radius: 8px;\n  color: #8a8a8a;\n  font-size: 12px;\n  font-weight: 500;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n}\n\n.ink-el-tabs-nav {\n  display: flex;\n  gap: 0;\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-tabs-nav button {\n  position: relative;\n  padding: 0.75rem 1rem;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\n\n.ink-el-tabs-nav button.is-active {\n  border-bottom-color: var(--ink-color-primary, #6ec1e4);\n  color: var(--ink-color-primary, #6ec1e4);\n}\n\n.ink-el-tab-panel {\n  padding: 1rem 0;\n  line-height: 1.6;\n}\n\n/* Panel mode: the host only positions designed tab panels, it adds no chrome of its own. */\n.ink-el-tabs-panels {\n  display: block;\n}\n\n.ink-el-tabs-panels > .ink-el-tab-panel {\n  padding: 1rem 0;\n}\n\n.ink-el-tab-panel[hidden] {\n  display: none;\n}\n\n.ink-el-accordion {\n  display: grid;\n}\n\n.ink-el-accordion details {\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-accordion summary {\n  padding: 1rem 0;\n  font-weight: 600;\n  cursor: pointer;\n  list-style: none;\n}\n\n.ink-el-accordion summary::-webkit-details-marker {\n  display: none;\n}\n\n.ink-el-accordion details > div {\n  padding: 0 0 1rem;\n  line-height: 1.6;\n}\n\n.ink-el-timeline-accordion {\n  display: grid;\n  gap: 1rem;\n}\n\n.ink-el-timeline-item {\n  overflow: hidden;\n  border-radius: 1.5rem;\n  background: #111;\n  color: #fff;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-question {\n  display: flex;\n  width: 100%;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 1.35rem 1.5rem;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.ink-el-timeline-copy, .ink-el-timeline-eyebrow, .ink-el-timeline-title {\n  display: block;\n}\n\n.ink-el-timeline-eyebrow {\n  margin-bottom: 0.35rem;\n  color: #a970ff;\n  font-size: 0.75rem;\n  font-weight: 700;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n}\n\n.ink-el-timeline-title {\n  font-size: clamp(1rem, 2vw, 1.35rem);\n}\n\n.ink-el-timeline-glyph {\n  font-size: 1.6rem;\n  font-weight: 300;\n  transition: transform var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-content {\n  padding: 0 1.5rem 1.5rem;\n  color: #aaa;\n  line-height: 1.65;\n}\n\n.ink-el-timeline-item:not(.is-open) > .ink-el-timeline-content {\n  display: none;\n}\n\n.ink-el-timeline-item.is-open .ink-el-timeline-glyph {\n  transform: rotate(45deg);\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item] {\n  overflow: hidden !important;\n  height: auto !important;\n  min-height: 0 !important;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item]:not(.is-open) [data-ink-timeline-content] {\n  display: none !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-question] {\n  cursor: pointer;\n}\n\n.ink-el-alert {\n  display: flex;\n  gap: 0.75rem;\n  padding: 1rem;\n  border: 1px solid color-mix(in srgb, var(--alert-color) 35%, transparent);\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--alert-color) 8%, white);\n}\n\n.ink-el-alert > .material-symbols-rounded {\n  flex: none;\n  color: var(--alert-color);\n}\n\n.ink-el-alert strong, .ink-el-alert span {\n  display: block;\n}\n\n.ink-el-audio {\n  width: 100%;\n}\n\n.ink-el-video {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-map {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-gallery {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 0.75rem;\n}\n\n.ink-el-gallery img {\n  width: 100%;\n  aspect-ratio: 1;\n  object-fit: cover;\n}\n\n.ink-el-gallery[data-lightbox=true] img {\n  cursor: zoom-in;\n}\n\n.ink-el-carousel {\n  position: relative;\n  overflow: hidden;\n}\n\n.ink-el-carousel-track {\n  display: flex;\n  transition: transform 0.45s ease;\n}\n\n.ink-el-carousel-slide {\n  flex: 0 0 100%;\n  min-width: 0;\n}\n\n.ink-el-carousel-slide img {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  object-fit: cover;\n}\n\n.ink-el-carousel-nav {\n  position: absolute;\n  z-index: 2;\n  top: 50%;\n  display: flex;\n  width: 40px;\n  height: 40px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(0, 0, 0, 0.45);\n  color: #fff;\n  cursor: pointer;\n  transform: translateY(-50%);\n  transition: background 0.15s;\n}\n\n.ink-el-carousel-nav:hover {\n  background: rgba(0, 0, 0, 0.65);\n}\n\n.ink-el-carousel-nav:disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n\n.ink-el-carousel-nav.is-prev {\n  left: 10px;\n}\n\n.ink-el-carousel-nav.is-next {\n  right: 10px;\n}\n\n.ink-el-carousel-nav .material-symbols-rounded, .ink-el-carousel-nav .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-carousel-dots {\n  position: absolute;\n  z-index: 2;\n  right: 0;\n  bottom: 10px;\n  left: 0;\n  display: flex;\n  gap: 7px;\n  justify-content: center;\n}\n\n.ink-el-carousel-dot {\n  width: 9px;\n  height: 9px;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.6);\n  cursor: pointer;\n  transition: background 0.15s, transform 0.15s;\n}\n\n.ink-el-carousel-dot.is-active, .ink-el-carousel-dot:hover {\n  background: #fff;\n}\n\n.ink-el-carousel-dot.is-active {\n  transform: scale(1.25);\n}\n\n/* Gallery lightbox (ephemeral overlay created by the widget runtime) */\n.ink-lightbox {\n  position: fixed;\n  inset: 0;\n  z-index: 100000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: rgba(0, 0, 0, 0.92);\n}\n\n.ink-lightbox-image {\n  max-width: 86vw;\n  max-height: 82vh;\n  box-shadow: 0 8px 50px rgba(0, 0, 0, 0.55);\n}\n\n.ink-lightbox-close, .ink-lightbox-prev, .ink-lightbox-next {\n  position: absolute;\n  z-index: 2;\n  display: flex;\n  width: 42px;\n  height: 42px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.15);\n  color: #fff;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.ink-lightbox-close:hover, .ink-lightbox-prev:hover, .ink-lightbox-next:hover {\n  background: rgba(255, 255, 255, 0.3);\n}\n\n.ink-lightbox-close {\n  top: 14px;\n  right: 14px;\n}\n\n.ink-lightbox-prev {\n  top: 50%;\n  left: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox-next {\n  top: 50%;\n  right: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox .material-symbols-rounded, .ink-lightbox .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-plugin {\n  padding: 1rem;\n  border: 1px dashed #a4afb7;\n  background: #f8fafc;\n  color: #54595f;\n  font: 13px ui-monospace, monospace;\n}\n\n@media (max-width: 767px) {\n  .ink-el-gallery {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .ink-el-icon-box, .ink-el-image-box {\n    align-items: center;\n    text-align: center;\n  }\n  .ink-el-image-box > img {\n    width: 100%;\n  }\n}";
 
 /***/ }),
 

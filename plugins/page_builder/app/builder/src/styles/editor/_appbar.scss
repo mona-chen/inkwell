@@ -158,3 +158,18 @@
 @media (max-width: 760px) {
   .ink-appbar-navigator .ink-appbar-action-label { display: none; }
 }
+
+// A failed save stays on screen with the server's reason until the author retries or dismisses it.
+.ink-save-error {
+    position: fixed; top: 60px; left: 50%; transform: translateX(-50%); z-index: 10000;
+    display: flex; align-items: center; gap: 10px; max-width: min(640px, calc(100vw - 32px));
+    padding: 10px 10px 10px 14px; border-radius: 10px;
+    background: #2a1215; border: 1px solid #7f1d1d; color: #fecaca;
+    font: 500 12.5px/1.4 var(--ink-editor-font, Inter, system-ui, sans-serif);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+    strong { color: #fff; font-weight: 600; white-space: nowrap; }
+    [data-reason] { color: #fca5a5; }
+    button { border: 0; border-radius: 7px; padding: 6px 10px; cursor: pointer; font: inherit; }
+    [data-retry] { background: #fff; color: #2a1215; font-weight: 600; white-space: nowrap; }
+    [data-dismiss] { background: transparent; color: #fca5a5; font-size: 16px; padding: 2px 8px; }
+}

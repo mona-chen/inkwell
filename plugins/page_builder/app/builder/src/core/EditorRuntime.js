@@ -16,6 +16,7 @@ import * as controlsModule from './controls/index.js';
 import DragDropManager from './DragDropManager.js';
 import ContextMenuManager from './ContextMenuManager.js';
 import { isElementHidden } from './clientConfig.js';
+import { childHostOf } from './childHost.js';
 
 export default class EditorRuntime {
     constructor(data = {}) {
@@ -279,7 +280,7 @@ export default class EditorRuntime {
         const ordered = roots.slice().sort((a, b) => siblings.indexOf(a) - siblings.indexOf(b));
         const nodes = ordered.map((node) => this.canvas.instances.get(node.id)?.element).filter(Boolean);
         const parentElement = parent ? this.canvas.instances.get(parent.id)?.element : this.canvas.root;
-        const childHost = parentElement?.querySelector?.(':scope > [data-ink-children]') || parentElement?.querySelector?.('[data-ink-children]') || parentElement;
+        const childHost = childHostOf(parentElement);
         if (nodes.length !== ordered.length || !parentElement || !childHost) return null;
         const rects = nodes.map((element) => element.getBoundingClientRect());
         const parentRect = childHost.getBoundingClientRect();

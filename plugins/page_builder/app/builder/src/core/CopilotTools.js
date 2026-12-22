@@ -5,7 +5,7 @@ import {
 } from './states.js';
 import { MOTION_GROUP_KINDS, MOTION_GROUP_TRIGGERS, describeMotionGroup, motionGroupItems, normalizeMotionGroup } from './motionGroups.js';
 import {
-    DEFAULT_TOKENS, applyDesignTokens, describeTokens, ensureDesignCss, normalizeTokens, presetNames, presetTokens, tokenVariables, tokensFromPageSettings,
+    DEFAULT_TOKENS, applyDesignTokens, describeTokens, designSystemPatch, normalizeTokens, presetNames, presetTokens, tokenVariables, tokensFromPageSettings,
 } from './designTokens.js';
 import { archetype, buildSection, composePage, listArchetypes } from './sectionArchetypes.js';
 import { materializeSpec, specNodeCount, specProblems } from './elementSpec.js';
@@ -402,10 +402,6 @@ export function createCopilotTools(runtime, builder) {
         return merged;
     };
 
-    // The design system (token variables, archetype vocabulary, section rhythm, component states)
-    // lives in the page's custom CSS. Install it on demand so a section composed into a hand-built
-    // page still renders, and never duplicate it.
-    const ensureArchetypeCss = (tokens) => ensureDesignCss(builder.customCode.getCss(), tokens);
 
     const assertVisibleSections = (sections) => {
         const requested = Array.isArray(sections) ? sections : [];
@@ -420,10 +416,8 @@ export function createCopilotTools(runtime, builder) {
         const tokens = tokensFromArgs(args);
         const composed = composePage(args.sections, { tokens, content: mergeContent(args), media: args.media });
         return replacePage({
-            settings: { backgroundColor: tokens.colors.background },
+            settings: { backgroundColor: tokens.colors.background, designTokens: tokens },
             children: composed.children,
-            customCss: composed.css,
-            customJs: '',
         });
     };
 
@@ -432,10 +426,9 @@ export function createCopilotTools(runtime, builder) {
         const tokens = tokensFromArgs(args);
         const composed = composePage(args.sections, { tokens, content: args.content || {}, media: args.media });
         const result = replacePage({
-            settings: { backgroundColor: tokens.colors.background },
+            settings: { backgroundColor: tokens.colors.background, designTokens: tokens },
             children: composed.children,
-            customCss: composed.css,
-            customJs: args.customJs == null ? builder.customCode.getJs() : args.customJs,
+            customJs: args.customJs == null ? undefined : args.customJs,
         });
         return { ...result, sections: composed.children.map((child) => child.settings.role || child.type), tokens: describeTokens(tokens) };
     };
@@ -452,12 +445,12 @@ export function createCopilotTools(runtime, builder) {
         if (parent && !runtime.elements.get(parent.type).acceptsChildren) throw new TypeError('Target cannot contain children.');
         const node = materialize(built.spec, parent);
         const insertion = { parentId: parent?.id || null, index: parent ? (parent.children?.length || 0) : runtime.document.data.children.length };
-        const cssBefore = builder.customCode.getCss();
-        const cssAfter = ensureArchetypeCss(tokens);
+        const settingsBefore = clone(runtime.document.data.settings);
+        const patch = designSystemPatch(settingsBefore, tokens);
         runtime.history.execute({
             label: `AI add ${name} section`,
-            do: () => { runtime.document.insert(node, insertion); builder.customCode.update(cssAfter, builder.customCode.getJs()); },
-            undo: () => { runtime.document.remove(node.id); builder.customCode.update(cssBefore, builder.customCode.getJs()); },
+            do: () => { runtime.document.insert(node, insertion); if (patch) runtime.document.updateSettings(patch); },
+            undo: () => { runtime.document.remove(node.id); if (patch) { runtime.document.data.settings = clone(settingsBefore); runtime.events.emit('document:settings', { settings: clone(settingsBefore) }); } },
         });
         runtime.selection.select(node.id);
         return asJson({ ok: true, archetype: name, variant: built.variant, id: node.id, nodes: countSpec(built.spec) });
@@ -537,7 +530,7 @@ export function createCopilotTools(runtime, builder) {
         const narrowContent = elements.filter((element) => {
             if (element.dataset.inkElementType !== 'container' || (element.textContent?.trim().length || 0) < 100) return false;
             const parentElement = element.parentElement?.closest('[data-ink-element-id]');
-            const parentInner = parentElement?.querySelector(':scope > .ink-el-container-inner');
+            const parentInner = parentElement?.dataset.inkElementType === 'container' ? parentElement : null;
             if (!parentInner || parentInner === element) return false;
             const parentStyles = parentInner.ownerDocument.defaultView.getComputedStyle(parentInner);
             const parentRect = parentInner.getBoundingClientRect();

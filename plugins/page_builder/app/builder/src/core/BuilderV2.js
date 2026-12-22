@@ -6,7 +6,7 @@ import CollaborationManager from './CollaborationManager.js';
 import NavigatorManager from './NavigatorManager.js';
 import FinderManager from './FinderManager.js';
 import { createCopilotTools } from './CopilotTools.js';
-import { ensureDesignCss, tokensFromPageSettings } from './designTokens.js';
+import { designSystemPatch, extractInstalledDesignCss, tokensFromPageSettings } from './designTokens.js';
 import { archetype, buildSection, sectionClass } from './sectionArchetypes.js';
 import { isArchetypeHidden } from './clientConfig.js';
 import { materializeSpec, specNodeCount } from './elementSpec.js';
@@ -191,11 +191,45 @@ export default class BuilderV2 {
         this.onKeyDown = this.onKeyDown.bind(this);
     }
 
+    // Pages saved by older builders carry the design system inside custom CSS. Lift it into page
+    // settings once, so the author's custom code is only what they wrote.
+    migrateArchetypeLayers() {
+        const canonical = (value) => JSON.stringify(value, (key, entry) => (entry && typeof entry === 'object' && !Array.isArray(entry) ? Object.fromEntries(Object.keys(entry).sort().map((name) => [name, entry[name]])) : entry));
+        const defaults = new Map(['container', 'button', 'heading', 'paragraph', 'link'].map((type) => [type, canonical(this.runtime.elements.create(type).styles?.desktop?.base || {})]));
+        const visit = (node) => {
+            // FAQ sections saved before the accordion took `items` carried their questions as child
+            // layers the accordion never drew; lift them into rows.
+            if (node.type === 'timeline-accordion' && /\bink-arch-faq(?:-list)*(?![\w-])/.test(node.settings?.cssClasses || '')) {
+                node.settings.cssClasses = node.settings.cssClasses.replace(/\bink-arch-faq(?:-list)*(?![\w-])/, 'ink-arch-faq-list');
+            }
+            if (node.type === 'timeline-accordion' && /\bink-arch-faq-list\b/.test(node.settings?.cssClasses || '') && node.children?.length) {
+                const textOf = (child, type) => (child.children || []).find((entry) => entry.type === type)?.settings?.text || '';
+                node.settings.items = node.children.map((child) => ({ eyebrow: '', title: textOf(child, 'heading'), content: textOf(child, 'paragraph') }));
+                node.children = [];
+            }
+            if (defaults.has(node.type) && /\bink-arch-/.test(node.settings?.cssClasses || '') && canonical(node.styles?.desktop?.base || {}) === defaults.get(node.type)) {
+                node.styles.desktop.base = {};
+            }
+            (node.children || []).forEach(visit);
+        };
+        (this.runtime.document.data.children || []).forEach(visit);
+    }
+
+    migrateInstalledDesignCss() {
+        const { css, tokens } = extractInstalledDesignCss(this.customCode.getCss());
+        if (!tokens) return;
+        const settings = this.runtime.document.data.settings;
+        if (!settings.designTokens) settings.designTokens = tokens;
+        this.customCode.update(css, this.customCode.getJs());
+    }
+
     async load(data = {}, _themeUrl, callback) {
         this.initIframe();
         const sourceStore = data?.version === 2 ? data : { version: 2, type: 'page', settings: { title: 'Blank' }, children: [] };
         const store = this.hydrateSiteParts(sourceStore);
         this.runtime = new EditorRuntime(store);
+        this.migrateInstalledDesignCss();
+        this.migrateArchetypeLayers();
         this.runtime.siteParts = this.siteParts;
         this.runtime.siteStyleDefaults = this.options.siteStyleDefaults || {};
         this.bindSitePartSync();
@@ -459,21 +493,21 @@ export default class BuilderV2 {
         while (parent && !runtime.elements.accepts(parent, probe)) parent = runtime.document.parentOf(parent.id);
         const node = materializeSpec(runtime, built.spec, parent);
         const insertion = { parentId: parent?.id || null, index: index == null ? (parent ? (parent.children?.length || 0) : runtime.document.data.children.length) : index };
-        const cssBefore = this.customCode.getCss();
-        const js = this.customCode.getJs();
-        const cssAfter = ensureDesignCss(cssBefore, tokens);
+        // The design system rides in page settings (compiled by StyleEngine), in the same undoable
+        // step, so a section dropped into an empty page cannot render unstyled and undo removes both.
+        const settingsBefore = structuredClone(runtime.document.data.settings);
+        const patch = designSystemPatch(settingsBefore, tokens);
         runtime.history.execute({
             label: `Add ${definition.label} section`,
             do: () => {
                 runtime.document.insert(node, insertion);
-                if (cssAfter !== cssBefore) this.customCode.update(cssAfter, js);
+                if (patch) runtime.document.updateSettings(patch);
             },
             undo: () => {
                 runtime.document.remove(node.id);
-                if (cssAfter !== cssBefore) this.customCode.update(cssBefore, js);
+                if (patch) { runtime.document.data.settings = structuredClone(settingsBefore); runtime.events.emit('document:settings', { settings: structuredClone(settingsBefore) }); }
             },
         });
-        this.customCode.inject(this.iframeDoc, { executeJs: this.mode === 'preview' });
         runtime.selection.select(node.id);
         return { id: node.id, archetype: name, variant: built.variant, role: built.role, nodes: specNodeCount(built.spec), sectionClass: sectionClass(name) };
     }
@@ -621,7 +655,7 @@ export default class BuilderV2 {
         this.customCode.injectIntoClone(clone);
         clone.querySelector('#ink-editor-canvas-styles')?.remove();
         clone.style.removeProperty('--ink-editor-canvas-scale');
-        clone.querySelectorAll('[data-ink-editor-only]').forEach((element) => element.remove());
+        clone.querySelectorAll('[data-ink-editor-only], .ink-editor-overlay, .ink-editor-empty, .ink-editor-root-empty, .ink-editor-drop-line, .ink-editor-context-menu').forEach((element) => element.remove());
         clone.querySelectorAll('[data-ink-hidden]').forEach((element) => element.remove());
         clone.querySelectorAll('[data-ink-element-id],[data-ink-element-type],[data-ink-children],[data-ink-drop-position]').forEach((element) => {
             element.removeAttribute('data-ink-element-id'); element.removeAttribute('data-ink-element-type'); element.removeAttribute('data-ink-children'); element.removeAttribute('data-ink-drop-position');
@@ -654,6 +688,15 @@ export default class BuilderV2 {
         if (body && root) {
             const holder = this.iframeDoc.createElement('div');
             holder.dataset.inkPublishStyles = '';
+            // The fonts the canvas loads in its <head> ship with the body too, so a published page
+            // sets the same type the author saw: Inter (the canvas default) and, when the page still
+            // uses ligature icons, the icon font they need to draw as glyphs instead of words.
+            const families = ['Inter:wght@400;500;600;700;800'];
+            if (clone.querySelector('.material-symbols-rounded')) families.push('Material+Symbols+Rounded');
+            const fonts = this.iframeDoc.createElement('link');
+            fonts.rel = 'stylesheet';
+            fonts.href = `https://fonts.googleapis.com/css2?${families.map((family) => `family=${family}`).join('&')}&display=swap`;
+            holder.appendChild(fonts);
             ['#ink-canvas-base', '#ink-canvas-styles', '#ink-magic-canvas-styles', '#ink-builder-v2-styles']
                 .map((selector) => clone.querySelector(selector))
                 .filter(Boolean)

@@ -132,6 +132,13 @@ class Page < ApplicationRecord
     content || []
   end
 
+  # A page designed entirely in the builder is the whole page: it publishes on the bare canvas
+  # (layouts/canvas), with no theme chrome or theme stylesheet, so the live page is what the author
+  # saw in the editor. Headers and footers come from the builder's own site parts.
+  def builder_canvas?(blocks = content_blocks)
+    blocks.present? && blocks.all? { |block| block["type"] == "page_builder" }
+  end
+
   # In-progress draft the editor works on; committed to `content` on publish (see publish_draft!).
   def editing_blocks
     draft = draft_content

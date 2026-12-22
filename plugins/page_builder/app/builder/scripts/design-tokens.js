@@ -21,7 +21,7 @@ if (unsupported.length) throw new Error(`design-tokens bridge cannot resolve: ${
 // The module is pure data plus pure functions: rewriting the export forms and handing the one
 // imported binding in as a parameter is therefore a complete, mechanical transform.
 const body = `${source.replace(/^import .*$/gm, "").replace(/^export const /gm, "const ").replace(/^export function /gm, "function ")}
-module.exports = { DEFAULT_TOKENS, THEME_PRESETS, presetNames, presetTokens, normalizeTokens, themeSettings, tokensFromPageSettings, tokensFromEvidence, tokenVariables, ARCHETYPE_CSS, SECTION_CSS, COMPONENT_CSS, designCss, tokenCssBlock, ensureDesignCss, applyDesignTokens, describeTokens };`;
+module.exports = { DEFAULT_TOKENS, THEME_PRESETS, presetNames, presetTokens, normalizeTokens, themeSettings, tokensFromPageSettings, tokensFromEvidence, tokenVariables, ARCHETYPE_CSS, SECTION_CSS, COMPONENT_CSS, designCss, tokenCssBlock, designSystemCss, designSystemPatch, extractInstalledDesignCss, tokensFromCssBlock, applyDesignTokens, describeTokens };`;
 
 const loaded = { exports: {} };
 new Function("module", "exports", "EASING_CSS_PATTERN", body)(loaded, loaded.exports, easingLoaded.EASING_CSS_PATTERN);

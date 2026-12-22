@@ -113,6 +113,7 @@ export function themeSettings(tokens) {
 // Read tokens back off a page's settings so the Copilot and the importer can start from whatever the
 // page already is instead of resetting it.
 export function tokensFromPageSettings(settings) {
+    if (settings?.designTokens && typeof settings.designTokens === 'object') return normalizeTokens(settings.designTokens);
     const theme = settings?.theme || {};
     const colors = theme.colors || {};
     const typography = theme.typography || {};
@@ -343,7 +344,7 @@ export const ARCHETYPE_CSS = `/* Ink design system — archetype vocabulary (tok
 .ink-canvas-root .ink-arch-section{position:relative;padding-block:var(--ink-t-section-pad);padding-inline:var(--ink-t-gutter)}
 .ink-canvas-root .ink-arch-shell{width:100%;max-width:var(--ink-t-content);margin-inline:auto;display:flex;flex-direction:column;gap:var(--ink-t-gap)}
 .ink-canvas-root .ink-arch-stack{display:flex;flex-direction:column;gap:calc(var(--ink-t-gap) * .66)}
-.ink-canvas-root .ink-arch-row{display:flex;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .66);align-items:center}
+.ink-canvas-root .ink-arch-row{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .66);align-items:center}
 .ink-canvas-root .ink-arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--ink-t-gap) * .9)}
 .ink-canvas-root .ink-arch-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -364,10 +365,10 @@ export const ARCHETYPE_CSS = `/* Ink design system — archetype vocabulary (tok
 .ink-canvas-root .ink-arch-price{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h2);font-weight:var(--ink-t-heading-weight);line-height:1}
 .ink-canvas-root .ink-arch-stat{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h3);font-weight:var(--ink-t-heading-weight);line-height:1}
 .ink-canvas-root .ink-arch-quote{margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-size:var(--ink-t-h5);line-height:1.4}
-.ink-canvas-root .ink-arch-nav-links{display:flex;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .75);align-items:center}
+.ink-canvas-root .ink-arch-nav-links{display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(var(--ink-t-gap) * .75);align-items:center}
 .ink-canvas-root .ink-arch-nav-link{color:var(--ink-t-text);font:500 var(--ink-t-small)/1 var(--ink-t-font);text-decoration:none}
 .ink-canvas-root .ink-arch-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;border:var(--ink-t-border-width) solid var(--ink-t-border);color:var(--ink-t-muted);font:600 var(--ink-t-micro)/1 var(--ink-t-font);letter-spacing:.06em;text-transform:uppercase}
-.ink-canvas-root .ink-arch-faq-item{padding-block:calc(var(--ink-t-gap) * .7);border-bottom:var(--ink-t-border-width) solid var(--ink-t-border)}
+
 .ink-canvas-root .ink-arch-divider{margin:0;border:0;border-top:var(--ink-t-border-width) solid var(--ink-t-border)}
 @media(max-width:991px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}.ink-canvas-root .ink-arch-split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.ink-canvas-root .ink-arch-grid,.ink-canvas-root .ink-arch-grid--2,.ink-canvas-root .ink-arch-grid--4{grid-template-columns:minmax(0,1fr)}.ink-canvas-root .ink-arch-display{font-size:var(--ink-t-h2)}}`;
@@ -384,7 +385,13 @@ export const SECTION_CSS = `/* Ink design system — section rhythm (token drive
 .ink-canvas-root .ink-arch-gallery{background:var(--ink-t-surface)}
 .ink-canvas-root .ink-arch-testimonials{background:var(--ink-t-surface)}
 .ink-canvas-root .ink-arch-pricing{background:var(--ink-t-surface)}
-.ink-canvas-root .ink-arch-faq{padding-block:calc(var(--ink-t-section-pad) * .75)}
+.ink-canvas-root .ink-arch-faq-list{display:flex;flex-direction:column;gap:0;width:100%;max-width:880px;border-top:var(--ink-t-border-width) solid var(--ink-t-border)}
+.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-item{background:transparent;color:var(--ink-t-text);border-radius:0;border-bottom:var(--ink-t-border-width) solid var(--ink-t-border)}
+.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-question{padding:calc(var(--ink-t-gap) * .9) 0;gap:var(--ink-t-gap);color:inherit;font-family:var(--ink-t-heading-font)}
+.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-title{font-size:var(--ink-t-h5);font-weight:var(--ink-t-heading-weight);letter-spacing:var(--ink-t-heading-tracking);line-height:1.35}
+.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-glyph{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:999px;border:var(--ink-t-border-width) solid var(--ink-t-border);font-size:1.1rem;color:var(--ink-t-muted)}
+.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-item.is-open .ink-el-timeline-glyph{color:var(--ink-t-accent);border-color:var(--ink-t-accent)}
+.ink-canvas-root .ink-arch-faq-list .ink-el-timeline-content{padding:0 48px calc(var(--ink-t-gap) * .9) 0;color:var(--ink-t-muted);font-size:var(--ink-t-base);line-height:var(--ink-t-line);max-width:var(--ink-t-text-width)}
 .ink-canvas-root .ink-arch-team{background:var(--ink-t-surface)}
 .ink-canvas-root .ink-arch-blog-list{background:var(--ink-t-bg)}
 .ink-canvas-root .ink-arch-blog-post{padding-block:calc(var(--ink-t-section-pad) * .8);background:var(--ink-t-bg)}
@@ -439,41 +446,83 @@ export function tokenCssBlock(raw) {
     return `:root{${variables}}`;
 }
 
-// Install the design system into a page's custom CSS exactly once. Both the Copilot and the human
-// Sections library go through here, so a hand-built page and an AI-composed page share one sheet.
-export function ensureDesignCss(css, raw) {
-    const text = String(css || '');
-    if (/\.ink-arch-section\b/.test(text)) return text;
-    const installed = designCss(raw);
-    return text ? `${installed}\n${text}` : installed;
+// The design system is platform CSS, not the author's custom code. A page opts in by carrying
+// `settings.designTokens`; StyleEngine compiles the token variables and every rule that reads them
+// into the page stylesheet, exactly like node styles. Custom code stays the author's own, which is
+// what lets a site without custom-code rights still use sections, presets and the Copilot.
+export function designSystemCss(settings) {
+    const tokens = settings?.designTokens;
+    if (!tokens || typeof tokens !== 'object') return '';
+    return `${tokenCssBlock(tokens)}\n${designRuleCss()}`;
 }
 
-// Install only the consuming rules, for callers that write the token variables themselves (a token
-// edit replaces the `:root` block in place, and must not leave the page with variables nothing
-// reads).
-export function ensureDesignRules(css) {
-    const text = String(css || '');
-    if (/\.ink-arch-section\b/.test(text)) return text;
-    return text ? `${designRuleCss()}\n${text}` : designRuleCss();
+// Opt a page into the design system (idempotent). Returns the settings patch, or null when the page
+// already carries tokens.
+export function designSystemPatch(settings, raw) {
+    if (settings?.designTokens && typeof settings.designTokens === 'object') return null;
+    return { designTokens: normalizeTokens(raw || tokensFromPageSettings(settings)) };
 }
 
-// Apply a design language to the live document: theme settings + the token variables in custom CSS.
-// History-aware (both calls are undoable), and shared by `set_design_tokens` and Site Settings.
-export function applyDesignTokens({ runtime, customCode }, raw, { label = 'Apply design tokens', commit } = {}) {
+const TOKEN_ROOT_PATTERN = /:root\{--ink-t-bg:[^}]*\}\n?/g;
+
+// Read a `:root{--ink-t-*}` block back into tokens, so pages saved before the design system moved
+// out of custom CSS keep their exact look.
+export function tokensFromCssBlock(css) {
+    const block = String(css || '').match(/:root\{(--ink-t-bg:[^}]*)\}/);
+    if (!block) return null;
+    const vars = Object.fromEntries(block[1].split(';').map((pair) => {
+        const at = pair.indexOf(':');
+        return at > 0 ? [pair.slice(0, at).trim(), pair.slice(at + 1).trim()] : null;
+    }).filter(Boolean));
+    const px = (name) => Number.parseFloat(vars[name]);
+    const base = px('--ink-t-base');
+    const h4 = px('--ink-t-h4');
+    return normalizeTokens({
+        colors: {
+            background: vars['--ink-t-bg'], surface: vars['--ink-t-surface'], text: vars['--ink-t-text'], muted: vars['--ink-t-muted'],
+            accent: vars['--ink-t-accent'], accentContrast: vars['--ink-t-accent-contrast'], border: vars['--ink-t-border'],
+        },
+        typography: {
+            fontFamily: vars['--ink-t-font'], headingFamily: vars['--ink-t-heading-font'], baseSize: base,
+            scale: base && h4 ? h4 / base : undefined, lineHeight: Number.parseFloat(vars['--ink-t-line']),
+            headingWeight: Number.parseFloat(vars['--ink-t-heading-weight']), headingTracking: Number.parseFloat(vars['--ink-t-heading-tracking']),
+            textWidth: Number.parseFloat(vars['--ink-t-text-width']),
+        },
+        shape: { radius: px('--ink-t-radius'), radiusSmall: px('--ink-t-radius-sm'), borderWidth: px('--ink-t-border-width') },
+        spacing: {
+            contentWidth: px('--ink-t-content'), pageGutter: px('--ink-t-gutter'), blockGap: px('--ink-t-gap'),
+            sectionPadding: px('--ink-t-section-pad'), sectionGap: px('--ink-section-gap'),
+        },
+        motion: { duration: px('--ink-t-duration'), easing: vars['--ink-t-ease'], stagger: px('--ink-t-stagger') },
+    });
+}
+
+// One-time migration: lift a design system that an older builder pasted into custom CSS back out
+// of it. Returns the author's remaining CSS and the tokens it carried (null when there was none).
+export function extractInstalledDesignCss(css) {
+    const text = String(css || '');
+    // Only a sheet the builder installed (it always carries the section vocabulary) is lifted; an
+    // imported page's own token block is the author's CSS and stays where it is.
+    if (!/\.ink-arch-section\b/.test(text)) return { css: text, tokens: null };
+    const tokens = tokensFromCssBlock(text);
+    const rules = designRuleCss();
+    let rest = text.split(rules).join('').replace(TOKEN_ROOT_PATTERN, '');
+    // Builders before this one wrote the same sheet under a header comment; drop any block that starts
+    // with it, up to the author's first rule after it.
+    const marker = '/* Ink design system — archetype vocabulary';
+    if (rest.includes(marker) && /\.ink-arch-section\b/.test(rest)) {
+        const start = rest.indexOf(marker);
+        const authored = rest.indexOf('/* author */', start);
+        rest = authored >= 0 ? rest.slice(0, start) + rest.slice(authored) : rest.slice(0, start);
+    }
+    return { css: rest.replace(/^\s+/, ''), tokens: tokens || normalizeTokens({}) };
+}
+
+// Apply a design language to the live document: theme settings + design tokens, as one undoable
+// settings change. Shared by `set_design_tokens`, Site Settings presets and the Copilot.
+export function applyDesignTokens({ runtime }, raw, { label = 'Apply design tokens' } = {}) {
     const tokens = normalizeTokens(raw);
-    runtime.updateDocumentSettings({ theme: themeSettings(tokens), backgroundColor: tokens.colors.background }, label);
-    const existing = customCode.getCss();
-    const block = tokenCssBlock(tokens);
-    // `g`: an imported page can carry a token block from the capture AND the one the design system
-    // installed, and a token edit has to win in both places.
-    const withTokens = /:root\{--ink-t-bg:/.test(existing) ? existing.replace(/:root\{--ink-t-bg:[^}]*\}/g, block) : `${block}\n${existing}`;
-    // A token is only real once a rule reads it. Installing the consuming sheet here is what makes
-    // `set_design_tokens` style a page on its own, instead of leaving `--ink-t-*` on `:root` with
-    // nothing on screen following it.
-    const nextCss = ensureDesignRules(withTokens);
-    // The Copilot passes a history-recording commit; the panel writes straight through.
-    if (typeof commit === 'function') commit(nextCss, customCode.getJs(), label);
-    else customCode.update(nextCss, customCode.getJs());
+    runtime.updateDocumentSettings({ theme: themeSettings(tokens), backgroundColor: tokens.colors.background, designTokens: tokens }, label);
     return tokens;
 }
 

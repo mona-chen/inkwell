@@ -85,22 +85,30 @@ function renderBackgroundMedia(domDocument, node) {
     return null;
 }
 
-// Ink-style shell: boxed (inner content limited to the site content width) or full-width.
-// The inner wrapper is the drop target for child elements.
-function renderShell(domDocument, node, rootClass, tag = 'div') {
+// A layout layer is ONE element: its own flex/grid settings lay out its children directly, the way
+// a Framer stack or a Webflow div does. "Boxed" keeps content at the site width with inline padding
+// (canvas/_base.scss), the overlay fill is the element's ::before, and background media and shape
+// dividers sit behind the children in the element's own stacking context. Only a pinned layer gets
+// an extra node: the sticky stage its scroll timeline needs.
+export function pinnedStage(domDocument, node, root) {
+    if (!node.settings?.motionGroup?.pin?.enabled) { root.dataset.inkChildren = ''; return root; }
+    const stage = domDocument.createElement('div'); stage.className = 'ink-el-stage'; stage.dataset.inkChildren = '';
+    root.appendChild(stage);
+    return stage;
+}
+
+export function renderShell(domDocument, node, rootClass, tag = 'div') {
     const root = domDocument.createElement(node.settings.tag || tag);
-    root.className = rootClass;
+    root.className = `${rootClass} ink-layer`;
     const layout = node.settings.layout || 'boxed';
     root.classList.add(`is-${layout}`);
-    const overlay = domDocument.createElement('div'); overlay.className = `${rootClass}-overlay`; overlay.setAttribute('aria-hidden', 'true');
-    const inner = domDocument.createElement('div'); inner.className = `${rootClass}-inner`; inner.dataset.inkChildren = '';
     const topShape = renderShapeDivider(domDocument, 'top', node.settings);
     const bottomShape = renderShapeDivider(domDocument, 'bottom', node.settings);
     const backgroundMedia = renderBackgroundMedia(domDocument, node);
-    if (topShape) root.appendChild(topShape);
     if (backgroundMedia) root.appendChild(backgroundMedia);
-    root.append(overlay, inner);
+    if (topShape) root.appendChild(topShape);
     if (bottomShape) root.appendChild(bottomShape);
+    pinnedStage(domDocument, node, root);
     return root;
 }
 
@@ -116,9 +124,8 @@ function renderFrame(domDocument, node) {
         root.target = link.isExternal ? '_blank' : '_self';
         if (link.nofollow) root.rel = 'nofollow';
     }
-    const overlay = domDocument.createElement('div'); overlay.className = 'ink-el-frame-overlay'; overlay.setAttribute('aria-hidden', 'true');
-    const inner = domDocument.createElement('div'); inner.className = 'ink-el-frame-inner'; inner.dataset.inkChildren = '';
-    root.append(overlay, inner);
+    root.classList.add('ink-layer');
+    pinnedStage(domDocument, node, root);
     // An empty Frame keeps a discoverable footprint in the editor, per axis, exactly where the
     // content decides the size. It is chrome (see canvas-editor.scss), never a stored style: a
     // persisted 120x80 minimum would publish, and would pin a Frame that hugs, or that the author
@@ -130,6 +137,24 @@ function renderFrame(domDocument, node) {
     }
     return root;
 }
+
+// Boxed layers keep their content at the site width without a wrapper: the inline padding is the
+// larger of the author's padding and half the space outside the content width. The author's left and
+// right padding travel as variables so canvas/_base.scss can compute that per breakpoint.
+const paddingSide = (value, side) => {
+    if (!value || typeof value !== 'object') return undefined;
+    const size = value[side];
+    if (size === undefined || size === null || size === '') return undefined;
+    return `${Number(size) || 0}${value.unit || 'px'}`;
+};
+export const boxedLayerStyleMap = {
+    'boxed-width': { property: '--ink-boxed-width', transform: (value) => (value && typeof value === 'object' ? `${Number(value.size) || 0}${value.unit || 'px'}` : (Number.isFinite(Number(value)) ? `${Number(value)}px` : value)) },
+    padding: (value) => {
+        const left = paddingSide(value, 'left');
+        const right = paddingSide(value, 'right');
+        return { padding: value, ...(left ? { '--ink-pad-l': left } : {}), ...(right ? { '--ink-pad-r': right } : {}) };
+    },
+};
 
 const layoutControls = [
     { tab: 'content', target: 'styles', section: 'Layout', name: 'display', type: 'choose', label: 'Display', options: ['flex', 'grid', 'block'], responsive: true },
@@ -217,20 +242,9 @@ export default function registerInkFoundationElements(registry) {
         defaults: { settings: { tag: 'div', layout: 'boxed' }, styles: { base: { display: 'flex', 'flex-direction': 'column', width: '100%', padding: { top: 10, right: 10, bottom: 10, left: 10, unit: 'px' }, gap: { row: 20, column: 20, unit: 'px' } } }, children: [] },
         tabLabels: { content: 'Layout' },
         tabIcons: { content: 'view_column' },
-        selectors: { root: '&', inner: '.ink-el-container-inner', overlay: '.ink-el-container-overlay' },
+        selectors: { root: '&', overlay: '::before' },
         styleMap: {
-            display: { part: 'inner' },
-            'flex-direction': { part: 'inner' },
-            'flex-wrap': { part: 'inner' },
-            'justify-content': { part: 'inner' },
-            'align-items': { part: 'inner' },
-            'align-content': { part: 'inner' },
-            gap: { part: 'inner' },
-            'grid-template-columns': { part: 'inner' },
-            'grid-template-rows': { part: 'inner' },
-            'grid-auto-flow': { part: 'inner' },
-            'justify-items': { part: 'inner' },
-            'boxed-width': { part: 'inner', property: 'max-width' },
+            ...boxedLayerStyleMap,
             '--ink-background-type': () => ({}),
             '--ink-overlay-background-type': () => ({}),
             'overlay-background-color': { part: 'overlay', property: 'background-color' },
@@ -274,10 +288,8 @@ export default function registerInkFoundationElements(registry) {
         // Frame needs on canvas is editor chrome now (canvas-editor.scss).
         placeholderFloors: { desktop: { base: { 'min-width': { size: 120, unit: 'px' }, 'min-height': { size: 80, unit: 'px' } } } },
         showEmptyView: false,
-        selectors: { root: '&', inner: '.ink-el-frame-inner', overlay: '.ink-el-frame-overlay' },
+        selectors: { root: '&', overlay: '::before' },
         styleMap: {
-            display: { part: 'inner' }, 'flex-direction': { part: 'inner' }, 'flex-wrap': { part: 'inner' }, 'justify-content': { part: 'inner' }, 'align-items': { part: 'inner' }, 'align-content': { part: 'inner' }, gap: { part: 'inner' },
-            'grid-template-columns': { part: 'inner' }, 'grid-template-rows': { part: 'inner' }, 'grid-auto-flow': { part: 'inner' }, 'justify-items': { part: 'inner' },
             'overlay-background-color': { part: 'overlay', property: 'background-color' }, 'overlay-background-image': { part: 'overlay', property: 'background-image' }, 'overlay-background-size': { part: 'overlay', property: 'background-size' }, 'overlay-background-position': { part: 'overlay', property: 'background-position' }, 'overlay-background-repeat': { part: 'overlay', property: 'background-repeat' }, 'overlay-opacity': { part: 'overlay', property: 'opacity' }, 'overlay-mix-blend-mode': { part: 'overlay', property: 'mix-blend-mode' }, 'overlay-filter': { part: 'overlay', property: 'filter' }, 'overlay-transition-duration': { part: 'overlay', property: '--ink-overlay-transition', transform: 'seconds' },
         },
         controls: [

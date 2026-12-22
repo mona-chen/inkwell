@@ -9,6 +9,7 @@ const STATE_ORDER = ['base', 'hover', 'focus', 'active'];
 const componentStateSelector = (state) => `[data-ink-state="${stateNameFromKey(state).replace(/["\\]/g, '')}"]`;
 const DEVICE_WIDTHS = { desktop: null, tablet: 'tablet', mobile: 'mobile' };
 import { usedFonts, fontImportUrl, customFontFaces } from './fonts.js';
+import { designSystemCss } from './designTokens.js';
 import { DEFAULT_THEME_COLORS, DEFAULT_THEME_TYPOGRAPHY, DEFAULT_THEME_SPACING } from './themeDefaults.js';
 import { isRecord, previewValue, shapeOf, sizeCss, toSize } from './styleValues.js';
 
@@ -45,7 +46,8 @@ export default class StyleEngine {
         if (!part || part === 'root') return '';
         const selector = (definition.selectors || {})[part];
         if (!selector) { console.error(`[Ink Builder] element "${definition.type}" has no part selector for "${part}"; style dropped`); return null; }
-        return ` ${selector}`;
+        // A pseudo-element part (`::before`) belongs to the element itself, not a descendant.
+        return selector.startsWith(':') ? selector : ` ${selector}`;
     }
 
     value(value) {
@@ -221,6 +223,9 @@ export default class StyleEngine {
         const typography = { ...DEFAULT_THEME_TYPOGRAPHY, ...(theme.typography || {}) };
         const spacing = { ...DEFAULT_THEME_SPACING, ...(theme.spacing || {}) };
         let css = `:root{--ink-color-primary:${colors.primary};--ink-color-secondary:${colors.secondary};--ink-color-text:${colors.text};--ink-color-accent:${colors.accent};--ink-content-width:${theme.spacing?.contentWidth ? `${Number(spacing.contentWidth)}px` : `var(--ink-site-content-width,${DEFAULT_THEME_SPACING.contentWidth}px)`};--ink-page-gutter:${theme.spacing?.pageGutter != null ? `${Number(spacing.pageGutter) || 0}px` : `var(--ink-site-page-gutter,${DEFAULT_THEME_SPACING.pageGutter}px)`};--ink-section-gap:${theme.spacing?.sectionGap != null ? `${Number(spacing.sectionGap) || 0}px` : `var(--ink-site-section-gap,${DEFAULT_THEME_SPACING.sectionGap}px)`}}body{background:${settings.backgroundColor || '#ffffff'};color:var(--ink-color-text);font-family:${theme.typography?.fontFamily || `var(--ink-site-font-family,${DEFAULT_THEME_TYPOGRAPHY.fontFamily})`};font-size:${theme.typography?.baseSize ? `${Number(typography.baseSize)}px` : `var(--ink-site-base-size,${DEFAULT_THEME_TYPOGRAPHY.baseSize}px)`};line-height:${theme.typography?.lineHeight || `var(--ink-site-line-height,${DEFAULT_THEME_TYPOGRAPHY.lineHeight})`}}.ink-canvas-root{display:flex;flex-direction:column;gap:var(--ink-section-gap);padding-inline:var(--ink-page-gutter);color:inherit}`;
+        // Token variables + section vocabulary, for pages that opted into the design system. Ahead of
+        // node rules, so a node's own style always wins over the shared vocabulary.
+        css += designSystemCss(settings);
         const visit = (node, context = {}) => {
             css += this.nodeRules(node);
             css += this.stickyRules(node);

@@ -10,39 +10,50 @@
 // stay attached to their authored frame at every breakpoint instead of drifting against
 // the page viewport. An explicit author position rule still wins through StyleEngine.
 .ink-element[data-ink-kind="container"] { position: relative; }
-.ink-el-frame { position: relative; min-width: 0; isolation: isolate; }
-.ink-el-frame-inner {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-  // This is the containing block for a Frame's absolute children. It must occupy an
-  // explicitly sized parent Frame even when it has no flow children; otherwise a drawn
-  // Frame receives valid X/Y but is constrained by a zero-height content host.
-  height: inherit;
-  min-height: inherit;
+
+// Layout layers (Frame, Container, Section) are one element each: the element's own flex/grid
+// settings lay out its children directly. Their own stacking context keeps background media, the
+// overlay fill (::before) and shape dividers behind the children without wrapper nodes.
+.ink-layer { position: relative; min-width: 0; isolation: isolate; }
+.ink-layer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition:
+    opacity var(--ink-overlay-transition, 0s) ease,
+    filter var(--ink-overlay-transition, 0s) ease,
+    background-color var(--ink-overlay-transition, 0s) ease,
+    background-image var(--ink-overlay-transition, 0s) ease;
 }
-.ink-el-frame-overlay { position: absolute; z-index: 0; inset: 0; pointer-events: none; border-radius: inherit; transition: background-color var(--ink-overlay-transition, 0s) ease, background-image var(--ink-overlay-transition, 0s) ease, opacity var(--ink-overlay-transition, 0s) ease, filter var(--ink-overlay-transition, 0s) ease; }
+// Boxed layers hold their content at the site width: inline padding is the larger of the author's
+// padding and half the space outside the content width. No wrapper, so a grid or a row set on the
+// layer lays out the children themselves.
+.ink-layer.is-boxed {
+  padding-left: max(var(--ink-pad-l, 0px), calc((100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2));
+  padding-right: max(var(--ink-pad-r, 0px), calc((100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2));
+}
+// A pinned layer's sticky stage takes over the layer's own layout.
+.ink-el-stage {
+  position: sticky; top: 0; width: 100%; min-height: 100vh;
+  display: inherit; flex-direction: inherit; flex-wrap: inherit; justify-content: inherit; align-items: inherit;
+  align-content: inherit; gap: inherit; grid-template-columns: inherit; grid-template-rows: inherit;
+  grid-auto-flow: inherit; justify-items: inherit;
+}
+
+.ink-el-frame { min-width: 0; }
 // Groups are organizational wrappers. They must never create a layout box, establish a
 // containing block, or leak an empty-state/drop-zone into the resulting page.
 .ink-el-group { display: contents; }
 
-.ink-el-section { position: relative; width: 100%; }
-.ink-el-section-inner {
-  width: 100%;
-  max-width: min(100%, var(--ink-content-width, 1140px));
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-}
-.ink-el-section.is-full .ink-el-section-inner,
-.ink-el-section.is-stretched .ink-el-section-inner { max-width: none; }
+.ink-el-section { width: 100%; display: flex; flex-direction: column; }
 
 .ink-el-container {
-  position: relative;
   display: flex;
   width: 100%;
   flex-direction: column;
-  isolation: isolate;
   transition:
     background-color var(--ink-background-transition, 0s) ease,
     background-image var(--ink-background-transition, 0s) ease,
@@ -51,9 +62,11 @@
     border-radius var(--ink-border-transition, 0s) ease,
     box-shadow var(--ink-border-transition, 0s) ease;
 }
+// Flex children of a container never overflow it (long words, wide media).
+.ink-el-container > *, .ink-el-section > * { min-width: 0; max-width: 100%; }
 .ink-el-background-media {
   position: absolute;
-  z-index: 0;
+  z-index: -2;
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
@@ -95,33 +108,7 @@
 .ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-out { animation-name: ink-ken-burns-out; }
 @keyframes ink-ken-burns-in { from { transform: scale(1); } to { transform: scale(1.15); } }
 @keyframes ink-ken-burns-out { from { transform: scale(1.15); } to { transform: scale(1); } }
-.ink-el-container-overlay {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  transition:
-    opacity var(--ink-overlay-transition, 0s) ease,
-    filter var(--ink-overlay-transition, 0s) ease,
-    background-color var(--ink-overlay-transition, 0s) ease,
-    background-image var(--ink-overlay-transition, 0s) ease;
-}
-.ink-el-container-inner {
-  position: relative;
-  z-index: 2;
-  min-width: 0;
-  min-height: 0;
-  flex: 1 1 auto;
-  width: 100%;
-  max-width: min(100%, var(--ink-content-width, 1140px));
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-}
-.ink-el-container-inner > * { min-width: 0; max-width: 100%; }
-.ink-el-container.is-full .ink-el-container-inner { max-width: none; }
-.ink-el-shape-divider { position: absolute; z-index: 0; left: 0; width: 100%; overflow: hidden; line-height: 0; pointer-events: none; }
+.ink-el-shape-divider { position: absolute; z-index: -1; left: 0; width: 100%; overflow: hidden; line-height: 0; pointer-events: none; }
 .ink-el-shape-divider-top { top: 0; }
 .ink-el-shape-divider-bottom { bottom: 0; }
 .ink-el-shape-divider svg { position: relative; left: 50%; display: block; width: var(--ink-shape-width, 100%); height: var(--ink-shape-height, 100px); transform: translateX(-50%); fill: var(--ink-shape-color, #fff); }

@@ -161,6 +161,21 @@ export default class StudioManager {
         document.getElementById('draftSaveButton')?.classList.toggle('is-unsaved', this.revision !== this.savedRevision);
     }
 
+    // A save that fails must say so where the author is looking, with the server's reason, and stay
+    // until they act on it. A silent "Retry save" reads like a saved page.
+    showSaveError(error) {
+        let notice = document.getElementById('inkSaveError');
+        if (!notice) {
+            notice = document.createElement('div');
+            notice.id = 'inkSaveError'; notice.className = 'ink-save-error'; notice.setAttribute('role', 'alert');
+            notice.innerHTML = '<strong>Your changes are not saved.</strong><span data-reason></span><button type="button" data-retry>Try again</button><button type="button" data-dismiss aria-label="Dismiss">×</button>';
+            notice.querySelector('[data-retry]').addEventListener('click', () => { notice.remove(); this.saveDraft(); });
+            notice.querySelector('[data-dismiss]').addEventListener('click', () => notice.remove());
+            document.body.appendChild(notice);
+        }
+        notice.querySelector('[data-reason]').textContent = String(error?.message || 'The server did not accept the save.').replace(/^Forbidden:\s*/, '');
+    }
+
     async saveDraft() {
         if (this.saving || typeof window.persistBuilderDocument !== 'function') return;
         window.applyCustomCode?.();
@@ -171,7 +186,12 @@ export default class StudioManager {
             if (payload.preview_url) window.previewPageUrl = payload.preview_url;
             this.savedRevision = revision; this.renderSaveStatus();
             return payload;
-        } catch (error) { this.renderSaveStatus('Retry save'); console.error(error); }
+        } catch (error) {
+            this.renderSaveStatus('Retry save');
+            this.showSaveError(error);
+            console.error(error);
+            return { ok: false, error: error?.message || 'Save failed' };
+        }
         finally { this.saving = false; if (button) button.disabled = false; }
     }
 }

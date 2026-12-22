@@ -6,7 +6,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
-  DEFAULT_TOKENS, THEME_PRESETS, applyDesignTokens, describeTokens, designCss, ensureDesignCss,
+  DEFAULT_TOKENS, THEME_PRESETS, applyDesignTokens, describeTokens, designCss, designSystemCss, designSystemPatch, extractInstalledDesignCss,
   normalizeTokens, presetNames, presetTokens, themeSettings, tokenVariables, tokensFromPageSettings, tokensFromEvidence,
 } = require("./design-tokens");
 
@@ -106,36 +106,38 @@ test("the design language is read out of captured evidence, not out of a site na
   assert.equal(tokensFromEvidence([]).colors.background, DEFAULT_TOKENS.colors.background, "no evidence keeps the default");
 });
 
-test("the design system installs once, and a token edit wins over a stale imported block", () => {
+test("the design system is platform CSS compiled from page settings, never custom code", () => {
   const tokens = presetTokens("aurora");
-  const imported = ":root{--ink-t-bg:#0b0c0d;--ink-t-accent:#cadb8a}\n.ink-imported{color:red}";
-  const installed = ensureDesignCss(imported, tokens);
-  assert.equal(installed.slice(-imported.length), imported, "the imported stylesheet is preserved verbatim");
-  assert.equal(installed.split(".ink-arch-section").length - 1, 1, "the vocabulary is installed exactly once");
-  assert.equal(ensureDesignCss(installed, tokens), installed, "installing twice is a no-op");
-  assert.ok(installed.indexOf("--ink-t-surface") > 0, "the token variables come with it");
-  assert.ok(/--ink-t-accent:#7dd3fc/.test(installed), "sections added to an imported page keep its own palette");
+  assert.equal(designSystemCss({}), "", "a page that never opted in gets no vocabulary");
+  const css = designSystemCss({ designTokens: tokens });
+  assert.match(css, /^:root\{--ink-t-bg:#070b18;/, "token variables lead the sheet");
+  assert.equal(css.split(".ink-arch-section").length - 1, designCss(tokens).split(".ink-arch-section").length - 1);
+  assert.deepEqual(designSystemPatch({}, tokens).designTokens.colors.accent, tokens.colors.accent);
+  assert.equal(designSystemPatch({ designTokens: tokens }, presetTokens("warm")), null, "opting in twice is a no-op");
 });
 
-test("applying tokens is history-aware and rewrites every token block", () => {
-  const writes = [];
-  const customCode = {
-    css: ":root{--ink-t-bg:#0b0c0d}\n" + designCss(presetTokens("aurora")) + "\n.ink-mine{color:red}",
-    getCss() { return this.css; },
-    getJs() { return ""; },
-    update(css) { this.css = css; },
-  };
+test("a design system older builders pasted into custom CSS is lifted out with its exact tokens", () => {
+  const warm = presetTokens("warm");
+  const legacy = designCss(warm) + "\n.ink-mine{color:red}";
+  const { css, tokens } = extractInstalledDesignCss(legacy);
+  assert.equal(css, ".ink-mine{color:red}", "only the author's own CSS remains");
+  assert.equal(tokens.colors.accent, warm.colors.accent);
+  assert.equal(tokens.typography.headingFamily, warm.typography.headingFamily);
+  assert.equal(tokens.spacing.sectionPadding, warm.spacing.sectionPadding);
+  assert.ok(Math.abs(tokens.typography.scale - warm.typography.scale) < 0.01, "the type scale survives the round trip");
+  const imported = ":root{--ink-t-bg:#0b0c0d}\n.ink-imported{color:red}";
+  assert.deepEqual(extractInstalledDesignCss(imported), { css: imported, tokens: null }, "an imported page's own token block is left alone");
+});
+
+test("applying tokens is one undoable settings change", () => {
   const warm = presetTokens("warm");
   const commits = [];
   const runtime = { updateDocumentSettings(patch, label) { commits.push([patch, label]); } };
-  applyDesignTokens({ runtime, customCode }, warm, { commit: (css, js, label) => { writes.push(label); customCode.update(css); } });
-  assert.equal(commits.length, 1, "the page theme is written");
+  applyDesignTokens({ runtime }, warm);
+  assert.equal(commits.length, 1);
+  assert.equal(commits[0][1], "Apply design tokens");
   assert.equal(commits[0][0].backgroundColor, warm.colors.background);
-  assert.equal(commits[0][0].theme.typography.fontFamily.split(",")[0], "Inter");
   assert.equal(commits[0][0].theme.colors.accent, warm.colors.accent);
-  assert.deepEqual(writes, ["Apply design tokens"]);
-  assert.equal(customCode.getCss().split("--ink-t-bg:#0b0c0d").length - 1, 0, "no stale token block survives");
-  assert.equal(customCode.getCss().split(`--ink-t-bg:${warm.colors.background}`).length - 1, 2, "every token block carries the new background");
-  assert.equal(customCode.getCss().split("--ink-t-accent:" + warm.colors.accent).length - 1, 2);
-  assert.ok(customCode.getCss().includes(".ink-mine{color:red}"), "authored CSS is untouched");
+  assert.equal(commits[0][0].designTokens.colors.accent, warm.colors.accent);
 });
+

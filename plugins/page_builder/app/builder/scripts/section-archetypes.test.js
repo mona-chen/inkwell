@@ -123,8 +123,8 @@ test("a composed page is one editable tree styled by tokens, within the composit
     assert.deepEqual(page.children.map((child) => child.settings.role), ['nav', 'hero', 'features', 'content', 'testimonials', 'pricing', 'faq', 'content', 'blog', 'cta', 'footer']);
     const total = page.children.reduce((sum, child) => sum + countNodes(child), 0);
     assert.ok(total < 400, `a full page must fit the composition limit, got ${total}`);
-    assert.match(page.css, /^:root\{--ink-t-bg:/, 'the page carries its token variables');
-    assert.match(page.css, /\.ink-arch-price-yearly/);
+    assert.equal(page.css, undefined, 'a composed page carries no stylesheet of its own');
+    assert.equal(page.tokens.colors.accent, DEFAULT_TOKENS.colors.accent, 'the tokens it was composed with travel with it');
     assert.equal(composePage([], {}).children.length, 5, 'an empty request gets a sensible default page');
     // Bare names, objects, and per-section content overrides all work.
     const custom = composePage(['hero', { name: 'features', variant: 'bento', content: { features: [{ title: 'Only', body: 'One card.' }] } }], { content: { title: 'Overridden' } });

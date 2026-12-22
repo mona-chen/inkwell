@@ -10,14 +10,21 @@
 // model-only: the specs it returns are ordinary elements with real settings, so the composed page
 // is 100% editable with the raw builder.
 
-import { COMPONENT_CSS, DEFAULT_TOKENS, designCss, normalizeTokens } from './designTokens.js';
+import { COMPONENT_CSS, DEFAULT_TOKENS, normalizeTokens } from './designTokens.js';
 
-const node = (type, settings = {}, children = []) => ({ type, settings, ...(children.length ? { children } : {}) });
+// Layers the section vocabulary styles completely start with an empty base bucket, so the element's
+// generic defaults (a Container's column flex and 10px padding, a Button's dark fill and padding)
+// never sit on top of `.ink-arch-*` and fight it.
+const VOCABULARY_STYLED = new Set(['container', 'button', 'heading', 'paragraph', 'link']);
+const node = (type, settings = {}, children = []) => ({ type, settings, ...(VOCABULARY_STYLED.has(type) ? { styles: { base: {} } } : {}), ...(children.length ? { children } : {}) });
 const heading = (text, tag = 'h2', className = 'ink-arch-title') => node('heading', { text: text || '', tag, cssClasses: className });
 const paragraph = (text, className = 'ink-arch-body') => node('paragraph', { text: text || '', cssClasses: className });
 const eyebrow = (text) => node('paragraph', { text: text || '', cssClasses: 'ink-arch-eyebrow' });
 const button = (label, url, className = 'ink-arch-button') => node('button', { text: label || 'Learn more', url: url || '#', cssClasses: className });
 const image = (src, alt, className = 'ink-arch-media') => node('image', { src: src || '', alt: alt || '', cssClasses: className });
+// Archetype layers take their layout from the section vocabulary, not from the Container
+// element's generic defaults (column flex, 10px padding, 20px gap): an empty base bucket keeps those
+// defaults off, so `.ink-arch-split` is the grid it says it is.
 const container = (className, children, tag = 'div') => node('container', { tag, layout: 'full', cssClasses: className }, children);
 const card = (children, extra = '') => container(`ink-arch-card${extra ? ` ${extra}` : ''}`, children);
 
@@ -221,10 +228,12 @@ const ARCHETYPES = {
         variants: ['accordion'],
         build: (options) => sectionShell('faq', [
             eyebrow('Answers'), heading(options.content.faqTitle || 'Questions we get asked'),
-            node('timeline-accordion', { behavior: 'single', cssClasses: 'ink-arch-faq' }, list(options.content.faq, DEFAULT_CONTENT.faq).map((entry) => node('container', { tag: 'div', layout: 'full', cssClasses: 'ink-arch-faq-item' }, [
-                heading(text(entry.question), 'h3', 'ink-arch-subtitle'),
-                paragraph(text(entry.answer)),
-            ]))),
+            // The accordion draws its rows from `items`; questions passed as child layers were ignored and
+            // the element's sample milestones showed instead.
+            node('timeline-accordion', {
+                behavior: 'single', defaultOpen: 0, cssClasses: 'ink-arch-faq-list',
+                items: list(options.content.faq, DEFAULT_CONTENT.faq).map((entry) => ({ eyebrow: '', title: text(entry.question), content: text(entry.answer) })),
+            }),
         ], options),
     },
     team: {
@@ -414,7 +423,7 @@ export function composePage(names, options = {}) {
         root.settings = { ...(root.settings || {}), role: spec.role || built.role, label: spec.label || archetype(spec.name).label };
         return root;
     });
-    return { children, css: designCss(tokens) };
+    return { children, tokens };
 }
 
 export { PRICING_CSS, DEFAULT_CONTENT };

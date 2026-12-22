@@ -1,3 +1,4 @@
+import { childHostOf } from './childHost.js';
 // Cross-document drag & drop.
 //
 // The library lives in the parent document while the canvas is an <iframe>, and HTML5 drag
@@ -187,7 +188,7 @@ export default class DragDropManager {
     }
 
     resolveFrameDrawParent(event) {
-        const childHost = (element) => element?.querySelector?.(':scope > [data-ink-children]') || element?.querySelector?.('[data-ink-children]') || element;
+        const childHost = (element) => childHostOf(element);
         const requested = this.frameDraw?.requestedParentId && this.runtime.document.get(this.frameDraw.requestedParentId);
         if (requested && this.runtime.elements.get(requested.type)?.acceptsChildren) {
             const element = this.canvas.querySelector(`[data-ink-element-id="${CSS.escape(requested.id)}"]`);
@@ -693,7 +694,7 @@ export default class DragDropManager {
         drag.element.style.height = `${newH}${drag.baseH.unit}`;
         // For fit-content elements (buttons), also stretch the visual surface so it fills the
         // explicit root size. Without this, the root grows but the surface stays content-sized.
-        const surface = drag.element.querySelector('.ink-el-button-surface, .ink-el-frame-inner, .ink-el-container-inner');
+        const surface = drag.element.querySelector(':scope > .ink-el-button-surface');
         if (surface) { surface.style.minHeight = '0'; surface.style.height = '100%'; }
         this.renderResizeTooltip(drag, newW, newH);
     }
@@ -730,7 +731,7 @@ export default class DragDropManager {
         drag.element.style.removeProperty('width');
         drag.element.style.removeProperty('height');
         // Clean up any surface stretch applied during drag.
-        const surface = drag.element.querySelector('.ink-el-button-surface, .ink-el-frame-inner, .ink-el-container-inner');
+        const surface = drag.element.querySelector(':scope > .ink-el-button-surface');
         if (surface) { surface.style.removeProperty('min-height'); surface.style.removeProperty('height'); }
         if (commit && drag.moved) {
             const patch = { width: drag.valueW, height: drag.valueH };
