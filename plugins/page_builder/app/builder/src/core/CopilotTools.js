@@ -1,4 +1,5 @@
 import { normalizeShader, validateCustomShader, SHADER_PRESETS, CUSTOM_SHADER_EXAMPLE } from './shaderPresets.js';
+import { normalizePageTransition } from './pageTransitions.js';
 import {
     INTERACTION_ACTIONS, INTERACTION_EVENTS, INTERACTION_TARGETS,
     normalizeInteractions, normalizeStateList, normalizeStateName,
@@ -747,6 +748,11 @@ export function createCopilotTools(runtime, builder) {
                     runtime.update(target.node.id, { settings: { sticky } }, sticky ? 'AI pin layer' : 'AI unpin layer');
                     return asJson({ ok: true, id: target.node.id, sticky });
                 }
+                case 'set_page_transition': {
+                    const pageTransition = normalizePageTransition(args.transition ?? args);
+                    runtime.updateDocumentSettings({ pageTransition }, 'AI page transition');
+                    return asJson({ ok: true, pageTransition });
+                }
                 case 'undo': runtime.history.undo(); return 'ok';
                 case 'redo': runtime.history.redo(); return 'ok';
                 default: return `unknown tool: ${name}`;
@@ -798,6 +804,7 @@ export function createCopilotTools(runtime, builder) {
         { name: 'css_edit', description: 'Set one custom-CSS property on one selector.', parameters: { type: 'object', properties: { selector: { type: 'string' }, property: { type: 'string' }, value: { type: 'string' } }, required: ['selector', 'property', 'value'] } },
         { name: 'set_interactions', description: 'Set declarative interactions and/or component-state names on one element. interactions is an array of { on: click|hover|load|enter|scroll, offset (px, scroll only: the action holds while the page is scrolled past it and is undone above it), action: toggleState|setState|toggleClass|show|hide|scrollTo|playMotion, target: self|parent|next|previous|query|children, state, className, selector, exclusive, delay }. stateNames names this layer\'s variants and state picks the authored one. Everything stays editable in the Interaction panel and runs in Preview/published output.', parameters: { type: 'object', properties: { path: { type: 'string' }, id: { type: 'string' }, interactions: { type: 'array', items: { type: 'object', additionalProperties: true } }, stateNames: { type: 'array', items: { type: 'string' } }, state: { type: 'string' } } } },
         { name: 'set_motion_group', description: 'Orchestrate the children of one layer as a single editable timeline. motionGroup is { kind: group|stagger|unfold|orbit3d|scrub|carousel, trigger: inherit|load|enter|hover|scroll, stagger, duration, delay, easing, iterations, perspective, scrub: { reference: group|parent, start, end }, pin: { enabled, distance } }. Children keep their own keyframes; the group shares the trigger and staggers their starts. Pass motionGroup null to clear it. Use set_sticky on the stage for a pinned scroll timeline.', parameters: { type: 'object', properties: { path: { type: 'string' }, id: { type: 'string' }, motionGroup: { type: 'object', additionalProperties: true } } } },
+        { name: 'set_page_transition', description: 'Set how this page arrives and leaves when visitors move between pages of the site: transition { effect: none|fade|rise|slide|scale|wipe|blur, duration ms 150-1500 }. Both pages of a navigation need one, so set the same transition on every page you build. Pair layers across pages (a card picture here, the hero on the next page) with the same `shared-name` style to morph one into the other.', parameters: { type: 'object', properties: { transition: { type: 'object', additionalProperties: true } } } },
         { name: 'set_sticky', description: 'Pin a layer inside its scroll container (position: sticky). sticky is { enabled, top, zIndex }; pass sticky null or false to unpin.', parameters: { type: 'object', properties: { path: { type: 'string' }, id: { type: 'string' }, sticky: { type: 'object', additionalProperties: true } } } },
         { name: 'undo', description: 'Undo the last builder or Copilot change.', parameters: { type: 'object', properties: {} } },
         { name: 'redo', description: 'Redo the last undone change.', parameters: { type: 'object', properties: {} } },

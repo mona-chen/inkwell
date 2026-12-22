@@ -10,6 +10,7 @@ const componentStateSelector = (state) => `[data-ink-state="${stateNameFromKey(s
 const DEVICE_WIDTHS = { desktop: null, tablet: 'tablet', mobile: 'mobile' };
 import { usedFonts, fontImportUrl, customFontFaces } from './fonts.js';
 import { designSystemCss } from './designTokens.js';
+import { pageTransitionCss, sharedTransitionName } from './pageTransitions.js';
 import { filterCss, RADIUS_WORDS } from './styleValues.js';
 
 const blurValue = (value) => {
@@ -35,6 +36,7 @@ const TEXT_FILLS = {
     aurora: 'linear-gradient(90deg, #22d3ee, #a78bfa 50%, #f472b6)', mono: 'linear-gradient(180deg, #ffffff, #9ca3af)',
 };
 const LAYER_STYLE_MAP = {
+    'shared-name': (value) => { const name = sharedTransitionName(value); return name ? { 'view-transition-name': name } : {}; },
     'clip-shape': (value) => ({ 'clip-path': CLIP_SHAPES[value] || 'none' }),
     'mask-fade': (value) => (MASK_FADES[value] ? { 'mask-image': MASK_FADES[value], '-webkit-mask-image': MASK_FADES[value] } : { 'mask-image': 'none', '-webkit-mask-image': 'none' }),
     'text-fill': (value) => (TEXT_FILLS[value]
@@ -291,6 +293,7 @@ export default class StyleEngine {
         // Token variables + section vocabulary, for pages that opted into the design system. Ahead of
         // node rules, so a node's own style always wins over the shared vocabulary.
         css += designSystemCss(settings);
+        css += pageTransitionCss(settings);
         const visit = (node, context = {}) => {
             css += this.nodeRules(node, context);
             css += this.stickyRules(node);

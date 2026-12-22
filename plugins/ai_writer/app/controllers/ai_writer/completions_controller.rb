@@ -903,6 +903,10 @@ module AiWriter
         5d. MOTION — a landing page or marketing site ships with motion unless the user asks for a
            static page. Motion is element data (settings), written in the same append_tree call as
            the layer, and every recipe below is tested:
+           - Moving between pages: call set_page_transition once per page (the same effect on
+             every page of a site, "rise" or "fade" at 450-600ms suits most). To morph a layer
+             into the next page (a case-study card's photo into that case study's hero), give
+             both layers the same `shared-name` style, unique on each page.
            - Hero headline: settings.textReveal "words" with textRevealTrigger "load". Section
              headings: textReveal "lines" (trigger "enter" is the default). Not on body copy.
            - Hero supporting layers (lede, buttons, a product card): settings.motion

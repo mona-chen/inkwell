@@ -5965,19 +5965,20 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   createCopilotTools: () => (/* binding */ createCopilotTools)
 /* harmony export */ });
 /* harmony import */ var _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./shaderPresets.js */ "./src/core/shaderPresets.js");
-/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./states.js */ "./src/core/states.js");
-/* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./motionGroups.js */ "./src/core/motionGroups.js");
-/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
-/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
-/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
-/* harmony import */ var _designAudit_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./designAudit.js */ "./src/core/designAudit.js");
-/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
-/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
-/* harmony import */ var _mediaTools_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./mediaTools.js */ "./src/core/mediaTools.js");
-/* harmony import */ var _webTools_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./webTools.js */ "./src/core/webTools.js");
-/* harmony import */ var _reviewTools_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./reviewTools.js */ "./src/core/reviewTools.js");
-/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
-/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _pageTransitions_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./pageTransitions.js */ "./src/core/pageTransitions.js");
+/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./states.js */ "./src/core/states.js");
+/* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./motionGroups.js */ "./src/core/motionGroups.js");
+/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
+/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
+/* harmony import */ var _designAudit_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./designAudit.js */ "./src/core/designAudit.js");
+/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
+/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
+/* harmony import */ var _mediaTools_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./mediaTools.js */ "./src/core/mediaTools.js");
+/* harmony import */ var _webTools_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./webTools.js */ "./src/core/webTools.js");
+/* harmony import */ var _reviewTools_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./reviewTools.js */ "./src/core/reviewTools.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -5995,6 +5996,7 @@ function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
 
 
 
@@ -6074,7 +6076,7 @@ function createCopilotTools(runtime, builder) {
 
   // The visual reviewer sees pixels, not the store, so it lives beside resolve(): it needs
   // the same path/id targeting every other tool uses to find the layer it should photograph.
-  var review = (0,_reviewTools_js__WEBPACK_IMPORTED_MODULE_11__.createReviewTools)(runtime, builder, resolve);
+  var review = (0,_reviewTools_js__WEBPACK_IMPORTED_MODULE_12__.createReviewTools)(runtime, builder, resolve);
 
   // Behaviour is part of the design, so read_design reports it: a layer's motion, its group
   // membership, sticky pinning, states and interactions are all visible without running anything.
@@ -6082,12 +6084,12 @@ function createCopilotTools(runtime, builder) {
     var _node$settings4, _node$settings5, _node$settings6, _node$settings7, _node$settings8;
     var tags = [];
     if ((_node$settings4 = node.settings) !== null && _node$settings4 !== void 0 && _node$settings4.motion) tags.push("motion:".concat(node.settings.motion.trigger || 'load'));
-    var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_2__.normalizeMotionGroup)((_node$settings5 = node.settings) === null || _node$settings5 === void 0 ? void 0 : _node$settings5.motionGroup);
+    var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.normalizeMotionGroup)((_node$settings5 = node.settings) === null || _node$settings5 === void 0 ? void 0 : _node$settings5.motionGroup);
     if (group) tags.push("group:".concat(group.kind, "/").concat(group.trigger).concat(group.stagger ? "+".concat(group.stagger, "ms") : ''));
     if ((_node$settings6 = node.settings) !== null && _node$settings6 !== void 0 && _node$settings6.sticky) tags.push('sticky');
     var interactions = (_node$settings7 = node.settings) === null || _node$settings7 === void 0 ? void 0 : _node$settings7.interactions;
     if (Array.isArray(interactions) && interactions.length) tags.push("interactions:".concat(interactions.length));
-    var states = (0,_states_js__WEBPACK_IMPORTED_MODULE_1__.normalizeStateList)((_node$settings8 = node.settings) === null || _node$settings8 === void 0 ? void 0 : _node$settings8.stateNames);
+    var states = (0,_states_js__WEBPACK_IMPORTED_MODULE_2__.normalizeStateList)((_node$settings8 = node.settings) === null || _node$settings8 === void 0 ? void 0 : _node$settings8.stateNames);
     if (states.length) tags.push("states:".concat(states.join('|')));
     return tags.length ? " {".concat(tags.join(', '), "}") : '';
   };
@@ -6145,7 +6147,7 @@ function createCopilotTools(runtime, builder) {
     // Legacy and shelved types stay registered (existing pages keep rendering, tools can still
     // target them by id), but they are not vocabulary the AI should compose new work from.
     runtime.elements.list().filter(function (definition) {
-      return !definition.internal && !definition.legacy && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isElementHidden)(definition.type);
+      return !definition.internal && !definition.legacy && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isElementHidden)(definition.type);
     }).forEach(function (definition) {
       var category = definition.category || 'Other';
       var compact = compactDefinition(definition);
@@ -6178,9 +6180,9 @@ function createCopilotTools(runtime, builder) {
       },
       interactions: {
         setting: 'interactions',
-        events: _states_js__WEBPACK_IMPORTED_MODULE_1__.INTERACTION_EVENTS,
-        actions: _states_js__WEBPACK_IMPORTED_MODULE_1__.INTERACTION_ACTIONS,
-        targets: _states_js__WEBPACK_IMPORTED_MODULE_1__.INTERACTION_TARGETS,
+        events: _states_js__WEBPACK_IMPORTED_MODULE_2__.INTERACTION_EVENTS,
+        actions: _states_js__WEBPACK_IMPORTED_MODULE_2__.INTERACTION_ACTIONS,
+        targets: _states_js__WEBPACK_IMPORTED_MODULE_2__.INTERACTION_TARGETS,
         example: {
           on: 'click',
           action: 'toggleState',
@@ -6209,8 +6211,8 @@ function createCopilotTools(runtime, builder) {
       },
       motionGroup: {
         setting: 'motionGroup',
-        kinds: _motionGroups_js__WEBPACK_IMPORTED_MODULE_2__.MOTION_GROUP_KINDS,
-        triggers: _motionGroups_js__WEBPACK_IMPORTED_MODULE_2__.MOTION_GROUP_TRIGGERS,
+        kinds: _motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.MOTION_GROUP_KINDS,
+        triggers: _motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.MOTION_GROUP_TRIGGERS,
         example: {
           kind: 'stagger',
           trigger: 'enter',
@@ -6234,11 +6236,11 @@ function createCopilotTools(runtime, builder) {
       },
       designSystem: {
         setting: 'theme',
-        tokenGroups: Object.keys(_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_TOKENS),
-        tokenNames: Object.keys((0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.tokenVariables)(_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_TOKENS)),
-        presets: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.presetNames)(),
-        archetypes: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_4__.listArchetypes)(),
-        current: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.describeTokens)(liveTokens()),
+        tokenGroups: Object.keys(_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_TOKENS),
+        tokenNames: Object.keys((0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.tokenVariables)(_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_TOKENS)),
+        presets: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.presetNames)(),
+        archetypes: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.listArchetypes)(),
+        current: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.describeTokens)(liveTokens()),
         guidance: 'The design system is tokens plus named section archetypes. Set the palette once with set_design_tokens (or pass preset), then compose with compose_page/compose_section using archetype names and variants. Archetypes emit real editable elements styled only from tokens, so a human can reproduce any composition from the Elements library and the Theme controls.'
       },
       elements: groups,
@@ -6278,7 +6280,7 @@ function createCopilotTools(runtime, builder) {
         }
       },
       components: {
-        onThisSite: (0,_components_js__WEBPACK_IMPORTED_MODULE_13__.listComponents)(runtime.document.data.settings).map(function (entry) {
+        onThisSite: (0,_components_js__WEBPACK_IMPORTED_MODULE_14__.listComponents)(runtime.document.data.settings).map(function (entry) {
           return {
             id: entry.id,
             name: entry.name
@@ -6290,8 +6292,8 @@ function createCopilotTools(runtime, builder) {
         libraries: ['material', 'lucide', 'phosphor'].map(function (library) {
           return {
             library: library,
-            title: (0,_icons_js__WEBPACK_IMPORTED_MODULE_8__.libraryTitle)(library),
-            count: (0,_icons_js__WEBPACK_IMPORTED_MODULE_8__.iconCount)(library)
+            title: (0,_icons_js__WEBPACK_IMPORTED_MODULE_9__.libraryTitle)(library),
+            count: (0,_icons_js__WEBPACK_IMPORTED_MODULE_9__.iconCount)(library)
           };
         }),
         valueShape: 'A bare name is a Material Symbols ligature and must be a real snake_case Material name ("arrow_forward"). Prefix another library as "lucide:eye-off" or "phosphor:eye-slash" to store that vendored icon.',
@@ -6334,25 +6336,25 @@ function createCopilotTools(runtime, builder) {
       },
       media: {
         listTool: 'list_media',
-        listUrl: (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_9__.mediaLibraryUrl)(),
+        listUrl: (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.mediaLibraryUrl)(),
         searchTool: canSearchImages() ? 'search_images' : null,
-        searchKinds: canSearchImages() ? (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_9__.imageProviders)() : [],
+        searchKinds: canSearchImages() ? (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.imageProviders)() : [],
         generateTool: canGenerateImages() ? 'generate_image' : null,
         guidance: mediaGuidance()
       },
       web: {
         fetchTool: canFetchWeb() ? 'fetch_web_page' : null,
         searchTool: canSearchWeb() ? 'web_search' : null,
-        searchProvider: canSearchWeb() ? (0,_webTools_js__WEBPACK_IMPORTED_MODULE_10__.webSearchProvider)() : null,
+        searchProvider: canSearchWeb() ? (0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.webSearchProvider)() : null,
         guidance: webGuidance()
       },
       customCode: {
-        allowed: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.customCodeAllowed)(),
-        css: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.customCodeAllowed)(),
-        javascript: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.customCodeAllowed)(),
+        allowed: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.customCodeAllowed)(),
+        css: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.customCodeAllowed)(),
+        javascript: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.customCodeAllowed)(),
         designKitClasses: true,
         maximumCharactersEach: MAX_CUSTOM_CODE_LENGTH,
-        guidance: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.customCodeAllowed)() ? 'Custom CSS/JS is allowed but is the last resort: layerStyles covers most effects and stays editable in the panel.' : 'This site cannot save custom CSS or JavaScript; any call that writes it fails. Build every effect from layerStyles, interactions and motion.'
+        guidance: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.customCodeAllowed)() ? 'Custom CSS/JS is allowed but is the last resort: layerStyles covers most effects and stays editable in the panel.' : 'This site cannot save custom CSS or JavaScript; any call that writes it fails. Build every effect from layerStyles, interactions and motion.'
       },
       shaderFills: {
         presets: _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.map(function (_ref) {
@@ -6400,22 +6402,22 @@ function createCopilotTools(runtime, builder) {
   // Image generation is a configured capability, not a promise: it is advertised (and
   // offered to the model) only while the site names an image model.
   var canFetchWeb = function canFetchWeb() {
-    return (0,_webTools_js__WEBPACK_IMPORTED_MODULE_10__.availableWebTools)().some(function (tool) {
+    return (0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.availableWebTools)().some(function (tool) {
       return tool.name === 'fetch_web_page';
     });
   };
   var canSearchWeb = function canSearchWeb() {
-    return (0,_webTools_js__WEBPACK_IMPORTED_MODULE_10__.availableWebTools)().some(function (tool) {
+    return (0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.availableWebTools)().some(function (tool) {
       return tool.name === 'web_search';
     });
   };
   var canGenerateImages = function canGenerateImages() {
-    return (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_9__.availableMediaTools)().some(function (tool) {
+    return (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.availableMediaTools)().some(function (tool) {
       return tool.name === 'generate_image';
     });
   };
   var canSearchImages = function canSearchImages() {
-    return (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_9__.availableMediaTools)().some(function (tool) {
+    return (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.availableMediaTools)().some(function (tool) {
       return tool.name === 'search_images';
     });
   };
@@ -6425,7 +6427,7 @@ function createCopilotTools(runtime, builder) {
   var mediaGuidance = function mediaGuidance() {
     var parts = ['Pictures are real files in the site media library. Call list_media first and place a returned url in an Image element settings.src with its alt text; the owner\'s own pictures win.', 'Always set alt. Never hotlink an outside image and never invent a url.'];
     if (canSearchImages()) {
-      var kinds = _toConsumableArray(new Set((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_9__.imageProviders)().map(function (entry) {
+      var kinds = _toConsumableArray(new Set((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.imageProviders)().map(function (entry) {
         return entry.kind;
       }))).join(', ');
       parts.push("When the library has nothing suitable, search_images reaches libraries outside the site (".concat(kinds, ") and files what it finds into that same library, so the returned url is an ordinary media file; carry any credit the result names."));
@@ -6444,7 +6446,7 @@ function createCopilotTools(runtime, builder) {
   var webGuidance = function webGuidance() {
     var parts = [];
     if (canSearchWeb()) {
-      var provider = (0,_webTools_js__WEBPACK_IMPORTED_MODULE_10__.webSearchProvider)();
+      var provider = (0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.webSearchProvider)();
       parts.push("web_search looks up pages on the open web".concat(provider ? " (via ".concat(provider, ")") : '', " and returns titles, links and snippets; use it for facts, positioning and vocabulary you would otherwise have to invent."));
     }
     if (canFetchWeb()) {
@@ -6457,10 +6459,10 @@ function createCopilotTools(runtime, builder) {
     }
     return parts.join(' ');
   };
-  var countSpec = _elementSpec_js__WEBPACK_IMPORTED_MODULE_5__.specNodeCount;
+  var countSpec = _elementSpec_js__WEBPACK_IMPORTED_MODULE_6__.specNodeCount;
   var materialize = function materialize(spec) {
     var parent = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
-    return (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_5__.materializeSpec)(runtime, spec, parent);
+    return (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_6__.materializeSpec)(runtime, spec, parent);
   };
 
   // The AI writes CSS, and in CSS `display: flex` with no direction is a row. The builder's own
@@ -6517,14 +6519,14 @@ function createCopilotTools(runtime, builder) {
     var problems = [];
     var _hiddenElementProblems = function hiddenElementProblems(spec, path) {
       if (!spec || _typeof(spec) !== 'object' || Array.isArray(spec)) return;
-      if (typeof spec.type === 'string' && (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isElementHidden)(spec.type)) problems.push("".concat(path, " uses \"").concat(spec.type, "\", which is not available on this site"));
+      if (typeof spec.type === 'string' && (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isElementHidden)(spec.type)) problems.push("".concat(path, " uses \"").concat(spec.type, "\", which is not available on this site"));
       if (Array.isArray(spec.children)) spec.children.forEach(function (child, index) {
         return _hiddenElementProblems(child, "".concat(path, ".children[").concat(index, "]"));
       });
     };
     specs.forEach(function (spec, index) {
       var path = "".concat(label === 'replace_page' ? 'children' : 'tree', "[").concat(index, "]");
-      (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_5__.specProblems)(runtime, spec, path, null, problems);
+      (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_6__.specProblems)(runtime, spec, path, null, problems);
       _hiddenElementProblems(spec, path);
     });
     if (!problems.length) return null;
@@ -6545,8 +6547,8 @@ function createCopilotTools(runtime, builder) {
           key = _ref6[0],
           value = _ref6[1];
         if (!value || _typeof(value) !== 'object' || Array.isArray(value)) return;
-        var shape = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.shapeOf)(value);
-        if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.isUnsupportedValue)(value)) warnings.push("styles.".concat(where, ".").concat(key, " = ").concat((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.previewValue)(value), " is not a value the builder can compile; use a CSS string or a documented record."));else if (shape === 'size' && !Object.hasOwn(value, 'size')) warnings.push("styles.".concat(where, ".").concat(key, ": normalized { value, unit } to the canonical { size, unit }."));
+        var shape = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.shapeOf)(value);
+        if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.isUnsupportedValue)(value)) warnings.push("styles.".concat(where, ".").concat(key, " = ").concat((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.previewValue)(value), " is not a value the builder can compile; use a CSS string or a documented record."));else if (shape === 'size' && !Object.hasOwn(value, 'size')) warnings.push("styles.".concat(where, ".").concat(key, ": normalized { value, unit } to the canonical { size, unit }."));
       });
     };
     Object.entries(styles || {}).forEach(function (_ref7) {
@@ -6596,7 +6598,7 @@ function createCopilotTools(runtime, builder) {
   var validateCustomCode = function validateCustomCode(value, label) {
     var text = String(value || '');
     var current = label === 'CSS' ? builder.customCode.getCss() : builder.customCode.getJs();
-    if (text.trim() && text !== current && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.customCodeAllowed)()) {
+    if (text.trim() && text !== current && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.customCodeAllowed)()) {
       throw new TypeError("This site cannot save custom ".concat(label, ". Style layers with node styles instead (get_capabilities.layerStyles lists gradients, blur, shapes, fades, grid placement and theme colours), and use set_interactions / motion for behaviour."));
     }
     if (text.length > MAX_CUSTOM_CODE_LENGTH) throw new RangeError("".concat(label, " exceeds ").concat(MAX_CUSTOM_CODE_LENGTH, " characters."));
@@ -6707,11 +6709,11 @@ function createCopilotTools(runtime, builder) {
   // here any more: the same named, token-driven sections a human picks in the panel are what the
   // model composes, so its ceiling is the builder's ceiling, not one hardcoded layout.
   var liveTokens = function liveTokens() {
-    return (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.tokensFromPageSettings)(runtime.document.data.settings);
+    return (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.tokensFromPageSettings)(runtime.document.data.settings);
   };
   var tokensFromArgs = function tokensFromArgs(args) {
     var _args$tokens;
-    return (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.normalizeTokens)(_objectSpread(_objectSpread(_objectSpread({}, args.preset ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.presetTokens)(args.preset) || {} : {}), args.tokens || {}), {}, {
+    return (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.normalizeTokens)(_objectSpread(_objectSpread(_objectSpread({}, args.preset ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.presetTokens)(args.preset) || {} : {}), args.tokens || {}), {}, {
       colors: _objectSpread(_objectSpread({}, ((_args$tokens = args.tokens) === null || _args$tokens === void 0 ? void 0 : _args$tokens.colors) || {}), Object.fromEntries(Object.entries(args.palette || {}).filter(function (_ref11) {
         var _ref12 = _slicedToArray(_ref11, 2),
           value = _ref12[1];
@@ -6782,13 +6784,13 @@ function createCopilotTools(runtime, builder) {
     var requested = Array.isArray(sections) ? sections : [];
     requested.forEach(function (entry) {
       var name = typeof entry === 'string' ? entry : entry === null || entry === void 0 ? void 0 : entry.name;
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
     });
   };
   var composeLandingPage = function composeLandingPage(args) {
     assertVisibleSections(args.sections);
     var tokens = tokensFromArgs(args);
-    var composed = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_4__.composePage)(args.sections, {
+    var composed = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.composePage)(args.sections, {
       tokens: tokens,
       content: mergeContent(args),
       media: args.media
@@ -6804,7 +6806,7 @@ function createCopilotTools(runtime, builder) {
   var composeArchetypePage = function composeArchetypePage(args) {
     assertVisibleSections(args.sections);
     var tokens = tokensFromArgs(args);
-    var composed = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_4__.composePage)(args.sections, {
+    var composed = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.composePage)(args.sections, {
       tokens: tokens,
       content: args.content || {},
       media: args.media
@@ -6821,16 +6823,16 @@ function createCopilotTools(runtime, builder) {
       sections: composed.children.map(function (child) {
         return child.settings.role || child.type;
       }),
-      tokens: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.describeTokens)(tokens)
+      tokens: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.describeTokens)(tokens)
     });
   };
   var composeSection = function composeSection(args) {
     var _parent$children2;
     var name = args.archetype || args.name;
-    if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
-    if (!(0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_4__.archetype)(name)) throw new TypeError("Unknown archetype \"".concat(name, "\". Call list_archetypes first."));
-    var tokens = args.tokens ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.normalizeTokens)(args.tokens) : liveTokens();
-    var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_4__.buildSection)(name, {
+    if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
+    if (!(0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.archetype)(name)) throw new TypeError("Unknown archetype \"".concat(name, "\". Call list_archetypes first."));
+    var tokens = args.tokens ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.normalizeTokens)(args.tokens) : liveTokens();
+    var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.buildSection)(name, {
       variant: args.variant,
       content: args.content || {},
       tokens: tokens,
@@ -6848,7 +6850,7 @@ function createCopilotTools(runtime, builder) {
       index: parent ? ((_parent$children2 = parent.children) === null || _parent$children2 === void 0 ? void 0 : _parent$children2.length) || 0 : runtime.rootAppendIndex()
     };
     var settingsBefore = clone(runtime.document.data.settings);
-    var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.designSystemPatch)(settingsBefore, tokens);
+    var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.designSystemPatch)(settingsBefore, tokens);
     runtime.history.execute({
       label: "AI add ".concat(name, " section"),
       "do": function _do() {
@@ -6877,10 +6879,10 @@ function createCopilotTools(runtime, builder) {
   var setDesignTokens = function setDesignTokens(args) {
     var _args$tokens2, _args$tokens3, _args$tokens4, _args$tokens5, _args$tokens6;
     var current = liveTokens();
-    var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.applyDesignTokens)({
+    var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.applyDesignTokens)({
       runtime: runtime,
       customCode: builder.customCode
-    }, (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.normalizeTokens)(_objectSpread(_objectSpread(_objectSpread({}, current), args.tokens || {}), {}, {
+    }, (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.normalizeTokens)(_objectSpread(_objectSpread(_objectSpread({}, current), args.tokens || {}), {}, {
       colors: _objectSpread(_objectSpread({}, current.colors), ((_args$tokens2 = args.tokens) === null || _args$tokens2 === void 0 ? void 0 : _args$tokens2.colors) || {}),
       typography: _objectSpread(_objectSpread({}, current.typography), ((_args$tokens3 = args.tokens) === null || _args$tokens3 === void 0 ? void 0 : _args$tokens3.typography) || {}),
       shape: _objectSpread(_objectSpread({}, current.shape), ((_args$tokens4 = args.tokens) === null || _args$tokens4 === void 0 ? void 0 : _args$tokens4.shape) || {}),
@@ -6893,7 +6895,7 @@ function createCopilotTools(runtime, builder) {
     return asJson({
       ok: true,
       tokens: tokens,
-      summary: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.describeTokens)(tokens)
+      summary: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.describeTokens)(tokens)
     });
   };
   var cssEdit = function cssEdit(selector, property, value) {
@@ -7046,7 +7048,7 @@ function createCopilotTools(runtime, builder) {
     });
     // The store-level rules read the same data the compiler does, so "it renders" and "it means
     // what the design says" are checked by one pass instead of by eye.
-    var storeIssues = (0,_designAudit_js__WEBPACK_IMPORTED_MODULE_6__.auditStore)({
+    var storeIssues = (0,_designAudit_js__WEBPACK_IMPORTED_MODULE_7__.auditStore)({
       nodes: allNodes,
       cssText: stylesheetText(),
       diagnostics: ((_runtime$styles = runtime.styles) === null || _runtime$styles === void 0 ? void 0 : _runtime$styles.diagnostics) || []
@@ -7150,18 +7152,18 @@ function createCopilotTools(runtime, builder) {
         case 'search_icons':
           return asJson({
             query: args.query,
-            results: (0,_icons_js__WEBPACK_IMPORTED_MODULE_8__.searchIcons)(args.query, Number(args.limit) || 24)
+            results: (0,_icons_js__WEBPACK_IMPORTED_MODULE_9__.searchIcons)(args.query, Number(args.limit) || 24)
           });
         case 'fetch_web_page':
-          return settle((0,_webTools_js__WEBPACK_IMPORTED_MODULE_10__.fetchWebPage)(args));
+          return settle((0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.fetchWebPage)(args));
         case 'web_search':
-          return settle((0,_webTools_js__WEBPACK_IMPORTED_MODULE_10__.webSearch)(args));
+          return settle((0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.webSearch)(args));
         case 'list_media':
-          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_9__.listMedia)(args));
+          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.listMedia)(args));
         case 'search_images':
-          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_9__.searchImages)(args));
+          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.searchImages)(args));
         case 'generate_image':
-          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_9__.generateImage)(args));
+          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.generateImage)(args));
         case 'compose_landing_page':
           return asJson(composeLandingPage(args));
         case 'compose_page':
@@ -7172,10 +7174,10 @@ function createCopilotTools(runtime, builder) {
           return setDesignTokens(args);
         case 'list_archetypes':
           return asJson({
-            archetypes: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_4__.listArchetypes)(),
-            presets: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.presetNames)(),
-            currentTokens: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.describeTokens)(liveTokens()),
-            tokenNames: Object.keys((0,_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.tokenVariables)(_designTokens_js__WEBPACK_IMPORTED_MODULE_3__.DEFAULT_TOKENS)),
+            archetypes: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.listArchetypes)(),
+            presets: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.presetNames)(),
+            currentTokens: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.describeTokens)(liveTokens()),
+            tokenNames: Object.keys((0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.tokenVariables)(_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_TOKENS)),
             guidance: 'Pass sections as [{ name, variant, content }] to compose_page, or one { archetype, variant, content } to compose_section. Set the palette once with set_design_tokens and every archetype section follows it.'
           });
         case 'set_shader_fill':
@@ -7209,7 +7211,7 @@ function createCopilotTools(runtime, builder) {
               ok: false,
               error: "\"".concat(args.type, "\" is retired; build it from frames, text and layer styles.")
             });
-            if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isElementHidden)(args.type)) return "\"".concat(args.type, "\" is not available on this site");
+            if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isElementHidden)(args.type)) return "\"".concat(args.type, "\" is not available on this site");
             if (target && !runtime.elements.get(target.node.type).acceptsChildren) return 'target cannot contain children';
             var node = runtime.insert(args.type, {
               parentId: (target === null || target === void 0 ? void 0 : target.node.id) || null,
@@ -7346,13 +7348,13 @@ function createCopilotTools(runtime, builder) {
             var _target = resolve(args.path || args.id);
             if (!_target) throw new TypeError('Element not found; read_design for current IDs.');
             var requested = Array.isArray(args.interactions) ? args.interactions : [];
-            var interactions = (0,_states_js__WEBPACK_IMPORTED_MODULE_1__.normalizeInteractions)(requested);
+            var interactions = (0,_states_js__WEBPACK_IMPORTED_MODULE_2__.normalizeInteractions)(requested);
             if (requested.length && !interactions.length) throw new TypeError('No usable interaction: each needs a valid on/action, and a state name for state actions.');
             var settings = {
               interactions: interactions
             };
-            if (args.stateNames != null) settings.stateNames = (0,_states_js__WEBPACK_IMPORTED_MODULE_1__.normalizeStateList)(args.stateNames);
-            if (args.state != null) settings.state = (0,_states_js__WEBPACK_IMPORTED_MODULE_1__.normalizeStateName)(args.state);
+            if (args.stateNames != null) settings.stateNames = (0,_states_js__WEBPACK_IMPORTED_MODULE_2__.normalizeStateList)(args.stateNames);
+            if (args.state != null) settings.state = (0,_states_js__WEBPACK_IMPORTED_MODULE_2__.normalizeStateName)(args.state);
             runtime.update(_target.node.id, {
               settings: settings
             }, 'AI set interactions');
@@ -7368,7 +7370,7 @@ function createCopilotTools(runtime, builder) {
           {
             var _target2 = resolve(args.path || args.id);
             if (!_target2) throw new TypeError('Element not found; read_design for current IDs.');
-            var group = args.motionGroup == null ? null : (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_2__.normalizeMotionGroup)(args.motionGroup);
+            var group = args.motionGroup == null ? null : (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.normalizeMotionGroup)(args.motionGroup);
             if (args.motionGroup != null && !group) throw new TypeError('motionGroup must be an object with a valid kind and trigger.');
             if (group && !runtime.elements.get(_target2.node.type).acceptsChildren) throw new TypeError("".concat(_target2.node.type, " cannot own children, so it cannot orchestrate a timeline."));
             runtime.update(_target2.node.id, {
@@ -7380,8 +7382,8 @@ function createCopilotTools(runtime, builder) {
               ok: true,
               id: _target2.node.id,
               motionGroup: group,
-              timeline: (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_2__.motionGroupItems)(_target2.node),
-              summary: group ? (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_2__.describeMotionGroup)(group) : ''
+              timeline: (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.motionGroupItems)(_target2.node),
+              summary: group ? (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.describeMotionGroup)(group) : ''
             });
           }
         case 'set_sticky':
@@ -7403,6 +7405,18 @@ function createCopilotTools(runtime, builder) {
               ok: true,
               id: _target3.node.id,
               sticky: sticky
+            });
+          }
+        case 'set_page_transition':
+          {
+            var _args$transition;
+            var pageTransition = (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_1__.normalizePageTransition)((_args$transition = args.transition) !== null && _args$transition !== void 0 ? _args$transition : args);
+            runtime.updateDocumentSettings({
+              pageTransition: pageTransition
+            }, 'AI page transition');
+            return asJson({
+              ok: true,
+              pageTransition: pageTransition
             });
           }
         case 'undo':
@@ -8171,6 +8185,18 @@ function createCopilotTools(runtime, builder) {
       }
     }
   }, {
+    name: 'set_page_transition',
+    description: 'Set how this page arrives and leaves when visitors move between pages of the site: transition { effect: none|fade|rise|slide|scale|wipe|blur, duration ms 150-1500 }. Both pages of a navigation need one, so set the same transition on every page you build. Pair layers across pages (a card picture here, the hero on the next page) with the same `shared-name` style to morph one into the other.',
+    parameters: {
+      type: 'object',
+      properties: {
+        transition: {
+          type: 'object',
+          additionalProperties: true
+        }
+      }
+    }
+  }, {
     name: 'set_sticky',
     description: 'Pin a layer inside its scroll container (position: sticky). sticky is { enabled, top, zIndex }; pass sticky null or false to unpin.',
     parameters: {
@@ -8252,7 +8278,7 @@ function createCopilotTools(runtime, builder) {
     MUTATING_TOOLS: MUTATING_TOOLS,
     resetReviewBudget: review.resetReviewBudget,
     get TOOLS() {
-      return TOOLS.concat(review.available() ? [review.tool] : []).concat((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_9__.availableMediaTools)()).concat((0,_webTools_js__WEBPACK_IMPORTED_MODULE_10__.availableWebTools)());
+      return TOOLS.concat(review.available() ? [review.tool] : []).concat((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_10__.availableMediaTools)()).concat((0,_webTools_js__WEBPACK_IMPORTED_MODULE_11__.availableWebTools)());
     },
     isMutation: function isMutation(name) {
       return MUTATING_TOOLS.has(name);
@@ -12103,6 +12129,15 @@ var LAYER_CONTROLS = [{
   tab: 'advanced',
   target: 'styles',
   section: 'Interaction',
+  name: 'shared-name',
+  type: 'text',
+  label: 'Shared transition',
+  placeholder: 'e.g. case-photo',
+  help: 'Give a layer on this page and one on the next page the same name and it morphs between them when the visitor changes page (needs a page transition on both pages).'
+}, {
+  tab: 'advanced',
+  target: 'styles',
+  section: 'Interaction',
   name: 'pointer-events',
   type: 'choose',
   label: 'Clicks',
@@ -12986,14 +13021,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./states.js */ "./src/core/states.js");
 /* harmony import */ var _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./RichTextAdapter.js */ "./src/core/RichTextAdapter.js");
 /* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./fonts.js */ "./src/core/fonts.js");
-/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
-/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
-/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
-/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
-/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
-/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
-/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
-/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _pageTransitions_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./pageTransitions.js */ "./src/core/pageTransitions.js");
+/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
+/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
+/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
+/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
+/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -13028,8 +13064,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 
 
 
+
 var instancesCount = function instancesCount(document, componentId) {
-  return (0,_components_js__WEBPACK_IMPORTED_MODULE_13__.instancesOf)(document, componentId).length;
+  return (0,_components_js__WEBPACK_IMPORTED_MODULE_14__.instancesOf)(document, componentId).length;
 };
 var labelFor = function labelFor(option) {
   return _typeof(option) === 'object' ? option.label : String(option).replace(/-/g, ' ');
@@ -13446,6 +13483,40 @@ var PanelManager = /*#__PURE__*/function () {
           backgroundColor: value
         }, 'Change canvas background');
       });
+      // How the site moves between pages. Both pages of a navigation need it, so set it on every
+      // page; "Apply to all pages" is not possible from one page's editor.
+      var transition = (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_6__.normalizePageTransition)(settings.pageTransition);
+      var transitionRow = document.createElement('div');
+      transitionRow.className = 'ink-v2-control';
+      var transitionLabel = document.createElement('label');
+      transitionLabel.textContent = 'Page transition';
+      var transitionSelect = document.createElement('select');
+      _pageTransitions_js__WEBPACK_IMPORTED_MODULE_6__.PAGE_TRANSITIONS.forEach(function (entry) {
+        return transitionSelect.add(new Option(entry.label, entry.value));
+      });
+      transitionSelect.value = transition.effect;
+      transitionSelect.addEventListener('change', function () {
+        return _this3.runtime.updateDocumentSettings({
+          pageTransition: _objectSpread(_objectSpread({}, transition), {}, {
+            effect: transitionSelect.value
+          })
+        }, 'Change page transition');
+      });
+      transitionRow.append(transitionLabel, transitionSelect);
+      page.appendChild(transitionRow);
+      if (transition.effect !== 'none') {
+        field(page, 'Transition speed (ms)', transition.duration, 'number', function (value) {
+          return _this3.runtime.updateDocumentSettings({
+            pageTransition: (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_6__.normalizePageTransition)(_objectSpread(_objectSpread({}, transition), {}, {
+              duration: value
+            }))
+          }, 'Change page transition speed');
+        });
+        var note = document.createElement('p');
+        note.className = 'ink-v2-control-hint';
+        note.textContent = 'Plays when visitors move between pages that both have a transition. Give layers the same Shared transition name (Advanced) on two pages to morph one into the other.';
+        page.appendChild(note);
+      }
       var siteParts = section('Site parts');
       var findPart = function findPart(key) {
         var match = null;
@@ -13522,12 +13593,12 @@ var PanelManager = /*#__PURE__*/function () {
       design.appendChild(inheritButton);
       var presets = document.createElement('div');
       presets.className = 'ink-v2-design-presets';
-      Object.entries(_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.THEME_PRESETS).forEach(function (_ref9) {
+      Object.entries(_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.THEME_PRESETS).forEach(function (_ref9) {
         var _ref10 = _slicedToArray(_ref9, 2),
           name = _ref10[0],
           preset = _ref10[1];
-        var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.presetTokens)(name);
-        var preview = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.tokenVariables)(tokens);
+        var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.presetTokens)(name);
+        var preview = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.tokenVariables)(tokens);
         var button = document.createElement('button');
         button.type = 'button';
         button.className = 'ink-v2-design-preset';
@@ -13541,7 +13612,7 @@ var PanelManager = /*#__PURE__*/function () {
       });
       design.appendChild(presets);
       var colors = section('Page colors');
-      Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_COLORS).forEach(function (_ref11) {
+      Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_COLORS).forEach(function (_ref11) {
         var _theme$colors;
         var _ref12 = _slicedToArray(_ref11, 2),
           name = _ref12[0],
@@ -13551,13 +13622,13 @@ var PanelManager = /*#__PURE__*/function () {
         });
       });
       var typography = section('Page typography');
-      field(typography, 'Font family', ((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || inherited.fontFamily || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, 'select', function (value) {
+      field(typography, 'Font family', ((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || inherited.fontFamily || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, 'select', function (value) {
         return _this3.updateTheme('typography', 'fontFamily', value);
       }, ['Inter,ui-sans-serif,system-ui,sans-serif', 'Roboto,Arial,sans-serif', 'Georgia,serif', 'ui-monospace,SFMono-Regular,monospace'].concat(_toConsumableArray((0,_fonts_js__WEBPACK_IMPORTED_MODULE_5__.availableFonts)(this.runtime.document))));
-      field(typography, 'Base font size', ((_theme$typography2 = theme.typography) === null || _theme$typography2 === void 0 ? void 0 : _theme$typography2.baseSize) || inherited.baseSize || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_TYPOGRAPHY.baseSize, 'number', function (value) {
+      field(typography, 'Base font size', ((_theme$typography2 = theme.typography) === null || _theme$typography2 === void 0 ? void 0 : _theme$typography2.baseSize) || inherited.baseSize || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_TYPOGRAPHY.baseSize, 'number', function (value) {
         return _this3.updateTheme('typography', 'baseSize', value);
       });
-      field(typography, 'Line height', ((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || inherited.lineHeight || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, 'number', function (value) {
+      field(typography, 'Line height', ((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || inherited.lineHeight || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, 'number', function (value) {
         return _this3.updateTheme('typography', 'lineHeight', value);
       });
       var customFontSection = section('Custom fonts');
@@ -13660,10 +13731,10 @@ var PanelManager = /*#__PURE__*/function () {
     key: "applyDesignPreset",
     value: function applyDesignPreset(name) {
       var _THEME_PRESETS$name;
-      (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.applyDesignTokens)({
+      (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.applyDesignTokens)({
         runtime: this.runtime
-      }, (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.presetTokens)(name), {
-        label: "Apply ".concat(((_THEME_PRESETS$name = _designTokens_js__WEBPACK_IMPORTED_MODULE_10__.THEME_PRESETS[name]) === null || _THEME_PRESETS$name === void 0 ? void 0 : _THEME_PRESETS$name.label) || name, " theme")
+      }, (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.presetTokens)(name), {
+        label: "Apply ".concat(((_THEME_PRESETS$name = _designTokens_js__WEBPACK_IMPORTED_MODULE_11__.THEME_PRESETS[name]) === null || _THEME_PRESETS$name === void 0 ? void 0 : _THEME_PRESETS$name.label) || name, " theme")
       });
       this.render();
     }
@@ -13765,7 +13836,7 @@ var PanelManager = /*#__PURE__*/function () {
         _this4.renderComponentLibrary(groups, query);
         _this4.renderSectionLibrary(groups, query);
         var definitions = _this4.runtime.elements.list().filter(function (definition) {
-          return !definition.internal && !definition.legacy && !definition.libraryHidden && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_11__.isElementHidden)(definition.type) && "".concat(definition.title, " ").concat(definition.keywords.join(' ')).toLowerCase().includes(query.toLowerCase());
+          return !definition.internal && !definition.legacy && !definition.libraryHidden && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isElementHidden)(definition.type) && "".concat(definition.title, " ").concat(definition.keywords.join(' ')).toLowerCase().includes(query.toLowerCase());
         }).sort(function (a, b) {
           return (0,_elementCatalog_js__WEBPACK_IMPORTED_MODULE_0__.categoryRank)(a.category) - (0,_elementCatalog_js__WEBPACK_IMPORTED_MODULE_0__.categoryRank)(b.category);
         });
@@ -13922,7 +13993,7 @@ var PanelManager = /*#__PURE__*/function () {
       var _this7 = this;
       var query = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
       var search = String(query || '').toLowerCase();
-      var entries = (0,_components_js__WEBPACK_IMPORTED_MODULE_13__.listComponents)(this.runtime.document.data.settings).filter(function (entry) {
+      var entries = (0,_components_js__WEBPACK_IMPORTED_MODULE_14__.listComponents)(this.runtime.document.data.settings).filter(function (entry) {
         return !search || "".concat(entry.name, " component").toLowerCase().includes(search);
       });
       if (!entries.length) return;
@@ -13960,7 +14031,7 @@ var PanelManager = /*#__PURE__*/function () {
       var _this8 = this;
       var query = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
       var search = String(query || '').toLowerCase();
-      var entries = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__.listArchetypes)().filter(function (entry) {
+      var entries = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_10__.listArchetypes)().filter(function (entry) {
         return !search || "".concat(entry.label, " ").concat(entry.name, " ").concat(entry.category, " ").concat(entry.description, " ").concat(entry.variants.join(' ')).toLowerCase().includes(search) || 'sections'.includes(search) || 'block'.includes(search);
       });
       if (!entries.length) return;
@@ -13977,7 +14048,7 @@ var PanelManager = /*#__PURE__*/function () {
         item.dataset.inkArchetype = entry.name;
         item.dataset.inkArchetypeVariant = entry.variants[0];
         item.title = "".concat(entry.label, " \u2014 ").concat(entry.description);
-        item.innerHTML = "<span class=\"material-symbols-rounded\">".concat(_editorIcons_js__WEBPACK_IMPORTED_MODULE_7__.SECTION_ICONS[entry.category] || 'view_quilt', "</span><span>").concat(entry.label, "</span>");
+        item.innerHTML = "<span class=\"material-symbols-rounded\">".concat(_editorIcons_js__WEBPACK_IMPORTED_MODULE_8__.SECTION_ICONS[entry.category] || 'view_quilt', "</span><span>").concat(entry.label, "</span>");
         item.addEventListener('click', function () {
           return _this8.insertArchetype(entry.name, entry.variants[0]);
         });
@@ -13988,7 +14059,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "insertArchetype",
     value: function insertArchetype(name, variant) {
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_11__.isArchetypeHidden)(name)) return;
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isArchetypeHidden)(name)) return;
       this.runtime.events.emit('archetype:insert', {
         name: name,
         variant: variant,
@@ -13998,7 +14069,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "insertDefinition",
     value: function insertDefinition(type) {
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_11__.isElementHidden)(type)) return;
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isElementHidden)(type)) return;
       var selected = this.runtime.selection.selectedId && this.runtime.document.get(this.runtime.selection.selectedId);
       var overrides = {};
       if (type === 'columns') {
@@ -14076,7 +14147,7 @@ var PanelManager = /*#__PURE__*/function () {
       identity.className = 'ink-inspector-identity';
       var name = document.createElement('input');
       name.type = 'text';
-      name.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_12__.layerName)(node, definition);
+      name.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_13__.layerName)(node, definition);
       name.setAttribute('aria-label', 'Layer name');
       name.addEventListener('change', function () {
         return _this9.runtime.update(node.id, {
@@ -14090,7 +14161,7 @@ var PanelManager = /*#__PURE__*/function () {
       path.setAttribute('aria-label', 'Selection ancestors');
       var ancestors = this.runtime.document.pathTo(node.id).slice(0, -1);
       var labelOf = function labelOf(ancestor) {
-        return (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_12__.layerName)(ancestor, _this9.runtime.elements.get(ancestor.type));
+        return (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_13__.layerName)(ancestor, _this9.runtime.elements.get(ancestor.type));
       };
       var crumb = function crumb(label, onClick) {
         var button = document.createElement('button');
@@ -15109,10 +15180,10 @@ var PanelManager = /*#__PURE__*/function () {
         button.dataset.inkNavigatorId = node.id;
         button.draggable = true;
         button.tabIndex = 0;
-        var elementIcon = (0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.renderIcon)(document, "lucide:".concat((0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_7__.lucideName)(definition.icon)), 'ink-v2-navigator-icon');
+        var elementIcon = (0,_icons_js__WEBPACK_IMPORTED_MODULE_7__.renderIcon)(document, "lucide:".concat((0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_8__.lucideName)(definition.icon)), 'ink-v2-navigator-icon');
         var elementLabel = document.createElement('span');
         elementLabel.dataset.inkNavigatorLabel = '';
-        elementLabel.textContent = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_12__.layerName)(node, definition);
+        elementLabel.textContent = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_13__.layerName)(node, definition);
         elementLabel.title = elementLabel.textContent;
         button.title = elementLabel.textContent;
         button.append(elementIcon, elementLabel);
@@ -15150,7 +15221,7 @@ var PanelManager = /*#__PURE__*/function () {
         visibility.className = 'ink-v2-navigator-vis';
         visibility.title = node.settings.hidden ? 'Show element' : 'Hide element';
         visibility.setAttribute('aria-label', visibility.title);
-        visibility.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.renderIcon)(document, "lucide:".concat(node.settings.hidden ? 'eye-off' : 'eye'), 'ink-v2-navigator-icon'));
+        visibility.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_7__.renderIcon)(document, "lucide:".concat(node.settings.hidden ? 'eye-off' : 'eye'), 'ink-v2-navigator-icon'));
         visibility.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
@@ -15166,7 +15237,7 @@ var PanelManager = /*#__PURE__*/function () {
         lock.className = 'ink-v2-navigator-lock';
         lock.title = node.settings.locked ? 'Unlock element' : 'Lock element';
         lock.setAttribute('aria-label', lock.title);
-        lock.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.renderIcon)(document, "lucide:".concat(node.settings.locked ? 'lock' : 'unlock'), 'ink-v2-navigator-icon'));
+        lock.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_7__.renderIcon)(document, "lucide:".concat(node.settings.locked ? 'lock' : 'unlock'), 'ink-v2-navigator-icon'));
         lock.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
@@ -15264,7 +15335,7 @@ var PanelManager = /*#__PURE__*/function () {
       var definition = this.runtime.elements.get(node.type);
       var input = document.createElement('input');
       input.type = 'text';
-      input.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_12__.layerName)(node, definition);
+      input.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_13__.layerName)(node, definition);
       label.replaceWith(input);
       input.focus();
       input.select();
@@ -15372,7 +15443,7 @@ var PanelManager = /*#__PURE__*/function () {
         var item = document.createElement('button');
         item.type = 'button';
         item.dataset.action = action;
-        var actionIcon = (0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.renderIcon)(document, "lucide:".concat((0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_7__.lucideName)(icon)), 'ink-v2-navigator-icon');
+        var actionIcon = (0,_icons_js__WEBPACK_IMPORTED_MODULE_7__.renderIcon)(document, "lucide:".concat((0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_8__.lucideName)(icon)), 'ink-v2-navigator-icon');
         var actionLabel = document.createElement('span');
         actionLabel.textContent = label;
         item.append(actionIcon, actionLabel);
@@ -16323,8 +16394,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./motionGroups.js */ "./src/core/motionGroups.js");
 /* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./fonts.js */ "./src/core/fonts.js");
 /* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
-/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
-/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
+/* harmony import */ var _pageTransitions_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./pageTransitions.js */ "./src/core/pageTransitions.js");
+/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
+/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -16367,6 +16439,7 @@ var DEVICE_WIDTHS = {
 
 
 
+
 var blurValue = function blurValue(value) {
   var size = value && _typeof(value) === 'object' ? Number(value.size) : Number.parseFloat(value);
   return Number.isFinite(size) && size > 0 ? "blur(".concat(size, "px)") : 'none';
@@ -16399,6 +16472,12 @@ var TEXT_FILLS = {
   mono: 'linear-gradient(180deg, #ffffff, #9ca3af)'
 };
 var LAYER_STYLE_MAP = {
+  'shared-name': function sharedName(value) {
+    var name = (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_5__.sharedTransitionName)(value);
+    return name ? {
+      'view-transition-name': name
+    } : {};
+  },
   'clip-shape': function clipShape(value) {
     return {
       'clip-path': CLIP_SHAPES[value] || 'none'
@@ -16522,17 +16601,17 @@ var StyleEngine = /*#__PURE__*/function () {
       // `{ value, unit }` is the CSS-native spelling of the canonical `{ size, unit }`. Normalizing
       // it here means a payload that says "7px" renders as 7px instead of falling back to whatever
       // the element's default size was.
-      if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.isRecord)(_value) && !Object.hasOwn(_value, 'size') && (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.shapeOf)(_value) === 'size') {
-        var converted = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.sizeCss)(_value);
+      if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.isRecord)(_value) && !Object.hasOwn(_value, 'size') && (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.shapeOf)(_value) === 'size') {
+        var converted = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.sizeCss)(_value);
         if (converted) return converted;
       }
       // Shadow records also have a blur field. They must reach the x/y branch below;
       // only a record without positional axes is a CSS-filter control value.
       if (_value && _typeof(_value) === 'object' && !('x' in _value || 'y' in _value) && ['blur', 'brightness', 'contrast', 'saturate', 'hue'].some(function (key) {
         return key in _value;
-      })) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.filterCss)(_value);
+      })) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.filterCss)(_value);
       if (_value && _typeof(_value) === 'object' && 'strokeWidth' in _value) return "".concat(Number(_value.strokeWidth) || 0).concat(_value.unit || 'px', " ").concat(_value.color || 'currentColor');
-      if (_value && _typeof(_value) === 'object' && 'size' in _value) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.sizeCss)(_value);
+      if (_value && _typeof(_value) === 'object' && 'size' in _value) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.sizeCss)(_value);
       if (_value && _typeof(_value) === 'object' && ['top', 'right', 'bottom', 'left'].some(function (side) {
         return side in _value;
       })) {
@@ -16559,7 +16638,7 @@ var StyleEngine = /*#__PURE__*/function () {
       }
       // An object the compiler cannot express is dropped by `declarations` and reported there.
       // Stringifying it would publish "[object Object]" as a real declaration.
-      return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.isRecord)(_value) ? null : _value;
+      return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.isRecord)(_value) ? null : _value;
     }
   }, {
     key: "declarations",
@@ -16585,7 +16664,7 @@ var StyleEngine = /*#__PURE__*/function () {
         var _ref9 = _slicedToArray(_ref8, 2),
           property = _ref9[0],
           value = _ref9[1];
-        var css = property === 'background-image' && typeof value === 'string' && value && !/^(url|linear-gradient|radial-gradient)/.test(value) ? "url(\"".concat(value.replaceAll('"', '\\"'), "\")") : property === 'border-radius' && typeof value === 'string' && _styleValues_js__WEBPACK_IMPORTED_MODULE_5__.RADIUS_WORDS[value.trim().toLowerCase()] ? _styleValues_js__WEBPACK_IMPORTED_MODULE_5__.RADIUS_WORDS[value.trim().toLowerCase()] : _this2.value(value);
+        var css = property === 'background-image' && typeof value === 'string' && value && !/^(url|linear-gradient|radial-gradient)/.test(value) ? "url(\"".concat(value.replaceAll('"', '\\"'), "\")") : property === 'border-radius' && typeof value === 'string' && _styleValues_js__WEBPACK_IMPORTED_MODULE_6__.RADIUS_WORDS[value.trim().toLowerCase()] ? _styleValues_js__WEBPACK_IMPORTED_MODULE_6__.RADIUS_WORDS[value.trim().toLowerCase()] : _this2.value(value);
         if (css === null) {
           _this2.reportUnsupported(property, value, context);
           return '';
@@ -16606,8 +16685,8 @@ var StyleEngine = /*#__PURE__*/function () {
         device: (context === null || context === void 0 ? void 0 : context.device) || null,
         state: (context === null || context === void 0 ? void 0 : context.state) || null,
         property: property,
-        problem: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.shapeOf)(value) === 'unknown' ? 'unrecognized value shape' : 'unrecognized value',
-        value: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_5__.previewValue)(value)
+        problem: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.shapeOf)(value) === 'unknown' ? 'unrecognized value shape' : 'unrecognized value',
+        value: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_6__.previewValue)(value)
       });
     }
   }, {
@@ -16780,19 +16859,20 @@ var StyleEngine = /*#__PURE__*/function () {
       this.diagnostics = [];
       var settings = document.data.settings || {};
       var theme = settings.theme || {};
-      var colors = Object.fromEntries(Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_COLORS).map(function (_ref16) {
+      var colors = Object.fromEntries(Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_COLORS).map(function (_ref16) {
         var _theme$colors;
         var _ref17 = _slicedToArray(_ref16, 2),
           key = _ref17[0],
           fallback = _ref17[1];
         return [key, ((_theme$colors = theme.colors) === null || _theme$colors === void 0 ? void 0 : _theme$colors[key]) || "var(--ink-site-color-".concat(key, ",").concat(fallback, ")")];
       }));
-      var typography = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_TYPOGRAPHY), theme.typography || {});
-      var spacing = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_SPACING), theme.spacing || {});
-      var css = ":root{--ink-color-primary:".concat(colors.primary, ";--ink-color-secondary:").concat(colors.secondary, ";--ink-color-text:").concat(colors.text, ";--ink-color-accent:").concat(colors.accent, ";--ink-content-width:").concat((_theme$spacing = theme.spacing) !== null && _theme$spacing !== void 0 && _theme$spacing.contentWidth ? "".concat(Number(spacing.contentWidth), "px") : "var(--ink-site-content-width,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_SPACING.contentWidth, "px)"), ";--ink-page-gutter:").concat(((_theme$spacing2 = theme.spacing) === null || _theme$spacing2 === void 0 ? void 0 : _theme$spacing2.pageGutter) != null ? "".concat(Number(spacing.pageGutter) || 0, "px") : "var(--ink-site-page-gutter,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_SPACING.pageGutter, "px)"), ";--ink-section-gap:").concat(((_theme$spacing3 = theme.spacing) === null || _theme$spacing3 === void 0 ? void 0 : _theme$spacing3.sectionGap) != null ? "".concat(Number(spacing.sectionGap) || 0, "px") : "var(--ink-site-section-gap,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_SPACING.sectionGap, "px)"), "}body{background:").concat(settings.backgroundColor || '#ffffff', ";color:var(--ink-color-text);font-family:").concat(((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || "var(--ink-site-font-family,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, ")"), ";font-size:").concat((_theme$typography2 = theme.typography) !== null && _theme$typography2 !== void 0 && _theme$typography2.baseSize ? "".concat(Number(typography.baseSize), "px") : "var(--ink-site-base-size,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_TYPOGRAPHY.baseSize, "px)"), ";line-height:").concat(((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || "var(--ink-site-line-height,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_6__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, ")"), "}.ink-canvas-root{display:flex;flex-direction:column;gap:var(--ink-section-gap);padding-inline:var(--ink-page-gutter);color:inherit}");
+      var typography = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_TYPOGRAPHY), theme.typography || {});
+      var spacing = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_SPACING), theme.spacing || {});
+      var css = ":root{--ink-color-primary:".concat(colors.primary, ";--ink-color-secondary:").concat(colors.secondary, ";--ink-color-text:").concat(colors.text, ";--ink-color-accent:").concat(colors.accent, ";--ink-content-width:").concat((_theme$spacing = theme.spacing) !== null && _theme$spacing !== void 0 && _theme$spacing.contentWidth ? "".concat(Number(spacing.contentWidth), "px") : "var(--ink-site-content-width,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_SPACING.contentWidth, "px)"), ";--ink-page-gutter:").concat(((_theme$spacing2 = theme.spacing) === null || _theme$spacing2 === void 0 ? void 0 : _theme$spacing2.pageGutter) != null ? "".concat(Number(spacing.pageGutter) || 0, "px") : "var(--ink-site-page-gutter,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_SPACING.pageGutter, "px)"), ";--ink-section-gap:").concat(((_theme$spacing3 = theme.spacing) === null || _theme$spacing3 === void 0 ? void 0 : _theme$spacing3.sectionGap) != null ? "".concat(Number(spacing.sectionGap) || 0, "px") : "var(--ink-site-section-gap,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_SPACING.sectionGap, "px)"), "}body{background:").concat(settings.backgroundColor || '#ffffff', ";color:var(--ink-color-text);font-family:").concat(((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || "var(--ink-site-font-family,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, ")"), ";font-size:").concat((_theme$typography2 = theme.typography) !== null && _theme$typography2 !== void 0 && _theme$typography2.baseSize ? "".concat(Number(typography.baseSize), "px") : "var(--ink-site-base-size,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_TYPOGRAPHY.baseSize, "px)"), ";line-height:").concat(((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || "var(--ink-site-line-height,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, ")"), "}.ink-canvas-root{display:flex;flex-direction:column;gap:var(--ink-section-gap);padding-inline:var(--ink-page-gutter);color:inherit}");
       // Token variables + section vocabulary, for pages that opted into the design system. Ahead of
       // node rules, so a node's own style always wins over the shared vocabulary.
       css += (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.designSystemCss)(settings);
+      css += (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_5__.pageTransitionCss)(settings);
       var _visit = function visit(node) {
         var _node$settings4;
         var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
@@ -33697,6 +33777,118 @@ function groupOrchestrates(group, child) {
   var _child$settings3;
   if (!group || group.trigger === 'inherit') return false;
   return Boolean(child === null || child === void 0 || (_child$settings3 = child.settings) === null || _child$settings3 === void 0 ? void 0 : _child$settings3.motion);
+}
+
+/***/ }),
+
+/***/ "./src/core/pageTransitions.js":
+/*!*************************************!*\
+  !*** ./src/core/pageTransitions.js ***!
+  \*************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   PAGE_TRANSITIONS: () => (/* binding */ PAGE_TRANSITIONS),
+/* harmony export */   normalizePageTransition: () => (/* binding */ normalizePageTransition),
+/* harmony export */   pageTransitionCss: () => (/* binding */ pageTransitionCss),
+/* harmony export */   sharedTransitionName: () => (/* binding */ sharedTransitionName)
+/* harmony export */ });
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+// Page transitions, the way Framer sites move between pages: when a visitor follows a link to
+// another page of the site, the old page leaves and the new one arrives with an effect, and layers
+// that share a name on both pages (a card's picture and the next page's hero) morph from one into
+// the other.
+//
+// Built on the browser's cross-document View Transitions (`@view-transition { navigation: auto }`).
+// No script and no single-page router: the published pages stay plain HTML, every link still
+// works, and browsers without support simply navigate as before. Both pages must opt in, so the
+// setting belongs on every page of a site (the AI sets it on each page it builds). Visitors who
+// ask for less motion get none.
+
+var PAGE_TRANSITIONS = [{
+  value: 'none',
+  label: 'None'
+}, {
+  value: 'fade',
+  label: 'Fade'
+}, {
+  value: 'rise',
+  label: 'Rise'
+}, {
+  value: 'slide',
+  label: 'Slide'
+}, {
+  value: 'scale',
+  label: 'Zoom'
+}, {
+  value: 'wipe',
+  label: 'Wipe'
+}, {
+  value: 'blur',
+  label: 'Blur'
+}];
+var EFFECTS = new Set(PAGE_TRANSITIONS.map(function (entry) {
+  return entry.value;
+}));
+var EASE = 'cubic-bezier(.22,1,.36,1)';
+
+// { effect, duration } with a known effect and a duration between 150 and 1500 ms. Anything else
+// (a bare string, a missing duration) is read leniently so authored and AI-made values both work.
+function normalizePageTransition(value) {
+  var source = typeof value === 'string' ? {
+    effect: value
+  } : value && _typeof(value) === 'object' ? value : {};
+  var effect = EFFECTS.has(String(source.effect)) ? String(source.effect) : 'none';
+  var raw = Number(source.duration);
+  var duration = Number.isFinite(raw) && raw > 0 ? Math.min(1500, Math.max(150, Math.round(raw))) : 450;
+  return {
+    effect: effect,
+    duration: duration
+  };
+}
+
+// The keyframes for the page leaving (old) and arriving (new).
+var KEYFRAMES = {
+  fade: ['from{opacity:1}to{opacity:0}', 'from{opacity:0}to{opacity:1}'],
+  rise: ['from{opacity:1;transform:none}to{opacity:0;transform:translateY(-24px)}', 'from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}'],
+  slide: ['from{opacity:1;transform:none}to{opacity:0;transform:translateX(-12%)}', 'from{opacity:0;transform:translateX(12%)}to{opacity:1;transform:none}'],
+  scale: ['from{opacity:1;transform:none}to{opacity:0;transform:scale(.96)}', 'from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}'],
+  // The new page draws upward over the old one, which stays put underneath.
+  wipe: [null, 'from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}'],
+  blur: ['from{opacity:1;filter:none}to{opacity:0;filter:blur(12px)}', 'from{opacity:0;filter:blur(12px)}to{opacity:1;filter:none}']
+};
+function pageTransitionCss() {
+  var settings = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+  var _normalizePageTransit = normalizePageTransition(settings.pageTransition),
+    effect = _normalizePageTransit.effect,
+    duration = _normalizePageTransit.duration;
+  if (effect === 'none') return '';
+  var _KEYFRAMES$effect = _slicedToArray(KEYFRAMES[effect], 2),
+    leave = _KEYFRAMES$effect[0],
+    arrive = _KEYFRAMES$effect[1];
+  var timing = "".concat(duration, "ms ").concat(EASE, " both");
+  var css = '@view-transition{navigation:auto}';
+  css += "::view-transition-group(*){animation-duration:".concat(duration, "ms;animation-timing-function:").concat(EASE, "}");
+  if (leave) css += "@keyframes ink-page-leave{".concat(leave, "}::view-transition-old(root){animation:ink-page-leave ").concat(timing, "}");else css += '::view-transition-old(root){animation:none}';
+  css += "@keyframes ink-page-arrive{".concat(arrive, "}::view-transition-new(root){animation:ink-page-arrive ").concat(timing, "}");
+  css += '@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}';
+  return css;
+}
+
+// A shared name pairs a layer on this page with the layer of the same name on the next page. It
+// must be a CSS identifier, and unique on its page (the browser skips the morph when it is not).
+function sharedTransitionName(value) {
+  var name = String(value !== null && value !== void 0 ? value : '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
+  if (!name || name === 'none' || name === 'auto' || name === 'root') return '';
+  return /^[a-z_]/.test(name) ? name : "x-".concat(name);
 }
 
 /***/ }),

@@ -1897,6 +1897,13 @@ body {
   border-color: var(--ink-editor-accent-bright);
 }
 
+.ink-v2-control-hint {
+  margin: 2px 0 8px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink-editor-muted);
+}
+
 .ink-v2-states {
   display: grid;
   grid-template-columns: repeat(var(--ink-state-count, 2), 1fr);

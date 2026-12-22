@@ -4,6 +4,7 @@ import { resolveLocation } from './StyleValueModel.js';
 import { elementStateNames, elementStateLabels, stateKey, normalizeStateList, normalizeStateName, isValidStateName, initialState, stateProvidersAbove } from './states.js';
 import { RichTextAdapter } from './RichTextAdapter.js';
 import { availableFonts } from './fonts.js';
+import { PAGE_TRANSITIONS, normalizePageTransition } from './pageTransitions.js';
 import { renderIcon } from './icons.js';
 import { lucideName } from './editorIcons.js';
 import { DEFAULT_THEME_COLORS, DEFAULT_THEME_TYPOGRAPHY } from './themeDefaults.js';
@@ -228,6 +229,22 @@ export default class PanelManager {
         const page = section('Page');
         field(page, 'Page title', settings.title, 'text', (value) => this.runtime.updateDocumentSettings({ title: value }, 'Change page title'));
         field(page, 'Canvas background', settings.backgroundColor || '#ffffff', 'color', (value) => this.runtime.updateDocumentSettings({ backgroundColor: value }, 'Change canvas background'));
+        // How the site moves between pages. Both pages of a navigation need it, so set it on every
+        // page; "Apply to all pages" is not possible from one page's editor.
+        const transition = normalizePageTransition(settings.pageTransition);
+        const transitionRow = document.createElement('div'); transitionRow.className = 'ink-v2-control';
+        const transitionLabel = document.createElement('label'); transitionLabel.textContent = 'Page transition';
+        const transitionSelect = document.createElement('select');
+        PAGE_TRANSITIONS.forEach((entry) => transitionSelect.add(new Option(entry.label, entry.value)));
+        transitionSelect.value = transition.effect;
+        transitionSelect.addEventListener('change', () => this.runtime.updateDocumentSettings({ pageTransition: { ...transition, effect: transitionSelect.value } }, 'Change page transition'));
+        transitionRow.append(transitionLabel, transitionSelect); page.appendChild(transitionRow);
+        if (transition.effect !== 'none') {
+            field(page, 'Transition speed (ms)', transition.duration, 'number', (value) => this.runtime.updateDocumentSettings({ pageTransition: normalizePageTransition({ ...transition, duration: value }) }, 'Change page transition speed'));
+            const note = document.createElement('p'); note.className = 'ink-v2-control-hint';
+            note.textContent = 'Plays when visitors move between pages that both have a transition. Give layers the same Shared transition name (Advanced) on two pages to morph one into the other.';
+            page.appendChild(note);
+        }
         const siteParts = section('Site parts');
         const findPart = (key) => {
             let match = null;

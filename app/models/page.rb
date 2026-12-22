@@ -139,6 +139,13 @@ class Page < ApplicationRecord
     blocks.present? && blocks.all? { |block| block["type"] == "page_builder" }
   end
 
+  # True when the builder page asked for page transitions. The canvas layout then repeats the
+  # opt-in in <head>: the browser decides whether the arriving page takes part before its first
+  # paint, and the builder's own stylesheet sits in the body, which can be too late.
+  def view_transitions?(blocks = content_blocks)
+    builder_canvas?(blocks) && blocks.any? { |block| block.dig("data", "html").to_s.include?("@view-transition") }
+  end
+
   # In-progress draft the editor works on; committed to `content` on publish (see publish_draft!).
   def editing_blocks
     draft = draft_content

@@ -327,3 +327,4 @@
 .ink-inspector-variants { display: inline-flex; gap: 4px; align-items: center; }
 .ink-inspector-variants select, .ink-inspector-variant-name { height: 22px; max-width: 120px; padding: 0 6px; border: 1px solid var(--ink-editor-border); border-radius: 5px; background: var(--ink-editor-surface); color: var(--ink-editor-text); font-size: 11px; }
 .ink-inspector-variant-name:focus { outline: none; border-color: var(--ink-editor-accent-bright); }
+.ink-v2-control-hint { margin: 2px 0 8px; font-size: 11px; line-height: 1.45; color: var(--ink-editor-muted); }
