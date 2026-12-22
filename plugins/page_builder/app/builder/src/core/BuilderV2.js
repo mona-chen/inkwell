@@ -1,3 +1,4 @@
+import { createCommands, displayKey, GROUPS, keyOf, labelOf, matchCommand } from './editorCommands.js';
 import { convertForms, formProblems } from './convertForms.js';
 import EditorRuntime from './EditorRuntime.js';
 import CustomCodeManager from '../includes/CustomCodeManager.js';
@@ -263,6 +264,7 @@ export default class BuilderV2 {
         this.initEditorChrome();
         // Components made on this page before the site library existed join it now.
         unsharedComponents.forEach((id) => this.runtime.publishComponent(id));
+        this.commands = createCommands(this); this.runtime.commands = this.commands;
         this.initHotkeys();
         this.navigator = new NavigatorManager(this.runtime).mount();
         this.navigator.onVisibilityChange = (open) => {
@@ -287,6 +289,8 @@ export default class BuilderV2 {
         this.save = typeof window.saveToInkwell === 'function' ? window.saveToInkwell.bind(window) : null;
         this.setMode('design');
         this.setDevice(this.pendingDevice);
+        this.noteGesture = this.noteGesture.bind(this);
+        [document, this.iframeDoc].forEach((owner) => owner.addEventListener('keydown', this.noteGesture, true));
         document.addEventListener('keydown', this.onKeyDown);
         callback?.();
     }
@@ -386,75 +390,52 @@ export default class BuilderV2 {
         sidebar.append(resizer, collapse);
     }
 
+    // Escape first ends whatever gesture is in progress. The gesture's own listener has already
+    // cleared itself by the time the shortcut runs, so remember that there was one.
+    noteGesture(event) {
+        if (event.key !== 'Escape') return;
+        const drag = this.runtime?.dragDrop;
+        this.escapedGesture = Boolean(drag && (drag.positionDrag || drag.rotateDrag || drag.resizeDrag || drag.radiusDrag || drag.frameDraw || drag.marquee) || this.runtime?.selection.pendingPick);
+    }
+
     onKeyDown(event) {
         if (event.defaultPrevented) return;
+        const key = keyOf(event);
         const editable = event.target?.isContentEditable || event.target?.closest?.('input,textarea,select,[role="textbox"],.CodeMirror');
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); this.studio?.saveDraft(); return; }
-        if (editable) return;
-        if (this.studio?.onKeyDown(event)) return;
-        if (event.key === 'Escape' && this.hotkeys && !this.hotkeys.hidden) { event.preventDefault(); this.hotkeys.hidden = true; return; }
-        if (event.key === '?' && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); this.toggleHotkeys(); return; }
-        const commandKey = event.ctrlKey || event.metaKey;
-        if (commandKey && event.key.toLowerCase() === 'k') { event.preventDefault(); this.finder.toggle(); return; }
-        const tag = event.target?.tagName?.toLowerCase();
-        if (['input', 'textarea', 'select'].includes(tag)) return;
-        if (this.mode !== 'design') return;
-        if (commandKey && event.key.toLowerCase() === 'z') {
-            event.preventDefault();
-            event.shiftKey ? this.runtime.history.redo() : this.runtime.history.undo();
-        } else if (commandKey && event.key.toLowerCase() === 'y') {
-            event.preventDefault(); this.runtime.history.redo();
-        } else if (commandKey && event.key.toLowerCase() === 'd' && this.runtime.selection.selectedId) {
-            event.preventDefault(); this.runtime.duplicate(this.runtime.selection.selectedId);
-        } else if (commandKey && event.altKey && event.key.toLowerCase() === 'g') {
-            event.preventDefault(); this.runtime.frameSelection();
-        } else if (commandKey && event.key.toLowerCase() === 'g') {
-            event.preventDefault();
-            if (event.shiftKey) this.runtime.ungroup();
-            else this.runtime.groupSelection();
-        } else if (commandKey && event.key.toLowerCase() === 'c' && this.runtime.selection.selectedId) {
-            if (event.shiftKey) { event.preventDefault(); this.runtime.copyStyles(this.runtime.selection.selectedId); }
-            else { event.preventDefault(); this.runtime.copy(this.runtime.selection.selectedId); }
-        } else if (commandKey && event.key.toLowerCase() === 'v') {
-            if (event.shiftKey) { event.preventDefault(); this.runtime.pasteStyles(this.runtime.selection.selectedId); }
-            else { event.preventDefault(); this.runtime.paste(this.runtime.selection.selectedId); }
-        } else if (commandKey && event.key.toLowerCase() === 's') {
-            event.preventDefault(); this.save?.();
-        } else if (event.key === 'Escape') {
-            this.runtime.selection.clear();
-        } else if ((event.key === 'Delete' || event.key === 'Backspace') && this.runtime.selection.selectedId) {
-            event.preventDefault(); this.runtime.removeMany(this.runtime.selection.selectedIds);
+        if (editable && key !== 'mod+s') return;
+        if (key === 'escape' && !this.hotkeys.hidden) { event.preventDefault(); this.hotkeys.hidden = true; return; }
+        if (!this.finder.dialog.hidden || (!this.hotkeys.hidden && key !== '?')) return;
+        const command = matchCommand(this.commands, key);
+        if (this.mode !== 'design') {
+            // Escape leaves the preview, as it does everywhere else.
+            const run = key === 'escape' ? () => window.toggleDesignMode?.() : command?.anywhere ? command.run : null;
+            if (run) { event.preventDefault(); run(); }
+            return;
         }
+        // A focused panel button keeps its own keys: Return presses it, Tab moves on.
+        const onControl = event.target?.ownerDocument === document && event.target.closest?.('button,a,summary,[tabindex]');
+        if (onControl && /^(shift\+)?(enter|tab|space|arrow.*)$/.test(key)) return;
+        if (key === 'escape') {
+            event.preventDefault();
+            if (this.escapedGesture) { this.escapedGesture = false; return; }
+            if (this.studio.tool !== 'select') { this.studio.setTool('select'); return; }
+        }
+        if (this.studio.onKeyDown(event, key)) return;
+        if (!command || !command.when()) return;
+        event.preventDefault();
+        if (!event.repeat || ['undo', 'redo', 'zoom-in', 'zoom-out', 'next-sibling', 'previous-sibling', 'forward', 'backward'].includes(command.id)) command.run();
     }
 
     initHotkeys() {
         this.hotkeys = document.createElement('div'); this.hotkeys.className = 'ink-hotkeys'; this.hotkeys.hidden = true;
-        const shortcuts = [
-            ['⌘/Ctrl + K', 'Open the finder'],
-            ['?', 'Show keyboard shortcuts'],
-            ['⌘/Ctrl + Z', 'Undo'],
-            ['⌘/Ctrl + Shift + Z / Ctrl + Y', 'Redo'],
-            ['⌘/Ctrl + G', 'Group selected sibling layers'],
-            ['⌘/Ctrl + Shift + G', 'Ungroup selected group'],
-            ['⌥ + ⌘/Ctrl + G', 'Frame selected sibling layers'],
-            ['⌘/Ctrl + D', 'Duplicate selection'],
-            ['⌘/Ctrl + C', 'Copy element'],
-            ['⌘/Ctrl + V', 'Paste element'],
-            ['⌘/Ctrl + Shift + C', 'Copy styles'],
-            ['⌘/Ctrl + Shift + V', 'Paste styles'],
-            ['⌘/Ctrl + S', 'Save draft'],
-            ['V / H', 'Select / pan'],
-            ['Space + drag', 'Pan canvas temporarily'],
-            ['Arrow / Shift + Arrow', 'Nudge positioned layers 1 / 10 px'],
-            ['F / T / I', 'Frame / text / insert'],
-            ['Shift + 1 / Shift + 2', 'Fit canvas / zoom to selection'],
-            ['+ / − / 0', 'Zoom in / out / actual size'],
-            ['Delete / Backspace', 'Delete selection'],
-            ['Shift / ⌘ + click', 'Multi-select'],
-            ['Double-click text', 'Inline edit'],
-            ['Escape', 'Deselect / close'],
+        const row = (keys, label) => `<div><dt>${label}</dt><dd>${keys.map((key) => `<kbd>${key}</kbd>`).join('')}</dd></div>`;
+        const gestures = [
+            [['Double-click'], 'Edit text'], [['⇧ click'], 'Select several'], [['⌥ drag'], 'Duplicate while moving'], [['Space drag'], 'Pan the canvas'],
+            [[`${displayKey('mod+scroll').replace('SCROLL', ' scroll')}`], 'Zoom'], [['Arrows'], 'Move 1 px, or reorder in a stack'], [['⇧ arrows'], 'Move 10 px'], [['1 – 9, 0'], 'Opacity 10 – 90%, 100%'],
         ];
-        this.hotkeys.innerHTML = `<div class="ink-hotkeys-surface" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><header><strong>Keyboard shortcuts</strong><button type="button" data-close aria-label="Close">×</button></header><dl>${shortcuts.map(([keys, action]) => `<div><dt><kbd>${keys}</kbd></dt><dd>${action}</dd></div>`).join('')}</dl><p>History is available from the toolbar and <kbd>⌘/Ctrl + Z</kbd>.</p></div>`;
+        const groups = GROUPS.map((group) => `<section><h3>${group}</h3><dl>${this.commands.filter((command) => command.group === group && command.keys.length)
+            .map((command) => row([displayKey(command.keys[0])], command.name || labelOf(command))).join('')}</dl></section>`).join('');
+        this.hotkeys.innerHTML = `<div class="ink-hotkeys-surface" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><header><strong>Keyboard shortcuts</strong><small>The keys you know from Framer and Figma</small><button type="button" data-close aria-label="Close">×</button></header><div class="ink-hotkeys-groups"><div class="ink-hotkeys-columns"><section><h3>Mouse</h3><dl>${gestures.map(([keys, label]) => row(keys, label)).join('')}</dl></section>${groups}</div></div></div>`;
         this.hotkeys.addEventListener('pointerdown', (event) => { if (event.target === this.hotkeys) this.hotkeys.hidden = true; });
         this.hotkeys.querySelector('[data-close]').addEventListener('click', () => { this.hotkeys.hidden = true; });
         document.body.appendChild(this.hotkeys);
@@ -752,5 +733,5 @@ export default class BuilderV2 {
         return '<!doctype html>' + clone.outerHTML;
     }
 
-    destroy() { this.collaboration?.destroy(); this.breakpoints?.destroy(); this.studio?.destroy(); this.viewport?.resizeObserver?.disconnect(); document.removeEventListener('keydown', this.onKeyDown); this.iframeDoc?.removeEventListener('keydown', this.onKeyDown); this.canvasIconObserver?.disconnect(); this.finder?.destroy(); this.navigator?.destroy(); this.runtime?.contextMenu?.destroy(); this.runtime?.canvas.destroy(); this.runtime?.panel?.destroy(); this.runtime?.settingsPanel?.destroy(); this.mainContainer.replaceChildren(); }
+    destroy() { [document, this.iframeDoc].forEach((owner) => owner?.removeEventListener('keydown', this.noteGesture, true)); this.collaboration?.destroy(); this.breakpoints?.destroy(); this.studio?.destroy(); this.viewport?.resizeObserver?.disconnect(); document.removeEventListener('keydown', this.onKeyDown); this.iframeDoc?.removeEventListener('keydown', this.onKeyDown); this.canvasIconObserver?.disconnect(); this.finder?.destroy(); this.navigator?.destroy(); this.runtime?.contextMenu?.destroy(); this.runtime?.canvas.destroy(); this.runtime?.panel?.destroy(); this.runtime?.settingsPanel?.destroy(); this.mainContainer.replaceChildren(); }
 }

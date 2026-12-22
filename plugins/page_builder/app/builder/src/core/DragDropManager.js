@@ -103,7 +103,7 @@ export default class DragDropManager {
             this.iframeDoc.addEventListener('drop', (event) => this.onDrop(event), true);
             this.iframeDoc.addEventListener('dragend', () => this.endDrag(), true);
         }
-        this._unsubs.push(this.runtime.events.on('frame:draw', ({ parentId = null } = {}) => this.beginFrameDraw(parentId)));
+        this._unsubs.push(this.runtime.events.on('frame:draw', ({ parentId = null, preset = null } = {}) => this.beginFrameDraw(parentId, preset)));
 
         // ---- Cleanup hooks ----
         parent.addEventListener('dragend', () => this.endDrag(), true);
@@ -132,10 +132,10 @@ export default class DragDropManager {
 
     // ------------------------------------------------------- Frame drawing
 
-    beginFrameDraw(parentId = null) {
+    beginFrameDraw(parentId = null, preset = null) {
         if (!this.iframeDoc?.body.classList.contains('ink-builder-design')) return;
         this.cancelFrameDraw();
-        this.frameDraw = { requestedParentId: parentId };
+        this.frameDraw = { requestedParentId: parentId, preset };
         this.iframeDoc.body.classList.add('ink-is-drawing-frame');
     }
 
@@ -233,7 +233,15 @@ export default class DragDropManager {
             update(pointer);
             const bounds = this.frameDraw?.bounds || { left: start.x - originX, top: start.y - originY, width: 0, height: 0 };
             const width = Math.max(1, Math.round(bounds.width || 240)), height = Math.max(1, Math.round(bounds.height || 160));
-            const node = this.runtime.insert('frame', { parentId: parent.node.id, index: parent.node.children?.length || 0 }, { settings: { label: 'Frame' }, styles: { desktop: { base: { position: 'absolute', left: { size: Math.round(bounds.left), unit: 'px' }, top: { size: Math.round(bounds.top), unit: 'px' }, width: { size: width, unit: 'px' }, height: { size: height, unit: 'px' }, 'min-width': { size: 0, unit: 'px' }, 'min-height': { size: 0, unit: 'px' } } } } });
+            const { label = 'Frame', base = {}, children = [] } = this.frameDraw?.preset || {};
+            const placed = { position: 'absolute', left: { size: Math.round(bounds.left), unit: 'px' }, top: { size: Math.round(bounds.top), unit: 'px' }, 'min-width': { size: 0, unit: 'px' }, 'min-height': { size: 0, unit: 'px' } };
+            // Drawn inside a stack or a grid, a frame joins it where it was drawn, as in Framer and
+            // Figma, instead of floating above its neighbours and falling apart on a phone.
+            const hostStyle = this.iframeDoc.defaultView.getComputedStyle(host);
+            const flows = /flex|grid/.test(hostStyle.display); const kids = parent.node.children || [];
+            const row = hostStyle.display.includes('flex') && hostStyle.flexDirection.startsWith('row');
+            const after = flows ? kids.findIndex((child) => { const box = this.runtime.canvas.instances.get(child.id)?.element.getBoundingClientRect(); return box && (row ? start.x < box.left + box.width / 2 : start.y < box.top + box.height / 2); }) : -1;
+            const node = this.runtime.insert('frame', { parentId: parent.node.id, index: after === -1 ? kids.length : after }, { settings: { label }, children, styles: { desktop: { base: { ...(flows ? { position: 'relative' } : placed), width: { size: width, unit: 'px' }, height: { size: height, unit: 'px' }, ...base } } } });
             this.runtime.selection.select(node.id); this.cancelFrameDraw();
         };
         let clean = () => {};
@@ -276,6 +284,7 @@ export default class DragDropManager {
         event.preventDefault();
         event.stopPropagation();
         this.runtime.selection.select(id, { additive: false });
+        const copyOnMove = event.altKey;
         const view = this.iframeDoc.defaultView;
         const computed = view.getComputedStyle(element);
         const position = computed.position;
@@ -309,7 +318,7 @@ export default class DragDropManager {
         this.positionDrag = {
             id, node, element, device, active, measures, inlineBefore, wasDraggable,
             startX: event.clientX, startY: event.clientY, parentWidth, parentHeight, originX, originY, spatial,
-            geometry, moved: false, values: {},
+            geometry, moved: false, values: {}, copyOnMove,
         };
         this.iframeDoc.body.classList.add('ink-is-position-dragging');
         element.classList.add('ink-is-position-dragging');
@@ -496,7 +505,14 @@ export default class DragDropManager {
         this.clearSpatialOverlays();
         this.positionDrag = null;
         if (commit && drag.moved && Object.keys(drag.values).length) {
-            this.runtime.update(drag.id, { styles: { [drag.device]: { base: drag.values } } }, 'Move positioned element');
+            const patch = { styles: { [drag.device]: { base: drag.values } } };
+            // ⌥-drag leaves the original where it was and moves a copy, in one undo step.
+            if (drag.copyOnMove) {
+                Object.entries(drag.inlineBefore).forEach(([side, value]) => value ? drag.element.style.setProperty(side, value) : drag.element.style.removeProperty(side));
+                this.runtime.history.begin('Duplicate element');
+                const copy = this.runtime.duplicate(drag.id); this.runtime.update(copy.id, patch, 'Move copy');
+                this.runtime.history.commit(); this.runtime.selection.select(copy.id);
+            } else this.runtime.update(drag.id, patch, 'Move positioned element');
         } else {
             Object.entries(drag.inlineBefore).forEach(([side, value]) => value ? drag.element.style.setProperty(side, value) : drag.element.style.removeProperty(side));
         }
@@ -1126,8 +1142,11 @@ export default class DragDropManager {
                 if (!node) return;
                 const parentNode = intent.parentId ? this.runtime.document.get(intent.parentId) : null;
                 const target = !parentNode || this.runtime.elements.accepts(parentNode, node) ? { parentId: intent.parentId, index: intent.index } : this.findTarget(intent.parentId, node);
-                this.runtime.move(payload.id, target);
-                this.runtime.selection.select(payload.id);
+                if (event.altKey) {
+                    this.runtime.history.begin('Duplicate element');
+                    const copy = this.runtime.duplicate(payload.id); this.runtime.move(copy.id, target);
+                    this.runtime.history.commit(); this.runtime.selection.select(copy.id);
+                } else { this.runtime.move(payload.id, target); this.runtime.selection.select(payload.id); }
             }
         } catch (error) {
             if (typeof console !== 'undefined') console.error('[DragDropManager] drop failed:', error);

@@ -19,7 +19,7 @@ export default function registerInkShaderElement(registry) {
             { tab: 'style', target: 'styles', section: 'Layout', name: '__layout-flow', type: 'layout-flow', label: 'Flow', responsive: true },
             { tab: 'style', target: 'styles', section: 'Layout', name: '__alignment-gap', type: 'alignment-gap', label: 'Layout', hideLabel: true, responsive: true },
             { tab: 'style', target: 'styles', section: 'Appearance', name: 'border-radius', type: 'dimensions', label: 'Corner radius', units: ['px', '%'], responsive: true },
-            { tab: 'style', target: 'styles', section: 'Appearance', name: 'opacity', type: 'slider', label: 'Opacity', min: 0, max: 1, step: .01, default: 1, responsive: true },
+            { tab: 'style', target: 'styles', section: 'Appearance', name: 'opacity', type: 'slider', label: 'Opacity', min: 0, max: 1, step: 0.05, scale: 100, suffix: '%', default: 1, responsive: true },
             { tab: 'advanced', target: 'styles', section: 'Positioning', name: '__positioning', type: 'positioning', label: 'Position', hideLabel: true, responsive: true },
             { tab: 'advanced', target: 'settings', section: 'Custom attributes', name: 'cssClasses', type: 'text', label: 'CSS classes' },
         ],

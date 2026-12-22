@@ -1,3 +1,4 @@
+import { optionLabel } from './optionLabels.js';
 import { categoryRank } from './elementCatalog.js';
 import { pickMedia, uploadMedia } from './MediaPicker.js';
 import { resolveLocation } from './StyleValueModel.js';
@@ -14,62 +15,14 @@ import { THEME_PRESETS, applyDesignTokens, presetTokens, tokenVariables } from '
 import { isArchetypeHidden, isElementHidden } from './clientConfig.js';
 import { layerName } from './layerNames.js';
 import { instancesOf, listComponents } from './components.js';
+import { layoutInspector } from './inspectorLayout.js';
+import { structuredValue } from './cssValues.js';
+import { align, alignmentPatches } from './layerActions.js';
 
 const instancesCount = (document, componentId) => instancesOf(document, componentId).length;
 
-const labelFor = (option) => typeof option === 'object' ? option.label : String(option).replace(/-/g, ' ');
+const labelFor = optionLabel;
 const valueFor = (option) => typeof option === 'object' ? option.value : option;
-
-// The inspector's information architecture. An author thinks in a handful of groups — how big is
-// it, what does it look like, how does it behave — not in CSS property buckets. Every section is
-// assigned to a group here, so element definitions keep declaring sections without deciding where
-// those sections live in the panel.
-const SECTION_GROUPS = [
-    { key: 'content', label: 'Content' },
-    { key: 'layout', label: 'Layout' },
-    { key: 'typography', label: 'Typography' },
-    { key: 'appearance', label: 'Appearance' },
-    { key: 'transform', label: 'Transform' },
-    { key: 'responsive', label: 'Responsive' },
-    { key: 'component', label: 'Component' },
-    { key: 'interaction', label: 'Interaction' },
-    { key: 'motion', label: 'Motion' },
-    { key: 'data', label: 'Data' },
-    { key: 'advanced', label: 'Advanced' },
-];
-const SECTION_GROUP_ORDER = SECTION_GROUPS.map((group) => group.key);
-const SECTION_GROUP_OF = {
-    Layout: 'layout', Container: 'layout', Frame: 'layout', Grid: 'layout', Spacing: 'layout',
-    Positioning: 'layout', Position: 'layout', 'Flex item': 'layout', 'Grid item': 'layout', Sizing: 'layout',
-    Alignment: 'layout', Overflow: 'layout', 'Image sizing': 'layout',
-    Typography: 'typography', Text: 'typography', Heading: 'typography', Title: 'typography',
-    Caption: 'typography', Font: 'typography', 'Text shadow': 'typography',
-    Appearance: 'appearance', Fill: 'appearance', Background: 'appearance', Gradient: 'appearance',
-    Stroke: 'appearance', Border: 'appearance', Effects: 'appearance', Shadow: 'appearance',
-    Overlay: 'appearance', Decorations: 'appearance', 'Shape divider': 'appearance',
-    Filter: 'appearance', Depth: 'appearance', Surface: 'appearance',
-    Transform: 'transform', 'Vector editing': 'transform',
-    Constraints: 'responsive', Responsive: 'responsive', Visibility: 'responsive', Hide: 'responsive',
-    Semantics: 'advanced', Reference: 'advanced', Attributes: 'advanced', Accessibility: 'advanced',
-    'Custom attributes': 'advanced', 'Additional Options': 'advanced', Code: 'advanced', HTML: 'advanced',
-    States: 'component', 'Component states': 'component',
-    // `Link` is deliberately absent: the destination is content and the styling is style, so the
-    // section follows its tab instead of pushing a link's colour into the behaviour group.
-    Interaction: 'interaction', Anchor: 'interaction', Actions: 'interaction',
-    Motion: 'motion', Animation: 'motion', 'Exit animation': 'motion', Sticky: 'motion',
-    Data: 'data',
-};
-// Anything an element type invents for itself (a counter's Numbers, a map's Tiles) stays next to
-// the content it describes instead of being pushed into a generic bucket.
-const GROUP_FOR_TAB = { content: 'content', style: 'appearance', advanced: 'advanced' };
-// Only the groups an author reaches for constantly start expanded; everything else is one row.
-const OPEN_GROUPS = {
-    all: ['content', 'layout', 'typography', 'appearance'],
-    content: ['content'],
-    style: ['layout', 'appearance'],
-    advanced: ['advanced'],
-};
-const groupForSection = (section, tab) => SECTION_GROUP_OF[section] || GROUP_FOR_TAB[tab] || 'appearance';
 
 // Capture the identity + value of the control input the user is actively editing, so a live
 // document:update re-render can hand the keyboard back to the same control instead of dropping
@@ -104,16 +57,20 @@ const restoreFocusState = (body, state) => {
 };
 
 
+const crowded = (options = []) => !options.some((option) => option?.icon) && options.length > 3 && options.reduce((sum, option) => sum + labelFor(option).length, 0) > 18;
+const blankChoice = (value) => value === undefined || value === null || value === '';
+
 export default class PanelManager {
     constructor({ runtime, container, role = 'main' } = {}) {
         this.runtime = runtime;
         this.container = container;
         this.role = role; // 'main' (left panel: elements/site/history) | 'settings' | 'navigator' (Navigator window)
         this.route = role === 'settings' ? 'settings' : role === 'navigator' ? 'navigator' : 'elements';
-        this.activeTab = 'all';
         this.openSections = new Map();
         this.activeState = 'base'; // the inspector's one state selector: 'base' | 'hover' | 'focus' | 'state:open'
-        this.openGroups = new Map();
+        // Properties the author added from a section's "+" and has not given a value yet, per layer.
+        this.pinnedControls = new Map();
+        this.searchOpen = false;
         this.shapeDividerSides = new Map();
         // Opening the library from a container establishes an insertion context. Keep it
         // while the user adds several children; selecting the first inserted child must not
@@ -135,7 +92,27 @@ export default class PanelManager {
         this.renderAbort = new AbortController();
     }
 
+    // Changing a value redraws the panel, which used to drop the keyboard back to the page on every
+    // Tab. Remember which field comes next, let the change land, then go there.
+    onTab(event) {
+        if (event.key !== 'Tab' || event.metaKey || event.ctrlKey || event.altKey) return;
+        const field = event.target.closest?.('input, select, textarea'); if (!field || !this.container.contains(field)) return;
+        const usable = (scope) => [...scope.querySelectorAll('input:not([type="hidden"]), select, textarea')].filter((item) => !item.disabled && item.tabIndex >= 0 && item.getClientRects().length);
+        const all = usable(this.container); const next = all[all.indexOf(field) + (event.shiftKey ? -1 : 1)]; if (!next) return;
+        event.preventDefault();
+        const row = next.closest('.ink-v2-control'); const name = row?.dataset.inkControl; const at = row ? usable(row).indexOf(next) : -1;
+        field.blur();
+        requestAnimationFrame(() => {
+            const home = next.isConnected ? null : [...this.container.querySelectorAll('.ink-v2-control')].find((item) => item.dataset.inkControl === name);
+            const target = next.isConnected ? next : home && (usable(home)[at] || usable(home)[0]);
+            target?.focus(); if (target?.matches('input')) { try { target.select(); } catch (_) { /* not a text field */ } }
+        });
+    }
+
     mount() {
+        this.container.addEventListener('keydown', (event) => this.onTab(event), { signal: this.abort.signal });
+        this.container.addEventListener('input', () => { this.typing = true; }, { signal: this.abort.signal, capture: true });
+        ['change', 'focusin'].forEach((name) => this.container.addEventListener(name, () => { this.typing = false; }, { signal: this.abort.signal, capture: true }));
         this.container.classList.add('ink-v2-panel');
         if (this.role === 'settings') this.unsubscribers.push(this.runtime.events.on('selection:change', () => this.render()));
         if (this.role === 'settings') this.unsubscribers.push(this.runtime.events.on('document:update', () => this.render()));
@@ -166,7 +143,6 @@ export default class PanelManager {
             this.route = 'elements';
             this.render();
         }));
-        document.addEventListener('click', () => this.closeNavigatorMenu(), { signal: this.abort.signal });
         this.render();
         return this;
     }
@@ -199,7 +175,7 @@ export default class PanelManager {
         const priorScrollTop = preserveScroll ? priorBody?.scrollTop || 0 : 0;
         const priorFocus = restoreFocus ? captureFocusState(priorBody) : null;
         this.renderAbort.abort(); this.renderAbort = new AbortController();
-        this.container.replaceChildren();
+        this.redrawing = true; try { this.container.replaceChildren(); } finally { this.redrawing = false; }
         const body = document.createElement('div');
         body.className = 'ink-v2-panel-body';
         if (this.route === 'elements') body.appendChild(this.renderLibrary());
@@ -224,6 +200,7 @@ export default class PanelManager {
             const row = document.createElement('div'); row.className = 'ink-v2-control'; const caption = document.createElement('label'); caption.textContent = label;
             const input = document.createElement(type === 'select' ? 'select' : 'input');
             if (type === 'select') options.forEach((option) => input.add(new Option(option, option))); else input.type = type;
+            input.setAttribute('aria-label', label);
             input.value = value ?? ''; input.addEventListener('change', () => commit(type === 'number' ? Number(input.value) : input.value)); row.append(caption, input); host.appendChild(row);
         };
         const page = section('Page');
@@ -234,7 +211,7 @@ export default class PanelManager {
         const transition = normalizePageTransition(settings.pageTransition);
         const transitionRow = document.createElement('div'); transitionRow.className = 'ink-v2-control';
         const transitionLabel = document.createElement('label'); transitionLabel.textContent = 'Page transition';
-        const transitionSelect = document.createElement('select');
+        const transitionSelect = document.createElement('select'); transitionSelect.setAttribute('aria-label', 'Page transition');
         PAGE_TRANSITIONS.forEach((entry) => transitionSelect.add(new Option(entry.label, entry.value)));
         transitionSelect.value = transition.effect;
         transitionSelect.addEventListener('change', () => this.runtime.updateDocumentSettings({ pageTransition: { ...transition, effect: transitionSelect.value } }, 'Change page transition'));
@@ -434,12 +411,7 @@ export default class PanelManager {
         const bar = document.createElement('div'); bar.className = 'ink-inspector-component';
         const root = this.runtime.componentOf(node.id);
         const button = (label, title, action) => { const item = document.createElement('button'); item.type = 'button'; item.textContent = label; item.title = title; item.addEventListener('click', () => this.runtime.performElementAction(action, node.id)); return item; };
-        if (!root) {
-            if (['header', 'footer'].includes(node.type)) return bar;
-            bar.classList.add('is-plain');
-            bar.append(button('Create component', 'Reuse this layer anywhere on the page and update every copy at once', 'create-component'));
-            return bar;
-        }
+        if (!root) return bar; // "Create component" is the icon beside the layer's name
         const entry = this.runtime.document.data.settings.components?.[root.settings.componentId];
         const copies = entry ? this.runtime.document.data.children && instancesCount(this.runtime.document, entry.id) : 0;
         const badge = document.createElement('span'); badge.className = 'ink-inspector-component-name';
@@ -574,10 +546,10 @@ export default class PanelManager {
         if (!node) {
             const empty = document.createElement('div');
             empty.className = 'ink-studio-empty';
-            empty.innerHTML = '<span class="material-symbols-rounded">touch_app</span><h2>Make it yours</h2><p>Select a layer to adjust its layout, appearance, and behavior. Double-click text to write directly on the canvas.</p><button type="button" data-start="frame">Draw a frame <kbd>F</kbd></button><button type="button" data-start="heading">Add text <kbd>T</kbd></button><button type="button" data-start="elements">Explore elements <kbd>I</kbd></button>';
+            empty.innerHTML = '<span class="material-symbols-rounded">touch_app</span><h2>Make it yours</h2><p>Select a layer to adjust its layout, appearance, and behavior. Double-click text to write on the canvas. The keys you know from Framer and Figma work here: press ? to see them.</p><button type="button" data-start="frame">Draw a frame <kbd>F</kbd></button><button type="button" data-start="stack">Draw a stack <kbd>S</kbd></button><button type="button" data-start="text">Add text <kbd>T</kbd></button><button type="button" data-start="elements">Explore elements <kbd>I</kbd></button>';
             empty.querySelectorAll('[data-start]').forEach((button) => button.addEventListener('click', () => {
                 if (button.dataset.start === 'elements') this.runtime.events.emit('library:open', {});
-                else this.runtime.panel.insertDefinition(button.dataset.start);
+                else this.runtime.commands?.find((command) => command.id === `${button.dataset.start}-tool`)?.run();
             }));
             return empty;
         }
@@ -585,7 +557,7 @@ export default class PanelManager {
         const selectedCount = this.runtime.selection.selectedIds.size;
         const titleSuffix = selectedCount > 1 ? ` <small style="opacity:.6">(${selectedCount})</small>` : '';
         const wrapper = document.createElement('div');
-        wrapper.innerHTML = `<div class="ink-v2-element-title"><button type="button" data-back aria-label="Back to elements"><span class="material-symbols-rounded">arrow_back</span></button><span class="ink-v2-edit-label">Edit</span><strong>${definition.title}${titleSuffix}</strong></div><div class="ink-v2-control-tabs"></div><div class="ink-v2-controls"></div>`;
+        wrapper.innerHTML = `<div class="ink-v2-element-title"><button type="button" data-back aria-label="Back to elements"><span class="material-symbols-rounded">arrow_back</span></button><span class="ink-v2-edit-label">Edit</span><strong>${definition.title}${titleSuffix}</strong></div><div class="ink-v2-controls"></div>`;
         wrapper.querySelector('[data-back]').addEventListener('click', () => { this.runtime.selection.clear(); if (window.sidebarTabManager) window.sidebarTabManager.openTab(document.querySelector('[data-tab="widgets"]')); const main = this.runtime.panel; if (main) { main.route = 'elements'; main.render(); } });
         const identity = document.createElement('div'); identity.className = 'ink-inspector-identity';
         const name = document.createElement('input'); name.type = 'text'; name.value = layerName(node, definition); name.setAttribute('aria-label', 'Layer name');
@@ -615,7 +587,21 @@ export default class PanelManager {
         } else {
             ancestors.forEach((ancestor) => path.append('›', crumb(labelOf(ancestor), () => this.runtime.selection.select(ancestor.id))));
         }
-        identity.append(name, path, this.renderComponentBar(node)); wrapper.querySelector('.ink-v2-element-title').replaceWith(identity);
+        const head = document.createElement('div'); head.className = 'ink-inspector-head';
+        const tool = (icon, label, onClick, pressed = null) => {
+            const button = document.createElement('button'); button.type = 'button'; button.className = 'ink-inspector-tool'; button.title = label; button.setAttribute('aria-label', label);
+            if (pressed !== null) button.setAttribute('aria-pressed', String(pressed));
+            button.appendChild(renderIcon(document, `lucide:${icon}`, 'ink-studio-icon')); button.addEventListener('click', onClick); head.appendChild(button); return button;
+        };
+        head.appendChild(name);
+        if (selectedCount > 1) { const count = document.createElement('span'); count.className = 'ink-inspector-count'; count.textContent = `${selectedCount} layers`; head.appendChild(count); }
+        if (!this.runtime.componentOf(node.id) && !['header', 'footer'].includes(node.type)) tool('component', 'Create component (⌥⌘K)', () => this.runtime.performElementAction('create-component', node.id));
+        const searchButton = tool('search', 'Search properties', () => {
+            this.searchOpen = !this.searchOpen; if (!this.searchOpen) this.controlFilter = '';
+            this.render(); if (this.searchOpen) this.container.querySelector('.ink-v2-control-search input')?.focus();
+        }, this.searchOpen);
+        searchButton.dataset.inspectorSearch = '';
+        identity.append(head, path, this.renderComponentBar(node)); wrapper.querySelector('.ink-v2-element-title').replaceWith(identity);
         // One state selector for the whole inspector. A "Normal" dropdown repeated under every
         // section read as form noise; the author picks the state once and every state-aware section
         // below follows it.
@@ -632,7 +618,7 @@ export default class PanelManager {
             providerLabels[key] = `${provider.labels[name] || name} · variant`;
         });
         const stateAware = [...new Set([
-            ...definition.controls.filter((control) => (this.activeTab === 'all' || control.tab === this.activeTab) && control.states).flatMap((control) => Array.isArray(control.states) ? control.states : ['base', 'hover']),
+            ...definition.controls.filter((control) => control.states).flatMap((control) => Array.isArray(control.states) ? control.states : ['base', 'hover']),
             ...declaredStates,
         ])];
         if (stateAware.length > 1) {
@@ -658,160 +644,195 @@ export default class PanelManager {
             });
             identity.after(layout);
         }
-        const tabs = wrapper.querySelector('.ink-v2-control-tabs');
-        const availableTabs = ['all', ...['content', 'style', 'advanced'].filter((tab) => definition.controls.some((control) => control.tab === tab))];
-        if (!availableTabs.includes(this.activeTab)) this.activeTab = availableTabs[0] || 'content';
-        availableTabs.forEach((tab) => {
-            const labels = { all: 'Design', content: 'Content', style: 'Style', advanced: 'Advanced', ...(definition.tabLabels || {}) };
-            const icons = { all: 'sliders-horizontal', content: 'edit', style: 'contrast', advanced: 'settings', ...(definition.tabIcons || {}) };
-            const button = document.createElement('button'); button.type = 'button'; button.className = tab === this.activeTab ? 'is-active' : '';
-            button.innerHTML = `<span class="material-symbols-rounded" aria-hidden="true">${icons[tab]}</span><span>${labels[tab]}</span>`;
-            button.addEventListener('click', () => { this.activeTab = tab; this.render(); }); tabs.appendChild(button);
-        });
-        const filter = document.createElement('details'); filter.className = 'ink-inspector-filter';
-        const filterLabel = document.createElement('summary'); filterLabel.textContent = this.activeTab === 'all' ? 'Showing all properties' : `Showing ${this.activeTab} properties`;
-        tabs.replaceWith(filter); filter.append(filterLabel, tabs);
-        // Panel search: filter the settings that are on screen instead of making an author hunt
-        // through sections. It filters the visible tab; the hint names the tab that matches when
-        // this one does not.
-        const search = document.createElement('div'); search.className = 'ink-v2-control-search';
+        const controlsHost = wrapper.querySelector('.ink-v2-controls');
+        const placed = this.inspectorSections(node, definition);
+        this.sectionControls = new Map(placed.map((section) => [section.name, section.entries.map((entry) => entry.control)]));
+        const search = document.createElement('div'); search.className = 'ink-v2-control-search'; search.hidden = !this.searchOpen && !this.controlFilter;
         const searchIcon = document.createElement('span'); searchIcon.className = 'material-symbols-rounded'; searchIcon.setAttribute('aria-hidden', 'true'); searchIcon.textContent = 'search';
         const searchInput = document.createElement('input'); searchInput.type = 'search'; searchInput.value = this.controlFilter;
-        searchInput.placeholder = 'Search properties'; searchInput.setAttribute('aria-label', 'Search properties');
+        searchInput.placeholder = 'Search every property'; searchInput.setAttribute('aria-label', 'Search properties');
         const searchCount = document.createElement('span'); searchCount.className = 'ink-v2-control-search-count';
-        search.append(searchIcon, searchInput, searchCount);
+        search.append(searchIcon, searchInput, searchCount); controlsHost.before(search);
         const empty = document.createElement('p'); empty.className = 'ink-v2-control-search-empty'; empty.hidden = true;
-        filter.after(search);
-        const rows = [];
-        const groupNodes = [];
-        const matchText = (candidate) => `${candidate.label || ''} ${candidate.name || ''} ${candidate.section || ''} ${candidate.type || ''}`.toLowerCase();
+
+        // Rows are built when they are first needed, so a layer with sixty properties costs only
+        // the handful on screen until the author searches.
+        const buildRow = (entry, section) => {
+            if (entry.row) return entry.row;
+            const { control } = entry;
+            const stateList = Array.isArray(control.states) ? control.states : ['base', 'hover'];
+            const state = control.states ? ([...stateList, ...declaredStates].includes(this.activeState) ? this.activeState : 'base') : control.state;
+            entry.row = this.renderControl(state ? { ...control, state } : control, node);
+            if (entry.optional) this.attachRemove(entry, node);
+            const next = section.entries.slice(section.entries.indexOf(entry) + 1).find((item) => item.row);
+            section.element.insertBefore(entry.row, next?.row || null);
+            return entry.row;
+        };
+        placed.forEach((section) => {
+            const element = document.createElement('details'); element.className = 'ink-v2-control-section'; section.element = element;
+            element.dataset.section = section.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            const visible = section.entries.filter((entry) => entry.shown);
+            const addable = section.entries.filter((entry) => !entry.shown && entry.relevant);
+            if (!visible.length && !addable.length) element.hidden = true;
+            const summary = document.createElement('summary');
+            const title = document.createElement('span'); title.textContent = section.name; summary.appendChild(title);
+            if (addable.length) {
+                const add = document.createElement('button'); add.type = 'button'; add.className = 'ink-inspector-add'; add.title = `Add to ${section.name}`; add.setAttribute('aria-label', add.title); add.setAttribute('aria-haspopup', 'menu');
+                add.appendChild(renderIcon(document, 'lucide:plus', 'ink-studio-icon'));
+                add.addEventListener('click', (event) => { event.preventDefault(); event.stopPropagation(); this.openAddMenu(add, section.name, addable, node); });
+                summary.appendChild(add);
+            } else if (visible.length) {
+                const chevron = document.createElement('span'); chevron.className = 'ink-v2-section-chevron'; chevron.setAttribute('aria-hidden', 'true'); chevron.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg>'; summary.appendChild(chevron);
+            }
+            element.appendChild(summary);
+            const key = `${node.type}:${section.name}`;
+            element.classList.toggle('is-empty', !visible.length);
+            element.open = visible.length > 0 && (this.openSections.has(key) ? this.openSections.get(key) : section.open);
+            // An empty section has nothing to unfold: its whole header is the "+".
+            summary.addEventListener('click', (event) => {
+                if (!element.classList.contains('is-empty') || searchInput.value.trim()) return;
+                event.preventDefault(); if (event.target.closest('.ink-inspector-add')) return;
+                summary.querySelector('.ink-inspector-add')?.click();
+            });
+            element.addEventListener('toggle', () => { if (element.isConnected && !this.controlFilter && visible.length) this.openSections.set(key, element.open); });
+            controlsHost.appendChild(element);
+            if (section.name === 'Position') element.appendChild(this.renderAlignBar());
+            visible.forEach((entry) => buildRow(entry, section));
+        });
+        controlsHost.appendChild(empty);
         const applyFilter = () => {
             const query = searchInput.value.trim().toLowerCase();
             this.controlFilter = query;
-            let shown = 0;
-            rows.forEach((entry) => {
-                const match = !query || entry.text.includes(query);
-                entry.row.hidden = !match;
-                if (match) shown += 1;
+            let shown = 0, total = 0;
+            placed.forEach((section) => {
+                let any = false;
+                section.entries.forEach((entry) => {
+                    total += 1;
+                    const match = query ? entry.text.includes(query) : entry.shown;
+                    if (match) { buildRow(entry, section); any = true; shown += 1; }
+                    if (entry.row) entry.row.hidden = !match;
+                });
+                if (query) { section.element.hidden = !any; if (any) section.element.open = true; }
             });
-            sections.forEach((section) => {
-                const anyVisible = [...section.querySelectorAll('.ink-v2-control')].some((row) => !row.hidden);
-                section.hidden = !anyVisible;
-                if (query && anyVisible) section.open = true;
-            });
-            groupNodes.forEach((group) => {
-                const anyVisible = [...group.querySelectorAll('.ink-v2-control')].some((row) => !row.hidden);
-                group.hidden = !anyVisible;
-                if (query && anyVisible) group.open = true;
-            });
-            searchCount.textContent = query ? `${shown} of ${rows.length}` : '';
-            const elsewhere = query && !shown
-                ? ['content', 'style', 'advanced'].filter((tab) => tab !== this.activeTab && definition.controls.some((candidate) => candidate.tab === tab && matchText(candidate).includes(query)))
-                : [];
-            empty.hidden = !(query && !shown);
-            empty.textContent = elsewhere.length
-                ? `No settings match "${query}" in this tab. Try the ${elsewhere.map((tab) => tab[0].toUpperCase() + tab.slice(1)).join(' or ')} tab.`
-                : `No settings match "${query}".`;
+            searchCount.textContent = query ? `${shown} of ${total}` : '';
+            empty.hidden = !(query && !shown); empty.textContent = `No property matches “${query}”.`;
         };
-        searchInput.addEventListener('input', applyFilter);
-        searchInput.addEventListener('keydown', (event) => { if (event.key === 'Escape') { searchInput.value = ''; applyFilter(); } });
-        const controlsHost = wrapper.querySelector('.ink-v2-controls');
-        const sections = new Map();
-        const groups = new Map();
-        let tabControls = definition.controls.filter((control) => (this.activeTab === 'all' || control.tab === this.activeTab) && this.controlIsActive(control, node));
-        if (['all', 'style'].includes(this.activeTab) && node.type !== 'shader' && !tabControls.some((control) => control.type === 'background')) {
-            tabControls = tabControls.filter((control) => !['background-color', 'background-image'].includes(control.name));
-            tabControls.push({ name: 'background', type: 'background', target: 'styles', tab: 'style', section: 'Fill', label: 'Fill' });
+        searchInput.addEventListener('input', () => { if (searchInput.value.trim()) applyFilter(); else { this.controlFilter = ''; this.render(); this.container.querySelector('.ink-v2-control-search input')?.focus(); } });
+        searchInput.addEventListener('keydown', (event) => { if (event.key === 'Escape') { event.stopPropagation(); this.controlFilter = ''; this.searchOpen = false; this.render(); } });
+        if (this.controlFilter) applyFilter();
+        return wrapper;
+    }
+
+    // This layer's controls, normalised (one fill editor, one size editor) and laid out in sections.
+    inspectorSections(node, definition) {
+        let controls = definition.controls.filter((control) => this.controlIsActive(control, node));
+        if (node.type !== 'shader' && !controls.some((control) => control.type === 'background')) {
+            controls = controls.filter((control) => control.part || !['background-color', 'background-image'].includes(control.name));
+            if (!controls.some((control) => control.name === 'background-color')) controls.push({ name: 'background', type: 'background', target: 'styles', tab: 'style', section: 'Fill', label: 'Fill' });
         }
         // Named style metadata resolves to the explicit part. Rendering the inherited
         // advanced version too produces two editors for the very same property.
-        tabControls = tabControls.filter((control) => control.part || !definition.controls.some((other) => other.part && other.name === control.name && other.target === control.target));
-        if (this.activeTab === 'all') {
-            const combinedLayout = tabControls.some((control) => control.type === 'alignment-gap');
-            tabControls = tabControls.filter((control) => !(combinedLayout && ['padding', 'overflow'].includes(control.name)));
-            tabControls = tabControls.map((control) => {
-                let section = control.section;
-                if (['Container', 'Frame'].includes(section)) section = 'Layout';
-                // Binding a field to live data is a deliberate, occasional step; it waits in its own
-                // closed group instead of sitting under every heading's text.
-                if (control.type === 'data-binding') section = 'Data';
-                if (control.target === 'styles') {
-                    if (['min-width', 'max-width', 'min-height', 'max-height', 'aspect-ratio'].includes(control.name)) section = 'Constraints';
-                    if (['opacity', 'border-radius'].includes(control.name)) section = 'Appearance';
-                    if (control.name === 'rotate') section = 'Positioning';
-                    if (['background', 'background-color', 'background-image'].includes(control.name)) section = 'Fill';
-                }
-                if (control.type === 'resizing' || (control.target === 'styles' && ['width', 'height'].includes(control.name))) section = 'Layout';
-                if (control.type === 'css-filters' || ['box-shadow', 'text-shadow', 'backdrop-filter'].includes(control.name)) section = 'Effects';
-                if (control.type === 'border') section = 'Stroke';
-                if (node.type === 'image') {
-                    if (['image-width', 'image-height'].includes(control.name)) section = 'Image sizing';
-                    if (['image-max-width', 'image-max-height', 'image-aspect-ratio'].includes(control.name)) section = 'Constraints';
-                    if (['caption', 'caption-color'].includes(control.name)) section = 'Caption';
-                    if (control.name === 'link') section = 'Link';
-                }
-                return { ...control, section };
-            });
-            const order = ['Positioning', 'Layout', 'Grid', 'Image', 'Shader', 'Content', 'Text', 'Heading', 'Typography', 'Appearance', 'Fill', 'Background', 'Stroke', 'Border', 'Effects'];
-            tabControls.sort((a, b) => { const rank = (section) => order.includes(section) ? order.indexOf(section) : 99; return rank(a.section) - rank(b.section); });
+        controls = controls.filter((control) => control.part || !definition.controls.some((other) => other.part && other.name === control.name && other.target === control.target));
+        if (controls.some((control) => control.type === 'alignment-gap')) {
+            // The stack editor already holds padding and clipping; size moves to its own section.
+            controls = controls.filter((control) => !['padding', 'overflow'].includes(control.name)).map((control) => (control.type === 'alignment-gap' ? { ...control, hideSizing: true } : control));
+            if (!controls.some((control) => control.type === 'resizing')) controls.push({ name: '__resizing', type: 'resizing', target: 'styles', tab: 'advanced', section: 'Layout', label: 'Size', responsive: true });
         }
-        tabControls.forEach((control) => {
-            // A section belongs to the group its *tab* implies. "Link" is content where it holds a
-            // destination and style where it holds a colour, so the two never collapse into whichever
-            // control happened to come first.
-            const sectionKey = `${control.tab}:${control.section}`;
-            if (!sections.has(sectionKey)) {
-                const groupKey = groupForSection(control.section, control.tab);
-                if (!groups.has(groupKey)) {
-                    const group = document.createElement('details');
-                    // "section group" rather than "control group": the control rows already own
-                    // .ink-v2-control-group for grouped inputs inside a single control.
-                    group.className = 'ink-v2-section-group';
-                    group.dataset.group = groupKey;
-                    const groupLabel = SECTION_GROUPS.find((entry) => entry.key === groupKey)?.label || 'Properties';
-                    group.innerHTML = `<summary><span>${groupLabel}</span><span class="ink-v2-section-chevron" aria-hidden="true">⌄</span></summary><div class="ink-v2-section-list"></div>`;
-                    const store = `${node.type}:${this.activeTab}:${groupKey}`;
-                    group.open = this.openGroups.has(store) ? this.openGroups.get(store) : (OPEN_GROUPS[this.activeTab] || OPEN_GROUPS.all).includes(groupKey);
-                    group.addEventListener('toggle', () => { if (group.isConnected) this.openGroups.set(store, group.open); });
-                    groups.set(groupKey, group); groupNodes.push(group); controlsHost.appendChild(group);
-                }
-                const groupLabel = SECTION_GROUPS.find((entry) => entry.key === groupKey)?.label || '';
-                const section = document.createElement('details');
-                section.className = 'ink-v2-control-section';
-                section.dataset.tab = control.tab;
-                section.dataset.section = String(control.section || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-                section.innerHTML = `<summary><span>${control.section === 'Positioning' ? 'Position' : control.section}</span><span class="ink-v2-section-chevron" aria-hidden="true">⌄</span></summary>`;
-                // When a section is named after its own group the header repeats the group label
-                // ("Content" under CONTENT). The section stays in the DOM as the grouping anchor, but
-                // its controls read as a direct continuation of the group instead of a second title.
-                const redundant = String(control.section || '').toLowerCase() === groupLabel.toLowerCase();
-                if (redundant) section.dataset.redundant = '1';
-                // The group carries the collapse decision, so a section opens with it and only
-                // remembers its own toggle once the author closes it deliberately.
-                const key = `${node.type}:${this.activeTab}:${sectionKey}`;
-                section.open = redundant ? true : (this.openSections.has(key) ? this.openSections.get(key) : true);
-                section.addEventListener('toggle', () => { if (section.isConnected) this.openSections.set(key, section.open); });
-                sections.set(sectionKey, section);
-                groups.get(groupKey).querySelector('.ink-v2-section-list').appendChild(section);
-            }
-            const section = sections.get(sectionKey);
-            // State-capable controls follow the inspector's one state selector, as long as the
-            // element actually declares the state being previewed.
-            const stateList = Array.isArray(control.states) ? control.states : ['base', 'hover'];
-            const state = control.states ? ([...stateList, ...declaredStates].includes(this.activeState) ? this.activeState : 'base') : control.state;
-            const controlRow = this.renderControl(state ? { ...control, state } : control, node);
-            rows.push({ row: controlRow, text: matchText(control) });
-            section.appendChild(controlRow);
+        const parent = this.runtime.document.parentOf(node.id);
+        const host = this.runtime.canvas?.instances?.get(node.id)?.element?.parentElement;
+        const parentDisplay = host?.ownerDocument?.defaultView?.getComputedStyle(host).display || (parent ? '' : 'block');
+        this.freshNodes ||= new Map();
+        if (!this.freshNodes.has(node.type)) { let fresh = null; try { fresh = this.runtime.create(node.type); } catch (_) {} this.freshNodes.set(node.type, fresh); }
+        return layoutInspector(controls, { node, fresh: this.freshNodes.get(node.type), parentDisplay, pinned: this.pinnedControls.get(node.id) });
+    }
+
+    // Put a property on screen (adding it if it was behind "+") and hand it the keyboard.
+    revealControl(name) {
+        const node = this.runtime.document.get(this.runtime.selection.selectedId);
+        if (!node) return false;
+        const section = this.inspectorSections(node, this.runtime.elements.get(node.type)).find((item) => item.entries.some((entry) => entry.control.name === name));
+        if (!section) return false;
+        if (!this.pinnedControls.has(node.id)) this.pinnedControls.set(node.id, new Set());
+        this.pinnedControls.get(node.id).add(name); this.openSections.set(`${node.type}:${section.name}`, true); this.controlFilter = '';
+        this.render();
+        const row = this.container.querySelector(`.ink-v2-control[data-ink-control="${CSS.escape(name.replace(/[^a-z0-9-]+/gi, '-'))}"]`);
+        row?.scrollIntoView({ block: 'nearest' }); row?.querySelector('input:not([type="hidden"]), select, textarea, button:not(.ink-v2-control-menu-trigger):not(.ink-inspector-remove):not(.ink-v2-responsive-trigger)')?.focus({ preventScroll: true });
+        return true;
+    }
+
+    // The "+" of a section: every property it can still take, one click each.
+    openAddMenu(trigger, title, entries, node) {
+        this.closeAddMenu();
+        // One thing to add needs no menu.
+        if (entries.length === 1) { this.revealControl(entries[0].control.name, node); return; }
+        const menu = document.createElement('div'); menu.className = 'ink-inspector-add-menu'; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', `Add to ${title}`);
+        entries.forEach((entry) => {
+            const item = document.createElement('button'); item.type = 'button'; item.setAttribute('role', 'menuitem'); item.textContent = entry.control.label || entry.control.name;
+            item.addEventListener('click', () => { this.closeAddMenu(); this.revealControl(entry.control.name, node); });
+            menu.appendChild(item);
         });
-        // Groups read in a fixed order — layout before appearance before motion — whichever section
-        // an element definition happens to declare first.
-        // Text layers are edited for their type first: Typography follows Content, ahead of Layout.
-        const textLayer = ['heading', 'paragraph', 'text', 'rich-text', 'button', 'link', 'text-editor'].includes(node.type);
-        const groupOrder = textLayer ? ['content', 'typography', ...SECTION_GROUP_ORDER.filter((key) => !['content', 'typography'].includes(key))] : SECTION_GROUP_ORDER;
-        groupNodes.sort((a, b) => groupOrder.indexOf(a.dataset.group) - groupOrder.indexOf(b.dataset.group)).forEach((group) => controlsHost.appendChild(group));
-        controlsHost.appendChild(empty);
-        applyFilter();
-        return wrapper;
+        document.body.appendChild(menu);
+        const rect = trigger.getBoundingClientRect();
+        menu.style.left = `${Math.max(8, rect.right - menu.offsetWidth)}px`; menu.style.top = `${Math.max(8, Math.min(rect.bottom + 4, window.innerHeight - menu.offsetHeight - 8))}px`;
+        const outside = (event) => { if (!menu.contains(event.target) && !trigger.contains(event.target)) this.closeAddMenu(); };
+        const keys = (event) => {
+            if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); this.closeAddMenu(); trigger.focus(); return; }
+            if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+            event.preventDefault(); const items = [...menu.children]; const at = items.indexOf(document.activeElement);
+            items[(at + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+        };
+        document.addEventListener('pointerdown', outside, true); menu.addEventListener('keydown', keys);
+        this.addMenu = { menu, off: () => document.removeEventListener('pointerdown', outside, true) };
+        menu.firstElementChild?.focus();
+    }
+
+    renderSelectFor(control, node, row) {
+        const drawn = this.renderControl({ ...control, type: 'select' }, node); row.replaceWith(drawn); return drawn;
+    }
+
+    // The six align buttons design tools keep at the top of the panel. Those that cannot move
+    // this layer (a stack decides its own order) are greyed out instead of doing nothing.
+    renderAlignBar() {
+        const bar = document.createElement('div'); bar.className = 'ink-inspector-align'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Align');
+        [['left', 'align-start-vertical', 'left', 'A'], ['center', 'align-center-vertical', 'centre', 'H'], ['right', 'align-end-vertical', 'right', 'D'], ['top', 'align-start-horizontal', 'top', 'W'], ['middle', 'align-center-horizontal', 'middle', 'V'], ['bottom', 'align-end-horizontal', 'bottom', 'S']].forEach(([edge, icon, label, key]) => {
+            const button = document.createElement('button'); button.type = 'button'; button.title = `Align ${label} (⌥${key})`; button.setAttribute('aria-label', `Align ${label}`);
+            button.disabled = !alignmentPatches(this.runtime, edge).length;
+            button.appendChild(renderIcon(document, `lucide:${icon}`, 'ink-studio-icon')); button.addEventListener('click', () => align(this.runtime, edge)); bar.appendChild(button);
+        });
+        return bar;
+    }
+
+    closeAddMenu() { if (this.addMenu) { this.addMenu.off(); this.addMenu.menu.remove(); this.addMenu = null; } }
+
+    // The other half of "+": take an added property away again, value and all, in one undo step.
+    attachRemove(entry, node) {
+        const { control, row } = entry;
+        const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'ink-inspector-remove'; remove.title = `Remove ${control.label || control.name}`; remove.setAttribute('aria-label', remove.title);
+        remove.appendChild(renderIcon(document, 'lucide:minus', 'ink-studio-icon'));
+        remove.addEventListener('click', (event) => {
+            event.preventDefault(); event.stopPropagation();
+            this.pinnedControls.get(node.id)?.delete(control.name);
+            if (entry.set) this.clearControl(control, node);
+            this.render();
+        });
+        row.classList.add('is-optional'); row.appendChild(remove); // drawn in the margin left of the name
+    }
+
+    // Clear a property on every screen size and state, so removing it leaves nothing behind.
+    clearControl(control, node) {
+        const ids = [...this.runtime.selection.selectedIds].filter((id) => this.runtime.document.get(id)?.type === node.type);
+        const onSettings = control.target === 'settings' || (control.target !== 'styles' && control.tab === 'content');
+        this.runtime.history.begin(`Remove ${control.label || control.name}`);
+        (ids.length ? ids : [node.id]).forEach((id) => {
+            const live = this.runtime.document.get(id);
+            if (onSettings) { this.runtime.update(id, { settings: { [control.name]: structuredClone(this.freshNodes?.get(node.type)?.settings?.[control.name] ?? control.default ?? '') } }, 'Remove property'); return; }
+            const styles = {};
+            Object.entries(live.styles || {}).forEach(([device, states]) => Object.entries(states || {}).forEach(([state, values]) => {
+                if (values && typeof values === 'object' && control.name in values) ((styles[device] ||= {})[state] ||= {})[control.name] = '';
+            }));
+            this.runtime.update(id, { styles }, 'Remove property');
+        });
+        this.runtime.history.commit();
     }
 
     controlIsActive(control, node) {
@@ -862,7 +883,9 @@ export default class PanelManager {
         return element.ownerDocument.defaultView.getComputedStyle(target).getPropertyValue(property).trim();
     }
 
-    currentValue(control, node) {
+    currentValue(control, node) { return structuredValue(control.name, this.storedValue(control, node)); }
+
+    storedValue(control, node) {
         if (control.target === 'settings' || (control.target !== 'styles' && control.tab === 'content')) return node.settings[control.name] ?? '';
         const device = this.runtime.responsive.device;
         const location = resolveLocation(control, device);
@@ -882,8 +905,12 @@ export default class PanelManager {
     }
 
     setValue(control, node, value) {
+        // A redraw takes the field out from under the cursor, and its blur would write the old value
+        // back over an undo, a teammate or the AI. Only text still being typed is kept.
+        if (this.redrawing && !this.typing) return;
         const live = this.runtime.document.get(node.id);
         if (!live) return;
+        const same = (target) => { const now = this.storedValue(control, target); return blankChoice(value) ? blankChoice(now) : JSON.stringify(now) === JSON.stringify(value); };
         // Batch edit: when multiple elements are selected, apply to all that share
         // the same element type (so button-specific controls don't accidentally apply
         // to a heading).
@@ -891,7 +918,8 @@ export default class PanelManager {
         const targets = ids.length > 1
             ? ids.map((id) => this.runtime.document.get(id)).filter((n) => n && n.type === node.type)
             : [node];
-        targets.forEach((target) => {
+        // Leaving a field without changing it is not an edit: no undo step, no unsaved draft.
+        targets.filter((target) => !same(target)).forEach((target) => {
             if (control.target === 'settings' || (control.target !== 'styles' && control.tab === 'content')) {
                 this.runtime.update(target.id, { settings: { [control.name]: value } }, `Change ${control.label}`);
             } else {
@@ -915,8 +943,7 @@ export default class PanelManager {
 
     // Reset every control in a section in one undo step.
     resetSection(control, node) {
-        const definition = this.runtime.elements.get(node.type);
-        const siblings = definition.controls.filter((candidate) => candidate.section === control.section && (this.activeTab === 'all' || candidate.tab === this.activeTab));
+        const siblings = this.sectionControls?.get(control.section) || [control];
         this.runtime.history.begin(`Reset ${control.section || 'settings'}`);
         siblings.forEach((candidate) => this.setValue(candidate, node, candidate.default ?? ''));
         this.runtime.history.commit();
@@ -931,6 +958,9 @@ export default class PanelManager {
         trigger.setAttribute('aria-haspopup', 'menu'); trigger.setAttribute('aria-expanded', 'false');
         trigger.setAttribute('aria-label', `${control.label || control.name} options`);
         trigger.title = trigger.getAttribute('aria-label');
+        // Copy, paste and reset sit on right-click, as in Framer. A button floating over the row
+        // covered whatever the row keeps at its right edge; it now shows for keyboard users only.
+        const name = row.querySelector(':scope > label, :scope > .ink-v2-control-label'); if (name && !name.title) name.title = 'Right-click to copy, paste or reset';
         trigger.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">more_vert</span>';
         const menu = document.createElement('div'); menu.className = 'ink-v2-control-menu'; menu.hidden = true; menu.setAttribute('role', 'menu');
         const close = () => { menu.hidden = true; trigger.setAttribute('aria-expanded', 'false'); };
@@ -955,7 +985,10 @@ export default class PanelManager {
         };
         trigger.addEventListener('click', (event) => { event.preventDefault(); event.stopPropagation(); if (menu.hidden) open(); else close(); });
         trigger.addEventListener('keydown', (event) => { if (event.key === 'Escape') { close(); trigger.focus(); } });
-        row.addEventListener('contextmenu', (event) => { event.preventDefault(); event.stopPropagation(); open(); });
+        row.addEventListener('contextmenu', (event) => {
+            if (event.target.closest('input:not([type="range"]):not([type="checkbox"]), textarea')) return; // the browser's own menu
+            event.preventDefault(); event.stopPropagation(); open();
+        });
         row.append(trigger, menu);
     }
 
@@ -1079,7 +1112,20 @@ export default class PanelManager {
         if (control.type === 'textarea' || control.type === 'code') { input = document.createElement('textarea'); input.value = value; input.classList.toggle('ink-v2-code', control.type === 'code'); }
         else if (['select', 'select2', 'font', 'animation', 'exit-animation', 'hover-animation'].includes(control.type)) {
             input = document.createElement('select');
-            (control.options || []).forEach((option) => { const item = document.createElement('option'); item.value = valueFor(option); item.textContent = labelFor(option); input.appendChild(item); }); input.value = value !== '' && value !== undefined && value !== null ? value : (control.default ?? '');
+            (control.options || []).forEach((option) => { const item = document.createElement('option'); item.value = valueFor(option); item.textContent = labelFor(option); input.appendChild(item); });
+            // An inherited choice reads as what the page really shows ("Geist", "400"), in grey,
+            // rather than as an empty box.
+            if (blankChoice(value) && control.target === 'styles' && !(control.options || []).some((option) => valueFor(option) === '')) {
+                const shown = this.computedValue(control, node).split(',')[0].replace(/["']/g, '').trim();
+                const match = (control.options || []).find((option) => valueFor(option) === shown);
+                input.prepend(new Option(match ? labelFor(match) : labelFor(shown || 'Inherited'), '', true, true)); input.classList.add('is-inherited');
+            }
+            input.value = value !== '' && value !== undefined && value !== null ? value : (control.default ?? '');
+            // Nothing chosen, or a value this list does not offer: say so instead of showing an empty box.
+            if (input.selectedIndex < 0) { input.prepend(new Option(blankChoice(value) ? 'Default' : String(value), blankChoice(value) ? '' : String(value), true, true)); input.classList.toggle('is-inherited', blankChoice(value)); }
+        } else if (control.type === 'choose' && crowded(control.options)) {
+            // Four or more words side by side get cut off; the same choices fit in a list.
+            return this.renderSelectFor(control, node, row);
         } else if (control.type === 'choose' || control.type === 'visual-choice') {
             input = document.createElement('div'); input.className = 'ink-v2-choose'; input.setAttribute('role', 'radiogroup'); input.setAttribute('aria-label', control.label || 'Choose an option');
             (control.options || []).forEach((option) => {
@@ -1114,7 +1160,7 @@ export default class PanelManager {
             input = document.createElement('input');
             input.type = control.type === 'color' ? 'color' : control.type === 'number' ? 'number' : control.type === 'url' ? 'url' : control.type === 'date-time' ? 'datetime-local' : 'text';
             input.value = value !== '' && value !== undefined && value !== null ? value : (control.default ?? '');
-            if (input.value === '' && control.type !== 'color') { const shown = this.computedValue(control, node); if (shown && shown !== 'normal' && shown !== 'auto') input.placeholder = shown; }
+            if (input.value === '' && control.type !== 'color') { const shown = this.computedValue(control, node); const authored = control.placeholder; if (shown && !authored && shown !== 'normal' && shown !== 'auto' && shown !== 'none') input.placeholder = shown.replace(/-?\d+\.\d{3,}/g, (n) => String(Math.round(n * 100) / 100)); }
         }
         const commit = () => {
             let next = input.value;
@@ -1255,41 +1301,10 @@ export default class PanelManager {
         }
     }
 
-    openNavigatorMenu(event, node, button) {
-        this.closeNavigatorMenu();
-        const menu = document.createElement('div'); menu.className = 'ink-navigator-context-menu'; menu.dataset.inkEditorOnly = '';
-        const selectedIds = [...this.runtime.selection.selectedIds];
-        const canGroup = this.runtime.canGroupSelection(selectedIds);
-        const actions = [
-            ['edit', 'edit', 'Edit', () => this.runtime.selection.select(node.id)],
-            ...(canGroup ? [['frame', 'crop', 'Frame selected layers', () => this.runtime.frameSelection(selectedIds)]] : []),
-            ...(node.type === 'frame' && node.settings?.frameSelection ? [['unframe', 'ungroup', 'Unframe', () => this.runtime.unframe(node.id)]] : []),
-            ...(canGroup ? [['group', 'group', 'Group selected layers', () => this.runtime.groupSelection(selectedIds)]] : []),
-            ...(node.type === 'group' && node.settings?.grouping ? [['ungroup', 'ungroup', 'Ungroup', () => this.runtime.ungroup(node.id)]] : []),
-            ['duplicate', 'content_copy', 'Duplicate', () => this.runtime.duplicate(node.id)],
-            ['copy', 'content_copy', 'Copy', () => this.runtime.copy(node.id)],
-            ['paste', 'content_paste', 'Paste', () => this.runtime.paste(node.id)],
-            ['rename', 'edit_note', 'Rename', () => this.renameNavigatorNode(node, button)],
-            ['delete', 'delete', 'Delete', () => this.runtime.remove(node.id)],
-        ];
-        actions.forEach(([action, icon, label, run]) => {
-            const item = document.createElement('button'); item.type = 'button'; item.dataset.action = action;
-            const actionIcon = renderIcon(document, `lucide:${lucideName(icon)}`, 'ink-v2-navigator-icon');
-            const actionLabel = document.createElement('span'); actionLabel.textContent = label;
-            item.append(actionIcon, actionLabel);
-            item.addEventListener('click', () => { run(); this.closeNavigatorMenu(); });
-            menu.appendChild(item);
-        });
-        document.body.appendChild(menu);
-        menu.style.left = `${Math.min(event.clientX, window.innerWidth - 180)}px`;
-        menu.style.top = `${Math.min(event.clientY, window.innerHeight - menu.offsetHeight - 8)}px`;
-        this._navigatorMenu = menu;
-    }
+    openNavigatorMenu(event) { this.runtime.contextMenu?.menu.open({ x: event.clientX, y: event.clientY }); }
 
-    closeNavigatorMenu() { if (this._navigatorMenu) { this._navigatorMenu.remove(); this._navigatorMenu = null; } }
 
     navigatorKeydown(event, wrapper) {
-        if (event.key === 'Escape') { this.closeNavigatorMenu(); return; }
         const rows = Array.from(wrapper.querySelectorAll('[data-ink-navigator-id]'));
         const active = document.activeElement;
         const index = rows.indexOf(active);

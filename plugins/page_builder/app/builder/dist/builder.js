@@ -1381,7 +1381,7 @@ var BreakpointCanvasManager = /*#__PURE__*/function () {
       });
       if (!this.enabled) return;
       var clone = this.builder.iframeDoc.documentElement.cloneNode(true);
-      clone.querySelectorAll('script,[data-ink-editor-only],#ink-editor-canvas-styles').forEach(function (node) {
+      clone.querySelectorAll('script,[data-ink-editor-only]:not(.ink-el-convert-form-preview, .ink-el-convert-form-preview *),#ink-editor-canvas-styles').forEach(function (node) {
         return node.remove();
       });
       clone.querySelectorAll('.ink-is-selected').forEach(function (node) {
@@ -1463,24 +1463,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ BuilderV2)
 /* harmony export */ });
-/* harmony import */ var _convertForms_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./convertForms.js */ "./src/core/convertForms.js");
-/* harmony import */ var _EditorRuntime_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EditorRuntime.js */ "./src/core/EditorRuntime.js");
-/* harmony import */ var _includes_CustomCodeManager_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../includes/CustomCodeManager.js */ "./src/includes/CustomCodeManager.js");
-/* harmony import */ var _ViewportManager_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ViewportManager.js */ "./src/core/ViewportManager.js");
-/* harmony import */ var _StudioManager_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./StudioManager.js */ "./src/core/StudioManager.js");
-/* harmony import */ var _CollaborationManager_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./CollaborationManager.js */ "./src/core/CollaborationManager.js");
-/* harmony import */ var _NavigatorManager_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./NavigatorManager.js */ "./src/core/NavigatorManager.js");
-/* harmony import */ var _FinderManager_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./FinderManager.js */ "./src/core/FinderManager.js");
-/* harmony import */ var _CopilotTools_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./CopilotTools.js */ "./src/core/CopilotTools.js");
-/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
-/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
-/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
-/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
-/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
-/* harmony import */ var _styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../styles/canvas.scss?asString */ "./src/styles/canvas.scss?asString");
-/* harmony import */ var _styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../styles/canvas-editor.scss?asString */ "./src/styles/canvas-editor.scss?asString");
-/* harmony import */ var _styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../styles/canvas-magic.scss?asString */ "./src/styles/canvas-magic.scss?asString");
-/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _editorCommands_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./editorCommands.js */ "./src/core/editorCommands.js");
+/* harmony import */ var _convertForms_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./convertForms.js */ "./src/core/convertForms.js");
+/* harmony import */ var _EditorRuntime_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./EditorRuntime.js */ "./src/core/EditorRuntime.js");
+/* harmony import */ var _includes_CustomCodeManager_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../includes/CustomCodeManager.js */ "./src/includes/CustomCodeManager.js");
+/* harmony import */ var _ViewportManager_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./ViewportManager.js */ "./src/core/ViewportManager.js");
+/* harmony import */ var _StudioManager_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./StudioManager.js */ "./src/core/StudioManager.js");
+/* harmony import */ var _CollaborationManager_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./CollaborationManager.js */ "./src/core/CollaborationManager.js");
+/* harmony import */ var _NavigatorManager_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./NavigatorManager.js */ "./src/core/NavigatorManager.js");
+/* harmony import */ var _FinderManager_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./FinderManager.js */ "./src/core/FinderManager.js");
+/* harmony import */ var _CopilotTools_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./CopilotTools.js */ "./src/core/CopilotTools.js");
+/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
+/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
+/* harmony import */ var _styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../styles/canvas.scss?asString */ "./src/styles/canvas.scss?asString");
+/* harmony import */ var _styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../styles/canvas-editor.scss?asString */ "./src/styles/canvas-editor.scss?asString");
+/* harmony import */ var _styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../styles/canvas-magic.scss?asString */ "./src/styles/canvas-magic.scss?asString");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -1522,6 +1523,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
 
 
+
 var CANVAS_BASE_CSS = "\n:root{--ink-color-primary:#6750ff;--ink-color-secondary:#64748b;--ink-color-text:#1f2328;--ink-color-accent:#8b5cf6;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;color:var(--ink-color-text);background:#fff}\n*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{min-height:100vh}.ink-canvas-root{min-height:100vh}\nimg,svg,video,canvas{display:block;max-width:100%}button,input,select,textarea{font:inherit}a{color:inherit}\n.ink-element{position:relative;min-width:0}.ink-editor-overlay,.ink-editor-empty,.ink-editor-root-empty,.ink-editor-context-menu,.ink-editor-drop-line{display:none}\n";
 var EDITOR_CANVAS_CSS = "\nbody.ink-builder-design .ink-editor-overlay{position:absolute;inset:0;z-index:9990;pointer-events:none;display:block}\nbody.ink-builder-design .ink-canvas-root:has(> .ink-element){padding-top:28px}\nbody.ink-builder-design .ink-element:hover>.ink-editor-overlay{box-shadow:0 0 0 1px #a4afb7}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]:hover>.ink-editor-overlay{box-shadow:none}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]:hover>.ink-editor-overlay::after{content:\"\";position:absolute;inset:1px;outline:1px dashed #6d7882}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"].ink-is-selected>.ink-editor-overlay::after{display:none}\nbody.ink-builder-design .ink-editor-toolbar{position:absolute;top:0;right:0;display:flex;height:24px;overflow:hidden;background:#17191c;color:#fff;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;transition:opacity .12s}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-editor-toolbar{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"widget\"].ink-is-selected>.ink-editor-overlay>.ink-editor-toolbar{background:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-element[data-ink-kind=\"widget\"]>.ink-editor-overlay>.ink-editor-toolbar{border-radius:0 0 0 3px}\nbody.ink-builder-design .ink-element[data-ink-kind=\"section\"]>.ink-editor-overlay>.ink-editor-toolbar{top:auto;right:auto;bottom:0;left:0;flex-direction:row-reverse;border-radius:0 5px 0 0;background:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-editor-toolbar{top:auto;right:auto;bottom:0;left:0;flex-direction:row-reverse;border-radius:0 3px 0 0;background:#2a2d31}\nbody.ink-builder-design .ink-element[data-ink-kind=\"container\"]>.ink-editor-overlay{box-shadow:0 0 0 1px #0099ff}\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"container\"]>.ink-editor-overlay{box-shadow:0 0 0 2px #0099ff}\nbody.ink-builder-design .ink-element[data-ink-kind=\"container\"]>.ink-editor-overlay>.ink-editor-toolbar{top:-24px;right:auto;left:50%;height:24px;transform:translateX(-50%);flex-direction:row;border-radius:0;background:#0099ff;color:#17191c;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);padding-inline:8px}\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"section\"]>.ink-editor-overlay>.ink-editor-toolbar,\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-editor-toolbar,\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"container\"]>.ink-editor-overlay>.ink-editor-toolbar{background:#0099ff}\nbody.ink-builder-design .ink-editor-toolbar button{display:flex;width:28px;height:24px;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;pointer-events:auto}\nbody.ink-builder-design .ink-editor-toolbar button:hover{background:rgba(0,0,0,.18)}body.ink-builder-design .ink-editor-toolbar .material-symbols-rounded{font-size:15px}\nbody.ink-builder-design .ink-editor-toolbar .ink-canvas-action-icon{display:block;width:15px;height:15px;stroke:currentColor}\n/* Imported/native nodes keep their authored DOM pristine. Their editor chrome is portalled to\n   the iframe body, so selection and actions behave like ordinary elements without becoming\n   extra children that break captured :first-child/direct-child selectors. */\nbody.ink-builder-design .ink-imported-floating-chrome{position:fixed;z-index:9992;display:block;border:2px solid var(--ink-editor-accent,#0099ff);pointer-events:none}\nbody.ink-builder-design .ink-imported-floating-chrome.is-container{border-color:#0099ff}\nbody.ink-builder-design .ink-imported-floating-chrome>.ink-editor-toolbar{top:-24px;right:0;opacity:1;pointer-events:auto;background:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-imported-floating-chrome.is-container>.ink-editor-toolbar{left:50%;right:auto;padding-inline:8px;transform:translateX(-50%);background:#0099ff;color:#17191c;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%)}\n\n/* The AI at work: what it just built settles in, and what it touched glows once */\nbody.ink-builder-design .ink-ai-enter{animation:ink-ai-enter .55s cubic-bezier(.2,.7,.2,1) both}\nbody.ink-builder-design .ink-ai-touched{outline:2px solid rgba(124,92,255,.85);outline-offset:-2px;animation:ink-ai-glow 1.6s ease-out forwards}\n@keyframes ink-ai-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n@keyframes ink-ai-glow{0%{outline-color:rgba(124,92,255,.95);box-shadow:0 0 0 6px rgba(124,92,255,.16)}70%{outline-color:rgba(124,92,255,.6);box-shadow:0 0 0 0 rgba(124,92,255,0)}100%{outline-color:rgba(124,92,255,0)}}\n@media (prefers-reduced-motion:reduce){body.ink-builder-design .ink-ai-enter{animation:none}body.ink-builder-design .ink-ai-touched{animation-duration:.01s}}\n\n/* Empty frame \u2014 a quiet tinted slot with one clear way to fill it, not a dashed drop zone */\nbody.ink-builder-design .ink-editor-empty,body.ink-builder-design .ink-editor-root-empty{position:relative;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid rgba(124,92,255,.18);background:rgba(124,92,255,.035);color:#8a8f98;font-family:Inter,system-ui,sans-serif;transition:background .15s,border-color .15s}\nbody.ink-builder-design .ink-editor-empty:hover,body.ink-builder-design .ink-editor-root-empty:hover{border-color:rgba(124,92,255,.45);background:rgba(124,92,255,.06)}\nbody.ink-builder-design .ink-editor-root-empty{width:100%;max-width:1160px;min-height:220px;margin:32px auto;padding:40px 16px;border-radius:12px}\nbody.ink-builder-design .ink-editor-empty{width:100%;min-height:72px;padding:14px 12px;border-radius:8px}\nbody.ink-builder-design .ink-empty-actions{display:flex;gap:6px;align-items:center;justify-content:center}\nbody.ink-builder-design .ink-empty-action{display:inline-flex;height:28px;gap:4px;align-items:center;justify-content:center;padding:0 10px 0 8px;border:1px solid rgba(17,24,39,.1);border-radius:999px;background:#fff;color:#374151;font:500 12px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(17,24,39,.06);transition:border-color .15s,color .15s,box-shadow .15s}\nbody.ink-builder-design .ink-empty-action.is-primary{border-color:transparent;background:#7c5cff;color:#fff;box-shadow:0 1px 2px rgba(124,92,255,.3)}\nbody.ink-builder-design .ink-empty-action:hover{border-color:rgba(124,92,255,.5);color:#5b3fe0;box-shadow:0 2px 6px rgba(17,24,39,.08)}\nbody.ink-builder-design .ink-empty-action.is-primary:hover{background:#6a48f5;color:#fff}\nbody.ink-builder-design .ink-empty-action .material-symbols-rounded{font-size:16px}\nbody.ink-builder-design .ink-empty-caption{font-size:11px;line-height:1.4;color:#9aa0a8}\nbody.ink-builder-design .ink-editor-empty .ink-empty-caption{display:none}\n\n/* Structure preset gallery \u2014 a wide visual state, not an overlapping popover */\nbody.ink-builder-design .ink-empty-presets{display:flex;width:100%;max-width:650px;flex-direction:column;gap:14px}\nbody.ink-builder-design .ink-empty-presets[hidden]{display:none}\nbody.ink-builder-design .ink-empty-presets-header{display:flex;gap:8px;align-items:center}\nbody.ink-builder-design .ink-empty-back{display:flex;width:26px;height:26px;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:#a4afb7;cursor:pointer}\nbody.ink-builder-design .ink-empty-back:hover{background:rgba(0,0,0,.06);color:#495157}\nbody.ink-builder-design .ink-empty-back .material-symbols-rounded{font-size:18px}\nbody.ink-builder-design .ink-empty-presets-title{font-size:13px;font-weight:500;color:#495157}\nbody.ink-builder-design .ink-empty-preset-list{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}\nbody.ink-builder-design .ink-empty-preset{display:flex;flex-direction:column;gap:6px;align-items:center;padding:8px 6px;border:0;background:transparent;color:#495157;font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer}\nbody.ink-builder-design .ink-empty-preset:hover{color:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-empty-preset-bars{display:flex;width:88px;height:40px;gap:3px;align-items:stretch}\nbody.ink-builder-design .ink-empty-preset-bars i{display:block;border:1px solid #a4afb7;border-radius:2px;background:#fff;transition:background .15s,border-color .15s}\nbody.ink-builder-design .ink-empty-preset:hover .ink-empty-preset-bars i{border-color:var(--ink-editor-accent,#0099ff);background:color-mix(in srgb,var(--ink-editor-accent,#0099ff) 12%,#fff)}\n\n/* Column resize handles + percentage feedback */\nbody.ink-builder-design .ink-el-column-resize{position:absolute;z-index:2;top:0;bottom:0;width:9px;cursor:col-resize;pointer-events:auto}\nbody.ink-builder-design .ink-el-column-resize.is-e{right:-5px}\nbody.ink-builder-design .ink-el-column-resize.is-w{left:-5px}\nbody.ink-builder-design .ink-el-column-resize::after{content:\"\";position:absolute;top:0;bottom:0;left:50%;width:2px;background:transparent;transition:background .15s}\nbody.ink-builder-design .ink-element:hover>.ink-editor-overlay .ink-el-column-resize::after,body.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay .ink-el-column-resize::after{background:rgba(255,255,255,.7)}\nbody.ink-builder-design .ink-el-column-percent{position:fixed;z-index:9999;padding:4px 8px;border-radius:5px;background:#2c2c2c;color:#fff;font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .12s;transform:translate(-50%,-100%)}\n\n/* Drag & drop indicators */\nbody.ink-builder-design .ink-element[data-ink-drop-position=\"inside\"]{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-imported-element[data-ink-drop-position=\"inside\"]{outline:2px solid var(--ink-editor-accent,#0099ff);outline-offset:-2px}\nbody.ink-builder-design .ink-element[data-ink-drop-position=\"inside\"].ink-el-columns>*,body.ink-builder-design .ink-el-columns[data-ink-drop-position=\"inside\"]{box-shadow:none}\nbody.ink-builder-design [data-ink-drop-position=\"before\"]{box-shadow:inset 0 4px 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design [data-ink-drop-position=\"before\"][data-ink-drop-axis=\"row\"]{box-shadow:inset 4px 0 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design [data-ink-drop-position=\"after\"]{box-shadow:inset 0 -4px 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design [data-ink-drop-position=\"after\"][data-ink-drop-axis=\"row\"]{box-shadow:inset -4px 0 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-editor-drop-line{position:absolute;z-index:9995;display:block;background:var(--ink-editor-accent,#0099ff);pointer-events:none;border-radius:2px}\nbody.ink-builder-design .ink-editor-drop-line.is-before{top:0;left:0;right:0;height:4px}\nbody.ink-builder-design .ink-editor-drop-line.is-after{bottom:0;left:0;right:0;height:4px}\n\nbody.ink-builder-design .ink-editor-context-menu{position:fixed;z-index:10000;display:flex;width:180px;flex-direction:column;padding:5px 0;border:1px solid #d5dadf;border-radius:5px;background:#fff;box-shadow:0 2px 15px rgba(0,0,0,.2);font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;color:#495157}\nbody.ink-builder-design .ink-editor-context-menu button{display:flex;gap:10px;align-items:center;padding:8px 14px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}\nbody.ink-builder-design .ink-editor-context-menu button:hover{background:#f1f3f5;color:var(--ink-editor-accent,#0099ff)}body.ink-builder-design .ink-editor-context-menu button:disabled{opacity:.4;cursor:not-allowed}body.ink-builder-design .ink-editor-context-menu span.material-symbols-rounded{font-size:16px}\nbody.ink-builder-design .ink-editor-inline-toolbar{position:absolute;z-index:9996;display:flex;top:calc(100% + 2px);left:0;padding:2px;border-radius:3px;background:#26292c;color:#fff;pointer-events:auto;box-shadow:0 2px 10px rgba(0,0,0,.2)}\nbody.ink-builder-design .ink-editor-inline-toolbar button{display:flex;width:26px;height:26px;align-items:center;justify-content:center;border:0;border-radius:3px;background:transparent;color:#fff;font-size:12px;cursor:pointer}\nbody.ink-builder-design .ink-editor-inline-toolbar button:hover{background:rgba(255,255,255,.15)}\n\nbody.ink-builder-design .ink-element[data-ink-hidden].ink-is-selected>.ink-editor-overlay::after{display:none}\n\n/* Rotate handle \u2014 a drag knob above the selection, Framer-style. Revealed only when the\n   element is selected and never in Preview. The stem connects the knob to the selection. */\nbody.ink-builder-design .ink-rotate-handle{position:absolute;left:50%;top:-32px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink-editor-accent,#0099ff);border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none;opacity:0;cursor:-webkit-grab;cursor:grab;transition:opacity .12s}\nbody.ink-builder-design .ink-rotate-handle::before{content:\"\";position:absolute;left:50%;bottom:-8px;width:1px;height:8px;background:var(--ink-editor-accent,#0099ff);transform:translateX(-50%)}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-rotate-handle{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-rotate-handle{display:none}\nbody.ink-builder-design .ink-rotate-tooltip{position:fixed;z-index:10000;transform:translate(-50%,calc(-100% - 8px));padding:2px 5px;border-radius:3px;background:#17191c;color:#fff;font:10px/14px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.22)}\n/* Resize handles \u2014 corner squares and edge bars, shown on selection */\nbody.ink-builder-design .ink-resize-handle{position:absolute;pointer-events:none;opacity:0;transition:opacity .12s}\nbody.ink-builder-design .ink-resize-handle.is-corner{width:7px;height:7px;background:#fff;border:1.5px solid var(--ink-editor-accent,#0099ff);z-index:9991}\nbody.ink-builder-design .ink-resize-handle.is-edge{background:var(--ink-editor-accent,#0099ff);z-index:9991}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"n\"],body.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"s\"]{left:20%;right:20%;height:4px;border-radius:2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"e\"],body.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"w\"]{top:20%;bottom:20%;width:4px;border-radius:2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"n\"]{top:-2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"s\"]{bottom:-2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"e\"]{right:-2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"w\"]{left:-2px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"nw\"]{top:-4px;left:-4px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"ne\"]{top:-4px;right:-4px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"se\"]{bottom:-4px;right:-4px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"sw\"]{bottom:-4px;left:-4px}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-resize-handle{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-resize-handle{display:none}\n/* Radius handle \u2014 drag knob inset from the top-right corner, Framer-style.\n   Offset inward to avoid colliding with the NE resize handle. */\nbody.ink-builder-design .ink-radius-handle{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--ink-editor-accent,#0099ff);border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2);pointer-events:none;opacity:0;cursor:crosshair;z-index:9991;transition:opacity .12s}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-radius-handle{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-radius-handle{display:none}\nbody.ink-builder-design.ink-is-resizing,body.ink-builder-design.ink-is-resizing *{cursor:inherit!important;user-select:none!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"nw\"]{cursor:nwse-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"ne\"]{cursor:nesw-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"se\"]{cursor:nwse-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"sw\"]{cursor:nesw-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"n\"],body.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"s\"]{cursor:ns-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"e\"],body.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"w\"]{cursor:ew-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-radius-handle{cursor:crosshair!important}\nbody.ink-builder-design .ink-resize-tooltip{position:fixed;z-index:10000;transform:translate(-50%,calc(-100% - 8px));padding:2px 5px;border-radius:3px;background:#17191c;color:#fff;font:10px/14px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.22)}\nbody.ink-builder-design.ink-is-rotating,body.ink-builder-design.ink-is-rotating *{cursor:grabbing!important;user-select:none!important}\n\n/* Hidden + locked element states (Phase 4 navigator toggles) */\nbody.ink-builder-design .ink-element[data-ink-hidden]{opacity:.4}\nbody.ink-builder-design .ink-element[data-ink-hidden]>.ink-editor-overlay{box-shadow:inset 0 0 0 1px dashed #6d7882}\nbody.ink-builder-design .ink-element[data-ink-hidden]>.ink-editor-overlay::after{content:\"hidden\";position:absolute;top:2px;left:2px;padding:1px 5px;border-radius:2px;background:rgba(84,89,95,.85);color:#fff;font:9px/12px Inter,ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px}\nbody.ink-builder-design .ink-editor-overlay.is-locked{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.04) 0 6px,transparent 6px 12px)}\nbody.ink-builder-design .ink-editor-overlay.is-locked::after{content:\"lock\";font-family:\"Material Symbols Rounded\";position:absolute;right:2px;bottom:2px;font-size:15px;color:#6d7882}\nbody.ink-builder-design .ink-element[data-ink-locked]{cursor:not-allowed}\nbody.ink-builder-design.ink-is-position-dragging,body.ink-builder-design.ink-is-position-dragging *{cursor:grabbing!important;user-select:none!important}\nbody.ink-builder-design .ink-element.ink-is-position-dragging>.ink-editor-overlay{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design.ink-is-drawing-frame,body.ink-builder-design.ink-is-drawing-frame *{cursor:crosshair!important;user-select:none!important}\nbody.ink-builder-design .ink-frame-draw-preview{position:fixed;z-index:10001;border:1px solid #55b7ff;background:rgba(85,183,255,.12);pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.75) inset}\nbody.ink-builder-design .ink-marquee-selection{position:fixed;z-index:10001;border:1px solid var(--ink-editor-accent,#0099ff);background:color-mix(in srgb,var(--ink-editor-accent,#0099ff) 14%,transparent);pointer-events:none}\nbody.ink-builder-design .ink-position-tooltip{position:fixed;z-index:10000;transform:translate(-50%,calc(-100% - 8px));padding:3px 7px;border-radius:4px;background:#17191c;color:#fff;font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.28)}\nbody.ink-builder-design .ink-snap-guide{position:fixed;z-index:9998;background:#ff4ec7;pointer-events:none}\nbody.ink-builder-design .ink-snap-guide.is-vertical{width:1px}\nbody.ink-builder-design .ink-snap-guide.is-horizontal{height:1px}\nbody.ink-builder-design .ink-snap-guide.is-parent-center{background:#55b7ff}\nbody.ink-builder-design .ink-distance-measure{position:fixed;z-index:9999;color:#ff4ec7;pointer-events:none}\nbody.ink-builder-design .ink-distance-measure.is-horizontal{height:1px;border-top:1px solid currentColor}\nbody.ink-builder-design .ink-distance-measure.is-vertical{width:1px;border-left:1px solid currentColor}\nbody.ink-builder-design .ink-distance-measure::before,body.ink-builder-design .ink-distance-measure::after{content:\"\";position:absolute;background:currentColor}\nbody.ink-builder-design .ink-distance-measure.is-horizontal::before,body.ink-builder-design .ink-distance-measure.is-horizontal::after{top:-3px;width:1px;height:7px}\nbody.ink-builder-design .ink-distance-measure.is-horizontal::before{left:0}body.ink-builder-design .ink-distance-measure.is-horizontal::after{right:0}\nbody.ink-builder-design .ink-distance-measure.is-vertical::before,body.ink-builder-design .ink-distance-measure.is-vertical::after{left:-3px;width:7px;height:1px}\nbody.ink-builder-design .ink-distance-measure.is-vertical::before{top:0}body.ink-builder-design .ink-distance-measure.is-vertical::after{bottom:0}\nbody.ink-builder-design .ink-distance-measure span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:1px 4px;border-radius:3px;background:#17191c;color:#fff;font:10px/14px Inter,ui-sans-serif,system-ui,sans-serif;white-space:nowrap}\n";
 var BuilderV2 = /*#__PURE__*/function () {
@@ -1539,7 +1541,7 @@ var BuilderV2 = /*#__PURE__*/function () {
     this.runtime = null;
     this.pendingDevice = 'desktop';
     this.siteParts = options.siteParts || {};
-    this.customCode = new _includes_CustomCodeManager_js__WEBPACK_IMPORTED_MODULE_2__["default"](this, {
+    this.customCode = new _includes_CustomCodeManager_js__WEBPACK_IMPORTED_MODULE_3__["default"](this, {
       css: options.customCss || '',
       js: options.customJs || ''
     });
@@ -1599,14 +1601,14 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "syncSiteComponents",
     value: function syncSiteComponents() {
-      var unshared = (0,_components_js__WEBPACK_IMPORTED_MODULE_17__.syncWithSite)(this.runtime.document.data, (0,_components_js__WEBPACK_IMPORTED_MODULE_17__.siteComponentsFromHost)());
+      var unshared = (0,_components_js__WEBPACK_IMPORTED_MODULE_18__.syncWithSite)(this.runtime.document.data, (0,_components_js__WEBPACK_IMPORTED_MODULE_18__.siteComponentsFromHost)());
       this.runtime.document.reindex();
       return unshared;
     }
   }, {
     key: "migrateInstalledDesignCss",
     value: function migrateInstalledDesignCss() {
-      var _extractInstalledDesi = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.extractInstalledDesignCss)(this.customCode.getCss()),
+      var _extractInstalledDesi = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.extractInstalledDesignCss)(this.customCode.getCss()),
         css = _extractInstalledDesi.css,
         tokens = _extractInstalledDesi.tokens;
       if (!tokens) return;
@@ -1643,7 +1645,7 @@ var BuilderV2 = /*#__PURE__*/function () {
                 children: []
               };
               store = this.hydrateSiteParts(sourceStore);
-              this.runtime = new _EditorRuntime_js__WEBPACK_IMPORTED_MODULE_1__["default"](store);
+              this.runtime = new _EditorRuntime_js__WEBPACK_IMPORTED_MODULE_2__["default"](store);
               this.migrateInstalledDesignCss();
               this.migrateArchetypeLayers();
               unsharedComponents = this.syncSiteComponents();
@@ -1663,23 +1665,25 @@ var BuilderV2 = /*#__PURE__*/function () {
               unsharedComponents.forEach(function (id) {
                 return _this2.runtime.publishComponent(id);
               });
+              this.commands = (0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.createCommands)(this);
+              this.runtime.commands = this.commands;
               this.initHotkeys();
-              this.navigator = new _NavigatorManager_js__WEBPACK_IMPORTED_MODULE_6__["default"](this.runtime).mount();
+              this.navigator = new _NavigatorManager_js__WEBPACK_IMPORTED_MODULE_7__["default"](this.runtime).mount();
               this.navigator.onVisibilityChange = function (open) {
                 var button = document.querySelector('#structureButton');
                 if (button) button.classList.toggle('is-active', open);
               };
-              this.finder = new _FinderManager_js__WEBPACK_IMPORTED_MODULE_7__["default"](this.runtime).mount();
-              this.studio = new _StudioManager_js__WEBPACK_IMPORTED_MODULE_4__["default"](this).mount();
+              this.finder = new _FinderManager_js__WEBPACK_IMPORTED_MODULE_8__["default"](this.runtime).mount();
+              this.studio = new _StudioManager_js__WEBPACK_IMPORTED_MODULE_5__["default"](this).mount();
               this.runtime.events.on('components:error', function (_ref) {
                 var message = _ref.message;
                 return _this2.studio.showSaveError(new Error("Component not shared with the site: ".concat(message)));
               });
-              if (this.options.collaboration) this.collaboration = new _CollaborationManager_js__WEBPACK_IMPORTED_MODULE_5__["default"](this, this.options.collaboration).mount();
-              this.copilotTools = (0,_CopilotTools_js__WEBPACK_IMPORTED_MODULE_8__.createCopilotTools)(this.runtime, this);
-              this.convertForms = _convertForms_js__WEBPACK_IMPORTED_MODULE_0__.convertForms;
+              if (this.options.collaboration) this.collaboration = new _CollaborationManager_js__WEBPACK_IMPORTED_MODULE_6__["default"](this, this.options.collaboration).mount();
+              this.copilotTools = (0,_CopilotTools_js__WEBPACK_IMPORTED_MODULE_9__.createCopilotTools)(this.runtime, this);
+              this.convertForms = _convertForms_js__WEBPACK_IMPORTED_MODULE_1__.convertForms;
               this.formProblems = function () {
-                return (0,_convertForms_js__WEBPACK_IMPORTED_MODULE_0__.formProblems)(_this2.runtime.document.data.children);
+                return (0,_convertForms_js__WEBPACK_IMPORTED_MODULE_1__.formProblems)(_this2.runtime.document.data.children);
               };
               // One entry point for both the Elements library and section drag & drop, so a dropped
               // section and a clicked one are the same operation.
@@ -1712,9 +1716,13 @@ var BuilderV2 = /*#__PURE__*/function () {
               this.save = typeof window.saveToInkwell === 'function' ? window.saveToInkwell.bind(window) : null;
               this.setMode('design');
               this.setDevice(this.pendingDevice);
+              this.noteGesture = this.noteGesture.bind(this);
+              [document, this.iframeDoc].forEach(function (owner) {
+                return owner.addEventListener('keydown', _this2.noteGesture, true);
+              });
               document.addEventListener('keydown', this.onKeyDown);
               callback === null || callback === void 0 || callback();
-            case 38:
+            case 42:
             case "end":
               return _context.stop();
           }
@@ -1736,14 +1744,14 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.mainContainer.appendChild(this.iframe);
       this.iframeDoc = this.iframe.contentDocument;
       this.iframeDoc.open();
-      this.iframeDoc.write("<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded\"><style id=\"ink-canvas-base\">".concat(CANVAS_BASE_CSS, "</style><style id=\"ink-site-styles\">").concat(this.options.siteStylesCss || '', "</style><style id=\"ink-canvas-styles\">").concat(_styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_14__, "</style><style id=\"ink-magic-canvas-styles\">").concat(_styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_16__, "</style><style id=\"ink-editor-canvas-styles\">").concat(EDITOR_CANVAS_CSS).concat(_styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_15__, "</style></head><body><main class=\"ink-canvas-root\" data-ink-canvas-root></main></body></html>"));
+      this.iframeDoc.write("<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded\"><style id=\"ink-canvas-base\">".concat(CANVAS_BASE_CSS, "</style><style id=\"ink-site-styles\">").concat(this.options.siteStylesCss || '', "</style><style id=\"ink-canvas-styles\">").concat(_styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_15__, "</style><style id=\"ink-magic-canvas-styles\">").concat(_styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_17__, "</style><style id=\"ink-editor-canvas-styles\">").concat(EDITOR_CANVAS_CSS).concat(_styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_16__, "</style></head><body><main class=\"ink-canvas-root\" data-ink-canvas-root></main></body></html>"));
       this.iframeDoc.close();
-      this.canvasIconObserver = (0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_13__.installLucideIcons)(this.iframeDoc, {
+      this.canvasIconObserver = (0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_14__.installLucideIcons)(this.iframeDoc, {
         filter: function filter(icon) {
           return Boolean(icon.closest('.ink-editor-toolbar, .ink-editor-context-menu, .ink-editor-empty, .ink-empty-action, .ink-empty-back, .ink-lightbox'));
         }
       });
-      this.viewport = new _ViewportManager_js__WEBPACK_IMPORTED_MODULE_3__["default"](this).mount(this.mainContainer);
+      this.viewport = new _ViewportManager_js__WEBPACK_IMPORTED_MODULE_4__["default"](this).mount(this.mainContainer);
       this.canvasRoot = this.iframeDoc.querySelector('[data-ink-canvas-root]');
       this.canvasRoot.addEventListener('click', function (event) {
         var _this3$runtime;
@@ -1909,80 +1917,62 @@ var BuilderV2 = /*#__PURE__*/function () {
       });
       sidebar.append(resizer, collapse);
     }
+
+    // Escape first ends whatever gesture is in progress. The gesture's own listener has already
+    // cleared itself by the time the shortcut runs, so remember that there was one.
+  }, {
+    key: "noteGesture",
+    value: function noteGesture(event) {
+      var _this$runtime2, _this$runtime3;
+      if (event.key !== 'Escape') return;
+      var drag = (_this$runtime2 = this.runtime) === null || _this$runtime2 === void 0 ? void 0 : _this$runtime2.dragDrop;
+      this.escapedGesture = Boolean(drag && (drag.positionDrag || drag.rotateDrag || drag.resizeDrag || drag.radiusDrag || drag.frameDraw || drag.marquee) || ((_this$runtime3 = this.runtime) === null || _this$runtime3 === void 0 ? void 0 : _this$runtime3.selection.pendingPick));
+    }
   }, {
     key: "onKeyDown",
     value: function onKeyDown(event) {
-      var _event$target, _event$target2, _event$target2$closes, _this$studio2, _event$target3;
+      var _event$target, _event$target2, _event$target2$closes, _event$target3, _event$target$closest, _event$target4;
       if (event.defaultPrevented) return;
+      var key = (0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.keyOf)(event);
       var editable = ((_event$target = event.target) === null || _event$target === void 0 ? void 0 : _event$target.isContentEditable) || ((_event$target2 = event.target) === null || _event$target2 === void 0 || (_event$target2$closes = _event$target2.closest) === null || _event$target2$closes === void 0 ? void 0 : _event$target2$closes.call(_event$target2, 'input,textarea,select,[role="textbox"],.CodeMirror'));
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
-        var _this$studio;
-        event.preventDefault();
-        (_this$studio = this.studio) === null || _this$studio === void 0 || _this$studio.saveDraft();
-        return;
-      }
-      if (editable) return;
-      if ((_this$studio2 = this.studio) !== null && _this$studio2 !== void 0 && _this$studio2.onKeyDown(event)) return;
-      if (event.key === 'Escape' && this.hotkeys && !this.hotkeys.hidden) {
+      if (editable && key !== 'mod+s') return;
+      if (key === 'escape' && !this.hotkeys.hidden) {
         event.preventDefault();
         this.hotkeys.hidden = true;
         return;
       }
-      if (event.key === '?' && !event.ctrlKey && !event.metaKey && !event.altKey) {
-        event.preventDefault();
-        this.toggleHotkeys();
+      if (!this.finder.dialog.hidden || !this.hotkeys.hidden && key !== '?') return;
+      var command = (0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.matchCommand)(this.commands, key);
+      if (this.mode !== 'design') {
+        // Escape leaves the preview, as it does everywhere else.
+        var run = key === 'escape' ? function () {
+          var _window$toggleDesignM, _window;
+          return (_window$toggleDesignM = (_window = window).toggleDesignMode) === null || _window$toggleDesignM === void 0 ? void 0 : _window$toggleDesignM.call(_window);
+        } : command !== null && command !== void 0 && command.anywhere ? command.run : null;
+        if (run) {
+          event.preventDefault();
+          run();
+        }
         return;
       }
-      var commandKey = event.ctrlKey || event.metaKey;
-      if (commandKey && event.key.toLowerCase() === 'k') {
+      // A focused panel button keeps its own keys: Return presses it, Tab moves on.
+      var onControl = ((_event$target3 = event.target) === null || _event$target3 === void 0 ? void 0 : _event$target3.ownerDocument) === document && ((_event$target$closest = (_event$target4 = event.target).closest) === null || _event$target$closest === void 0 ? void 0 : _event$target$closest.call(_event$target4, 'button,a,summary,[tabindex]'));
+      if (onControl && /^(shift\+)?(enter|tab|space|arrow.*)$/.test(key)) return;
+      if (key === 'escape') {
         event.preventDefault();
-        this.finder.toggle();
-        return;
-      }
-      var tag = (_event$target3 = event.target) === null || _event$target3 === void 0 || (_event$target3 = _event$target3.tagName) === null || _event$target3 === void 0 ? void 0 : _event$target3.toLowerCase();
-      if (['input', 'textarea', 'select'].includes(tag)) return;
-      if (this.mode !== 'design') return;
-      if (commandKey && event.key.toLowerCase() === 'z') {
-        event.preventDefault();
-        event.shiftKey ? this.runtime.history.redo() : this.runtime.history.undo();
-      } else if (commandKey && event.key.toLowerCase() === 'y') {
-        event.preventDefault();
-        this.runtime.history.redo();
-      } else if (commandKey && event.key.toLowerCase() === 'd' && this.runtime.selection.selectedId) {
-        event.preventDefault();
-        this.runtime.duplicate(this.runtime.selection.selectedId);
-      } else if (commandKey && event.altKey && event.key.toLowerCase() === 'g') {
-        event.preventDefault();
-        this.runtime.frameSelection();
-      } else if (commandKey && event.key.toLowerCase() === 'g') {
-        event.preventDefault();
-        if (event.shiftKey) this.runtime.ungroup();else this.runtime.groupSelection();
-      } else if (commandKey && event.key.toLowerCase() === 'c' && this.runtime.selection.selectedId) {
-        if (event.shiftKey) {
-          event.preventDefault();
-          this.runtime.copyStyles(this.runtime.selection.selectedId);
-        } else {
-          event.preventDefault();
-          this.runtime.copy(this.runtime.selection.selectedId);
+        if (this.escapedGesture) {
+          this.escapedGesture = false;
+          return;
         }
-      } else if (commandKey && event.key.toLowerCase() === 'v') {
-        if (event.shiftKey) {
-          event.preventDefault();
-          this.runtime.pasteStyles(this.runtime.selection.selectedId);
-        } else {
-          event.preventDefault();
-          this.runtime.paste(this.runtime.selection.selectedId);
+        if (this.studio.tool !== 'select') {
+          this.studio.setTool('select');
+          return;
         }
-      } else if (commandKey && event.key.toLowerCase() === 's') {
-        var _this$save;
-        event.preventDefault();
-        (_this$save = this.save) === null || _this$save === void 0 || _this$save.call(this);
-      } else if (event.key === 'Escape') {
-        this.runtime.selection.clear();
-      } else if ((event.key === 'Delete' || event.key === 'Backspace') && this.runtime.selection.selectedId) {
-        event.preventDefault();
-        this.runtime.removeMany(this.runtime.selection.selectedIds);
       }
+      if (this.studio.onKeyDown(event, key)) return;
+      if (!command || !command.when()) return;
+      event.preventDefault();
+      if (!event.repeat || ['undo', 'redo', 'zoom-in', 'zoom-out', 'next-sibling', 'previous-sibling', 'forward', 'backward'].includes(command.id)) command.run();
     }
   }, {
     key: "initHotkeys",
@@ -1991,13 +1981,25 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.hotkeys = document.createElement('div');
       this.hotkeys.className = 'ink-hotkeys';
       this.hotkeys.hidden = true;
-      var shortcuts = [['⌘/Ctrl + K', 'Open the finder'], ['?', 'Show keyboard shortcuts'], ['⌘/Ctrl + Z', 'Undo'], ['⌘/Ctrl + Shift + Z / Ctrl + Y', 'Redo'], ['⌘/Ctrl + G', 'Group selected sibling layers'], ['⌘/Ctrl + Shift + G', 'Ungroup selected group'], ['⌥ + ⌘/Ctrl + G', 'Frame selected sibling layers'], ['⌘/Ctrl + D', 'Duplicate selection'], ['⌘/Ctrl + C', 'Copy element'], ['⌘/Ctrl + V', 'Paste element'], ['⌘/Ctrl + Shift + C', 'Copy styles'], ['⌘/Ctrl + Shift + V', 'Paste styles'], ['⌘/Ctrl + S', 'Save draft'], ['V / H', 'Select / pan'], ['Space + drag', 'Pan canvas temporarily'], ['Arrow / Shift + Arrow', 'Nudge positioned layers 1 / 10 px'], ['F / T / I', 'Frame / text / insert'], ['Shift + 1 / Shift + 2', 'Fit canvas / zoom to selection'], ['+ / − / 0', 'Zoom in / out / actual size'], ['Delete / Backspace', 'Delete selection'], ['Shift / ⌘ + click', 'Multi-select'], ['Double-click text', 'Inline edit'], ['Escape', 'Deselect / close']];
-      this.hotkeys.innerHTML = "<div class=\"ink-hotkeys-surface\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Keyboard shortcuts\"><header><strong>Keyboard shortcuts</strong><button type=\"button\" data-close aria-label=\"Close\">\xD7</button></header><dl>".concat(shortcuts.map(function (_ref10) {
+      var row = function row(keys, label) {
+        return "<div><dt>".concat(label, "</dt><dd>").concat(keys.map(function (key) {
+          return "<kbd>".concat(key, "</kbd>");
+        }).join(''), "</dd></div>");
+      };
+      var gestures = [[['Double-click'], 'Edit text'], [['⇧ click'], 'Select several'], [['⌥ drag'], 'Duplicate while moving'], [['Space drag'], 'Pan the canvas'], [["".concat((0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.displayKey)('mod+scroll').replace('SCROLL', ' scroll'))], 'Zoom'], [['Arrows'], 'Move 1 px, or reorder in a stack'], [['⇧ arrows'], 'Move 10 px'], [['1 – 9, 0'], 'Opacity 10 – 90%, 100%']];
+      var groups = _editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.GROUPS.map(function (group) {
+        return "<section><h3>".concat(group, "</h3><dl>").concat(_this6.commands.filter(function (command) {
+          return command.group === group && command.keys.length;
+        }).map(function (command) {
+          return row([(0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.displayKey)(command.keys[0])], command.name || (0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.labelOf)(command));
+        }).join(''), "</dl></section>");
+      }).join('');
+      this.hotkeys.innerHTML = "<div class=\"ink-hotkeys-surface\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Keyboard shortcuts\"><header><strong>Keyboard shortcuts</strong><small>The keys you know from Framer and Figma</small><button type=\"button\" data-close aria-label=\"Close\">\xD7</button></header><div class=\"ink-hotkeys-groups\"><div class=\"ink-hotkeys-columns\"><section><h3>Mouse</h3><dl>".concat(gestures.map(function (_ref10) {
         var _ref11 = _slicedToArray(_ref10, 2),
           keys = _ref11[0],
-          action = _ref11[1];
-        return "<div><dt><kbd>".concat(keys, "</kbd></dt><dd>").concat(action, "</dd></div>");
-      }).join(''), "</dl><p>History is available from the toolbar and <kbd>\u2318/Ctrl + Z</kbd>.</p></div>");
+          label = _ref11[1];
+        return row(keys, label);
+      }).join(''), "</dl></section>").concat(groups, "</div></div></div>");
       this.hotkeys.addEventListener('pointerdown', function (event) {
         if (event.target === _this6.hotkeys) _this6.hotkeys.hidden = true;
       });
@@ -2080,7 +2082,7 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "setMode",
     value: function setMode(mode) {
-      var _this$runtime2, _this$customCode, _this$runtime3;
+      var _this$runtime4, _this$customCode, _this$runtime5;
       var previous = this.mode;
       this.mode = mode === 'design' ? 'design' : 'preview';
       if (previous === 'design' && this.mode === 'preview') this.designCamera = {
@@ -2094,12 +2096,12 @@ var BuilderV2 = /*#__PURE__*/function () {
       // Custom/imported runtime code is a preview/publish capability. Framework hydration in
       // Design mode can replace builder-owned nodes and silently remove IDs/listeners. Repaint
       // from the store when returning from Preview, then keep only CSS active while editing.
-      if (this.mode === 'design' && previous === 'preview') (_this$runtime2 = this.runtime) === null || _this$runtime2 === void 0 || (_this$runtime2 = _this$runtime2.canvas) === null || _this$runtime2 === void 0 || _this$runtime2.render();
+      if (this.mode === 'design' && previous === 'preview') (_this$runtime4 = this.runtime) === null || _this$runtime4 === void 0 || (_this$runtime4 = _this$runtime4.canvas) === null || _this$runtime4 === void 0 || _this$runtime4.render();
       (_this$customCode = this.customCode) === null || _this$customCode === void 0 || _this$customCode.inject(this.iframeDoc, {
         executeJs: this.mode === 'preview'
       });
       document.body.classList.toggle('ink-studio-preview', this.mode === 'preview');
-      (_this$runtime3 = this.runtime) === null || _this$runtime3 === void 0 || _this$runtime3.events.emit('editor:mode', {
+      (_this$runtime5 = this.runtime) === null || _this$runtime5 === void 0 || _this$runtime5.events.emit('editor:mode', {
         mode: this.mode
       });
       if (previous === 'preview' && this.mode === 'design' && this.designCamera) {
@@ -2142,12 +2144,12 @@ var BuilderV2 = /*#__PURE__*/function () {
         content = _ref12.content,
         media = _ref12.media,
         sticky = _ref12.sticky;
-      var definition = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_10__.archetype)(name);
+      var definition = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_11__.archetype)(name);
       if (!definition) throw new TypeError("Unknown section \"".concat(name, "\"."));
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_11__.isArchetypeHidden)(name)) throw new TypeError("Section \"".concat(name, "\" is not available on this site."));
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isArchetypeHidden)(name)) throw new TypeError("Section \"".concat(name, "\" is not available on this site."));
       var runtime = this.runtime;
-      var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.tokensFromPageSettings)(runtime.document.data.settings);
-      var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_10__.buildSection)(name, {
+      var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.tokensFromPageSettings)(runtime.document.data.settings);
+      var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_11__.buildSection)(name, {
         variant: variant,
         content: content || {},
         media: media,
@@ -2162,7 +2164,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       // drop re-targets, so a drop never silently disappears.
       var probe = runtime.create('section', {});
       while (parent && !runtime.elements.accepts(parent, probe)) parent = runtime.document.parentOf(parent.id);
-      var node = (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_12__.materializeSpec)(runtime, built.spec, parent);
+      var node = (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_13__.materializeSpec)(runtime, built.spec, parent);
       var insertion = {
         parentId: ((_parent = parent) === null || _parent === void 0 ? void 0 : _parent.id) || null,
         index: index == null ? parent ? ((_parent$children = parent.children) === null || _parent$children === void 0 ? void 0 : _parent$children.length) || 0 : runtime.document.data.children.length : index
@@ -2170,7 +2172,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       // The design system rides in page settings (compiled by StyleEngine), in the same undoable
       // step, so a section dropped into an empty page cannot render unstyled and undo removes both.
       var settingsBefore = structuredClone(runtime.document.data.settings);
-      var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.designSystemPatch)(settingsBefore, tokens);
+      var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_10__.designSystemPatch)(settingsBefore, tokens);
       runtime.history.execute({
         label: "Add ".concat(definition.label, " section"),
         "do": function _do() {
@@ -2193,8 +2195,8 @@ var BuilderV2 = /*#__PURE__*/function () {
         archetype: name,
         variant: built.variant,
         role: built.role,
-        nodes: (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_12__.specNodeCount)(built.spec),
-        sectionClass: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_10__.sectionClass)(name)
+        nodes: (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_13__.specNodeCount)(built.spec),
+        sectionClass: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_11__.sectionClass)(name)
       };
     }
   }, {
@@ -2378,7 +2380,7 @@ var BuilderV2 = /*#__PURE__*/function () {
     key: "getSiteParts",
     value: function getSiteParts() {
       var _this13 = this,
-        _this$runtime4;
+        _this$runtime6;
       var parts = {};
       var _visit2 = function visit(node) {
         var _node$settings6;
@@ -2387,7 +2389,7 @@ var BuilderV2 = /*#__PURE__*/function () {
         }
         (node.children || []).forEach(_visit2);
       };
-      (((_this$runtime4 = this.runtime) === null || _this$runtime4 === void 0 || (_this$runtime4 = _this$runtime4.serialize()) === null || _this$runtime4 === void 0 ? void 0 : _this$runtime4.children) || []).forEach(_visit2);
+      (((_this$runtime6 = this.runtime) === null || _this$runtime6 === void 0 || (_this$runtime6 = _this$runtime6.serialize()) === null || _this$runtime6 === void 0 ? void 0 : _this$runtime6.children) || []).forEach(_visit2);
       return parts;
     }
   }, {
@@ -2505,20 +2507,35 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "destroy",
     value: function destroy() {
-      var _this$collaboration, _this$breakpoints, _this$studio3, _this$viewport2, _this$iframeDoc, _this$canvasIconObser, _this$finder, _this$navigator, _this$runtime5, _this$runtime6, _this$runtime7, _this$runtime8;
+      var _this15 = this,
+        _this$collaboration,
+        _this$breakpoints,
+        _this$studio,
+        _this$viewport2,
+        _this$iframeDoc,
+        _this$canvasIconObser,
+        _this$finder,
+        _this$navigator,
+        _this$runtime7,
+        _this$runtime8,
+        _this$runtime9,
+        _this$runtime10;
+      [document, this.iframeDoc].forEach(function (owner) {
+        return owner === null || owner === void 0 ? void 0 : owner.removeEventListener('keydown', _this15.noteGesture, true);
+      });
       (_this$collaboration = this.collaboration) === null || _this$collaboration === void 0 || _this$collaboration.destroy();
       (_this$breakpoints = this.breakpoints) === null || _this$breakpoints === void 0 || _this$breakpoints.destroy();
-      (_this$studio3 = this.studio) === null || _this$studio3 === void 0 || _this$studio3.destroy();
+      (_this$studio = this.studio) === null || _this$studio === void 0 || _this$studio.destroy();
       (_this$viewport2 = this.viewport) === null || _this$viewport2 === void 0 || (_this$viewport2 = _this$viewport2.resizeObserver) === null || _this$viewport2 === void 0 || _this$viewport2.disconnect();
       document.removeEventListener('keydown', this.onKeyDown);
       (_this$iframeDoc = this.iframeDoc) === null || _this$iframeDoc === void 0 || _this$iframeDoc.removeEventListener('keydown', this.onKeyDown);
       (_this$canvasIconObser = this.canvasIconObserver) === null || _this$canvasIconObser === void 0 || _this$canvasIconObser.disconnect();
       (_this$finder = this.finder) === null || _this$finder === void 0 || _this$finder.destroy();
       (_this$navigator = this.navigator) === null || _this$navigator === void 0 || _this$navigator.destroy();
-      (_this$runtime5 = this.runtime) === null || _this$runtime5 === void 0 || (_this$runtime5 = _this$runtime5.contextMenu) === null || _this$runtime5 === void 0 || _this$runtime5.destroy();
-      (_this$runtime6 = this.runtime) === null || _this$runtime6 === void 0 || _this$runtime6.canvas.destroy();
-      (_this$runtime7 = this.runtime) === null || _this$runtime7 === void 0 || (_this$runtime7 = _this$runtime7.panel) === null || _this$runtime7 === void 0 || _this$runtime7.destroy();
-      (_this$runtime8 = this.runtime) === null || _this$runtime8 === void 0 || (_this$runtime8 = _this$runtime8.settingsPanel) === null || _this$runtime8 === void 0 || _this$runtime8.destroy();
+      (_this$runtime7 = this.runtime) === null || _this$runtime7 === void 0 || (_this$runtime7 = _this$runtime7.contextMenu) === null || _this$runtime7 === void 0 || _this$runtime7.destroy();
+      (_this$runtime8 = this.runtime) === null || _this$runtime8 === void 0 || _this$runtime8.canvas.destroy();
+      (_this$runtime9 = this.runtime) === null || _this$runtime9 === void 0 || (_this$runtime9 = _this$runtime9.panel) === null || _this$runtime9 === void 0 || _this$runtime9.destroy();
+      (_this$runtime10 = this.runtime) === null || _this$runtime10 === void 0 || (_this$runtime10 = _this$runtime10.settingsPanel) === null || _this$runtime10 === void 0 || _this$runtime10.destroy();
       this.mainContainer.replaceChildren();
     }
   }]);
@@ -5764,25 +5781,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ ContextMenuManager)
 /* harmony export */ });
+/* harmony import */ var _LayerMenu_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./LayerMenu.js */ "./src/core/LayerMenu.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 var ContextMenuManager = /*#__PURE__*/function () {
   function ContextMenuManager() {
-    var _this$document$defaul;
     var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
       runtime = _ref.runtime,
       canvas = _ref.canvas;
@@ -5790,115 +5798,81 @@ var ContextMenuManager = /*#__PURE__*/function () {
     this.runtime = runtime;
     this.canvas = canvas;
     this.document = canvas.ownerDocument;
-    this.hostDocument = ((_this$document$defaul = this.document.defaultView) === null || _this$document$defaul === void 0 || (_this$document$defaul = _this$document$defaul.frameElement) === null || _this$document$defaul === void 0 ? void 0 : _this$document$defaul.ownerDocument) || null;
-    this.onContextMenu = this.onContextMenu.bind(this);
-    this.onPointerDown = this.onPointerDown.bind(this);
-    this.onKeyDown = this.onKeyDown.bind(this);
-    this.close = this.close.bind(this);
+    this.menu = new _LayerMenu_js__WEBPACK_IMPORTED_MODULE_0__["default"](runtime);
+    this.abort = new AbortController();
   }
   return _createClass(ContextMenuManager, [{
     key: "mount",
     value: function mount() {
-      var _this$document$defaul2, _this$document$defaul3, _this$hostDocument, _this$hostDocument2;
-      this.canvas.addEventListener('contextmenu', this.onContextMenu);
-      this.document.addEventListener('pointerdown', this.onPointerDown, true);
-      this.document.addEventListener('keydown', this.onKeyDown);
-      (_this$document$defaul2 = this.document.defaultView) === null || _this$document$defaul2 === void 0 || _this$document$defaul2.addEventListener('scroll', this.close, true);
-      (_this$document$defaul3 = this.document.defaultView) === null || _this$document$defaul3 === void 0 || _this$document$defaul3.addEventListener('resize', this.close);
-      // The menu lives inside the canvas iframe. A click in the app bar or panel is
-      // therefore in another document and never bubbles into the canvas document.
-      (_this$hostDocument = this.hostDocument) === null || _this$hostDocument === void 0 || _this$hostDocument.addEventListener('pointerdown', this.close, true);
-      (_this$hostDocument2 = this.hostDocument) === null || _this$hostDocument2 === void 0 || _this$hostDocument2.addEventListener('keydown', this.onKeyDown);
+      var _this = this;
+      var signal = this.abort.signal;
+      var outside = function outside(event) {
+        var _this$menu$menu;
+        if (!((_this$menu$menu = _this.menu.menu) !== null && _this$menu$menu !== void 0 && _this$menu$menu.contains(event.target))) _this.menu.close();
+      };
+      this.canvas.addEventListener('contextmenu', function (event) {
+        return _this.onContextMenu(event);
+      }, {
+        signal: signal
+      });
+      // The canvas is another document: a click there never reaches the editor window, so both
+      // are watched.
+      [this.document, document].forEach(function (owner) {
+        owner.addEventListener('pointerdown', outside, {
+          capture: true,
+          signal: signal
+        });
+        owner.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && _this.menu.close()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }, {
+          capture: true,
+          signal: signal
+        });
+      });
+      window.addEventListener('resize', function () {
+        return _this.menu.close();
+      }, {
+        signal: signal
+      });
+      window.addEventListener('blur', function (event) {
+        var _this$document$defaul;
+        if (event.target === window && document.activeElement !== ((_this$document$defaul = _this.document.defaultView) === null || _this$document$defaul === void 0 ? void 0 : _this$document$defaul.frameElement)) _this.menu.close();
+      }, {
+        signal: signal
+      });
       return this;
-    }
-  }, {
-    key: "onPointerDown",
-    value: function onPointerDown(event) {
-      if (this.menu && !this.menu.contains(event.target)) this.close();
-    }
-  }, {
-    key: "onKeyDown",
-    value: function onKeyDown(event) {
-      if (event.key === 'Escape') this.close();
     }
   }, {
     key: "onContextMenu",
     value: function onContextMenu(event) {
-      var _node$settings,
-        _this$runtime$compone,
-        _this$runtime,
-        _this = this;
-      var element = event.target.closest('[data-ink-element-id]');
-      if (!element) return;
+      var _event$target$closest, _event$target, _this$document$defaul2;
+      var element = (_event$target$closest = (_event$target = event.target).closest) === null || _event$target$closest === void 0 ? void 0 : _event$target$closest.call(_event$target, '[data-ink-element-id]');
+      if (!element || event.target.closest('[data-ink-inline-editing="true"]')) return;
       event.preventDefault();
       event.stopPropagation();
       var id = element.dataset.inkElementId;
       // Keep an existing multi-selection intact so right-click actions can act on it.
       if (!this.runtime.selection.selectedIds.has(id)) this.runtime.selection.select(id);
-      var selectedIds = _toConsumableArray(this.runtime.selection.selectedIds);
-      var canFrame = this.runtime.canFrameSelection(selectedIds);
-      var node = this.runtime.document.get(id);
-      this.close();
-      var menu = this.document.createElement('div');
-      menu.className = 'ink-editor-context-menu';
-      menu.dataset.inkEditorOnly = '';
-      var actions = [['edit', 'edit', 'Edit'], ['copy', 'content_copy', 'Copy'], ['paste', 'content_paste', 'Paste'], ['duplicate', 'control_point_duplicate', 'Duplicate'], ['copy-styles', 'format_paint', 'Copy styles'], ['paste-styles', 'format_color_fill', 'Paste styles'], ['reset-styles', 'restart_alt', 'Reset styles']].concat(_toConsumableArray(canFrame ? [['frame', 'crop', 'Frame selected layers'], ['group', 'group', 'Group selected layers']] : []), _toConsumableArray((node === null || node === void 0 ? void 0 : node.type) === 'frame' && (_node$settings = node.settings) !== null && _node$settings !== void 0 && _node$settings.frameSelection ? [['unframe', 'ungroup', 'Unframe']] : []), _toConsumableArray((_this$runtime$compone = (_this$runtime = this.runtime).componentOf) !== null && _this$runtime$compone !== void 0 && _this$runtime$compone.call(_this$runtime, id) ? [['push-component', 'sync', 'Update all copies'], ['reset-component', 'history', 'Reset to component'], ['detach-component', 'link_off', 'Detach from component']] : node ? [['create-component', 'widgets', 'Create component']] : []), [['delete', 'delete', 'Delete']]);
-      actions.forEach(function (_ref2) {
-        var _ref3 = _slicedToArray(_ref2, 3),
-          action = _ref3[0],
-          icon = _ref3[1],
-          label = _ref3[2];
-        var button = _this.document.createElement('button');
-        button.type = 'button';
-        button.dataset.action = action;
-        button.disabled = action === 'paste' && !_this.runtime.clipboard || action === 'paste-styles' && !_this.runtime.styleClipboard;
-        var glyph = {
-          edit: '✎',
-          content_copy: '⧉',
-          content_paste: '▣',
-          control_point_duplicate: '⊕',
-          format_paint: '◩',
-          format_color_fill: '◪',
-          restart_alt: '↶',
-          "delete": '×',
-          sync: '⟳',
-          history: '↺',
-          link_off: '⌁',
-          widgets: '◇'
-        }[icon] || '•';
-        button.innerHTML = "<span aria-hidden=\"true\">".concat(glyph, "</span><span>").concat(label, "</span>");
-        button.addEventListener('click', function () {
-          _this.runtime.performElementAction(action, id);
-          _this.close();
-        });
-        menu.appendChild(button);
+      var frame = (_this$document$defaul2 = this.document.defaultView) === null || _this$document$defaul2 === void 0 ? void 0 : _this$document$defaul2.frameElement;
+      var rect = (frame === null || frame === void 0 ? void 0 : frame.getBoundingClientRect()) || {
+        left: 0,
+        top: 0,
+        width: 1
+      };
+      var scale = frame ? rect.width / (frame.offsetWidth || rect.width) : 1;
+      this.menu.open({
+        x: rect.left + event.clientX * scale,
+        y: rect.top + event.clientY * scale
       });
-      this.document.body.appendChild(menu);
-      var x = Math.min(event.clientX, this.document.defaultView.innerWidth - 190);
-      var y = Math.min(event.clientY, this.document.defaultView.innerHeight - menu.offsetHeight - 8);
-      menu.style.left = "".concat(Math.max(8, x), "px");
-      menu.style.top = "".concat(Math.max(8, y), "px");
-      this.menu = menu;
-    }
-  }, {
-    key: "close",
-    value: function close() {
-      var _this$menu;
-      (_this$menu = this.menu) === null || _this$menu === void 0 || _this$menu.remove();
-      this.menu = null;
     }
   }, {
     key: "destroy",
     value: function destroy() {
-      var _this$document$defaul4, _this$document$defaul5, _this$hostDocument3, _this$hostDocument4;
-      this.close();
-      this.canvas.removeEventListener('contextmenu', this.onContextMenu);
-      this.document.removeEventListener('pointerdown', this.onPointerDown, true);
-      this.document.removeEventListener('keydown', this.onKeyDown);
-      (_this$document$defaul4 = this.document.defaultView) === null || _this$document$defaul4 === void 0 || _this$document$defaul4.removeEventListener('scroll', this.close, true);
-      (_this$document$defaul5 = this.document.defaultView) === null || _this$document$defaul5 === void 0 || _this$document$defaul5.removeEventListener('resize', this.close);
-      (_this$hostDocument3 = this.hostDocument) === null || _this$hostDocument3 === void 0 || _this$hostDocument3.removeEventListener('pointerdown', this.close, true);
-      (_this$hostDocument4 = this.hostDocument) === null || _this$hostDocument4 === void 0 || _this$hostDocument4.removeEventListener('keydown', this.onKeyDown);
+      this.menu.close();
+      this.abort.abort();
     }
   }]);
 }();
@@ -8362,6 +8336,8 @@ function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLim
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -8533,8 +8509,10 @@ var DragDropManager = /*#__PURE__*/function () {
       this._unsubs.push(this.runtime.events.on('frame:draw', function () {
         var _ref2 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
           _ref2$parentId = _ref2.parentId,
-          parentId = _ref2$parentId === void 0 ? null : _ref2$parentId;
-        return _this.beginFrameDraw(parentId);
+          parentId = _ref2$parentId === void 0 ? null : _ref2$parentId,
+          _ref2$preset = _ref2.preset,
+          preset = _ref2$preset === void 0 ? null : _ref2$preset;
+        return _this.beginFrameDraw(parentId, preset);
       }));
 
       // ---- Cleanup hooks ----
@@ -8584,10 +8562,12 @@ var DragDropManager = /*#__PURE__*/function () {
     value: function beginFrameDraw() {
       var _this$iframeDoc2;
       var parentId = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+      var preset = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
       if (!((_this$iframeDoc2 = this.iframeDoc) !== null && _this$iframeDoc2 !== void 0 && _this$iframeDoc2.body.classList.contains('ink-builder-design'))) return;
       this.cancelFrameDraw();
       this.frameDraw = {
-        requestedParentId: parentId
+        requestedParentId: parentId,
+        preset: preset
       };
       this.iframeDoc.body.classList.add('ink-is-drawing-frame');
     }
@@ -8766,7 +8746,7 @@ var DragDropManager = /*#__PURE__*/function () {
       };
       update(event);
       var finish = function finish(pointer) {
-        var _this3$frameDraw, _parent$node$children;
+        var _this3$frameDraw, _this3$frameDraw2;
         update(pointer);
         var bounds = ((_this3$frameDraw = _this3.frameDraw) === null || _this3$frameDraw === void 0 ? void 0 : _this3$frameDraw.bounds) || {
           left: start.x - originX,
@@ -8776,25 +8756,56 @@ var DragDropManager = /*#__PURE__*/function () {
         };
         var width = Math.max(1, Math.round(bounds.width || 240)),
           height = Math.max(1, Math.round(bounds.height || 160));
+        var _ref3 = ((_this3$frameDraw2 = _this3.frameDraw) === null || _this3$frameDraw2 === void 0 ? void 0 : _this3$frameDraw2.preset) || {},
+          _ref3$label = _ref3.label,
+          label = _ref3$label === void 0 ? 'Frame' : _ref3$label,
+          _ref3$base = _ref3.base,
+          base = _ref3$base === void 0 ? {} : _ref3$base,
+          _ref3$children = _ref3.children,
+          children = _ref3$children === void 0 ? [] : _ref3$children;
+        var placed = {
+          position: 'absolute',
+          left: {
+            size: Math.round(bounds.left),
+            unit: 'px'
+          },
+          top: {
+            size: Math.round(bounds.top),
+            unit: 'px'
+          },
+          'min-width': {
+            size: 0,
+            unit: 'px'
+          },
+          'min-height': {
+            size: 0,
+            unit: 'px'
+          }
+        };
+        // Drawn inside a stack or a grid, a frame joins it where it was drawn, as in Framer and
+        // Figma, instead of floating above its neighbours and falling apart on a phone.
+        var hostStyle = _this3.iframeDoc.defaultView.getComputedStyle(host);
+        var flows = /flex|grid/.test(hostStyle.display);
+        var kids = parent.node.children || [];
+        var row = hostStyle.display.includes('flex') && hostStyle.flexDirection.startsWith('row');
+        var after = flows ? kids.findIndex(function (child) {
+          var _this3$runtime$canvas;
+          var box = (_this3$runtime$canvas = _this3.runtime.canvas.instances.get(child.id)) === null || _this3$runtime$canvas === void 0 ? void 0 : _this3$runtime$canvas.element.getBoundingClientRect();
+          return box && (row ? start.x < box.left + box.width / 2 : start.y < box.top + box.height / 2);
+        }) : -1;
         var node = _this3.runtime.insert('frame', {
           parentId: parent.node.id,
-          index: ((_parent$node$children = parent.node.children) === null || _parent$node$children === void 0 ? void 0 : _parent$node$children.length) || 0
+          index: after === -1 ? kids.length : after
         }, {
           settings: {
-            label: 'Frame'
+            label: label
           },
+          children: children,
           styles: {
             desktop: {
-              base: {
-                position: 'absolute',
-                left: {
-                  size: Math.round(bounds.left),
-                  unit: 'px'
-                },
-                top: {
-                  size: Math.round(bounds.top),
-                  unit: 'px'
-                },
+              base: _objectSpread(_objectSpread({}, flows ? {
+                position: 'relative'
+              } : placed), {}, {
                 width: {
                   size: width,
                   unit: 'px'
@@ -8802,16 +8813,8 @@ var DragDropManager = /*#__PURE__*/function () {
                 height: {
                   size: height,
                   unit: 'px'
-                },
-                'min-width': {
-                  size: 0,
-                  unit: 'px'
-                },
-                'min-height': {
-                  size: 0,
-                  unit: 'px'
                 }
-              }
+              }, base)
             }
           }
         });
@@ -8883,6 +8886,7 @@ var DragDropManager = /*#__PURE__*/function () {
       this.runtime.selection.select(id, {
         additive: false
       });
+      var copyOnMove = event.altKey;
       var view = this.iframeDoc.defaultView;
       var computed = view.getComputedStyle(element);
       var position = computed.position;
@@ -8945,7 +8949,8 @@ var DragDropManager = /*#__PURE__*/function () {
         spatial: spatial,
         geometry: geometry,
         moved: false,
-        values: {}
+        values: {},
+        copyOnMove: copyOnMove
       };
       this.iframeDoc.body.classList.add('ink-is-position-dragging');
       element.classList.add('ink-is-position-dragging');
@@ -9297,10 +9302,10 @@ var DragDropManager = /*#__PURE__*/function () {
     value: function finishPositionDrag(commit) {
       var drag = this.positionDrag;
       if (!drag) return;
-      var _ref3 = drag.listeners || {},
-        move = _ref3.move,
-        up = _ref3.up,
-        cancel = _ref3.cancel;
+      var _ref4 = drag.listeners || {},
+        move = _ref4.move,
+        up = _ref4.up,
+        cancel = _ref4.cancel;
       this.iframeDoc.removeEventListener('pointermove', move, true);
       this.iframeDoc.removeEventListener('pointerup', up, true);
       this.iframeDoc.removeEventListener('pointercancel', up, true);
@@ -9312,16 +9317,30 @@ var DragDropManager = /*#__PURE__*/function () {
       this.clearSpatialOverlays();
       this.positionDrag = null;
       if (commit && drag.moved && Object.keys(drag.values).length) {
-        this.runtime.update(drag.id, {
+        var patch = {
           styles: _defineProperty({}, drag.device, {
             base: drag.values
           })
-        }, 'Move positioned element');
+        };
+        // ⌥-drag leaves the original where it was and moves a copy, in one undo step.
+        if (drag.copyOnMove) {
+          Object.entries(drag.inlineBefore).forEach(function (_ref5) {
+            var _ref6 = _slicedToArray(_ref5, 2),
+              side = _ref6[0],
+              value = _ref6[1];
+            return value ? drag.element.style.setProperty(side, value) : drag.element.style.removeProperty(side);
+          });
+          this.runtime.history.begin('Duplicate element');
+          var copy = this.runtime.duplicate(drag.id);
+          this.runtime.update(copy.id, patch, 'Move copy');
+          this.runtime.history.commit();
+          this.runtime.selection.select(copy.id);
+        } else this.runtime.update(drag.id, patch, 'Move positioned element');
       } else {
-        Object.entries(drag.inlineBefore).forEach(function (_ref4) {
-          var _ref5 = _slicedToArray(_ref4, 2),
-            side = _ref5[0],
-            value = _ref5[1];
+        Object.entries(drag.inlineBefore).forEach(function (_ref7) {
+          var _ref8 = _slicedToArray(_ref7, 2),
+            side = _ref8[0],
+            value = _ref8[1];
           return value ? drag.element.style.setProperty(side, value) : drag.element.style.removeProperty(side);
         });
       }
@@ -9453,10 +9472,10 @@ var DragDropManager = /*#__PURE__*/function () {
     value: function finishRotateDrag(commit) {
       var drag = this.rotateDrag;
       if (!drag) return;
-      var _ref6 = drag.listeners || {},
-        move = _ref6.move,
-        up = _ref6.up,
-        cancel = _ref6.cancel;
+      var _ref9 = drag.listeners || {},
+        move = _ref9.move,
+        up = _ref9.up,
+        cancel = _ref9.cancel;
       this.iframeDoc.removeEventListener('pointermove', move, true);
       this.iframeDoc.removeEventListener('pointerup', up, true);
       this.iframeDoc.removeEventListener('pointercancel', up, true);
@@ -9775,10 +9794,10 @@ var DragDropManager = /*#__PURE__*/function () {
     value: function finishResizeDrag(commit) {
       var drag = this.resizeDrag;
       if (!drag) return;
-      var _ref7 = drag.listeners || {},
-        move = _ref7.move,
-        up = _ref7.up,
-        cancel = _ref7.cancel;
+      var _ref10 = drag.listeners || {},
+        move = _ref10.move,
+        up = _ref10.up,
+        cancel = _ref10.cancel;
       this.iframeDoc.removeEventListener('pointermove', move, true);
       this.iframeDoc.removeEventListener('pointerup', up, true);
       this.iframeDoc.removeEventListener('pointercancel', up, true);
@@ -9935,10 +9954,10 @@ var DragDropManager = /*#__PURE__*/function () {
     value: function finishRadiusDrag(commit) {
       var drag = this.radiusDrag;
       if (!drag) return;
-      var _ref8 = drag.listeners || {},
-        move = _ref8.move,
-        up = _ref8.up,
-        cancel = _ref8.cancel;
+      var _ref11 = drag.listeners || {},
+        move = _ref11.move,
+        up = _ref11.up,
+        cancel = _ref11.cancel;
       this.iframeDoc.removeEventListener('pointermove', move, true);
       this.iframeDoc.removeEventListener('pointerup', up, true);
       this.iframeDoc.removeEventListener('pointercancel', up, true);
@@ -10276,8 +10295,16 @@ var DragDropManager = /*#__PURE__*/function () {
             parentId: intent.parentId,
             index: intent.index
           } : this.findTarget(intent.parentId, _node);
-          this.runtime.move(payload.id, _target);
-          this.runtime.selection.select(payload.id);
+          if (event.altKey) {
+            this.runtime.history.begin('Duplicate element');
+            var copy = this.runtime.duplicate(payload.id);
+            this.runtime.move(copy.id, _target);
+            this.runtime.history.commit();
+            this.runtime.selection.select(copy.id);
+          } else {
+            this.runtime.move(payload.id, _target);
+            this.runtime.selection.select(payload.id);
+          }
         }
       } catch (error) {
         if (typeof console !== 'undefined') console.error('[DragDropManager] drop failed:', error);
@@ -12541,12 +12568,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
 /* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
+/* harmony import */ var _editorCommands_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./editorCommands.js */ "./src/core/editorCommands.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 
 
 var FinderManager = /*#__PURE__*/function () {
@@ -12571,7 +12600,7 @@ var FinderManager = /*#__PURE__*/function () {
       search.innerHTML = '<span class="material-symbols-rounded">search</span>';
       this.input = document.createElement('input');
       this.input.type = 'search';
-      this.input.placeholder = 'Find elements or widgets…';
+      this.input.placeholder = 'Type a command, an element or a layer…';
       search.appendChild(this.input);
       this.results = document.createElement('div');
       this.results.className = 'ink-finder-results';
@@ -12621,11 +12650,36 @@ var FinderManager = /*#__PURE__*/function () {
         _this2.results.appendChild(section);
         return section;
       };
+      var commands = (this.runtime.commands || []).filter(function (command) {
+        return !command.hideInFinder && command.when() && "".concat((0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_2__.labelOf)(command), " ").concat(command.name || '', " ").concat(command.group).toLowerCase().includes(query);
+      }).slice(0, query ? 8 : 5);
+      if (commands.length) {
+        var section = group('Actions');
+        commands.forEach(function (command) {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'ink-finder-command';
+          var label = document.createElement('strong');
+          label.textContent = (0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_2__.labelOf)(command);
+          button.appendChild(label);
+          if (command.keys[0]) {
+            var key = document.createElement('kbd');
+            key.textContent = (0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_2__.displayKey)(command.keys[0]);
+            button.appendChild(key);
+          }
+          button.addEventListener('click', function () {
+            _this2.hide();
+            command.run();
+          });
+          section.appendChild(button);
+        });
+      }
+      // Same elements the Insert panel offers; internal parts such as an SVG path are not choices.
       var definitions = this.runtime.elements.list().filter(function (item) {
-        return !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_0__.isElementHidden)(item.type) && "".concat(item.title, " ").concat(item.category, " ").concat((item.keywords || []).join(' ')).toLowerCase().includes(query);
+        return !item.internal && !item.legacy && !item.libraryHidden && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_0__.isElementHidden)(item.type) && "".concat(item.title, " ").concat(item.category, " ").concat((item.keywords || []).join(' ')).toLowerCase().includes(query);
       }).slice(0, 12);
       if (definitions.length) {
-        var section = group('Add element');
+        var _section = group('Add element');
         var selected = this.runtime.selection.selectedId && this.runtime.document.get(this.runtime.selection.selectedId);
         definitions.forEach(function (definition) {
           var button = document.createElement('button');
@@ -12647,7 +12701,7 @@ var FinderManager = /*#__PURE__*/function () {
             _this2.runtime.selection.select(node.id);
             _this2.hide();
           });
-          section.appendChild(button);
+          _section.appendChild(button);
         });
       }
       var matches = [];
@@ -12661,7 +12715,7 @@ var FinderManager = /*#__PURE__*/function () {
       };
       this.runtime.document.data.children.forEach(_visit);
       if (matches.length) {
-        var _section = group('On this page');
+        var _section2 = group('On this page');
         matches.slice(0, 12).forEach(function (_ref) {
           var node = _ref.node,
             definition = _ref.definition;
@@ -12677,7 +12731,7 @@ var FinderManager = /*#__PURE__*/function () {
             });
             _this2.hide();
           });
-          _section.appendChild(button);
+          _section2.appendChild(button);
         });
       }
       if (!this.results.children.length) this.results.innerHTML = '<p class="ink-finder-empty">No matching elements.</p>';
@@ -12687,6 +12741,117 @@ var FinderManager = /*#__PURE__*/function () {
     value: function destroy() {
       var _this$dialog;
       (_this$dialog = this.dialog) === null || _this$dialog === void 0 || _this$dialog.remove();
+    }
+  }]);
+}();
+
+
+/***/ }),
+
+/***/ "./src/core/LayerMenu.js":
+/*!*******************************!*\
+  !*** ./src/core/LayerMenu.js ***!
+  \*******************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ LayerMenu)
+/* harmony export */ });
+/* harmony import */ var _editorCommands_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./editorCommands.js */ "./src/core/editorCommands.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
+
+// The right-click menu, shared by the canvas and the Layers panel. It lives in the editor window
+// rather than inside the page frame, so it stays readable at any zoom, and it lists the same
+// commands (with the same keys) as the keyboard and ⌘K.
+var LayerMenu = /*#__PURE__*/function () {
+  function LayerMenu(runtime) {
+    _classCallCheck(this, LayerMenu);
+    this.runtime = runtime;
+  }
+  return _createClass(LayerMenu, [{
+    key: "open",
+    value: function open(_ref) {
+      var _this = this;
+      var x = _ref.x,
+        y = _ref.y;
+      this.close();
+      var commands = (this.runtime.commands || []).filter(function (command) {
+        return command.menu && !(command.hideDisabled && !command.when());
+      });
+      var menu = document.createElement('div');
+      menu.className = 'ink-layer-menu';
+      menu.setAttribute('role', 'menu');
+      menu.setAttribute('aria-label', 'Layer actions');
+      var group = null;
+      _toConsumableArray(commands).sort(function (a, b) {
+        return a.menu - b.menu;
+      }).forEach(function (command) {
+        if (group !== null && command.menu !== group) menu.appendChild(document.createElement('hr'));
+        group = command.menu;
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.setAttribute('role', 'menuitem');
+        item.dataset.command = command.id;
+        item.disabled = !command.when();
+        item.classList.toggle('is-danger', Boolean(command.danger));
+        var label = document.createElement('span');
+        label.textContent = (0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.labelOf)(command);
+        item.appendChild(label);
+        if (command.keys[0]) {
+          var key = document.createElement('kbd');
+          key.textContent = (0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.displayKey)(command.keys[0]);
+          item.appendChild(key);
+        }
+        item.addEventListener('click', function () {
+          _this.close();
+          command.run();
+        });
+        menu.appendChild(item);
+      });
+      document.body.appendChild(menu);
+      menu.style.left = "".concat(Math.max(8, Math.min(x, window.innerWidth - menu.offsetWidth - 8)), "px");
+      menu.style.top = "".concat(Math.max(8, Math.min(y, window.innerHeight - menu.offsetHeight - 8)), "px");
+      menu.addEventListener('contextmenu', function (event) {
+        return event.preventDefault();
+      });
+      menu.addEventListener('keydown', function (event) {
+        var items = _toConsumableArray(menu.querySelectorAll('button:not(:disabled)')),
+          at = items.indexOf(document.activeElement);
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          var _items;
+          event.preventDefault();
+          event.stopPropagation();
+          (_items = items[(at + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]) === null || _items === void 0 || _items.focus();
+        }
+      });
+      this.menu = menu;
+      menu.tabIndex = -1;
+      menu.focus({
+        preventScroll: true
+      });
+    }
+  }, {
+    key: "close",
+    value: function close() {
+      var _this$menu;
+      var open = Boolean(this.menu);
+      (_this$menu = this.menu) === null || _this$menu === void 0 || _this$menu.remove();
+      this.menu = null;
+      return open;
     }
   }]);
 }();
@@ -13083,21 +13248,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ PanelManager)
 /* harmony export */ });
-/* harmony import */ var _elementCatalog_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./elementCatalog.js */ "./src/core/elementCatalog.js");
-/* harmony import */ var _MediaPicker_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./MediaPicker.js */ "./src/core/MediaPicker.js");
-/* harmony import */ var _StyleValueModel_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./StyleValueModel.js */ "./src/core/StyleValueModel.js");
-/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./states.js */ "./src/core/states.js");
-/* harmony import */ var _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./RichTextAdapter.js */ "./src/core/RichTextAdapter.js");
-/* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./fonts.js */ "./src/core/fonts.js");
-/* harmony import */ var _pageTransitions_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./pageTransitions.js */ "./src/core/pageTransitions.js");
-/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
-/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
-/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
-/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
-/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
-/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
-/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
-/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _optionLabels_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./optionLabels.js */ "./src/core/optionLabels.js");
+/* harmony import */ var _elementCatalog_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./elementCatalog.js */ "./src/core/elementCatalog.js");
+/* harmony import */ var _MediaPicker_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./MediaPicker.js */ "./src/core/MediaPicker.js");
+/* harmony import */ var _StyleValueModel_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./StyleValueModel.js */ "./src/core/StyleValueModel.js");
+/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./states.js */ "./src/core/states.js");
+/* harmony import */ var _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./RichTextAdapter.js */ "./src/core/RichTextAdapter.js");
+/* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./fonts.js */ "./src/core/fonts.js");
+/* harmony import */ var _pageTransitions_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./pageTransitions.js */ "./src/core/pageTransitions.js");
+/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
+/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
+/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
+/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
+/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _inspectorLayout_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./inspectorLayout.js */ "./src/core/inspectorLayout.js");
+/* harmony import */ var _cssValues_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./cssValues.js */ "./src/core/cssValues.js");
+/* harmony import */ var _layerActions_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./layerActions.js */ "./src/core/layerActions.js");
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -13133,135 +13302,16 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 
 
 
+
+
+
+
 var instancesCount = function instancesCount(document, componentId) {
-  return (0,_components_js__WEBPACK_IMPORTED_MODULE_14__.instancesOf)(document, componentId).length;
+  return (0,_components_js__WEBPACK_IMPORTED_MODULE_15__.instancesOf)(document, componentId).length;
 };
-var labelFor = function labelFor(option) {
-  return _typeof(option) === 'object' ? option.label : String(option).replace(/-/g, ' ');
-};
+var labelFor = _optionLabels_js__WEBPACK_IMPORTED_MODULE_0__.optionLabel;
 var valueFor = function valueFor(option) {
   return _typeof(option) === 'object' ? option.value : option;
-};
-
-// The inspector's information architecture. An author thinks in a handful of groups — how big is
-// it, what does it look like, how does it behave — not in CSS property buckets. Every section is
-// assigned to a group here, so element definitions keep declaring sections without deciding where
-// those sections live in the panel.
-var SECTION_GROUPS = [{
-  key: 'content',
-  label: 'Content'
-}, {
-  key: 'layout',
-  label: 'Layout'
-}, {
-  key: 'typography',
-  label: 'Typography'
-}, {
-  key: 'appearance',
-  label: 'Appearance'
-}, {
-  key: 'transform',
-  label: 'Transform'
-}, {
-  key: 'responsive',
-  label: 'Responsive'
-}, {
-  key: 'component',
-  label: 'Component'
-}, {
-  key: 'interaction',
-  label: 'Interaction'
-}, {
-  key: 'motion',
-  label: 'Motion'
-}, {
-  key: 'data',
-  label: 'Data'
-}, {
-  key: 'advanced',
-  label: 'Advanced'
-}];
-var SECTION_GROUP_ORDER = SECTION_GROUPS.map(function (group) {
-  return group.key;
-});
-var SECTION_GROUP_OF = {
-  Layout: 'layout',
-  Container: 'layout',
-  Frame: 'layout',
-  Grid: 'layout',
-  Spacing: 'layout',
-  Positioning: 'layout',
-  Position: 'layout',
-  'Flex item': 'layout',
-  'Grid item': 'layout',
-  Sizing: 'layout',
-  Alignment: 'layout',
-  Overflow: 'layout',
-  'Image sizing': 'layout',
-  Typography: 'typography',
-  Text: 'typography',
-  Heading: 'typography',
-  Title: 'typography',
-  Caption: 'typography',
-  Font: 'typography',
-  'Text shadow': 'typography',
-  Appearance: 'appearance',
-  Fill: 'appearance',
-  Background: 'appearance',
-  Gradient: 'appearance',
-  Stroke: 'appearance',
-  Border: 'appearance',
-  Effects: 'appearance',
-  Shadow: 'appearance',
-  Overlay: 'appearance',
-  Decorations: 'appearance',
-  'Shape divider': 'appearance',
-  Filter: 'appearance',
-  Depth: 'appearance',
-  Surface: 'appearance',
-  Transform: 'transform',
-  'Vector editing': 'transform',
-  Constraints: 'responsive',
-  Responsive: 'responsive',
-  Visibility: 'responsive',
-  Hide: 'responsive',
-  Semantics: 'advanced',
-  Reference: 'advanced',
-  Attributes: 'advanced',
-  Accessibility: 'advanced',
-  'Custom attributes': 'advanced',
-  'Additional Options': 'advanced',
-  Code: 'advanced',
-  HTML: 'advanced',
-  States: 'component',
-  'Component states': 'component',
-  // `Link` is deliberately absent: the destination is content and the styling is style, so the
-  // section follows its tab instead of pushing a link's colour into the behaviour group.
-  Interaction: 'interaction',
-  Anchor: 'interaction',
-  Actions: 'interaction',
-  Motion: 'motion',
-  Animation: 'motion',
-  'Exit animation': 'motion',
-  Sticky: 'motion',
-  Data: 'data'
-};
-// Anything an element type invents for itself (a counter's Numbers, a map's Tiles) stays next to
-// the content it describes instead of being pushed into a generic bucket.
-var GROUP_FOR_TAB = {
-  content: 'content',
-  style: 'appearance',
-  advanced: 'advanced'
-};
-// Only the groups an author reaches for constantly start expanded; everything else is one row.
-var OPEN_GROUPS = {
-  all: ['content', 'layout', 'typography', 'appearance'],
-  content: ['content'],
-  style: ['layout', 'appearance'],
-  advanced: ['advanced']
-};
-var groupForSection = function groupForSection(section, tab) {
-  return SECTION_GROUP_OF[section] || GROUP_FOR_TAB[tab] || 'appearance';
 };
 
 // Capture the identity + value of the control input the user is actively editing, so a live
@@ -13309,6 +13359,17 @@ var restoreFocusState = function restoreFocusState(body, state) {
     } catch (_) {}
   }
 };
+var crowded = function crowded() {
+  var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  return !options.some(function (option) {
+    return option === null || option === void 0 ? void 0 : option.icon;
+  }) && options.length > 3 && options.reduce(function (sum, option) {
+    return sum + labelFor(option).length;
+  }, 0) > 18;
+};
+var blankChoice = function blankChoice(value) {
+  return value === undefined || value === null || value === '';
+};
 var PanelManager = /*#__PURE__*/function () {
   function PanelManager() {
     var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
@@ -13321,10 +13382,11 @@ var PanelManager = /*#__PURE__*/function () {
     this.container = container;
     this.role = role; // 'main' (left panel: elements/site/history) | 'settings' | 'navigator' (Navigator window)
     this.route = role === 'settings' ? 'settings' : role === 'navigator' ? 'navigator' : 'elements';
-    this.activeTab = 'all';
     this.openSections = new Map();
     this.activeState = 'base'; // the inspector's one state selector: 'base' | 'hover' | 'focus' | 'state:open'
-    this.openGroups = new Map();
+    // Properties the author added from a section's "+" and has not given a value yet, per layer.
+    this.pinnedControls = new Map();
+    this.searchOpen = false;
     this.shapeDividerSides = new Map();
     // Opening the library from a container establishes an insertion context. Keep it
     // while the user adds several children; selecting the first inserted child must not
@@ -13348,27 +13410,84 @@ var PanelManager = /*#__PURE__*/function () {
     this.abort = new AbortController();
     this.renderAbort = new AbortController();
   }
+
+  // Changing a value redraws the panel, which used to drop the keyboard back to the page on every
+  // Tab. Remember which field comes next, let the change land, then go there.
   return _createClass(PanelManager, [{
+    key: "onTab",
+    value: function onTab(event) {
+      var _event$target$closest,
+        _event$target,
+        _this = this;
+      if (event.key !== 'Tab' || event.metaKey || event.ctrlKey || event.altKey) return;
+      var field = (_event$target$closest = (_event$target = event.target).closest) === null || _event$target$closest === void 0 ? void 0 : _event$target$closest.call(_event$target, 'input, select, textarea');
+      if (!field || !this.container.contains(field)) return;
+      var usable = function usable(scope) {
+        return _toConsumableArray(scope.querySelectorAll('input:not([type="hidden"]), select, textarea')).filter(function (item) {
+          return !item.disabled && item.tabIndex >= 0 && item.getClientRects().length;
+        });
+      };
+      var all = usable(this.container);
+      var next = all[all.indexOf(field) + (event.shiftKey ? -1 : 1)];
+      if (!next) return;
+      event.preventDefault();
+      var row = next.closest('.ink-v2-control');
+      var name = row === null || row === void 0 ? void 0 : row.dataset.inkControl;
+      var at = row ? usable(row).indexOf(next) : -1;
+      field.blur();
+      requestAnimationFrame(function () {
+        var home = next.isConnected ? null : _toConsumableArray(_this.container.querySelectorAll('.ink-v2-control')).find(function (item) {
+          return item.dataset.inkControl === name;
+        });
+        var target = next.isConnected ? next : home && (usable(home)[at] || usable(home)[0]);
+        target === null || target === void 0 || target.focus();
+        if (target !== null && target !== void 0 && target.matches('input')) {
+          try {
+            target.select();
+          } catch (_) {/* not a text field */}
+        }
+      });
+    }
+  }, {
     key: "mount",
     value: function mount() {
-      var _this = this;
+      var _this2 = this;
+      this.container.addEventListener('keydown', function (event) {
+        return _this2.onTab(event);
+      }, {
+        signal: this.abort.signal
+      });
+      this.container.addEventListener('input', function () {
+        _this2.typing = true;
+      }, {
+        signal: this.abort.signal,
+        capture: true
+      });
+      ['change', 'focusin'].forEach(function (name) {
+        return _this2.container.addEventListener(name, function () {
+          _this2.typing = false;
+        }, {
+          signal: _this2.abort.signal,
+          capture: true
+        });
+      });
       this.container.classList.add('ink-v2-panel');
       if (this.role === 'settings') this.unsubscribers.push(this.runtime.events.on('selection:change', function () {
-        return _this.render();
+        return _this2.render();
       }));
       if (this.role === 'settings') this.unsubscribers.push(this.runtime.events.on('document:update', function () {
-        return _this.render();
+        return _this2.render();
       }));
       if (this.role === 'settings') this.unsubscribers.push(this.runtime.events.on('element:position-preview', function (_ref2) {
         var id = _ref2.id,
           values = _ref2.values;
-        if (id !== _this.runtime.selection.selectedId) return;
+        if (id !== _this2.runtime.selection.selectedId) return;
         Object.entries(values || {}).forEach(function (_ref3) {
           var _value$size;
           var _ref4 = _slicedToArray(_ref3, 2),
             side = _ref4[0],
             value = _ref4[1];
-          var field = _this.container.querySelector(".ink-v2-position-pins [data-side=\"".concat(side, "\"]"));
+          var field = _this2.container.querySelector(".ink-v2-position-pins [data-side=\"".concat(side, "\"]"));
           var input = field === null || field === void 0 ? void 0 : field.querySelector('input');
           var unit = field === null || field === void 0 ? void 0 : field.querySelector('select');
           if (input) input.value = (_value$size = value === null || value === void 0 ? void 0 : value.size) !== null && _value$size !== void 0 ? _value$size : '';
@@ -13376,57 +13495,52 @@ var PanelManager = /*#__PURE__*/function () {
         });
       }));
       if (this.role === 'navigator') this.unsubscribers.push(this.runtime.events.on('selection:change', function () {
-        _this.revealNavigatorSelection();
-        _this.render();
+        _this2.revealNavigatorSelection();
+        _this2.render();
       }));
       if (this.role !== 'settings') this.unsubscribers.push(this.runtime.events.on('document:update', function () {
-        return _this.render();
+        return _this2.render();
       }));
       this.unsubscribers.push(this.runtime.events.on('document:settings', function () {
-        if (_this.route === 'site') _this.render();
+        if (_this2.route === 'site') _this2.render();
       }));
       this.unsubscribers.push(this.runtime.events.on('history:change', function () {
-        if (_this.route === 'history') _this.render();
+        if (_this2.route === 'history') _this2.render();
       }));
       this.unsubscribers.push(this.runtime.events.on('responsive:change', function () {
-        return _this.render();
+        return _this2.render();
       }));
       if (this.role === 'navigator') {
         this.unsubscribers.push(this.runtime.events.on('navigator:expansion', function (_ref5) {
           var source = _ref5.source,
             ids = _ref5.ids;
-          if (source !== _this) {
-            _this.expandedNodes = new Set(ids);
-            _this.render();
+          if (source !== _this2) {
+            _this2.expandedNodes = new Set(ids);
+            _this2.render();
           }
         }));
         this.unsubscribers.push(this.runtime.events.on('document:insert', function () {
-          return _this.render();
+          return _this2.render();
         }));
         this.unsubscribers.push(this.runtime.events.on('document:remove', function () {
-          return _this.render();
+          return _this2.render();
         }));
         this.unsubscribers.push(this.runtime.events.on('document:move', function () {
-          return _this.render();
+          return _this2.render();
         }));
         this.unsubscribers.push(this.runtime.events.on('document:replace', function () {
-          return _this.render();
+          return _this2.render();
         }));
       }
       this.unsubscribers.push(this.runtime.events.on('library:open', function () {
         var _ref6 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
           _ref6$parentId = _ref6.parentId,
           parentId = _ref6$parentId === void 0 ? null : _ref6$parentId;
-        if (_this.role !== 'main') return;
-        _this.insertionParentId = parentId;
-        _this.route = 'elements';
-        _this.render();
+        if (_this2.role !== 'main') return;
+        _this2.insertionParentId = parentId;
+        _this2.route = 'elements';
+        _this2.render();
       }));
-      document.addEventListener('click', function () {
-        return _this.closeNavigatorMenu();
-      }, {
-        signal: this.abort.signal
-      });
       this.render();
       return this;
     }
@@ -13435,7 +13549,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "screenTitle",
     value: function screenTitle(title, icon) {
-      var _this2 = this;
+      var _this3 = this;
       var _ref7 = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {},
         _ref7$back = _ref7.back,
         back = _ref7$back === void 0 ? false : _ref7$back;
@@ -13448,8 +13562,8 @@ var PanelManager = /*#__PURE__*/function () {
         backButton.setAttribute('aria-label', 'Back to elements');
         backButton.innerHTML = '<span class="material-symbols-rounded">arrow_back</span>';
         backButton.addEventListener('click', function () {
-          _this2.route = 'elements';
-          _this2.render();
+          _this3.route = 'elements';
+          _this3.render();
         });
         header.appendChild(backButton);
       }
@@ -13480,7 +13594,12 @@ var PanelManager = /*#__PURE__*/function () {
       var priorFocus = restoreFocus ? captureFocusState(priorBody) : null;
       this.renderAbort.abort();
       this.renderAbort = new AbortController();
-      this.container.replaceChildren();
+      this.redrawing = true;
+      try {
+        this.container.replaceChildren();
+      } finally {
+        this.redrawing = false;
+      }
       var body = document.createElement('div');
       body.className = 'ink-v2-panel-body';
       if (this.route === 'elements') body.appendChild(this.renderLibrary());
@@ -13495,7 +13614,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderSiteSettings",
     value: function renderSiteSettings() {
-      var _this3 = this,
+      var _this4 = this,
         _theme$typography,
         _theme$typography2,
         _theme$typography3,
@@ -13533,6 +13652,7 @@ var PanelManager = /*#__PURE__*/function () {
         if (type === 'select') options.forEach(function (option) {
           return input.add(new Option(option, option));
         });else input.type = type;
+        input.setAttribute('aria-label', label);
         input.value = value !== null && value !== void 0 ? value : '';
         input.addEventListener('change', function () {
           return commit(type === 'number' ? Number(input.value) : input.value);
@@ -13542,29 +13662,30 @@ var PanelManager = /*#__PURE__*/function () {
       };
       var page = section('Page');
       field(page, 'Page title', settings.title, 'text', function (value) {
-        return _this3.runtime.updateDocumentSettings({
+        return _this4.runtime.updateDocumentSettings({
           title: value
         }, 'Change page title');
       });
       field(page, 'Canvas background', settings.backgroundColor || '#ffffff', 'color', function (value) {
-        return _this3.runtime.updateDocumentSettings({
+        return _this4.runtime.updateDocumentSettings({
           backgroundColor: value
         }, 'Change canvas background');
       });
       // How the site moves between pages. Both pages of a navigation need it, so set it on every
       // page; "Apply to all pages" is not possible from one page's editor.
-      var transition = (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_6__.normalizePageTransition)(settings.pageTransition);
+      var transition = (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_7__.normalizePageTransition)(settings.pageTransition);
       var transitionRow = document.createElement('div');
       transitionRow.className = 'ink-v2-control';
       var transitionLabel = document.createElement('label');
       transitionLabel.textContent = 'Page transition';
       var transitionSelect = document.createElement('select');
-      _pageTransitions_js__WEBPACK_IMPORTED_MODULE_6__.PAGE_TRANSITIONS.forEach(function (entry) {
+      transitionSelect.setAttribute('aria-label', 'Page transition');
+      _pageTransitions_js__WEBPACK_IMPORTED_MODULE_7__.PAGE_TRANSITIONS.forEach(function (entry) {
         return transitionSelect.add(new Option(entry.label, entry.value));
       });
       transitionSelect.value = transition.effect;
       transitionSelect.addEventListener('change', function () {
-        return _this3.runtime.updateDocumentSettings({
+        return _this4.runtime.updateDocumentSettings({
           pageTransition: _objectSpread(_objectSpread({}, transition), {}, {
             effect: transitionSelect.value
           })
@@ -13574,8 +13695,8 @@ var PanelManager = /*#__PURE__*/function () {
       page.appendChild(transitionRow);
       if (transition.effect !== 'none') {
         field(page, 'Transition speed (ms)', transition.duration, 'number', function (value) {
-          return _this3.runtime.updateDocumentSettings({
-            pageTransition: (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_6__.normalizePageTransition)(_objectSpread(_objectSpread({}, transition), {}, {
+          return _this4.runtime.updateDocumentSettings({
+            pageTransition: (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_7__.normalizePageTransition)(_objectSpread(_objectSpread({}, transition), {}, {
               duration: value
             }))
           }, 'Change page transition speed');
@@ -13593,13 +13714,13 @@ var PanelManager = /*#__PURE__*/function () {
           if (!match && node.type === 'site-part' && ((_node$settings = node.settings) === null || _node$settings === void 0 ? void 0 : _node$settings.partKey) === key) match = node;
           (node.children || []).forEach(_visit);
         };
-        _this3.runtime.document.data.children.forEach(_visit);
+        _this4.runtime.document.data.children.forEach(_visit);
         return match;
       };
       ['header', 'footer'].forEach(function (key) {
-        var _this3$runtime$sitePa;
+        var _this4$runtime$sitePa;
         var part = findPart(key);
-        var canonical = (_this3$runtime$sitePa = _this3.runtime.siteParts) === null || _this3$runtime$sitePa === void 0 ? void 0 : _this3$runtime$sitePa[key];
+        var canonical = (_this4$runtime$sitePa = _this4.runtime.siteParts) === null || _this4$runtime$sitePa === void 0 ? void 0 : _this4$runtime$sitePa[key];
         var button = document.createElement('button');
         button.type = 'button';
         button.className = 'ink-v2-site-part-action';
@@ -13612,7 +13733,7 @@ var PanelManager = /*#__PURE__*/function () {
           var _inserted$children;
           if (part) {
             var _part$children;
-            _this3.runtime.selection.select(((_part$children = part.children) === null || _part$children === void 0 || (_part$children = _part$children[0]) === null || _part$children === void 0 ? void 0 : _part$children.id) || part.id);
+            _this4.runtime.selection.select(((_part$children = part.children) === null || _part$children === void 0 || (_part$children = _part$children[0]) === null || _part$children === void 0 ? void 0 : _part$children.id) || part.id);
             return;
           }
           var overrides = canonical ? {
@@ -13627,12 +13748,12 @@ var PanelManager = /*#__PURE__*/function () {
             },
             children: []
           };
-          var inserted = _this3.runtime.insert('site-part', {
-            index: key === 'header' ? 0 : _this3.runtime.document.data.children.length
+          var inserted = _this4.runtime.insert('site-part', {
+            index: key === 'header' ? 0 : _this4.runtime.document.data.children.length
           }, overrides);
-          _this3.runtime.siteParts[key] = structuredClone(inserted);
-          _this3.runtime.selection.select(((_inserted$children = inserted.children) === null || _inserted$children === void 0 || (_inserted$children = _inserted$children[0]) === null || _inserted$children === void 0 ? void 0 : _inserted$children.id) || inserted.id);
-          _this3.render();
+          _this4.runtime.siteParts[key] = structuredClone(inserted);
+          _this4.runtime.selection.select(((_inserted$children = inserted.children) === null || _inserted$children === void 0 || (_inserted$children = _inserted$children[0]) === null || _inserted$children === void 0 ? void 0 : _inserted$children.id) || inserted.id);
+          _this4.render();
         });
         siteParts.appendChild(button);
       });
@@ -13649,24 +13770,24 @@ var PanelManager = /*#__PURE__*/function () {
       inheritButton.textContent = 'Use site colors, typography & spacing';
       inheritButton.title = 'Clear page theme overrides. Element styles and custom CSS are preserved.';
       inheritButton.addEventListener('click', function () {
-        _this3.runtime.updateDocumentSettings({
+        _this4.runtime.updateDocumentSettings({
           theme: {
             colors: {},
             typography: {},
             spacing: {}
           }
         }, 'Use site styles');
-        _this3.render();
+        _this4.render();
       });
       design.appendChild(inheritButton);
       var presets = document.createElement('div');
       presets.className = 'ink-v2-design-presets';
-      Object.entries(_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.THEME_PRESETS).forEach(function (_ref9) {
+      Object.entries(_designTokens_js__WEBPACK_IMPORTED_MODULE_12__.THEME_PRESETS).forEach(function (_ref9) {
         var _ref10 = _slicedToArray(_ref9, 2),
           name = _ref10[0],
           preset = _ref10[1];
-        var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.presetTokens)(name);
-        var preview = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.tokenVariables)(tokens);
+        var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_12__.presetTokens)(name);
+        var preview = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_12__.tokenVariables)(tokens);
         var button = document.createElement('button');
         button.type = 'button';
         button.className = 'ink-v2-design-preset';
@@ -13674,37 +13795,37 @@ var PanelManager = /*#__PURE__*/function () {
         button.title = "Apply the ".concat(preset.label, " design language");
         button.innerHTML = "<span class=\"ink-v2-design-swatch\" style=\"background:".concat(preview['--ink-t-bg'], ";border-color:").concat(preview['--ink-t-accent'], ";color:").concat(preview['--ink-t-text'], "\">Aa</span><span>").concat(preset.label, "</span>");
         button.addEventListener('click', function () {
-          return _this3.applyDesignPreset(name);
+          return _this4.applyDesignPreset(name);
         });
         presets.appendChild(button);
       });
       design.appendChild(presets);
       var colors = section('Page colors');
-      Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_COLORS).forEach(function (_ref11) {
+      Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_10__.DEFAULT_THEME_COLORS).forEach(function (_ref11) {
         var _theme$colors;
         var _ref12 = _slicedToArray(_ref11, 2),
           name = _ref12[0],
           fallback = _ref12[1];
         return field(colors, name[0].toUpperCase() + name.slice(1), ((_theme$colors = theme.colors) === null || _theme$colors === void 0 ? void 0 : _theme$colors[name]) || inherited[name] || fallback, 'color', function (value) {
-          return _this3.updateTheme('colors', name, value);
+          return _this4.updateTheme('colors', name, value);
         });
       });
       var typography = section('Page typography');
-      field(typography, 'Font family', ((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || inherited.fontFamily || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, 'select', function (value) {
-        return _this3.updateTheme('typography', 'fontFamily', value);
-      }, ['Inter,ui-sans-serif,system-ui,sans-serif', 'Roboto,Arial,sans-serif', 'Georgia,serif', 'ui-monospace,SFMono-Regular,monospace'].concat(_toConsumableArray((0,_fonts_js__WEBPACK_IMPORTED_MODULE_5__.availableFonts)(this.runtime.document))));
-      field(typography, 'Base font size', ((_theme$typography2 = theme.typography) === null || _theme$typography2 === void 0 ? void 0 : _theme$typography2.baseSize) || inherited.baseSize || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_TYPOGRAPHY.baseSize, 'number', function (value) {
-        return _this3.updateTheme('typography', 'baseSize', value);
+      field(typography, 'Font family', ((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || inherited.fontFamily || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_10__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, 'select', function (value) {
+        return _this4.updateTheme('typography', 'fontFamily', value);
+      }, ['Inter,ui-sans-serif,system-ui,sans-serif', 'Roboto,Arial,sans-serif', 'Georgia,serif', 'ui-monospace,SFMono-Regular,monospace'].concat(_toConsumableArray((0,_fonts_js__WEBPACK_IMPORTED_MODULE_6__.availableFonts)(this.runtime.document))));
+      field(typography, 'Base font size', ((_theme$typography2 = theme.typography) === null || _theme$typography2 === void 0 ? void 0 : _theme$typography2.baseSize) || inherited.baseSize || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_10__.DEFAULT_THEME_TYPOGRAPHY.baseSize, 'number', function (value) {
+        return _this4.updateTheme('typography', 'baseSize', value);
       });
-      field(typography, 'Line height', ((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || inherited.lineHeight || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, 'number', function (value) {
-        return _this3.updateTheme('typography', 'lineHeight', value);
+      field(typography, 'Line height', ((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || inherited.lineHeight || _themeDefaults_js__WEBPACK_IMPORTED_MODULE_10__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, 'number', function (value) {
+        return _this4.updateTheme('typography', 'lineHeight', value);
       });
       var customFontSection = section('Custom fonts');
       var customFonts = Array.isArray(settings.customFonts) ? settings.customFonts : [];
       var updateCustomFont = function updateCustomFont(index, changes) {
         var next = structuredClone(customFonts);
         next[index] = _objectSpread(_objectSpread({}, next[index] || {}), changes);
-        _this3.runtime.updateDocumentSettings({
+        _this4.runtime.updateDocumentSettings({
           customFonts: next
         }, 'Update custom font');
       };
@@ -13743,7 +13864,7 @@ var PanelManager = /*#__PURE__*/function () {
         remove.addEventListener('click', function () {
           var next = structuredClone(customFonts);
           next.splice(index, 1);
-          _this3.runtime.updateDocumentSettings({
+          _this4.runtime.updateDocumentSettings({
             customFonts: next
           }, 'Remove custom font');
         });
@@ -13755,7 +13876,7 @@ var PanelManager = /*#__PURE__*/function () {
       addFont.className = 'ink-v2-site-part-action ink-v2-add-custom-font';
       addFont.innerHTML = '<span class="material-symbols-rounded">font_download</span><span><strong>Add custom font</strong><small>Register a WOFF2 file for typography controls and published pages</small></span>';
       addFont.addEventListener('click', function () {
-        return _this3.runtime.updateDocumentSettings({
+        return _this4.runtime.updateDocumentSettings({
           customFonts: [].concat(_toConsumableArray(customFonts), [{
             family: 'Custom font',
             url: '',
@@ -13768,24 +13889,24 @@ var PanelManager = /*#__PURE__*/function () {
       customFontSection.appendChild(addFont);
       var spacing = section('Layout system');
       field(spacing, 'Content width', ((_theme$spacing = theme.spacing) === null || _theme$spacing === void 0 ? void 0 : _theme$spacing.contentWidth) || inherited.contentWidth || 1140, 'number', function (value) {
-        return _this3.updateTheme('spacing', 'contentWidth', value);
+        return _this4.updateTheme('spacing', 'contentWidth', value);
       });
       field(spacing, 'Page gutter', (_ref13 = (_theme$spacing$pageGu = (_theme$spacing2 = theme.spacing) === null || _theme$spacing2 === void 0 ? void 0 : _theme$spacing2.pageGutter) !== null && _theme$spacing$pageGu !== void 0 ? _theme$spacing$pageGu : inherited.pageGutter) !== null && _ref13 !== void 0 ? _ref13 : 10, 'number', function (value) {
-        return _this3.updateTheme('spacing', 'pageGutter', value);
+        return _this4.updateTheme('spacing', 'pageGutter', value);
       });
       field(spacing, 'Section gap', (_ref14 = (_theme$spacing$sectio = (_theme$spacing3 = theme.spacing) === null || _theme$spacing3 === void 0 ? void 0 : _theme$spacing3.sectionGap) !== null && _theme$spacing$sectio !== void 0 ? _theme$spacing$sectio : inherited.sectionGap) !== null && _ref14 !== void 0 ? _ref14 : 0, 'number', function (value) {
-        return _this3.updateTheme('spacing', 'sectionGap', value);
+        return _this4.updateTheme('spacing', 'sectionGap', value);
       });
       var breakpoints = section('Responsive breakpoints');
       field(breakpoints, 'Tablet', ((_settings$breakpoints = settings.breakpoints) === null || _settings$breakpoints === void 0 ? void 0 : _settings$breakpoints.tablet) || 1024, 'number', function (value) {
-        return _this3.runtime.updateDocumentSettings({
+        return _this4.runtime.updateDocumentSettings({
           breakpoints: _objectSpread(_objectSpread({}, settings.breakpoints), {}, {
             tablet: value
           })
         }, 'Change tablet breakpoint');
       });
       field(breakpoints, 'Mobile', ((_settings$breakpoints2 = settings.breakpoints) === null || _settings$breakpoints2 === void 0 ? void 0 : _settings$breakpoints2.mobile) || 767, 'number', function (value) {
-        return _this3.runtime.updateDocumentSettings({
+        return _this4.runtime.updateDocumentSettings({
           breakpoints: _objectSpread(_objectSpread({}, settings.breakpoints), {}, {
             mobile: value
           })
@@ -13799,10 +13920,10 @@ var PanelManager = /*#__PURE__*/function () {
     key: "applyDesignPreset",
     value: function applyDesignPreset(name) {
       var _THEME_PRESETS$name;
-      (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.applyDesignTokens)({
+      (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_12__.applyDesignTokens)({
         runtime: this.runtime
-      }, (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.presetTokens)(name), {
-        label: "Apply ".concat(((_THEME_PRESETS$name = _designTokens_js__WEBPACK_IMPORTED_MODULE_11__.THEME_PRESETS[name]) === null || _THEME_PRESETS$name === void 0 ? void 0 : _THEME_PRESETS$name.label) || name, " theme")
+      }, (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_12__.presetTokens)(name), {
+        label: "Apply ".concat(((_THEME_PRESETS$name = _designTokens_js__WEBPACK_IMPORTED_MODULE_12__.THEME_PRESETS[name]) === null || _THEME_PRESETS$name === void 0 ? void 0 : _THEME_PRESETS$name.label) || name, " theme")
       });
       this.render();
     }
@@ -13889,7 +14010,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderLibrary",
     value: function renderLibrary() {
-      var _this4 = this;
+      var _this5 = this;
       var wrapper = document.createElement('div');
       wrapper.className = 'ink-v2-library';
       wrapper.appendChild(this.screenTitle('Elements', 'widgets'));
@@ -13901,12 +14022,12 @@ var PanelManager = /*#__PURE__*/function () {
       var draw = function draw() {
         var query = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
         groups.replaceChildren();
-        _this4.renderComponentLibrary(groups, query);
-        _this4.renderSectionLibrary(groups, query);
-        var definitions = _this4.runtime.elements.list().filter(function (definition) {
-          return !definition.internal && !definition.legacy && !definition.libraryHidden && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isElementHidden)(definition.type) && "".concat(definition.title, " ").concat(definition.keywords.join(' ')).toLowerCase().includes(query.toLowerCase());
+        _this5.renderComponentLibrary(groups, query);
+        _this5.renderSectionLibrary(groups, query);
+        var definitions = _this5.runtime.elements.list().filter(function (definition) {
+          return !definition.internal && !definition.legacy && !definition.libraryHidden && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isElementHidden)(definition.type) && "".concat(definition.title, " ").concat(definition.keywords.join(' ')).toLowerCase().includes(query.toLowerCase());
         }).sort(function (a, b) {
-          return (0,_elementCatalog_js__WEBPACK_IMPORTED_MODULE_0__.categoryRank)(a.category) - (0,_elementCatalog_js__WEBPACK_IMPORTED_MODULE_0__.categoryRank)(b.category);
+          return (0,_elementCatalog_js__WEBPACK_IMPORTED_MODULE_1__.categoryRank)(a.category) - (0,_elementCatalog_js__WEBPACK_IMPORTED_MODULE_1__.categoryRank)(b.category);
         });
         var categorized = Map.groupBy ? Map.groupBy(definitions, function (definition) {
           return definition.category;
@@ -13927,7 +14048,7 @@ var PanelManager = /*#__PURE__*/function () {
             item.dataset.inkElementType = definition.type;
             item.innerHTML = "<span class=\"material-symbols-rounded\">".concat(definition.icon, "</span><span>").concat(definition.title, "</span>");
             item.addEventListener('click', function () {
-              return _this4.insertDefinition(definition.type);
+              return _this5.insertDefinition(definition.type);
             });
             grid.appendChild(item);
           });
@@ -13956,7 +14077,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderComponentBar",
     value: function renderComponentBar(node) {
-      var _this5 = this,
+      var _this6 = this,
         _this$runtime$documen;
       var bar = document.createElement('div');
       bar.className = 'ink-inspector-component';
@@ -13967,16 +14088,11 @@ var PanelManager = /*#__PURE__*/function () {
         item.textContent = label;
         item.title = title;
         item.addEventListener('click', function () {
-          return _this5.runtime.performElementAction(action, node.id);
+          return _this6.runtime.performElementAction(action, node.id);
         });
         return item;
       };
-      if (!root) {
-        if (['header', 'footer'].includes(node.type)) return bar;
-        bar.classList.add('is-plain');
-        bar.append(button('Create component', 'Reuse this layer anywhere on the page and update every copy at once', 'create-component'));
-        return bar;
-      }
+      if (!root) return bar; // "Create component" is the icon beside the layer's name
       var entry = (_this$runtime$documen = this.runtime.document.data.settings.components) === null || _this$runtime$documen === void 0 ? void 0 : _this$runtime$documen[root.settings.componentId];
       var copies = entry ? this.runtime.document.data.children && instancesCount(this.runtime.document, entry.id) : 0;
       var badge = document.createElement('span');
@@ -13993,12 +14109,12 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderVariantPicker",
     value: function renderVariantPicker(root) {
-      var _this6 = this;
+      var _this7 = this;
       var wrap = document.createElement('span');
       wrap.className = 'ink-inspector-variants';
       var definition = this.runtime.elements.get(root.type);
-      var names = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.elementStateNames)(definition, root.settings);
-      var labels = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.elementStateLabels)(definition, root.settings);
+      var names = (0,_states_js__WEBPACK_IMPORTED_MODULE_4__.elementStateNames)(definition, root.settings);
+      var labels = (0,_states_js__WEBPACK_IMPORTED_MODULE_4__.elementStateLabels)(definition, root.settings);
       if (names.length) {
         var select = document.createElement('select');
         select.setAttribute('aria-label', 'Variant');
@@ -14006,9 +14122,9 @@ var PanelManager = /*#__PURE__*/function () {
         names.forEach(function (name) {
           return select.add(new Option(labels[name] || name, name));
         });
-        select.value = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.initialState)(definition, root.settings) || names[0];
+        select.value = (0,_states_js__WEBPACK_IMPORTED_MODULE_4__.initialState)(definition, root.settings) || names[0];
         select.addEventListener('change', function () {
-          return _this6.runtime.update(root.id, {
+          return _this7.runtime.update(root.id, {
             settings: {
               state: select.value
             }
@@ -14029,13 +14145,13 @@ var PanelManager = /*#__PURE__*/function () {
         var commit = function commit() {
           if (done) return;
           done = true;
-          var name = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.normalizeStateName)(input.value);
-          if (!(0,_states_js__WEBPACK_IMPORTED_MODULE_3__.isValidStateName)(name)) {
+          var name = (0,_states_js__WEBPACK_IMPORTED_MODULE_4__.normalizeStateName)(input.value);
+          if (!(0,_states_js__WEBPACK_IMPORTED_MODULE_4__.isValidStateName)(name)) {
             input.replaceWith(add);
             return;
           }
-          var list = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.normalizeStateList)([].concat(_toConsumableArray(names.length ? names : ['default']), [name]));
-          _this6.runtime.update(root.id, {
+          var list = (0,_states_js__WEBPACK_IMPORTED_MODULE_4__.normalizeStateList)([].concat(_toConsumableArray(names.length ? names : ['default']), [name]));
+          _this7.runtime.update(root.id, {
             settings: {
               stateNames: list,
               state: names.length ? root.settings.state || names[0] : 'default'
@@ -14058,10 +14174,10 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderComponentLibrary",
     value: function renderComponentLibrary(host) {
-      var _this7 = this;
+      var _this8 = this;
       var query = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
       var search = String(query || '').toLowerCase();
-      var entries = (0,_components_js__WEBPACK_IMPORTED_MODULE_14__.listComponents)(this.runtime.document.data.settings).filter(function (entry) {
+      var entries = (0,_components_js__WEBPACK_IMPORTED_MODULE_15__.listComponents)(this.runtime.document.data.settings).filter(function (entry) {
         return !search || "".concat(entry.name, " component").toLowerCase().includes(search);
       });
       if (!entries.length) return;
@@ -14078,16 +14194,16 @@ var PanelManager = /*#__PURE__*/function () {
         item.lastElementChild.textContent = entry.name;
         item.title = "Add a copy of ".concat(entry.name);
         item.addEventListener('click', function () {
-          var selected = _this7.runtime.selection.selectedId ? _this7.runtime.document.get(_this7.runtime.selection.selectedId) : null;
-          var parent = selected && _this7.runtime.document.parentOf(selected.id);
-          var siblings = parent ? parent.children : _this7.runtime.document.data.children;
+          var selected = _this8.runtime.selection.selectedId ? _this8.runtime.document.get(_this8.runtime.selection.selectedId) : null;
+          var parent = selected && _this8.runtime.document.parentOf(selected.id);
+          var siblings = parent ? parent.children : _this8.runtime.document.data.children;
           var target = selected ? {
             parentId: (parent === null || parent === void 0 ? void 0 : parent.id) || null,
             index: siblings.findIndex(function (child) {
               return child.id === selected.id;
             }) + 1
           } : {};
-          _this7.runtime.insertComponent(entry.id, target);
+          _this8.runtime.insertComponent(entry.id, target);
         });
         grid.appendChild(item);
       });
@@ -14096,10 +14212,10 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderSectionLibrary",
     value: function renderSectionLibrary(host) {
-      var _this8 = this;
+      var _this9 = this;
       var query = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
       var search = String(query || '').toLowerCase();
-      var entries = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_10__.listArchetypes)().filter(function (entry) {
+      var entries = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_11__.listArchetypes)().filter(function (entry) {
         return !search || "".concat(entry.label, " ").concat(entry.name, " ").concat(entry.category, " ").concat(entry.description, " ").concat(entry.variants.join(' ')).toLowerCase().includes(search) || 'sections'.includes(search) || 'block'.includes(search);
       });
       if (!entries.length) return;
@@ -14116,9 +14232,9 @@ var PanelManager = /*#__PURE__*/function () {
         item.dataset.inkArchetype = entry.name;
         item.dataset.inkArchetypeVariant = entry.variants[0];
         item.title = "".concat(entry.label, " \u2014 ").concat(entry.description);
-        item.innerHTML = "<span class=\"material-symbols-rounded\">".concat(_editorIcons_js__WEBPACK_IMPORTED_MODULE_8__.SECTION_ICONS[entry.category] || 'view_quilt', "</span><span>").concat(entry.label, "</span>");
+        item.innerHTML = "<span class=\"material-symbols-rounded\">".concat(_editorIcons_js__WEBPACK_IMPORTED_MODULE_9__.SECTION_ICONS[entry.category] || 'view_quilt', "</span><span>").concat(entry.label, "</span>");
         item.addEventListener('click', function () {
-          return _this8.insertArchetype(entry.name, entry.variants[0]);
+          return _this9.insertArchetype(entry.name, entry.variants[0]);
         });
         grid.appendChild(item);
       });
@@ -14127,7 +14243,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "insertArchetype",
     value: function insertArchetype(name, variant) {
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isArchetypeHidden)(name)) return;
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isArchetypeHidden)(name)) return;
       this.runtime.events.emit('archetype:insert', {
         name: name,
         variant: variant,
@@ -14137,7 +14253,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "insertDefinition",
     value: function insertDefinition(type) {
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isElementHidden)(type)) return;
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isElementHidden)(type)) return;
       var selected = this.runtime.selection.selectedId && this.runtime.document.get(this.runtime.selection.selectedId);
       var overrides = {};
       if (type === 'columns') {
@@ -14184,15 +14300,18 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderSettings",
     value: function renderSettings() {
-      var _this9 = this;
+      var _this10 = this;
       var node = this.runtime.document.get(this.runtime.selection.selectedId);
       if (!node) {
         var _empty = document.createElement('div');
         _empty.className = 'ink-studio-empty';
-        _empty.innerHTML = '<span class="material-symbols-rounded">touch_app</span><h2>Make it yours</h2><p>Select a layer to adjust its layout, appearance, and behavior. Double-click text to write directly on the canvas.</p><button type="button" data-start="frame">Draw a frame <kbd>F</kbd></button><button type="button" data-start="heading">Add text <kbd>T</kbd></button><button type="button" data-start="elements">Explore elements <kbd>I</kbd></button>';
+        _empty.innerHTML = '<span class="material-symbols-rounded">touch_app</span><h2>Make it yours</h2><p>Select a layer to adjust its layout, appearance, and behavior. Double-click text to write on the canvas. The keys you know from Framer and Figma work here: press ? to see them.</p><button type="button" data-start="frame">Draw a frame <kbd>F</kbd></button><button type="button" data-start="stack">Draw a stack <kbd>S</kbd></button><button type="button" data-start="text">Add text <kbd>T</kbd></button><button type="button" data-start="elements">Explore elements <kbd>I</kbd></button>';
         _empty.querySelectorAll('[data-start]').forEach(function (button) {
           return button.addEventListener('click', function () {
-            if (button.dataset.start === 'elements') _this9.runtime.events.emit('library:open', {});else _this9.runtime.panel.insertDefinition(button.dataset.start);
+            var _this10$runtime$comma;
+            if (button.dataset.start === 'elements') _this10.runtime.events.emit('library:open', {});else (_this10$runtime$comma = _this10.runtime.commands) === null || _this10$runtime$comma === void 0 || (_this10$runtime$comma = _this10$runtime$comma.find(function (command) {
+              return command.id === "".concat(button.dataset.start, "-tool");
+            })) === null || _this10$runtime$comma === void 0 || _this10$runtime$comma.run();
           });
         });
         return _empty;
@@ -14201,11 +14320,11 @@ var PanelManager = /*#__PURE__*/function () {
       var selectedCount = this.runtime.selection.selectedIds.size;
       var titleSuffix = selectedCount > 1 ? " <small style=\"opacity:.6\">(".concat(selectedCount, ")</small>") : '';
       var wrapper = document.createElement('div');
-      wrapper.innerHTML = "<div class=\"ink-v2-element-title\"><button type=\"button\" data-back aria-label=\"Back to elements\"><span class=\"material-symbols-rounded\">arrow_back</span></button><span class=\"ink-v2-edit-label\">Edit</span><strong>".concat(definition.title).concat(titleSuffix, "</strong></div><div class=\"ink-v2-control-tabs\"></div><div class=\"ink-v2-controls\"></div>");
+      wrapper.innerHTML = "<div class=\"ink-v2-element-title\"><button type=\"button\" data-back aria-label=\"Back to elements\"><span class=\"material-symbols-rounded\">arrow_back</span></button><span class=\"ink-v2-edit-label\">Edit</span><strong>".concat(definition.title).concat(titleSuffix, "</strong></div><div class=\"ink-v2-controls\"></div>");
       wrapper.querySelector('[data-back]').addEventListener('click', function () {
-        _this9.runtime.selection.clear();
+        _this10.runtime.selection.clear();
         if (window.sidebarTabManager) window.sidebarTabManager.openTab(document.querySelector('[data-tab="widgets"]'));
-        var main = _this9.runtime.panel;
+        var main = _this10.runtime.panel;
         if (main) {
           main.route = 'elements';
           main.render();
@@ -14215,10 +14334,10 @@ var PanelManager = /*#__PURE__*/function () {
       identity.className = 'ink-inspector-identity';
       var name = document.createElement('input');
       name.type = 'text';
-      name.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_13__.layerName)(node, definition);
+      name.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_14__.layerName)(node, definition);
       name.setAttribute('aria-label', 'Layer name');
       name.addEventListener('change', function () {
-        return _this9.runtime.update(node.id, {
+        return _this10.runtime.update(node.id, {
           settings: {
             label: name.value.trim() || definition.title
           }
@@ -14229,7 +14348,7 @@ var PanelManager = /*#__PURE__*/function () {
       path.setAttribute('aria-label', 'Selection ancestors');
       var ancestors = this.runtime.document.pathTo(node.id).slice(0, -1);
       var labelOf = function labelOf(ancestor) {
-        return (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_13__.layerName)(ancestor, _this9.runtime.elements.get(ancestor.type));
+        return (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_14__.layerName)(ancestor, _this10.runtime.elements.get(ancestor.type));
       };
       var crumb = function crumb(label, onClick) {
         var button = document.createElement('button');
@@ -14240,7 +14359,7 @@ var PanelManager = /*#__PURE__*/function () {
         return button;
       };
       path.appendChild(crumb('Page', function () {
-        return _this9.runtime.selection.clear();
+        return _this10.runtime.selection.clear();
       }));
       // A deep tree rendered a row of equally-truncated crumbs that read as noise. Keep the root and
       // the branch the selection actually lives in, and fold the middle behind an ellipsis the
@@ -14249,12 +14368,12 @@ var PanelManager = /*#__PURE__*/function () {
       var folded = !unfolded && ancestors.length > 3;
       if (folded) {
         path.append('›', crumb(labelOf(ancestors[0]), function () {
-          return _this9.runtime.selection.select(ancestors[0].id);
+          return _this10.runtime.selection.select(ancestors[0].id);
         }));
         var hiddenCount = ancestors.length - 3;
         var more = crumb('…', function () {
-          _this9.pathExpandedFor = node.id;
-          _this9.render();
+          _this10.pathExpandedFor = node.id;
+          _this10.render();
         });
         more.classList.add('ink-inspector-path-more');
         more.title = "Show ".concat(hiddenCount, " hidden level").concat(hiddenCount === 1 ? '' : 's');
@@ -14262,38 +14381,71 @@ var PanelManager = /*#__PURE__*/function () {
         path.append('›', more);
         ancestors.slice(-2).forEach(function (ancestor) {
           return path.append('›', crumb(labelOf(ancestor), function () {
-            return _this9.runtime.selection.select(ancestor.id);
+            return _this10.runtime.selection.select(ancestor.id);
           }));
         });
       } else {
         ancestors.forEach(function (ancestor) {
           return path.append('›', crumb(labelOf(ancestor), function () {
-            return _this9.runtime.selection.select(ancestor.id);
+            return _this10.runtime.selection.select(ancestor.id);
           }));
         });
       }
-      identity.append(name, path, this.renderComponentBar(node));
+      var head = document.createElement('div');
+      head.className = 'ink-inspector-head';
+      var tool = function tool(icon, label, onClick) {
+        var pressed = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : null;
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'ink-inspector-tool';
+        button.title = label;
+        button.setAttribute('aria-label', label);
+        if (pressed !== null) button.setAttribute('aria-pressed', String(pressed));
+        button.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_8__.renderIcon)(document, "lucide:".concat(icon), 'ink-studio-icon'));
+        button.addEventListener('click', onClick);
+        head.appendChild(button);
+        return button;
+      };
+      head.appendChild(name);
+      if (selectedCount > 1) {
+        var count = document.createElement('span');
+        count.className = 'ink-inspector-count';
+        count.textContent = "".concat(selectedCount, " layers");
+        head.appendChild(count);
+      }
+      if (!this.runtime.componentOf(node.id) && !['header', 'footer'].includes(node.type)) tool('component', 'Create component (⌥⌘K)', function () {
+        return _this10.runtime.performElementAction('create-component', node.id);
+      });
+      var searchButton = tool('search', 'Search properties', function () {
+        var _this10$container$que;
+        _this10.searchOpen = !_this10.searchOpen;
+        if (!_this10.searchOpen) _this10.controlFilter = '';
+        _this10.render();
+        if (_this10.searchOpen) (_this10$container$que = _this10.container.querySelector('.ink-v2-control-search input')) === null || _this10$container$que === void 0 || _this10$container$que.focus();
+      }, this.searchOpen);
+      searchButton.dataset.inspectorSearch = '';
+      identity.append(head, path, this.renderComponentBar(node));
       wrapper.querySelector('.ink-v2-element-title').replaceWith(identity);
       // One state selector for the whole inspector. A "Normal" dropdown repeated under every
       // section read as form noise; the author picks the state once and every state-aware section
       // below follows it.
-      var declaredStates = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.elementStateNames)(definition, node.settings).map(function (name) {
-        return (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.stateKey)(name);
+      var declaredStates = (0,_states_js__WEBPACK_IMPORTED_MODULE_4__.elementStateNames)(definition, node.settings).map(function (name) {
+        return (0,_states_js__WEBPACK_IMPORTED_MODULE_4__.stateKey)(name);
       });
       // A layer inside a component with variants can be styled for each of them: the switcher
       // also lists the variants of the nearest provider above, and previews them there.
       this.stateOwners = {};
-      var provider = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.stateProvidersAbove)(this.runtime.document, this.runtime.elements, node.id)[0];
+      var provider = (0,_states_js__WEBPACK_IMPORTED_MODULE_4__.stateProvidersAbove)(this.runtime.document, this.runtime.elements, node.id)[0];
       var providerLabels = {};
       if (provider) provider.names.forEach(function (name) {
-        var key = (0,_states_js__WEBPACK_IMPORTED_MODULE_3__.stateKey)(name);
+        var key = (0,_states_js__WEBPACK_IMPORTED_MODULE_4__.stateKey)(name);
         if (declaredStates.includes(key)) return;
         declaredStates.push(key);
-        _this9.stateOwners[key] = provider.node.id;
+        _this10.stateOwners[key] = provider.node.id;
         providerLabels[key] = "".concat(provider.labels[name] || name, " \xB7 variant");
       });
       var stateAware = _toConsumableArray(new Set([].concat(_toConsumableArray(definition.controls.filter(function (control) {
-        return (_this9.activeTab === 'all' || control.tab === _this9.activeTab) && control.states;
+        return control.states;
       }).flatMap(function (control) {
         return Array.isArray(control.states) ? control.states : ['base', 'hover'];
       })), _toConsumableArray(declaredStates))));
@@ -14309,11 +14461,11 @@ var PanelManager = /*#__PURE__*/function () {
           hover: 'Hover',
           focus: 'Focus',
           active: 'Active'
-        }, providerLabels), Object.fromEntries(Object.entries((0,_states_js__WEBPACK_IMPORTED_MODULE_3__.elementStateLabels)(definition, node.settings)).map(function (_ref15) {
+        }, providerLabels), Object.fromEntries(Object.entries((0,_states_js__WEBPACK_IMPORTED_MODULE_4__.elementStateLabels)(definition, node.settings)).map(function (_ref15) {
           var _ref16 = _slicedToArray(_ref15, 2),
             name = _ref16[0],
             label = _ref16[1];
-          return [(0,_states_js__WEBPACK_IMPORTED_MODULE_3__.stateKey)(name), label];
+          return [(0,_states_js__WEBPACK_IMPORTED_MODULE_4__.stateKey)(name), label];
         })));
         var select = document.createElement('select');
         select.setAttribute('aria-label', 'Preview state');
@@ -14322,9 +14474,9 @@ var PanelManager = /*#__PURE__*/function () {
         });
         select.value = this.activeState;
         select.addEventListener('change', function () {
-          _this9.activeState = select.value;
-          _this9.previewComponentState(node, select.value);
-          _this9.render();
+          _this10.activeState = select.value;
+          _this10.previewComponentState(node, select.value);
+          _this10.render();
         });
         bar.append(caption, select);
         identity.appendChild(bar);
@@ -14359,7 +14511,7 @@ var PanelManager = /*#__PURE__*/function () {
           button.textContent = label;
           button.setAttribute('aria-pressed', String(active === label));
           button.addEventListener('click', function () {
-            return _this9.runtime.update(node.id, {
+            return _this10.runtime.update(node.id, {
               styles: _defineProperty({}, device, {
                 base: patch
               })
@@ -14369,47 +14521,16 @@ var PanelManager = /*#__PURE__*/function () {
         });
         identity.after(layout);
       }
-      var tabs = wrapper.querySelector('.ink-v2-control-tabs');
-      var availableTabs = ['all'].concat(_toConsumableArray(['content', 'style', 'advanced'].filter(function (tab) {
-        return definition.controls.some(function (control) {
-          return control.tab === tab;
-        });
-      })));
-      if (!availableTabs.includes(this.activeTab)) this.activeTab = availableTabs[0] || 'content';
-      availableTabs.forEach(function (tab) {
-        var labels = _objectSpread({
-          all: 'Design',
-          content: 'Content',
-          style: 'Style',
-          advanced: 'Advanced'
-        }, definition.tabLabels || {});
-        var icons = _objectSpread({
-          all: 'sliders-horizontal',
-          content: 'edit',
-          style: 'contrast',
-          advanced: 'settings'
-        }, definition.tabIcons || {});
-        var button = document.createElement('button');
-        button.type = 'button';
-        button.className = tab === _this9.activeTab ? 'is-active' : '';
-        button.innerHTML = "<span class=\"material-symbols-rounded\" aria-hidden=\"true\">".concat(icons[tab], "</span><span>").concat(labels[tab], "</span>");
-        button.addEventListener('click', function () {
-          _this9.activeTab = tab;
-          _this9.render();
-        });
-        tabs.appendChild(button);
-      });
-      var filter = document.createElement('details');
-      filter.className = 'ink-inspector-filter';
-      var filterLabel = document.createElement('summary');
-      filterLabel.textContent = this.activeTab === 'all' ? 'Showing all properties' : "Showing ".concat(this.activeTab, " properties");
-      tabs.replaceWith(filter);
-      filter.append(filterLabel, tabs);
-      // Panel search: filter the settings that are on screen instead of making an author hunt
-      // through sections. It filters the visible tab; the hint names the tab that matches when
-      // this one does not.
+      var controlsHost = wrapper.querySelector('.ink-v2-controls');
+      var placed = this.inspectorSections(node, definition);
+      this.sectionControls = new Map(placed.map(function (section) {
+        return [section.name, section.entries.map(function (entry) {
+          return entry.control;
+        })];
+      }));
       var search = document.createElement('div');
       search.className = 'ink-v2-control-search';
+      search.hidden = !this.searchOpen && !this.controlFilter;
       var searchIcon = document.createElement('span');
       searchIcon.className = 'material-symbols-rounded';
       searchIcon.setAttribute('aria-hidden', 'true');
@@ -14417,74 +14538,157 @@ var PanelManager = /*#__PURE__*/function () {
       var searchInput = document.createElement('input');
       searchInput.type = 'search';
       searchInput.value = this.controlFilter;
-      searchInput.placeholder = 'Search properties';
+      searchInput.placeholder = 'Search every property';
       searchInput.setAttribute('aria-label', 'Search properties');
       var searchCount = document.createElement('span');
       searchCount.className = 'ink-v2-control-search-count';
       search.append(searchIcon, searchInput, searchCount);
+      controlsHost.before(search);
       var empty = document.createElement('p');
       empty.className = 'ink-v2-control-search-empty';
       empty.hidden = true;
-      filter.after(search);
-      var rows = [];
-      var groupNodes = [];
-      var matchText = function matchText(candidate) {
-        return "".concat(candidate.label || '', " ").concat(candidate.name || '', " ").concat(candidate.section || '', " ").concat(candidate.type || '').toLowerCase();
+
+      // Rows are built when they are first needed, so a layer with sixty properties costs only
+      // the handful on screen until the author searches.
+      var buildRow = function buildRow(entry, section) {
+        if (entry.row) return entry.row;
+        var control = entry.control;
+        var stateList = Array.isArray(control.states) ? control.states : ['base', 'hover'];
+        var state = control.states ? [].concat(_toConsumableArray(stateList), _toConsumableArray(declaredStates)).includes(_this10.activeState) ? _this10.activeState : 'base' : control.state;
+        entry.row = _this10.renderControl(state ? _objectSpread(_objectSpread({}, control), {}, {
+          state: state
+        }) : control, node);
+        if (entry.optional) _this10.attachRemove(entry, node);
+        var next = section.entries.slice(section.entries.indexOf(entry) + 1).find(function (item) {
+          return item.row;
+        });
+        section.element.insertBefore(entry.row, (next === null || next === void 0 ? void 0 : next.row) || null);
+        return entry.row;
       };
+      placed.forEach(function (section) {
+        var element = document.createElement('details');
+        element.className = 'ink-v2-control-section';
+        section.element = element;
+        element.dataset.section = section.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        var visible = section.entries.filter(function (entry) {
+          return entry.shown;
+        });
+        var addable = section.entries.filter(function (entry) {
+          return !entry.shown && entry.relevant;
+        });
+        if (!visible.length && !addable.length) element.hidden = true;
+        var summary = document.createElement('summary');
+        var title = document.createElement('span');
+        title.textContent = section.name;
+        summary.appendChild(title);
+        if (addable.length) {
+          var add = document.createElement('button');
+          add.type = 'button';
+          add.className = 'ink-inspector-add';
+          add.title = "Add to ".concat(section.name);
+          add.setAttribute('aria-label', add.title);
+          add.setAttribute('aria-haspopup', 'menu');
+          add.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_8__.renderIcon)(document, 'lucide:plus', 'ink-studio-icon'));
+          add.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            _this10.openAddMenu(add, section.name, addable, node);
+          });
+          summary.appendChild(add);
+        } else if (visible.length) {
+          var chevron = document.createElement('span');
+          chevron.className = 'ink-v2-section-chevron';
+          chevron.setAttribute('aria-hidden', 'true');
+          chevron.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg>';
+          summary.appendChild(chevron);
+        }
+        element.appendChild(summary);
+        var key = "".concat(node.type, ":").concat(section.name);
+        element.classList.toggle('is-empty', !visible.length);
+        element.open = visible.length > 0 && (_this10.openSections.has(key) ? _this10.openSections.get(key) : section.open);
+        // An empty section has nothing to unfold: its whole header is the "+".
+        summary.addEventListener('click', function (event) {
+          var _summary$querySelecto;
+          if (!element.classList.contains('is-empty') || searchInput.value.trim()) return;
+          event.preventDefault();
+          if (event.target.closest('.ink-inspector-add')) return;
+          (_summary$querySelecto = summary.querySelector('.ink-inspector-add')) === null || _summary$querySelecto === void 0 || _summary$querySelecto.click();
+        });
+        element.addEventListener('toggle', function () {
+          if (element.isConnected && !_this10.controlFilter && visible.length) _this10.openSections.set(key, element.open);
+        });
+        controlsHost.appendChild(element);
+        if (section.name === 'Position') element.appendChild(_this10.renderAlignBar());
+        visible.forEach(function (entry) {
+          return buildRow(entry, section);
+        });
+      });
+      controlsHost.appendChild(empty);
       var applyFilter = function applyFilter() {
         var query = searchInput.value.trim().toLowerCase();
-        _this9.controlFilter = query;
-        var shown = 0;
-        rows.forEach(function (entry) {
-          var match = !query || entry.text.includes(query);
-          entry.row.hidden = !match;
-          if (match) shown += 1;
-        });
-        sections.forEach(function (section) {
-          var anyVisible = _toConsumableArray(section.querySelectorAll('.ink-v2-control')).some(function (row) {
-            return !row.hidden;
+        _this10.controlFilter = query;
+        var shown = 0,
+          total = 0;
+        placed.forEach(function (section) {
+          var any = false;
+          section.entries.forEach(function (entry) {
+            total += 1;
+            var match = query ? entry.text.includes(query) : entry.shown;
+            if (match) {
+              buildRow(entry, section);
+              any = true;
+              shown += 1;
+            }
+            if (entry.row) entry.row.hidden = !match;
           });
-          section.hidden = !anyVisible;
-          if (query && anyVisible) section.open = true;
+          if (query) {
+            section.element.hidden = !any;
+            if (any) section.element.open = true;
+          }
         });
-        groupNodes.forEach(function (group) {
-          var anyVisible = _toConsumableArray(group.querySelectorAll('.ink-v2-control')).some(function (row) {
-            return !row.hidden;
-          });
-          group.hidden = !anyVisible;
-          if (query && anyVisible) group.open = true;
-        });
-        searchCount.textContent = query ? "".concat(shown, " of ").concat(rows.length) : '';
-        var elsewhere = query && !shown ? ['content', 'style', 'advanced'].filter(function (tab) {
-          return tab !== _this9.activeTab && definition.controls.some(function (candidate) {
-            return candidate.tab === tab && matchText(candidate).includes(query);
-          });
-        }) : [];
+        searchCount.textContent = query ? "".concat(shown, " of ").concat(total) : '';
         empty.hidden = !(query && !shown);
-        empty.textContent = elsewhere.length ? "No settings match \"".concat(query, "\" in this tab. Try the ").concat(elsewhere.map(function (tab) {
-          return tab[0].toUpperCase() + tab.slice(1);
-        }).join(' or '), " tab.") : "No settings match \"".concat(query, "\".");
+        empty.textContent = "No property matches \u201C".concat(query, "\u201D.");
       };
-      searchInput.addEventListener('input', applyFilter);
-      searchInput.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-          searchInput.value = '';
-          applyFilter();
+      searchInput.addEventListener('input', function () {
+        if (searchInput.value.trim()) applyFilter();else {
+          var _this10$container$que2;
+          _this10.controlFilter = '';
+          _this10.render();
+          (_this10$container$que2 = _this10.container.querySelector('.ink-v2-control-search input')) === null || _this10$container$que2 === void 0 || _this10$container$que2.focus();
         }
       });
-      var controlsHost = wrapper.querySelector('.ink-v2-controls');
-      var sections = new Map();
-      var groups = new Map();
-      var tabControls = definition.controls.filter(function (control) {
-        return (_this9.activeTab === 'all' || control.tab === _this9.activeTab) && _this9.controlIsActive(control, node);
+      searchInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          event.stopPropagation();
+          _this10.controlFilter = '';
+          _this10.searchOpen = false;
+          _this10.render();
+        }
       });
-      if (['all', 'style'].includes(this.activeTab) && node.type !== 'shader' && !tabControls.some(function (control) {
+      if (this.controlFilter) applyFilter();
+      return wrapper;
+    }
+
+    // This layer's controls, normalised (one fill editor, one size editor) and laid out in sections.
+  }, {
+    key: "inspectorSections",
+    value: function inspectorSections(node, definition) {
+      var _this11 = this,
+        _this$runtime$canvas,
+        _host$ownerDocument;
+      var controls = definition.controls.filter(function (control) {
+        return _this11.controlIsActive(control, node);
+      });
+      if (node.type !== 'shader' && !controls.some(function (control) {
         return control.type === 'background';
       })) {
-        tabControls = tabControls.filter(function (control) {
-          return !['background-color', 'background-image'].includes(control.name);
+        controls = controls.filter(function (control) {
+          return control.part || !['background-color', 'background-image'].includes(control.name);
         });
-        tabControls.push({
+        if (!controls.some(function (control) {
+          return control.name === 'background-color';
+        })) controls.push({
           name: 'background',
           type: 'background',
           target: 'styles',
@@ -14495,144 +14699,264 @@ var PanelManager = /*#__PURE__*/function () {
       }
       // Named style metadata resolves to the explicit part. Rendering the inherited
       // advanced version too produces two editors for the very same property.
-      tabControls = tabControls.filter(function (control) {
+      controls = controls.filter(function (control) {
         return control.part || !definition.controls.some(function (other) {
           return other.part && other.name === control.name && other.target === control.target;
         });
       });
-      if (this.activeTab === 'all') {
-        var combinedLayout = tabControls.some(function (control) {
-          return control.type === 'alignment-gap';
+      if (controls.some(function (control) {
+        return control.type === 'alignment-gap';
+      })) {
+        // The stack editor already holds padding and clipping; size moves to its own section.
+        controls = controls.filter(function (control) {
+          return !['padding', 'overflow'].includes(control.name);
+        }).map(function (control) {
+          return control.type === 'alignment-gap' ? _objectSpread(_objectSpread({}, control), {}, {
+            hideSizing: true
+          }) : control;
         });
-        tabControls = tabControls.filter(function (control) {
-          return !(combinedLayout && ['padding', 'overflow'].includes(control.name));
-        });
-        tabControls = tabControls.map(function (control) {
-          var section = control.section;
-          if (['Container', 'Frame'].includes(section)) section = 'Layout';
-          // Binding a field to live data is a deliberate, occasional step; it waits in its own
-          // closed group instead of sitting under every heading's text.
-          if (control.type === 'data-binding') section = 'Data';
-          if (control.target === 'styles') {
-            if (['min-width', 'max-width', 'min-height', 'max-height', 'aspect-ratio'].includes(control.name)) section = 'Constraints';
-            if (['opacity', 'border-radius'].includes(control.name)) section = 'Appearance';
-            if (control.name === 'rotate') section = 'Positioning';
-            if (['background', 'background-color', 'background-image'].includes(control.name)) section = 'Fill';
-          }
-          if (control.type === 'resizing' || control.target === 'styles' && ['width', 'height'].includes(control.name)) section = 'Layout';
-          if (control.type === 'css-filters' || ['box-shadow', 'text-shadow', 'backdrop-filter'].includes(control.name)) section = 'Effects';
-          if (control.type === 'border') section = 'Stroke';
-          if (node.type === 'image') {
-            if (['image-width', 'image-height'].includes(control.name)) section = 'Image sizing';
-            if (['image-max-width', 'image-max-height', 'image-aspect-ratio'].includes(control.name)) section = 'Constraints';
-            if (['caption', 'caption-color'].includes(control.name)) section = 'Caption';
-            if (control.name === 'link') section = 'Link';
-          }
-          return _objectSpread(_objectSpread({}, control), {}, {
-            section: section
-          });
-        });
-        var order = ['Positioning', 'Layout', 'Grid', 'Image', 'Shader', 'Content', 'Text', 'Heading', 'Typography', 'Appearance', 'Fill', 'Background', 'Stroke', 'Border', 'Effects'];
-        tabControls.sort(function (a, b) {
-          var rank = function rank(section) {
-            return order.includes(section) ? order.indexOf(section) : 99;
-          };
-          return rank(a.section) - rank(b.section);
+        if (!controls.some(function (control) {
+          return control.type === 'resizing';
+        })) controls.push({
+          name: '__resizing',
+          type: 'resizing',
+          target: 'styles',
+          tab: 'advanced',
+          section: 'Layout',
+          label: 'Size',
+          responsive: true
         });
       }
-      tabControls.forEach(function (control) {
-        // A section belongs to the group its *tab* implies. "Link" is content where it holds a
-        // destination and style where it holds a colour, so the two never collapse into whichever
-        // control happened to come first.
-        var sectionKey = "".concat(control.tab, ":").concat(control.section);
-        if (!sections.has(sectionKey)) {
-          var _SECTION_GROUPS$find2;
-          var groupKey = groupForSection(control.section, control.tab);
-          if (!groups.has(groupKey)) {
-            var _SECTION_GROUPS$find;
-            var group = document.createElement('details');
-            // "section group" rather than "control group": the control rows already own
-            // .ink-v2-control-group for grouped inputs inside a single control.
-            group.className = 'ink-v2-section-group';
-            group.dataset.group = groupKey;
-            var _groupLabel = ((_SECTION_GROUPS$find = SECTION_GROUPS.find(function (entry) {
-              return entry.key === groupKey;
-            })) === null || _SECTION_GROUPS$find === void 0 ? void 0 : _SECTION_GROUPS$find.label) || 'Properties';
-            group.innerHTML = "<summary><span>".concat(_groupLabel, "</span><span class=\"ink-v2-section-chevron\" aria-hidden=\"true\">\u2304</span></summary><div class=\"ink-v2-section-list\"></div>");
-            var store = "".concat(node.type, ":").concat(_this9.activeTab, ":").concat(groupKey);
-            group.open = _this9.openGroups.has(store) ? _this9.openGroups.get(store) : (OPEN_GROUPS[_this9.activeTab] || OPEN_GROUPS.all).includes(groupKey);
-            group.addEventListener('toggle', function () {
-              if (group.isConnected) _this9.openGroups.set(store, group.open);
-            });
-            groups.set(groupKey, group);
-            groupNodes.push(group);
-            controlsHost.appendChild(group);
-          }
-          var groupLabel = ((_SECTION_GROUPS$find2 = SECTION_GROUPS.find(function (entry) {
-            return entry.key === groupKey;
-          })) === null || _SECTION_GROUPS$find2 === void 0 ? void 0 : _SECTION_GROUPS$find2.label) || '';
-          var _section = document.createElement('details');
-          _section.className = 'ink-v2-control-section';
-          _section.dataset.tab = control.tab;
-          _section.dataset.section = String(control.section || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-          _section.innerHTML = "<summary><span>".concat(control.section === 'Positioning' ? 'Position' : control.section, "</span><span class=\"ink-v2-section-chevron\" aria-hidden=\"true\">\u2304</span></summary>");
-          // When a section is named after its own group the header repeats the group label
-          // ("Content" under CONTENT). The section stays in the DOM as the grouping anchor, but
-          // its controls read as a direct continuation of the group instead of a second title.
-          var redundant = String(control.section || '').toLowerCase() === groupLabel.toLowerCase();
-          if (redundant) _section.dataset.redundant = '1';
-          // The group carries the collapse decision, so a section opens with it and only
-          // remembers its own toggle once the author closes it deliberately.
-          var key = "".concat(node.type, ":").concat(_this9.activeTab, ":").concat(sectionKey);
-          _section.open = redundant ? true : _this9.openSections.has(key) ? _this9.openSections.get(key) : true;
-          _section.addEventListener('toggle', function () {
-            if (_section.isConnected) _this9.openSections.set(key, _section.open);
-          });
-          sections.set(sectionKey, _section);
-          groups.get(groupKey).querySelector('.ink-v2-section-list').appendChild(_section);
-        }
-        var section = sections.get(sectionKey);
-        // State-capable controls follow the inspector's one state selector, as long as the
-        // element actually declares the state being previewed.
-        var stateList = Array.isArray(control.states) ? control.states : ['base', 'hover'];
-        var state = control.states ? [].concat(_toConsumableArray(stateList), _toConsumableArray(declaredStates)).includes(_this9.activeState) ? _this9.activeState : 'base' : control.state;
-        var controlRow = _this9.renderControl(state ? _objectSpread(_objectSpread({}, control), {}, {
-          state: state
-        }) : control, node);
-        rows.push({
-          row: controlRow,
-          text: matchText(control)
+      var parent = this.runtime.document.parentOf(node.id);
+      var host = (_this$runtime$canvas = this.runtime.canvas) === null || _this$runtime$canvas === void 0 || (_this$runtime$canvas = _this$runtime$canvas.instances) === null || _this$runtime$canvas === void 0 || (_this$runtime$canvas = _this$runtime$canvas.get(node.id)) === null || _this$runtime$canvas === void 0 || (_this$runtime$canvas = _this$runtime$canvas.element) === null || _this$runtime$canvas === void 0 ? void 0 : _this$runtime$canvas.parentElement;
+      var parentDisplay = (host === null || host === void 0 || (_host$ownerDocument = host.ownerDocument) === null || _host$ownerDocument === void 0 || (_host$ownerDocument = _host$ownerDocument.defaultView) === null || _host$ownerDocument === void 0 ? void 0 : _host$ownerDocument.getComputedStyle(host).display) || (parent ? '' : 'block');
+      this.freshNodes || (this.freshNodes = new Map());
+      if (!this.freshNodes.has(node.type)) {
+        var fresh = null;
+        try {
+          fresh = this.runtime.create(node.type);
+        } catch (_) {}
+        this.freshNodes.set(node.type, fresh);
+      }
+      return (0,_inspectorLayout_js__WEBPACK_IMPORTED_MODULE_16__.layoutInspector)(controls, {
+        node: node,
+        fresh: this.freshNodes.get(node.type),
+        parentDisplay: parentDisplay,
+        pinned: this.pinnedControls.get(node.id)
+      });
+    }
+
+    // Put a property on screen (adding it if it was behind "+") and hand it the keyboard.
+  }, {
+    key: "revealControl",
+    value: function revealControl(name) {
+      var _row$querySelector;
+      var node = this.runtime.document.get(this.runtime.selection.selectedId);
+      if (!node) return false;
+      var section = this.inspectorSections(node, this.runtime.elements.get(node.type)).find(function (item) {
+        return item.entries.some(function (entry) {
+          return entry.control.name === name;
         });
-        section.appendChild(controlRow);
       });
-      // Groups read in a fixed order — layout before appearance before motion — whichever section
-      // an element definition happens to declare first.
-      // Text layers are edited for their type first: Typography follows Content, ahead of Layout.
-      var textLayer = ['heading', 'paragraph', 'text', 'rich-text', 'button', 'link', 'text-editor'].includes(node.type);
-      var groupOrder = textLayer ? ['content', 'typography'].concat(_toConsumableArray(SECTION_GROUP_ORDER.filter(function (key) {
-        return !['content', 'typography'].includes(key);
-      }))) : SECTION_GROUP_ORDER;
-      groupNodes.sort(function (a, b) {
-        return groupOrder.indexOf(a.dataset.group) - groupOrder.indexOf(b.dataset.group);
-      }).forEach(function (group) {
-        return controlsHost.appendChild(group);
+      if (!section) return false;
+      if (!this.pinnedControls.has(node.id)) this.pinnedControls.set(node.id, new Set());
+      this.pinnedControls.get(node.id).add(name);
+      this.openSections.set("".concat(node.type, ":").concat(section.name), true);
+      this.controlFilter = '';
+      this.render();
+      var row = this.container.querySelector(".ink-v2-control[data-ink-control=\"".concat(CSS.escape(name.replace(/[^a-z0-9-]+/gi, '-')), "\"]"));
+      row === null || row === void 0 || row.scrollIntoView({
+        block: 'nearest'
       });
-      controlsHost.appendChild(empty);
-      applyFilter();
-      return wrapper;
+      row === null || row === void 0 || (_row$querySelector = row.querySelector('input:not([type="hidden"]), select, textarea, button:not(.ink-v2-control-menu-trigger):not(.ink-inspector-remove):not(.ink-v2-responsive-trigger)')) === null || _row$querySelector === void 0 || _row$querySelector.focus({
+        preventScroll: true
+      });
+      return true;
+    }
+
+    // The "+" of a section: every property it can still take, one click each.
+  }, {
+    key: "openAddMenu",
+    value: function openAddMenu(trigger, title, entries, node) {
+      var _this12 = this,
+        _menu$firstElementChi;
+      this.closeAddMenu();
+      // One thing to add needs no menu.
+      if (entries.length === 1) {
+        this.revealControl(entries[0].control.name, node);
+        return;
+      }
+      var menu = document.createElement('div');
+      menu.className = 'ink-inspector-add-menu';
+      menu.setAttribute('role', 'menu');
+      menu.setAttribute('aria-label', "Add to ".concat(title));
+      entries.forEach(function (entry) {
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.setAttribute('role', 'menuitem');
+        item.textContent = entry.control.label || entry.control.name;
+        item.addEventListener('click', function () {
+          _this12.closeAddMenu();
+          _this12.revealControl(entry.control.name, node);
+        });
+        menu.appendChild(item);
+      });
+      document.body.appendChild(menu);
+      var rect = trigger.getBoundingClientRect();
+      menu.style.left = "".concat(Math.max(8, rect.right - menu.offsetWidth), "px");
+      menu.style.top = "".concat(Math.max(8, Math.min(rect.bottom + 4, window.innerHeight - menu.offsetHeight - 8)), "px");
+      var outside = function outside(event) {
+        if (!menu.contains(event.target) && !trigger.contains(event.target)) _this12.closeAddMenu();
+      };
+      var keys = function keys(event) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          event.stopPropagation();
+          _this12.closeAddMenu();
+          trigger.focus();
+          return;
+        }
+        if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+        event.preventDefault();
+        var items = _toConsumableArray(menu.children);
+        var at = items.indexOf(document.activeElement);
+        items[(at + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+      };
+      document.addEventListener('pointerdown', outside, true);
+      menu.addEventListener('keydown', keys);
+      this.addMenu = {
+        menu: menu,
+        off: function off() {
+          return document.removeEventListener('pointerdown', outside, true);
+        }
+      };
+      (_menu$firstElementChi = menu.firstElementChild) === null || _menu$firstElementChi === void 0 || _menu$firstElementChi.focus();
+    }
+  }, {
+    key: "renderSelectFor",
+    value: function renderSelectFor(control, node, row) {
+      var drawn = this.renderControl(_objectSpread(_objectSpread({}, control), {}, {
+        type: 'select'
+      }), node);
+      row.replaceWith(drawn);
+      return drawn;
+    }
+
+    // The six align buttons design tools keep at the top of the panel. Those that cannot move
+    // this layer (a stack decides its own order) are greyed out instead of doing nothing.
+  }, {
+    key: "renderAlignBar",
+    value: function renderAlignBar() {
+      var _this13 = this;
+      var bar = document.createElement('div');
+      bar.className = 'ink-inspector-align';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Align');
+      [['left', 'align-start-vertical', 'left', 'A'], ['center', 'align-center-vertical', 'centre', 'H'], ['right', 'align-end-vertical', 'right', 'D'], ['top', 'align-start-horizontal', 'top', 'W'], ['middle', 'align-center-horizontal', 'middle', 'V'], ['bottom', 'align-end-horizontal', 'bottom', 'S']].forEach(function (_ref19) {
+        var _ref20 = _slicedToArray(_ref19, 4),
+          edge = _ref20[0],
+          icon = _ref20[1],
+          label = _ref20[2],
+          key = _ref20[3];
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.title = "Align ".concat(label, " (\u2325").concat(key, ")");
+        button.setAttribute('aria-label', "Align ".concat(label));
+        button.disabled = !(0,_layerActions_js__WEBPACK_IMPORTED_MODULE_18__.alignmentPatches)(_this13.runtime, edge).length;
+        button.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_8__.renderIcon)(document, "lucide:".concat(icon), 'ink-studio-icon'));
+        button.addEventListener('click', function () {
+          return (0,_layerActions_js__WEBPACK_IMPORTED_MODULE_18__.align)(_this13.runtime, edge);
+        });
+        bar.appendChild(button);
+      });
+      return bar;
+    }
+  }, {
+    key: "closeAddMenu",
+    value: function closeAddMenu() {
+      if (this.addMenu) {
+        this.addMenu.off();
+        this.addMenu.menu.remove();
+        this.addMenu = null;
+      }
+    }
+
+    // The other half of "+": take an added property away again, value and all, in one undo step.
+  }, {
+    key: "attachRemove",
+    value: function attachRemove(entry, node) {
+      var _this14 = this;
+      var control = entry.control,
+        row = entry.row;
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'ink-inspector-remove';
+      remove.title = "Remove ".concat(control.label || control.name);
+      remove.setAttribute('aria-label', remove.title);
+      remove.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_8__.renderIcon)(document, 'lucide:minus', 'ink-studio-icon'));
+      remove.addEventListener('click', function (event) {
+        var _this14$pinnedControl;
+        event.preventDefault();
+        event.stopPropagation();
+        (_this14$pinnedControl = _this14.pinnedControls.get(node.id)) === null || _this14$pinnedControl === void 0 || _this14$pinnedControl["delete"](control.name);
+        if (entry.set) _this14.clearControl(control, node);
+        _this14.render();
+      });
+      row.classList.add('is-optional');
+      row.appendChild(remove); // drawn in the margin left of the name
+    }
+
+    // Clear a property on every screen size and state, so removing it leaves nothing behind.
+  }, {
+    key: "clearControl",
+    value: function clearControl(control, node) {
+      var _this15 = this;
+      var ids = _toConsumableArray(this.runtime.selection.selectedIds).filter(function (id) {
+        var _this15$runtime$docum;
+        return ((_this15$runtime$docum = _this15.runtime.document.get(id)) === null || _this15$runtime$docum === void 0 ? void 0 : _this15$runtime$docum.type) === node.type;
+      });
+      var onSettings = control.target === 'settings' || control.target !== 'styles' && control.tab === 'content';
+      this.runtime.history.begin("Remove ".concat(control.label || control.name));
+      (ids.length ? ids : [node.id]).forEach(function (id) {
+        var live = _this15.runtime.document.get(id);
+        if (onSettings) {
+          var _ref21, _this15$freshNodes$ge, _this15$freshNodes;
+          _this15.runtime.update(id, {
+            settings: _defineProperty({}, control.name, structuredClone((_ref21 = (_this15$freshNodes$ge = (_this15$freshNodes = _this15.freshNodes) === null || _this15$freshNodes === void 0 || (_this15$freshNodes = _this15$freshNodes.get(node.type)) === null || _this15$freshNodes === void 0 || (_this15$freshNodes = _this15$freshNodes.settings) === null || _this15$freshNodes === void 0 ? void 0 : _this15$freshNodes[control.name]) !== null && _this15$freshNodes$ge !== void 0 ? _this15$freshNodes$ge : control["default"]) !== null && _ref21 !== void 0 ? _ref21 : ''))
+          }, 'Remove property');
+          return;
+        }
+        var styles = {};
+        Object.entries(live.styles || {}).forEach(function (_ref22) {
+          var _ref23 = _slicedToArray(_ref22, 2),
+            device = _ref23[0],
+            states = _ref23[1];
+          return Object.entries(states || {}).forEach(function (_ref24) {
+            var _styles$device;
+            var _ref25 = _slicedToArray(_ref24, 2),
+              state = _ref25[0],
+              values = _ref25[1];
+            if (values && _typeof(values) === 'object' && control.name in values) ((_styles$device = styles[device] || (styles[device] = {}))[state] || (_styles$device[state] = {}))[control.name] = '';
+          });
+        });
+        _this15.runtime.update(id, {
+          styles: styles
+        }, 'Remove property');
+      });
+      this.runtime.history.commit();
     }
   }, {
     key: "controlIsActive",
     value: function controlIsActive(control, node) {
-      var _this10 = this;
+      var _this16 = this;
       if (!control.condition) return true;
       var test = function test(conditions) {
-        return Object.entries(conditions).every(function (_ref19) {
+        return Object.entries(conditions).every(function (_ref26) {
           var _node$styles$desktop2, _node$styles$tablet2, _node$styles$mobile2, _styles$name;
-          var _ref20 = _slicedToArray(_ref19, 2),
-            name = _ref20[0],
-            expected = _ref20[1];
-          var device = _this10.runtime.responsive.device;
+          var _ref27 = _slicedToArray(_ref26, 2),
+            name = _ref27[0],
+            expected = _ref27[1];
+          var device = _this16.runtime.responsive.device;
           var styles = _objectSpread(_objectSpread(_objectSpread(_objectSpread({}, node.styles.base), (_node$styles$desktop2 = node.styles.desktop) === null || _node$styles$desktop2 === void 0 ? void 0 : _node$styles$desktop2.base), device !== 'desktop' ? (_node$styles$tablet2 = node.styles.tablet) === null || _node$styles$tablet2 === void 0 ? void 0 : _node$styles$tablet2.base : {}), device === 'mobile' ? (_node$styles$mobile2 = node.styles.mobile) === null || _node$styles$mobile2 === void 0 ? void 0 : _node$styles$mobile2.base : {});
           // `children` is a structural predicate, not a style value: controls can show or hide
           // based on whether the element holds child elements (e.g. Tabs switches from its text
@@ -14657,12 +14981,12 @@ var PanelManager = /*#__PURE__*/function () {
     key: "previewComponentState",
     value: function previewComponentState(node, state) {
       var _this$runtime,
-        _this11 = this,
+        _this17 = this,
         _this$stateOwners;
       if (!node || !((_this$runtime = this.runtime) !== null && _this$runtime !== void 0 && _this$runtime.events)) return;
       // Clear any variant previewed on a provider above, then preview on whoever owns the state.
       Object.values(this.stateOwners || {}).forEach(function (id) {
-        return _this11.runtime.events.emit('element:preview-state', {
+        return _this17.runtime.events.emit('element:preview-state', {
           id: id,
           state: null
         });
@@ -14690,9 +15014,9 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "computedValue",
     value: function computedValue(control, node) {
-      var _this$runtime$canvas, _element$ownerDocumen, _definition$selectors;
+      var _this$runtime$canvas2, _element$ownerDocumen, _definition$selectors;
       if (control.target !== 'styles') return '';
-      var element = (_this$runtime$canvas = this.runtime.canvas) === null || _this$runtime$canvas === void 0 || (_this$runtime$canvas = _this$runtime$canvas.instances) === null || _this$runtime$canvas === void 0 || (_this$runtime$canvas = _this$runtime$canvas.get(node.id)) === null || _this$runtime$canvas === void 0 ? void 0 : _this$runtime$canvas.element;
+      var element = (_this$runtime$canvas2 = this.runtime.canvas) === null || _this$runtime$canvas2 === void 0 || (_this$runtime$canvas2 = _this$runtime$canvas2.instances) === null || _this$runtime$canvas2 === void 0 || (_this$runtime$canvas2 = _this$runtime$canvas2.get(node.id)) === null || _this$runtime$canvas2 === void 0 ? void 0 : _this$runtime$canvas2.element;
       if (!(element !== null && element !== void 0 && (_element$ownerDocumen = element.ownerDocument) !== null && _element$ownerDocumen !== void 0 && _element$ownerDocumen.defaultView)) return '';
       var definition = this.runtime.elements.get(node.type);
       var selector = control.part && control.part !== 'root' ? (_definition$selectors = definition.selectors) === null || _definition$selectors === void 0 ? void 0 : _definition$selectors[control.part] : null;
@@ -14712,10 +15036,15 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "currentValue",
     value: function currentValue(control, node) {
+      return (0,_cssValues_js__WEBPACK_IMPORTED_MODULE_17__.structuredValue)(control.name, this.storedValue(control, node));
+    }
+  }, {
+    key: "storedValue",
+    value: function storedValue(control, node) {
       var _node$settings$contro, _node$styles$location;
       if (control.target === 'settings' || control.target !== 'styles' && control.tab === 'content') return (_node$settings$contro = node.settings[control.name]) !== null && _node$settings$contro !== void 0 ? _node$settings$contro : '';
       var device = this.runtime.responsive.device;
-      var location = (0,_StyleValueModel_js__WEBPACK_IMPORTED_MODULE_2__.resolveLocation)(control, device);
+      var location = (0,_StyleValueModel_js__WEBPACK_IMPORTED_MODULE_3__.resolveLocation)(control, device);
       var explicit = (_node$styles$location = node.styles[location.device]) === null || _node$styles$location === void 0 || (_node$styles$location = _node$styles$location[location.state]) === null || _node$styles$location === void 0 ? void 0 : _node$styles$location[control.name];
       if (explicit !== undefined && explicit !== null && explicit !== '') return explicit;
       // Responsive values cascade exactly like the generated CSS. Showing the inherited
@@ -14735,27 +15064,37 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "setValue",
     value: function setValue(control, node, value) {
-      var _this12 = this;
+      var _this18 = this;
+      // A redraw takes the field out from under the cursor, and its blur would write the old value
+      // back over an undo, a teammate or the AI. Only text still being typed is kept.
+      if (this.redrawing && !this.typing) return;
       var live = this.runtime.document.get(node.id);
       if (!live) return;
+      var same = function same(target) {
+        var now = _this18.storedValue(control, target);
+        return blankChoice(value) ? blankChoice(now) : JSON.stringify(now) === JSON.stringify(value);
+      };
       // Batch edit: when multiple elements are selected, apply to all that share
       // the same element type (so button-specific controls don't accidentally apply
       // to a heading).
       var ids = _toConsumableArray(this.runtime.selection.selectedIds);
       var targets = ids.length > 1 ? ids.map(function (id) {
-        return _this12.runtime.document.get(id);
+        return _this18.runtime.document.get(id);
       }).filter(function (n) {
         return n && n.type === node.type;
       }) : [node];
-      targets.forEach(function (target) {
+      // Leaving a field without changing it is not an edit: no undo step, no unsaved draft.
+      targets.filter(function (target) {
+        return !same(target);
+      }).forEach(function (target) {
         if (control.target === 'settings' || control.target !== 'styles' && control.tab === 'content') {
-          _this12.runtime.update(target.id, {
+          _this18.runtime.update(target.id, {
             settings: _defineProperty({}, control.name, value)
           }, "Change ".concat(control.label));
         } else {
-          var device = _this12.runtime.responsive.device;
-          var location = (0,_StyleValueModel_js__WEBPACK_IMPORTED_MODULE_2__.resolveLocation)(control, device);
-          _this12.runtime.update(target.id, {
+          var device = _this18.runtime.responsive.device;
+          var location = (0,_StyleValueModel_js__WEBPACK_IMPORTED_MODULE_3__.resolveLocation)(control, device);
+          _this18.runtime.update(target.id, {
             styles: _defineProperty({}, location.device, _defineProperty({}, location.state, _defineProperty({}, control.name, value)))
           }, "Change ".concat(control.label));
         }
@@ -14767,20 +15106,20 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "mixedValueFor",
     value: function mixedValueFor(control, node) {
-      var _this13 = this,
+      var _this19 = this,
         _this$currentValue;
       var ids = _toConsumableArray(this.runtime.selection.selectedIds);
       if (ids.length < 2) return false;
       var targets = ids.map(function (id) {
-        return _this13.runtime.document.get(id);
+        return _this19.runtime.document.get(id);
       }).filter(function (candidate) {
         return candidate && candidate.type === node.type;
       });
       if (targets.length < 2) return false;
       var first = JSON.stringify((_this$currentValue = this.currentValue(control, targets[0])) !== null && _this$currentValue !== void 0 ? _this$currentValue : null);
       return targets.some(function (target) {
-        var _this13$currentValue;
-        return JSON.stringify((_this13$currentValue = _this13.currentValue(control, target)) !== null && _this13$currentValue !== void 0 ? _this13$currentValue : null) !== first;
+        var _this19$currentValue;
+        return JSON.stringify((_this19$currentValue = _this19.currentValue(control, target)) !== null && _this19$currentValue !== void 0 ? _this19$currentValue : null) !== first;
       });
     }
 
@@ -14788,15 +15127,13 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "resetSection",
     value: function resetSection(control, node) {
-      var _this14 = this;
-      var definition = this.runtime.elements.get(node.type);
-      var siblings = definition.controls.filter(function (candidate) {
-        return candidate.section === control.section && (_this14.activeTab === 'all' || candidate.tab === _this14.activeTab);
-      });
+      var _this$sectionControls,
+        _this20 = this;
+      var siblings = ((_this$sectionControls = this.sectionControls) === null || _this$sectionControls === void 0 ? void 0 : _this$sectionControls.get(control.section)) || [control];
       this.runtime.history.begin("Reset ".concat(control.section || 'settings'));
       siblings.forEach(function (candidate) {
         var _candidate$default;
-        return _this14.setValue(candidate, node, (_candidate$default = candidate["default"]) !== null && _candidate$default !== void 0 ? _candidate$default : '');
+        return _this20.setValue(candidate, node, (_candidate$default = candidate["default"]) !== null && _candidate$default !== void 0 ? _candidate$default : '');
       });
       this.runtime.history.commit();
       this.render();
@@ -14808,7 +15145,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "attachControlMenu",
     value: function attachControlMenu(row, control, node) {
-      var _this15 = this;
+      var _this21 = this;
       var trigger = document.createElement('button');
       trigger.type = 'button';
       trigger.className = 'ink-v2-control-menu-trigger';
@@ -14816,6 +15153,10 @@ var PanelManager = /*#__PURE__*/function () {
       trigger.setAttribute('aria-expanded', 'false');
       trigger.setAttribute('aria-label', "".concat(control.label || control.name, " options"));
       trigger.title = trigger.getAttribute('aria-label');
+      // Copy, paste and reset sit on right-click, as in Framer. A button floating over the row
+      // covered whatever the row keeps at its right edge; it now shows for keyboard users only.
+      var name = row.querySelector(':scope > label, :scope > .ink-v2-control-label');
+      if (name && !name.title) name.title = 'Right-click to copy, paste or reset';
       trigger.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">more_vert</span>';
       var menu = document.createElement('div');
       menu.className = 'ink-v2-control-menu';
@@ -14828,9 +15169,9 @@ var PanelManager = /*#__PURE__*/function () {
       var open = function open() {
         menu.replaceChildren();
         var entry = function entry(label, run) {
-          var _ref21 = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {},
-            _ref21$disabled = _ref21.disabled,
-            disabled = _ref21$disabled === void 0 ? false : _ref21$disabled;
+          var _ref28 = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {},
+            _ref28$disabled = _ref28.disabled,
+            disabled = _ref28$disabled === void 0 ? false : _ref28$disabled;
           var button = document.createElement('button');
           button.type = 'button';
           button.setAttribute('role', 'menuitem');
@@ -14844,25 +15185,25 @@ var PanelManager = /*#__PURE__*/function () {
           });
           menu.appendChild(button);
         };
-        var copied = _this15.controlClipboard && _this15.controlClipboard.name === control.name ? _this15.controlClipboard : null;
+        var copied = _this21.controlClipboard && _this21.controlClipboard.name === control.name ? _this21.controlClipboard : null;
         entry('Copy value', function () {
-          _this15.controlClipboard = {
+          _this21.controlClipboard = {
             name: control.name,
-            value: structuredClone(_this15.currentValue(control, node))
+            value: structuredClone(_this21.currentValue(control, node))
           };
         });
         entry('Paste value', function () {
-          return _this15.setValue(control, node, structuredClone(copied.value));
+          return _this21.setValue(control, node, structuredClone(copied.value));
         }, {
           disabled: !copied
         });
         entry('Reset to default', function () {
           var _control$default;
-          _this15.setValue(control, node, (_control$default = control["default"]) !== null && _control$default !== void 0 ? _control$default : '');
-          _this15.render();
+          _this21.setValue(control, node, (_control$default = control["default"]) !== null && _control$default !== void 0 ? _control$default : '');
+          _this21.render();
         });
         entry("Reset ".concat(control.section || 'section'), function () {
-          return _this15.resetSection(control, node);
+          return _this21.resetSection(control, node);
         });
         menu.hidden = false;
         trigger.setAttribute('aria-expanded', 'true');
@@ -14887,6 +15228,7 @@ var PanelManager = /*#__PURE__*/function () {
         }
       });
       row.addEventListener('contextmenu', function (event) {
+        if (event.target.closest('input:not([type="range"]):not([type="checkbox"]), textarea')) return; // the browser's own menu
         event.preventDefault();
         event.stopPropagation();
         open();
@@ -14923,7 +15265,7 @@ var PanelManager = /*#__PURE__*/function () {
     key: "renderResponsiveSwitcher",
     value: function renderResponsiveSwitcher(control, node) {
       var _node$styles,
-        _this16 = this;
+        _this22 = this;
       var device = this.runtime.responsive.device;
       var icons = {
         desktop: 'desktop_windows',
@@ -14954,9 +15296,9 @@ var PanelManager = /*#__PURE__*/function () {
         button.setAttribute('role', 'menuitem');
         button.innerHTML = "<span class=\"material-symbols-rounded\">".concat(icons[name], "</span><span>").concat(name[0].toUpperCase() + name.slice(1), "</span>");
         button.addEventListener('click', function () {
-          _this16.setDevice(name);
+          _this22.setDevice(name);
           holder.classList.remove('is-open');
-          _this16.render();
+          _this22.render();
         });
         popover.appendChild(button);
       });
@@ -15065,7 +15407,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderControl",
     value: function renderControl(control, node) {
-      var _this17 = this;
+      var _this23 = this;
       var row = document.createElement('div');
       row.className = 'ink-v2-control';
       // Stable identifier so render() can restore focus to the same control after a live edit.
@@ -15123,7 +15465,27 @@ var PanelManager = /*#__PURE__*/function () {
           item.textContent = labelFor(option);
           input.appendChild(item);
         });
+        // An inherited choice reads as what the page really shows ("Geist", "400"), in grey,
+        // rather than as an empty box.
+        if (blankChoice(value) && control.target === 'styles' && !(control.options || []).some(function (option) {
+          return valueFor(option) === '';
+        })) {
+          var shown = this.computedValue(control, node).split(',')[0].replace(/["']/g, '').trim();
+          var match = (control.options || []).find(function (option) {
+            return valueFor(option) === shown;
+          });
+          input.prepend(new Option(match ? labelFor(match) : labelFor(shown || 'Inherited'), '', true, true));
+          input.classList.add('is-inherited');
+        }
         input.value = value !== '' && value !== undefined && value !== null ? value : (_control$default2 = control["default"]) !== null && _control$default2 !== void 0 ? _control$default2 : '';
+        // Nothing chosen, or a value this list does not offer: say so instead of showing an empty box.
+        if (input.selectedIndex < 0) {
+          input.prepend(new Option(blankChoice(value) ? 'Default' : String(value), blankChoice(value) ? '' : String(value), true, true));
+          input.classList.toggle('is-inherited', blankChoice(value));
+        }
+      } else if (control.type === 'choose' && crowded(control.options)) {
+        // Four or more words side by side get cut off; the same choices fit in a list.
+        return this.renderSelectFor(control, node, row);
       } else if (control.type === 'choose' || control.type === 'visual-choice') {
         input = document.createElement('div');
         input.className = 'ink-v2-choose';
@@ -15140,7 +15502,7 @@ var PanelManager = /*#__PURE__*/function () {
           button.setAttribute('role', 'radio');
           button.setAttribute('aria-checked', value === valueFor(option) ? 'true' : 'false');
           button.addEventListener('click', function () {
-            return _this17.setValue(control, node, valueFor(option));
+            return _this23.setValue(control, node, valueFor(option));
           });
           input.appendChild(button);
         });
@@ -15164,7 +15526,7 @@ var PanelManager = /*#__PURE__*/function () {
         unit.value = (value === null || value === void 0 ? void 0 : value.unit) || ((_control$units = control.units) === null || _control$units === void 0 ? void 0 : _control$units[0]) || 'px';
         input.append(number, unit);
         var _commit = function _commit() {
-          return _this17.setValue(control, node, number.value === '' ? '' : {
+          return _this23.setValue(control, node, number.value === '' ? '' : {
             size: Number(number.value),
             unit: unit.value
           });
@@ -15185,13 +15547,16 @@ var PanelManager = /*#__PURE__*/function () {
         input.type = control.type === 'color' ? 'color' : control.type === 'number' ? 'number' : control.type === 'url' ? 'url' : control.type === 'date-time' ? 'datetime-local' : 'text';
         input.value = value !== '' && value !== undefined && value !== null ? value : (_control$default3 = control["default"]) !== null && _control$default3 !== void 0 ? _control$default3 : '';
         if (input.value === '' && control.type !== 'color') {
-          var shown = this.computedValue(control, node);
-          if (shown && shown !== 'normal' && shown !== 'auto') input.placeholder = shown;
+          var _shown = this.computedValue(control, node);
+          var authored = control.placeholder;
+          if (_shown && !authored && _shown !== 'normal' && _shown !== 'auto' && _shown !== 'none') input.placeholder = _shown.replace(/-?\d+\.\d{3,}/g, function (n) {
+            return String(Math.round(n * 100) / 100);
+          });
         }
       }
       var commit = function commit() {
         var next = input.value;
-        _this17.setValue(control, node, next);
+        _this23.setValue(control, node, next);
       };
       input.addEventListener('change', commit);
       input.addEventListener('blur', commit);
@@ -15209,7 +15574,7 @@ var PanelManager = /*#__PURE__*/function () {
         reset.title = 'Inherit from wider device';
         reset.innerHTML = '<span class="material-symbols-rounded">restart_alt</span>';
         reset.addEventListener('click', function () {
-          return _this17.setValue(control, node, '');
+          return _this23.setValue(control, node, '');
         });
         row.appendChild(reset);
       }
@@ -15218,7 +15583,7 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renderNavigator",
     value: function renderNavigator() {
-      var _this18 = this;
+      var _this24 = this;
       var wrapper = document.createElement('div');
       wrapper.className = 'ink-v2-navigator';
       var list = document.createElement('ul');
@@ -15229,18 +15594,18 @@ var PanelManager = /*#__PURE__*/function () {
         var row = document.createElement('div');
         row.className = 'ink-v2-navigator-row';
         row.setAttribute('role', 'treeitem');
-        if ((_node$children = node.children) !== null && _node$children !== void 0 && _node$children.length) row.setAttribute('aria-expanded', _this18.expandedNodes.has(node.id) ? 'true' : 'false');
-        var definition = _this18.runtime.elements.get(node.type);
+        if ((_node$children = node.children) !== null && _node$children !== void 0 && _node$children.length) row.setAttribute('aria-expanded', _this24.expandedNodes.has(node.id) ? 'true' : 'false');
+        var definition = _this24.runtime.elements.get(node.type);
         var toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'ink-v2-navigator-toggle';
-        toggle.textContent = (_node$children2 = node.children) !== null && _node$children2 !== void 0 && _node$children2.length ? _this18.expandedNodes.has(node.id) ? '⌄' : '›' : '';
+        toggle.textContent = (_node$children2 = node.children) !== null && _node$children2 !== void 0 && _node$children2.length ? _this24.expandedNodes.has(node.id) ? '⌄' : '›' : '';
         toggle.disabled = !((_node$children3 = node.children) !== null && _node$children3 !== void 0 && _node$children3.length);
         toggle.setAttribute('aria-label', (_node$children4 = node.children) !== null && _node$children4 !== void 0 && _node$children4.length ? 'Toggle children' : '');
         toggle.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          _this18.toggleNavigatorCollapse(node.id);
+          _this24.toggleNavigatorCollapse(node.id);
         });
         row.appendChild(toggle);
         var button = document.createElement('button');
@@ -15248,38 +15613,38 @@ var PanelManager = /*#__PURE__*/function () {
         button.dataset.inkNavigatorId = node.id;
         button.draggable = true;
         button.tabIndex = 0;
-        var elementIcon = (0,_icons_js__WEBPACK_IMPORTED_MODULE_7__.renderIcon)(document, "lucide:".concat((0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_8__.lucideName)(definition.icon)), 'ink-v2-navigator-icon');
+        var elementIcon = (0,_icons_js__WEBPACK_IMPORTED_MODULE_8__.renderIcon)(document, "lucide:".concat((0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_9__.lucideName)(definition.icon)), 'ink-v2-navigator-icon');
         var elementLabel = document.createElement('span');
         elementLabel.dataset.inkNavigatorLabel = '';
-        elementLabel.textContent = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_13__.layerName)(node, definition);
+        elementLabel.textContent = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_14__.layerName)(node, definition);
         elementLabel.title = elementLabel.textContent;
         button.title = elementLabel.textContent;
         button.append(elementIcon, elementLabel);
         if (node.settings.componentId) button.classList.add('is-component');
-        if (node.id === _this18.runtime.selection.selectedId) button.classList.add('is-active');
+        if (node.id === _this24.runtime.selection.selectedId) button.classList.add('is-active');
         if (node.settings.hidden) button.classList.add('is-hidden');
         if (node.settings.locked) button.classList.add('is-locked');
         button.addEventListener('click', function (event) {
-          _this18.runtime.selection.select(node.id, {
+          _this24.runtime.selection.select(node.id, {
             additive: event.shiftKey || event.metaKey || event.ctrlKey
           });
-          _this18.route = 'navigator';
-          _this18.render();
-          _this18.scrollCanvasTo(node.id);
+          _this24.route = 'navigator';
+          _this24.render();
+          _this24.scrollCanvasTo(node.id);
         });
         button.addEventListener('pointerenter', function () {
-          return _this18.runtime.selection.hover(node.id);
+          return _this24.runtime.selection.hover(node.id);
         });
         button.addEventListener('pointerleave', function () {
-          return _this18.runtime.selection.hover(null);
+          return _this24.runtime.selection.hover(null);
         });
         button.addEventListener('dblclick', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          _this18.renameNavigatorNode(node, button);
+          _this24.renameNavigatorNode(node, button);
         });
         button.addEventListener('dragstart', function () {
-          _this18.navigatorDragId = node.id;
+          _this24.navigatorDragId = node.id;
         });
         row.appendChild(button);
         var tools = document.createElement('span');
@@ -15289,11 +15654,11 @@ var PanelManager = /*#__PURE__*/function () {
         visibility.className = 'ink-v2-navigator-vis';
         visibility.title = node.settings.hidden ? 'Show element' : 'Hide element';
         visibility.setAttribute('aria-label', visibility.title);
-        visibility.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_7__.renderIcon)(document, "lucide:".concat(node.settings.hidden ? 'eye-off' : 'eye'), 'ink-v2-navigator-icon'));
+        visibility.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_8__.renderIcon)(document, "lucide:".concat(node.settings.hidden ? 'eye-off' : 'eye'), 'ink-v2-navigator-icon'));
         visibility.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          _this18.runtime.update(node.id, {
+          _this24.runtime.update(node.id, {
             settings: {
               hidden: !node.settings.hidden
             }
@@ -15305,11 +15670,11 @@ var PanelManager = /*#__PURE__*/function () {
         lock.className = 'ink-v2-navigator-lock';
         lock.title = node.settings.locked ? 'Unlock element' : 'Lock element';
         lock.setAttribute('aria-label', lock.title);
-        lock.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_7__.renderIcon)(document, "lucide:".concat(node.settings.locked ? 'lock' : 'unlock'), 'ink-v2-navigator-icon'));
+        lock.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_8__.renderIcon)(document, "lucide:".concat(node.settings.locked ? 'lock' : 'unlock'), 'ink-v2-navigator-icon'));
         lock.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          _this18.runtime.update(node.id, {
+          _this24.runtime.update(node.id, {
             settings: {
               locked: !node.settings.locked
             }
@@ -15318,25 +15683,25 @@ var PanelManager = /*#__PURE__*/function () {
         tools.appendChild(lock);
         row.appendChild(tools);
         row.addEventListener('dragover', function (event) {
-          return _this18.navigatorDragOver(event, row, node);
+          return _this24.navigatorDragOver(event, row, node);
         });
         row.addEventListener('dragleave', function () {
           row.classList.remove('is-drop-target');
           delete row.dataset.inkNavDrop;
         });
         row.addEventListener('drop', function (event) {
-          return _this18.navigatorDrop(event, row, node);
+          return _this24.navigatorDrop(event, row, node);
         });
         row.addEventListener('contextmenu', function (event) {
           event.preventDefault();
           event.stopPropagation();
           // Preserve an existing multi-selection when opening its context menu so the
           // user can group those layers just like in a design tool.
-          if (!_this18.runtime.selection.selectedIds.has(node.id)) _this18.runtime.selection.select(node.id);
-          _this18.openNavigatorMenu(event, node, button);
+          if (!_this24.runtime.selection.selectedIds.has(node.id)) _this24.runtime.selection.select(node.id);
+          _this24.openNavigatorMenu(event, node, button);
         });
         item.appendChild(row);
-        if ((_node$children5 = node.children) !== null && _node$children5 !== void 0 && _node$children5.length && _this18.expandedNodes.has(node.id)) {
+        if ((_node$children5 = node.children) !== null && _node$children5 !== void 0 && _node$children5.length && _this24.expandedNodes.has(node.id)) {
           var children = document.createElement('ul');
           node.children.forEach(function (child) {
             return children.appendChild(_renderNode(child));
@@ -15351,7 +15716,7 @@ var PanelManager = /*#__PURE__*/function () {
       wrapper.appendChild(list);
       wrapper.setAttribute('role', 'tree');
       wrapper.addEventListener('keydown', function (event) {
-        return _this18.navigatorKeydown(event, wrapper);
+        return _this24.navigatorKeydown(event, wrapper);
       });
       return wrapper;
     }
@@ -15365,12 +15730,12 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "revealNavigatorSelection",
     value: function revealNavigatorSelection() {
-      var _this19 = this;
+      var _this25 = this;
       var selectedId = this.runtime.selection.selectedId;
       if (!selectedId) return;
       var path = this.runtime.document.pathTo(selectedId) || [];
       path.slice(0, -1).forEach(function (ancestor) {
-        return _this19.expandedNodes.add(ancestor.id);
+        return _this25.expandedNodes.add(ancestor.id);
       });
       this.persistNavigatorExpansion();
     }
@@ -15398,17 +15763,17 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "renameNavigatorNode",
     value: function renameNavigatorNode(node, button) {
-      var _this20 = this;
+      var _this26 = this;
       var label = button.querySelector('[data-ink-navigator-label]');
       var definition = this.runtime.elements.get(node.type);
       var input = document.createElement('input');
       input.type = 'text';
-      input.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_13__.layerName)(node, definition);
+      input.value = (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_14__.layerName)(node, definition);
       label.replaceWith(input);
       input.focus();
       input.select();
       var commit = function commit() {
-        return _this20.runtime.update(node.id, {
+        return _this26.runtime.update(node.id, {
           settings: {
             label: input.value.trim()
           }
@@ -15419,7 +15784,7 @@ var PanelManager = /*#__PURE__*/function () {
       });
       input.addEventListener('keydown', function (key) {
         if (key.key === 'Enter') input.blur();
-        if (key.key === 'Escape') _this20.render();
+        if (key.key === 'Escape') _this26.render();
       });
     }
   }, {
@@ -15471,76 +15836,16 @@ var PanelManager = /*#__PURE__*/function () {
     }
   }, {
     key: "openNavigatorMenu",
-    value: function openNavigatorMenu(event, node, button) {
-      var _this21 = this,
-        _node$settings2,
-        _node$settings3;
-      this.closeNavigatorMenu();
-      var menu = document.createElement('div');
-      menu.className = 'ink-navigator-context-menu';
-      menu.dataset.inkEditorOnly = '';
-      var selectedIds = _toConsumableArray(this.runtime.selection.selectedIds);
-      var canGroup = this.runtime.canGroupSelection(selectedIds);
-      var actions = [['edit', 'edit', 'Edit', function () {
-        return _this21.runtime.selection.select(node.id);
-      }]].concat(_toConsumableArray(canGroup ? [['frame', 'crop', 'Frame selected layers', function () {
-        return _this21.runtime.frameSelection(selectedIds);
-      }]] : []), _toConsumableArray(node.type === 'frame' && (_node$settings2 = node.settings) !== null && _node$settings2 !== void 0 && _node$settings2.frameSelection ? [['unframe', 'ungroup', 'Unframe', function () {
-        return _this21.runtime.unframe(node.id);
-      }]] : []), _toConsumableArray(canGroup ? [['group', 'group', 'Group selected layers', function () {
-        return _this21.runtime.groupSelection(selectedIds);
-      }]] : []), _toConsumableArray(node.type === 'group' && (_node$settings3 = node.settings) !== null && _node$settings3 !== void 0 && _node$settings3.grouping ? [['ungroup', 'ungroup', 'Ungroup', function () {
-        return _this21.runtime.ungroup(node.id);
-      }]] : []), [['duplicate', 'content_copy', 'Duplicate', function () {
-        return _this21.runtime.duplicate(node.id);
-      }], ['copy', 'content_copy', 'Copy', function () {
-        return _this21.runtime.copy(node.id);
-      }], ['paste', 'content_paste', 'Paste', function () {
-        return _this21.runtime.paste(node.id);
-      }], ['rename', 'edit_note', 'Rename', function () {
-        return _this21.renameNavigatorNode(node, button);
-      }], ['delete', 'delete', 'Delete', function () {
-        return _this21.runtime.remove(node.id);
-      }]]);
-      actions.forEach(function (_ref22) {
-        var _ref23 = _slicedToArray(_ref22, 4),
-          action = _ref23[0],
-          icon = _ref23[1],
-          label = _ref23[2],
-          run = _ref23[3];
-        var item = document.createElement('button');
-        item.type = 'button';
-        item.dataset.action = action;
-        var actionIcon = (0,_icons_js__WEBPACK_IMPORTED_MODULE_7__.renderIcon)(document, "lucide:".concat((0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_8__.lucideName)(icon)), 'ink-v2-navigator-icon');
-        var actionLabel = document.createElement('span');
-        actionLabel.textContent = label;
-        item.append(actionIcon, actionLabel);
-        item.addEventListener('click', function () {
-          run();
-          _this21.closeNavigatorMenu();
-        });
-        menu.appendChild(item);
+    value: function openNavigatorMenu(event) {
+      var _this$runtime$context;
+      (_this$runtime$context = this.runtime.contextMenu) === null || _this$runtime$context === void 0 || _this$runtime$context.menu.open({
+        x: event.clientX,
+        y: event.clientY
       });
-      document.body.appendChild(menu);
-      menu.style.left = "".concat(Math.min(event.clientX, window.innerWidth - 180), "px");
-      menu.style.top = "".concat(Math.min(event.clientY, window.innerHeight - menu.offsetHeight - 8), "px");
-      this._navigatorMenu = menu;
-    }
-  }, {
-    key: "closeNavigatorMenu",
-    value: function closeNavigatorMenu() {
-      if (this._navigatorMenu) {
-        this._navigatorMenu.remove();
-        this._navigatorMenu = null;
-      }
     }
   }, {
     key: "navigatorKeydown",
     value: function navigatorKeydown(event, wrapper) {
-      if (event.key === 'Escape') {
-        this.closeNavigatorMenu();
-        return;
-      }
       var rows = Array.from(wrapper.querySelectorAll('[data-ink-navigator-id]'));
       var active = document.activeElement;
       var index = rows.indexOf(active);
@@ -15874,6 +16179,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _CanvasChromeManager_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CanvasChromeManager.js */ "./src/core/CanvasChromeManager.js");
 /* harmony import */ var _PanelManager_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./PanelManager.js */ "./src/core/PanelManager.js");
 /* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
+/* harmony import */ var _layerActions_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./layerActions.js */ "./src/core/layerActions.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
@@ -15898,9 +16204,102 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
 
 
-var editable = function editable(target) {
-  var _target$closest;
-  return (target === null || target === void 0 ? void 0 : target.isContentEditable) || (target === null || target === void 0 || (_target$closest = target.closest) === null || _target$closest === void 0 ? void 0 : _target$closest.call(target, 'input,textarea,select,[role="textbox"],.CodeMirror'));
+
+var pixels = function pixels(size) {
+  return {
+    size: size,
+    unit: 'px'
+  };
+};
+var gap = function gap(size) {
+  return {
+    row: size,
+    column: size,
+    unit: 'px',
+    linked: true
+  };
+};
+var cells = function cells(runtime, count) {
+  return Array.from({
+    length: count
+  }, function () {
+    var cell = runtime.create('frame');
+    Object.assign(cell.styles.desktop.base, {
+      'flex-grow': 1,
+      'min-height': pixels(80),
+      'background-color': '#ececec'
+    });
+    return cell;
+  });
+};
+var DRAW_PRESETS = {
+  stack: function stack() {
+    return {
+      label: 'Stack',
+      base: {
+        display: 'flex',
+        'flex-direction': 'column',
+        gap: gap(16)
+      }
+    };
+  },
+  rectangle: function rectangle() {
+    return {
+      label: 'Rectangle',
+      base: {
+        'background-color': '#d9d9d9'
+      }
+    };
+  },
+  oval: function oval() {
+    return {
+      label: 'Oval',
+      base: {
+        'background-color': '#d9d9d9',
+        'border-radius': {
+          top: 50,
+          right: 50,
+          bottom: 50,
+          left: 50,
+          unit: '%',
+          linked: true
+        }
+      }
+    };
+  },
+  rows: function rows(runtime) {
+    return {
+      label: 'Rows',
+      base: {
+        display: 'flex',
+        'flex-direction': 'column',
+        gap: gap(16)
+      },
+      children: cells(runtime, 2)
+    };
+  },
+  columns: function columns(runtime) {
+    return {
+      label: 'Columns',
+      base: {
+        display: 'flex',
+        'flex-direction': 'row',
+        gap: gap(16)
+      },
+      children: cells(runtime, 2)
+    };
+  },
+  grid: function grid(runtime) {
+    return {
+      label: 'Grid',
+      base: {
+        display: 'grid',
+        'grid-template-columns': 'repeat(2, minmax(0, 1fr))',
+        gap: gap(16)
+      },
+      children: cells(runtime, 4)
+    };
+  }
 };
 
 // Source-owned workspace coordination. Every design action goes through the live runtime;
@@ -15938,7 +16337,8 @@ var StudioManager = /*#__PURE__*/function () {
       });
       document.querySelectorAll('[data-studio-insert]').forEach(function (button) {
         return button.addEventListener('click', function () {
-          return _this.insert(button.dataset.studioInsert);
+          var type = button.dataset.studioInsert;
+          if (type === 'text') _this.insertText();else if (type === 'stack') _this.draw('stack');else _this.insert(type);
         }, {
           signal: _this.abort.signal
         });
@@ -16197,56 +16597,77 @@ var StudioManager = /*#__PURE__*/function () {
       this.spaceHeld = false;
       this.builder.viewport.setPanMode(this.tool === 'hand');
     }
+
+    // Keys that act while held or depend on what is selected; everything else is a command.
   }, {
     key: "onKeyDown",
-    value: function onKeyDown(event) {
+    value: function onKeyDown(event, key) {
+      var arrow = key.match(/^(shift\+)?arrow(left|right|up|down)$/);
+      if (arrow && this.nudge(event.key, arrow[1] ? 10 : 1)) {
+        event.preventDefault();
+        return true;
+      }
+      if (key === 'space') {
+        event.preventDefault();
+        if (!event.repeat) {
+          this.spaceHeld = true;
+          this.builder.viewport.setPanMode(true);
+        }
+        return true;
+      }
+      if (/^[0-9]$/.test(key)) {
+        event.preventDefault();
+        if (this.runtime.selection.selectedId) (0,_layerActions_js__WEBPACK_IMPORTED_MODULE_4__.setOpacity)(this.runtime, key === '0' ? 1 : Number(key) / 10);else if (key === '0') this.builder.viewport.setScale(1);
+        return true;
+      }
+      return false;
+    }
+
+    // Draw a shape or a ready-made layout: the same drag as Frame, already styled.
+  }, {
+    key: "draw",
+    value: function draw(preset) {
+      if (this.builder.mode !== 'design') return;
+      this.runtime.panel.insertionParentId = null;
+      this.runtime.events.emit('frame:draw', {
+        parentId: null,
+        preset: DRAW_PRESETS[preset](this.runtime)
+      });
+    }
+
+    // T drops a text layer after the selection and puts the cursor in it.
+  }, {
+    key: "insertText",
+    value: function insertText() {
       var _this3 = this;
-      if (editable(event.target) || event.defaultPrevented || this.builder.mode !== 'design' || !this.builder.finder.dialog.hidden || !this.builder.hotkeys.hidden) return false;
-      var command = event.metaKey || event.ctrlKey,
-        key = event.key.toLowerCase();
-      if (command && key === 's') {
-        event.preventDefault();
-        this.saveDraft();
-        return true;
-      }
-      if (command || event.altKey) return false;
-      if (event.key.startsWith('Arrow') && this.nudge(event.key, event.shiftKey ? 10 : 1)) {
-        event.preventDefault();
-        return true;
-      }
-      var action;
-      if (event.code === 'Space') action = function action() {
-        _this3.spaceHeld = true;
-        _this3.builder.viewport.setPanMode(true);
-      };else if (key === 'v' || key === 'escape') action = function action() {
-        return _this3.setTool('select');
-      };else if (key === 'c') action = function action() {
-        return _this3.setTool('comment');
-      };else if (key === 'h') action = function action() {
-        return _this3.setTool('hand');
-      };else if (key === 'f') action = function action() {
-        return _this3.insert('frame');
-      };else if (key === 't') action = function action() {
-        return _this3.insert('heading');
-      };else if (key === 'i') action = function action() {
-        return _this3.builder.openPanelScreen('elements', {
-          preserveSelection: true
+      this.insert('paragraph');
+      requestAnimationFrame(function () {
+        return (0,_layerActions_js__WEBPACK_IMPORTED_MODULE_4__.editText)(_this3.runtime);
+      });
+    }
+  }, {
+    key: "rename",
+    value: function rename() {
+      var selectedId = this.runtime.selection.selectedId;
+      var node = this.runtime.document.get(selectedId);
+      if (!node) return;
+      this.openExplorer('layers');
+      this.layers.revealNavigatorSelection();
+      this.layers.render();
+      var button = this.layers.container.querySelector("[data-ink-navigator-id=\"".concat(CSS.escape(selectedId), "\"]"));
+      if (button) {
+        button.scrollIntoView({
+          block: 'nearest'
         });
-      };else if (event.shiftKey && (event.code === 'Digit1' || key === '!')) action = function action() {
-        return _this3.builder.viewport.fitScale();
-      };else if (event.shiftKey && (event.code === 'Digit2' || key === '@')) action = function action() {
-        return _this3.builder.viewport.focusSelection();
-      };else if (key === '0') action = function action() {
-        return _this3.builder.viewport.setScale(1);
-      };else if (key === '+' || key === '=') action = function action() {
-        return _this3.builder.viewport.setScale(_this3.builder.viewport.scale * 1.2);
-      };else if (key === '-') action = function action() {
-        return _this3.builder.viewport.setScale(_this3.builder.viewport.scale / 1.2);
-      };
-      if (!action) return false;
-      event.preventDefault();
-      if (!event.repeat) action();
-      return key !== 'escape';
+        this.layers.renameNavigatorNode(node, button);
+      }
+    }
+  }, {
+    key: "collapseLayers",
+    value: function collapseLayers() {
+      this.layers.expandedNodes.clear();
+      this.layers.persistNavigatorExpansion();
+      this.layers.render();
     }
   }, {
     key: "nudge",
@@ -18126,17 +18547,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   wysiwyg: () => (/* binding */ wysiwyg)
 /* harmony export */ });
 /* harmony import */ var _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../shaderPresets.js */ "./src/core/shaderPresets.js");
-/* harmony import */ var _MediaPicker_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../MediaPicker.js */ "./src/core/MediaPicker.js");
-/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../designTokens.js */ "./src/core/designTokens.js");
-/* harmony import */ var _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../RichTextAdapter.js */ "./src/core/RichTextAdapter.js");
-/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../icons.js */ "./src/core/icons.js");
-/* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../fonts.js */ "./src/core/fonts.js");
-/* harmony import */ var _elementorShapes_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../elementorShapes.js */ "./src/core/elementorShapes.js");
-/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../states.js */ "./src/core/states.js");
-/* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../motionGroups.js */ "./src/core/motionGroups.js");
-/* harmony import */ var _valueInput_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../valueInput.js */ "./src/core/valueInput.js");
-/* harmony import */ var _easing_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../easing.js */ "./src/core/easing.js");
-/* harmony import */ var _gridTracks_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../gridTracks.js */ "./src/core/gridTracks.js");
+/* harmony import */ var _optionLabels_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../optionLabels.js */ "./src/core/optionLabels.js");
+/* harmony import */ var _cssValues_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../cssValues.js */ "./src/core/cssValues.js");
+/* harmony import */ var _MediaPicker_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../MediaPicker.js */ "./src/core/MediaPicker.js");
+/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../RichTextAdapter.js */ "./src/core/RichTextAdapter.js");
+/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../icons.js */ "./src/core/icons.js");
+/* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../fonts.js */ "./src/core/fonts.js");
+/* harmony import */ var _elementorShapes_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../elementorShapes.js */ "./src/core/elementorShapes.js");
+/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../states.js */ "./src/core/states.js");
+/* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../motionGroups.js */ "./src/core/motionGroups.js");
+/* harmony import */ var _valueInput_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../valueInput.js */ "./src/core/valueInput.js");
+/* harmony import */ var _easing_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../easing.js */ "./src/core/easing.js");
+/* harmony import */ var _gridTracks_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../gridTracks.js */ "./src/core/gridTracks.js");
 var _excluded = ["offset"],
   _excluded2 = ["offset"];
 function _toArray(r) { return _arrayWithHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableRest(); }
@@ -18179,9 +18602,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 
 
 
-var labelFor = function labelFor(option) {
-  return _typeof(option) === 'object' ? option.label : String(option).replace(/-/g, ' ');
-};
+
+
+var labelFor = _optionLabels_js__WEBPACK_IMPORTED_MODULE_1__.optionLabel;
 var valueFor = function valueFor(option) {
   return _typeof(option) === 'object' ? option.value : option;
 };
@@ -18359,7 +18782,7 @@ function numericField() {
       if (onSet) onSet('');else if (onCommit) onCommit('');
       return;
     }
-    var parsed = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_9__.parseValueInput)(text, {
+    var parsed = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_11__.parseValueInput)(text, {
       current: numeric(),
       units: unitList || [defaultUnit],
       defaultUnit: defaultUnit
@@ -18371,7 +18794,7 @@ function numericField() {
       });
       return;
     }
-    var bounded = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_9__.clampValue)(parsed.size, {
+    var bounded = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_11__.clampValue)(parsed.size, {
       min: min,
       max: max
     });
@@ -18407,7 +18830,7 @@ function numericField() {
     }
     if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
     event.preventDefault();
-    var next = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_9__.stepValue)(numeric(), {
+    var next = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_11__.stepValue)(numeric(), {
       step: step,
       direction: event.key === 'ArrowUp' ? 1 : -1,
       shift: event.shiftKey,
@@ -18439,7 +18862,7 @@ function numericField() {
       var startValue = numeric();
       var moved = false;
       var composeFrom = function composeFrom(clientX, modifiers) {
-        return (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_9__.scrubDelta)(startValue, startX, clientX, {
+        return (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_11__.scrubDelta)(startValue, startX, clientX, {
           step: step,
           shift: modifiers.shift,
           alt: modifiers.alt,
@@ -18514,21 +18937,21 @@ function easingEditor() {
     onDuration = _ref5$onDuration === void 0 ? null : _ref5$onDuration,
     _ref5$ariaLabel = _ref5.ariaLabel,
     ariaLabel = _ref5$ariaLabel === void 0 ? 'Easing' : _ref5$ariaLabel;
-  var parsed = (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.parseEasing)(value);
+  var parsed = (0,_easing_js__WEBPACK_IMPORTED_MODULE_12__.parseEasing)(value);
   var points = _toConsumableArray(parsed.points);
-  var springState = spring && _typeof(spring) === 'object' ? _objectSpread(_objectSpread({}, _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS), spring) : null;
+  var springState = spring && _typeof(spring) === 'object' ? _objectSpread(_objectSpread({}, _easing_js__WEBPACK_IMPORTED_MODULE_12__.SPRING_DEFAULTS), spring) : null;
   var host = document.createElement('div');
   host.className = 'ink-v2-easing';
   var head = document.createElement('div');
   head.className = 'ink-v2-easing-head';
   var preset = document.createElement('select');
   preset.setAttribute('aria-label', ariaLabel);
-  _easing_js__WEBPACK_IMPORTED_MODULE_10__.EASING_PRESETS.forEach(function (entry) {
+  _easing_js__WEBPACK_IMPORTED_MODULE_12__.EASING_PRESETS.forEach(function (entry) {
     return preset.add(new Option(entry.label, entry.id));
   });
   preset.add(new Option('Custom curve', 'custom'));
   var matching = function matching() {
-    return _easing_js__WEBPACK_IMPORTED_MODULE_10__.EASING_PRESETS.find(function (entry) {
+    return _easing_js__WEBPACK_IMPORTED_MODULE_12__.EASING_PRESETS.find(function (entry) {
       return entry.points.every(function (point, index) {
         return Math.abs(point - points[index]) < 0.005;
       });
@@ -18571,11 +18994,11 @@ function easingEditor() {
     chip.className = 'ink-v2-easing-chip';
     chip.textContent = label;
     chip.dataset.easing = id;
-    chip.title = ((_EASING_PRESETS$find = _easing_js__WEBPACK_IMPORTED_MODULE_10__.EASING_PRESETS.find(function (entry) {
+    chip.title = ((_EASING_PRESETS$find = _easing_js__WEBPACK_IMPORTED_MODULE_12__.EASING_PRESETS.find(function (entry) {
       return entry.id === id;
     })) === null || _EASING_PRESETS$find === void 0 ? void 0 : _EASING_PRESETS$find.label) || label;
     chip.addEventListener('click', function () {
-      var entry = _easing_js__WEBPACK_IMPORTED_MODULE_10__.EASING_PRESETS.find(function (candidate) {
+      var entry = _easing_js__WEBPACK_IMPORTED_MODULE_12__.EASING_PRESETS.find(function (candidate) {
         return candidate.id === id;
       });
       if (!entry) return;
@@ -18598,7 +19021,7 @@ function easingEditor() {
   });
   chips.appendChild(customChip);
   var svgNamespace = 'http://www.w3.org/2000/svg';
-  var box = (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.easingBox)({
+  var box = (0,_easing_js__WEBPACK_IMPORTED_MODULE_12__.easingBox)({
     width: 128,
     height: 128,
     padding: 14
@@ -18632,7 +19055,7 @@ function easingEditor() {
   svg.append(grid, stemOne, stemTwo, curve, handleOne, handleTwo, readout);
   var draw = function draw() {
     var _matching2;
-    var drawn = (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.bezierPath)(points, box);
+    var drawn = (0,_easing_js__WEBPACK_IMPORTED_MODULE_12__.bezierPath)(points, box);
     curve.setAttribute('d', drawn.path);
     var _points = points,
       _points2 = _slicedToArray(_points, 4),
@@ -18652,7 +19075,7 @@ function easingEditor() {
     handleOne.setAttribute('cy', box.y(y1));
     handleTwo.setAttribute('cx', box.x(x2));
     handleTwo.setAttribute('cy', box.y(y2));
-    readout.textContent = (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.easingCss)(points);
+    readout.textContent = (0,_easing_js__WEBPACK_IMPORTED_MODULE_12__.easingCss)(points);
     var matched = ((_matching2 = matching()) === null || _matching2 === void 0 ? void 0 : _matching2.id) || 'custom';
     preset.value = matched;
     curveChips.forEach(function (chip) {
@@ -18661,7 +19084,7 @@ function easingEditor() {
   };
   var emit = function emit() {
     return onChange({
-      easing: (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.easingCss)(points),
+      easing: (0,_easing_js__WEBPACK_IMPORTED_MODULE_12__.easingCss)(points),
       spring: springState
     });
   };
@@ -18722,11 +19145,11 @@ function easingEditor() {
       _ref8$commit = _ref8.commit,
       commit = _ref8$commit === void 0 ? false : _ref8$commit;
     springState = {
-      stiffness: Number(springFields.stiffness.value) || _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS.stiffness,
-      damping: Number(springFields.damping.value) || _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS.damping,
-      mass: Number(springFields.mass.value) || _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS.mass
+      stiffness: Number(springFields.stiffness.value) || _easing_js__WEBPACK_IMPORTED_MODULE_12__.SPRING_DEFAULTS.stiffness,
+      damping: Number(springFields.damping.value) || _easing_js__WEBPACK_IMPORTED_MODULE_12__.SPRING_DEFAULTS.damping,
+      mass: Number(springFields.mass.value) || _easing_js__WEBPACK_IMPORTED_MODULE_12__.SPRING_DEFAULTS.mass
     };
-    points = (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.springToBezier)(springState);
+    points = (0,_easing_js__WEBPACK_IMPORTED_MODULE_12__.springToBezier)(springState);
     draw();
     if (commit) emit();
   };
@@ -18747,7 +19170,7 @@ function easingEditor() {
     range.min = String(min);
     range.max = String(max);
     range.step = String(step);
-    range.value = String((_springState$name = (_springState = springState) === null || _springState === void 0 ? void 0 : _springState[name]) !== null && _springState$name !== void 0 ? _springState$name : _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS[name]);
+    range.value = String((_springState$name = (_springState = springState) === null || _springState === void 0 ? void 0 : _springState[name]) !== null && _springState$name !== void 0 ? _springState$name : _easing_js__WEBPACK_IMPORTED_MODULE_12__.SPRING_DEFAULTS[name]);
     range.setAttribute('aria-label', label);
     var value = document.createElement('output');
     value.textContent = range.value;
@@ -18769,10 +19192,10 @@ function easingEditor() {
   suggest.className = 'ink-v2-action-button';
   suggest.textContent = 'Use recommended';
   var refreshSuggest = function refreshSuggest() {
-    suggest.title = "Sets the duration to about when the spring settles (".concat((0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.springSettleMs)(springState || _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS), "ms)");
+    suggest.title = "Sets the duration to about when the spring settles (".concat((0,_easing_js__WEBPACK_IMPORTED_MODULE_12__.springSettleMs)(springState || _easing_js__WEBPACK_IMPORTED_MODULE_12__.SPRING_DEFAULTS), "ms)");
   };
   suggest.addEventListener('click', function () {
-    if (onDuration) onDuration((0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.springSettleMs)(springState || _easing_js__WEBPACK_IMPORTED_MODULE_10__.SPRING_DEFAULTS));
+    if (onDuration) onDuration((0,_easing_js__WEBPACK_IMPORTED_MODULE_12__.springSettleMs)(springState || _easing_js__WEBPACK_IMPORTED_MODULE_12__.SPRING_DEFAULTS));
   });
   refreshSuggest();
   springHost.append(springHint, suggest);
@@ -18837,7 +19260,7 @@ function easingEditor() {
   selectEasingTab(springState ? 'spring' : 'curve');
   body.append(tabs, chips, svg, springHost);
   preset.addEventListener('change', function () {
-    var entry = _easing_js__WEBPACK_IMPORTED_MODULE_10__.EASING_PRESETS.find(function (candidate) {
+    var entry = _easing_js__WEBPACK_IMPORTED_MODULE_12__.EASING_PRESETS.find(function (candidate) {
       return candidate.id === preset.value;
     });
     if (!entry) {
@@ -18874,17 +19297,17 @@ function tracksEditor() {
     value = _ref11.value,
     onChange = _ref11.onChange,
     _ref11$unitOptions = _ref11.unitOptions,
-    unitOptions = _ref11$unitOptions === void 0 ? _gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.TRACK_UNITS : _ref11$unitOptions;
+    unitOptions = _ref11$unitOptions === void 0 ? _gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.TRACK_UNITS : _ref11$unitOptions;
   var host = document.createElement('div');
   host.className = 'ink-v2-tracks';
   var commit = function commit(tracks) {
     return onChange({
       tracks: tracks,
-      css: (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.serializeTracks)(tracks)
+      css: (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.serializeTracks)(tracks)
     });
   };
   var render = function render(raw) {
-    var tracks = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.parseTracks)(raw);
+    var tracks = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.parseTracks)(raw);
     host.replaceChildren();
     var rail = document.createElement('div');
     rail.className = 'ink-v2-tracks-rail';
@@ -18898,7 +19321,7 @@ function tracksEditor() {
       var segment = document.createElement('span');
       segment.className = 'ink-v2-tracks-segment';
       segment.style.flexGrow = String(weights[index] || 1);
-      segment.textContent = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.trackText)(track);
+      segment.textContent = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.trackText)(track);
       rail.appendChild(segment);
     });
     var head = document.createElement('div');
@@ -18918,10 +19341,10 @@ function tracksEditor() {
     var countLabel = document.createElement('span');
     countLabel.textContent = "".concat(tracks.length, " track").concat(tracks.length === 1 ? '' : 's');
     less.addEventListener('click', function () {
-      return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.resizeTracks)(raw, tracks.length - 1));
+      return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.resizeTracks)(raw, tracks.length - 1));
     });
     more.addEventListener('click', function () {
-      return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.resizeTracks)(raw, tracks.length + 1));
+      return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.resizeTracks)(raw, tracks.length + 1));
     });
     count.append(less, countLabel, more);
     var presets = document.createElement('div');
@@ -18935,7 +19358,7 @@ function tracksEditor() {
       button.textContent = label;
       button.setAttribute('aria-label', "".concat(number, " equal tracks"));
       button.addEventListener('click', function () {
-        return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.tracksFromCount)(number));
+        return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.tracksFromCount)(number));
       });
       presets.appendChild(button);
     });
@@ -18946,7 +19369,7 @@ function tracksEditor() {
       auto.textContent = 'Auto-fit cards';
       auto.addEventListener('click', function () {
         return onChange({
-          tracks: (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.parseTracks)('repeat(auto-fit, minmax(220px, 1fr))'),
+          tracks: (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.parseTracks)('repeat(auto-fit, minmax(220px, 1fr))'),
           css: 'repeat(auto-fit, minmax(220px, 1fr))'
         });
       });
@@ -18969,7 +19392,7 @@ function tracksEditor() {
       size.type = 'text';
       size.autocomplete = 'off';
       size.setAttribute('aria-label', "Track ".concat(index + 1, " size"));
-      size.value = track.unit === 'raw' || track.unit === 'minmax' || track.unit === 'fit-content' ? (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.trackText)(track) : Number.isFinite(Number(track.size)) ? String(track.size) : '';
+      size.value = track.unit === 'raw' || track.unit === 'minmax' || track.unit === 'fit-content' ? (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.trackText)(track) : Number.isFinite(Number(track.size)) ? String(track.size) : '';
       size.readOnly = unit.value === 'auto';
       var remove = document.createElement('button');
       remove.type = 'button';
@@ -18977,7 +19400,7 @@ function tracksEditor() {
       remove.setAttribute('aria-label', "Remove track ".concat(index + 1));
       remove.disabled = tracks.length <= 1;
       unit.addEventListener('change', function () {
-        var next = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.parseTracks)(raw);
+        var next = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.parseTracks)(raw);
         var value = Number(size.value);
         next[index] = unit.value === 'auto' ? {
           unit: 'auto'
@@ -18988,16 +19411,16 @@ function tracksEditor() {
         commit(next);
       });
       size.addEventListener('change', function () {
-        var parsed = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_9__.parseValueInput)(size.value, {
+        var parsed = (0,_valueInput_js__WEBPACK_IMPORTED_MODULE_11__.parseValueInput)(size.value, {
           current: 1,
           units: unitOptions,
           defaultUnit: unit.value
         });
         if (!parsed) {
-          size.value = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.trackText)(track);
+          size.value = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.trackText)(track);
           return;
         }
-        var next = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.parseTracks)(raw);
+        var next = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.parseTracks)(raw);
         next[index] = typeof parsed.size === 'number' ? {
           unit: parsed.unit || unit.value,
           size: parsed.size
@@ -19007,7 +19430,7 @@ function tracksEditor() {
         commit(next);
       });
       remove.addEventListener('click', function () {
-        return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_11__.parseTracks)(raw).filter(function (_, cursor) {
+        return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.parseTracks)(raw).filter(function (_, cursor) {
           return cursor !== index;
         }));
       });
@@ -19242,10 +19665,19 @@ function number(panel, control, node, value, row) {
 
 // A size always carries a unit, so "24" can become 24px, 24rem, or 24% — the author types the unit
 // they mean instead of hunting for the select.
+// "14vw" is a number and a unit however it was stored, so the unit beside it always agrees.
+var measured = function measured(value) {
+  var units = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : ['px'];
+  var match = typeof value === 'string' && value.trim().match(/^(-?\d*\.?\d+)([a-z%]*)$/i);
+  return match && units.includes(match[2]) ? {
+    size: Number(match[1]),
+    unit: match[2]
+  } : value;
+};
 function size(panel, control, node, value, row) {
   var _control$units2, _control$min2, _control$max2, _control$step2;
   var field = numericField({
-    value: value,
+    value: measured(value, control.units),
     units: control.units || ['px'],
     defaultUnit: ((_control$units2 = control.units) === null || _control$units2 === void 0 ? void 0 : _control$units2[0]) || 'px',
     min: (_control$min2 = control.min) !== null && _control$min2 !== void 0 ? _control$min2 : null,
@@ -19541,7 +19973,7 @@ function motion(panel, control, node, value, row) {
   iterations.setAttribute('aria-label', 'Iterations');
   var direction = document.createElement('select');
   ['normal', 'reverse', 'alternate', 'alternate-reverse'].forEach(function (name) {
-    return direction.add(new Option(name, name));
+    return direction.add(new Option(labelFor(name), name));
   });
   direction.value = current.direction || 'normal';
   direction.setAttribute('aria-label', 'Direction');
@@ -19549,7 +19981,7 @@ function motion(panel, control, node, value, row) {
   // Authored state lives here, so every commit writes one coherent motion object and the easing
   // that reaches the page is always a string the stylesheet accepts.
   var easingState = {
-    easing: (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.validateEasing)(current.easing) || (0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.easingCss)((0,_easing_js__WEBPACK_IMPORTED_MODULE_10__.parseEasing)(current.easing).points),
+    easing: (0,_easing_js__WEBPACK_IMPORTED_MODULE_12__.validateEasing)(current.easing) || (0,_easing_js__WEBPACK_IMPORTED_MODULE_12__.easingCss)((0,_easing_js__WEBPACK_IMPORTED_MODULE_12__.parseEasing)(current.easing).points),
     spring: current.spring && _typeof(current.spring) === 'object' ? _objectSpread({}, current.spring) : null
   };
 
@@ -19843,7 +20275,7 @@ function motion(panel, control, node, value, row) {
 // timeline summary so the author sees exactly which layers take part and when each one starts.
 function motionGroup(panel, control, node, value, row) {
   var _group$stagger, _group$duration, _group$scrub, _group$pin, _group$pin$distance, _group$pin2;
-  var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.normalizeMotionGroup)(value);
+  var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_10__.normalizeMotionGroup)(value);
   var wrapper = document.createElement('div');
   wrapper.className = 'ink-v2-motion-group-control';
   var field = function field(labelText, input) {
@@ -19861,13 +20293,13 @@ function motionGroup(panel, control, node, value, row) {
   });
   var enabled = enabledControl.checkbox;
   var kind = document.createElement('select');
-  _motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.MOTION_GROUP_KINDS.forEach(function (name) {
-    return kind.add(new Option(_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.MOTION_GROUP_KIND_LABELS[name] || name, name));
+  _motionGroups_js__WEBPACK_IMPORTED_MODULE_10__.MOTION_GROUP_KINDS.forEach(function (name) {
+    return kind.add(new Option(_motionGroups_js__WEBPACK_IMPORTED_MODULE_10__.MOTION_GROUP_KIND_LABELS[name] || name, name));
   });
   kind.value = (group === null || group === void 0 ? void 0 : group.kind) || 'group';
   var trigger = document.createElement('select');
-  _motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.MOTION_GROUP_TRIGGERS.forEach(function (name) {
-    return trigger.add(new Option(_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.MOTION_GROUP_TRIGGER_LABELS[name] || name, name));
+  _motionGroups_js__WEBPACK_IMPORTED_MODULE_10__.MOTION_GROUP_TRIGGERS.forEach(function (name) {
+    return trigger.add(new Option(_motionGroups_js__WEBPACK_IMPORTED_MODULE_10__.MOTION_GROUP_TRIGGER_LABELS[name] || name, name));
   });
   trigger.value = (group === null || group === void 0 ? void 0 : group.trigger) || 'inherit';
   var stagger = document.createElement('input');
@@ -19947,7 +20379,7 @@ function motionGroup(panel, control, node, value, row) {
       panel.setValue(control, node, null);
       return;
     }
-    panel.setValue(control, node, (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.normalizeMotionGroup)({
+    panel.setValue(control, node, (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_10__.normalizeMotionGroup)({
       kind: kind.value,
       trigger: trigger.value,
       stagger: Number(stagger.value) || 0,
@@ -19966,7 +20398,7 @@ function motionGroup(panel, control, node, value, row) {
   status.className = 'ink-v2-control-description';
   var sync = function sync() {
     scrollOnly();
-    var preview = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.normalizeMotionGroup)({
+    var preview = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_10__.normalizeMotionGroup)({
       kind: kind.value,
       trigger: trigger.value,
       stagger: Number(stagger.value) || 0,
@@ -19980,12 +20412,12 @@ function motionGroup(panel, control, node, value, row) {
         distance: Number(distance.value) || 0
       }
     });
-    var items = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.motionGroupItems)(_objectSpread(_objectSpread({}, node), {}, {
+    var items = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_10__.motionGroupItems)(_objectSpread(_objectSpread({}, node), {}, {
       settings: _objectSpread(_objectSpread({}, node.settings), {}, {
         motionGroup: preview
       })
     }));
-    status.textContent = items.length ? "".concat((0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_8__.describeMotionGroup)(preview), " \u2014 ").concat(items.length, " layer").concat(items.length === 1 ? '' : 's', " (").concat(items.map(function (item) {
+    status.textContent = items.length ? "".concat((0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_10__.describeMotionGroup)(preview), " \u2014 ").concat(items.length, " layer").concat(items.length === 1 ? '' : 's', " (").concat(items.map(function (item) {
       return "".concat(item.delay, "ms");
     }).join(', '), ")") : 'No child layer has keyframes yet. Add Animation to the children, then they play as one timeline.';
   };
@@ -20292,7 +20724,10 @@ var renderResizingFields = function renderResizingFields(panel, control, node) {
     var current = panel.currentValue(c(property), node);
     var raw = current && _typeof(current) === 'object' ? current.size : current;
     var currentUnit = current && _typeof(current) === 'object' ? current.unit || 'px' : typeof current === 'string' && /%$/.test(current) ? '%' : 'px';
-    var inferred = sizingMode(raw, property, currentUnit);
+    // Nobody has set this size: show what it measures, and call it Auto rather than Fixed.
+    var unset = raw === '' || raw === undefined || raw === null || raw === 'auto';
+    var guess = sizingMode(raw, property, currentUnit);
+    var inferred = unset && guess === 'fixed' ? 'auto' : guess;
     var field = document.createElement('div');
     field.className = 'ink-v2-resize-field';
     var prefix = document.createElement('span');
@@ -20300,7 +20735,8 @@ var renderResizingFields = function renderResizingFields(panel, control, node) {
     var number = document.createElement('input');
     number.type = 'number';
     number.value = ['fixed', 'relative'].includes(inferred) ? parseFloat(raw) || '' : '';
-    number.hidden = !['fixed', 'relative'].includes(inferred);
+    number.hidden = !['fixed', 'relative', 'auto'].includes(inferred);
+    if (inferred === 'auto') number.placeholder = String(Math.round(parseFloat(panel.computedValue(c(property), node)) || 0) || '');
     number.setAttribute('aria-label', "".concat(axis === 'W' ? 'Width' : 'Height', " value"));
     var unit = document.createElement('select');
     (property === 'width' ? ['px', '%', 'vw', 'rem'] : ['px', '%', 'vh', 'rem']).forEach(function (name) {
@@ -20311,7 +20747,7 @@ var renderResizingFields = function renderResizingFields(panel, control, node) {
     unit.setAttribute('aria-label', "".concat(axis === 'W' ? 'Width' : 'Height', " unit"));
     var mode = document.createElement('button');
     mode.type = 'button';
-    mode.textContent = inferred === 'fixed' ? 'Fixed' : inferred === 'relative' ? 'Relative' : inferred === 'fill' ? 'Fill' : 'Hug';
+    mode.textContent = inferred === 'auto' ? 'Auto' : inferred === 'fixed' ? 'Fixed' : inferred === 'relative' ? 'Relative' : inferred === 'fill' ? 'Fill' : 'Hug';
     mode.title = "".concat(axis === 'W' ? 'Width' : 'Height', " resizing");
     mode.setAttribute('aria-label', mode.title);
     var menu = document.createElement('div');
@@ -20447,7 +20883,11 @@ function positioning(panel, control, node, _value, row) {
     modes.appendChild(button);
   });
   host.appendChild(modes);
-  if (current !== 'static') {
+  // Pins place a layer that has left the flow; an ordinary one only shows them if it has some.
+  if (activeMode !== 'flow' || ['top', 'right', 'bottom', 'left'].some(function (side) {
+    var pin = panel.currentValue(c(side), node);
+    return pin !== '' && pin !== undefined && pin !== null;
+  })) {
     var pins = document.createElement('div');
     pins.className = 'ink-v2-position-pins';
     ['top', 'right', 'bottom', 'left'].forEach(function (side) {
@@ -20515,11 +20955,13 @@ function alignmentGap(panel, control, node, _value, row) {
   };
   var host = document.createElement('div');
   host.className = "ink-v2-auto-layout is-".concat(display === 'grid' ? 'grid' : display === 'block' ? 'free' : direction.startsWith('row') ? 'horizontal' : 'vertical');
-  var sizingLabel = document.createElement('span');
-  sizingLabel.className = 'ink-v2-auto-layout-label';
-  sizingLabel.textContent = 'Resizing';
-  host.appendChild(sizingLabel);
-  host.appendChild(renderResizingFields(panel, control, node));
+  if (!control.hideSizing) {
+    var sizingLabel = document.createElement('span');
+    sizingLabel.className = 'ink-v2-auto-layout-label';
+    sizingLabel.textContent = 'Resizing';
+    host.appendChild(sizingLabel);
+    host.appendChild(renderResizingFields(panel, control, node));
+  }
   var top = document.createElement('div');
   top.className = 'ink-v2-auto-layout-grid';
   var alignmentField = document.createElement('div');
@@ -20532,29 +20974,58 @@ function alignmentGap(panel, control, node, _value, row) {
   var normalize = function normalize(value) {
     return value === 'flex-start' || value === 'start' ? 'start' : value === 'flex-end' || value === 'end' ? 'end' : value === 'center' ? 'center' : '';
   };
-  var horizontalValue = (direction.startsWith('row') ? normalize(justify) : normalize(align)) || 'start';
-  var verticalValue = (direction.startsWith('row') ? normalize(align) : normalize(justify)) || 'start';
-  ['start', 'center', 'end'].forEach(function (vertical) {
-    return ['start', 'center', 'end'].forEach(function (horizontal) {
-      var selected = horizontalValue === horizontal && verticalValue === vertical;
+  var css = function css(value) {
+    return value === 'start' ? 'flex-start' : value === 'end' ? 'flex-end' : 'center';
+  };
+  var isRow = direction.startsWith('row');
+  var isGrid = display === 'grid';
+  var mainValue = normalize(justify) || 'start',
+    crossValue = normalize(align) || 'start';
+  var spread = !isGrid && String(justify).startsWith('space-');
+  var stretched = !isGrid && ['stretch', 'normal', ''].includes(String(align));
+  alignment.classList.toggle('is-spread', spread);
+  var places = ['start', 'center', 'end'];
+  places.forEach(function (vertical, y) {
+    return places.forEach(function (horizontal, x) {
+      var _ref34 = isRow ? [horizontal, vertical] : [vertical, horizontal],
+        _ref35 = _slicedToArray(_ref34, 2),
+        main = _ref35[0],
+        cross = _ref35[1];
+      // Spread out, the layers take the whole line: one bar in each of its three cells.
+      var selected = cross === crossValue && (spread || main === mainValue);
+      var name = vertical === 'center' && horizontal === 'center' ? 'centre' : "".concat({
+        start: 'top',
+        center: 'middle',
+        end: 'bottom'
+      }[vertical], " ").concat({
+        start: 'left',
+        center: 'centre',
+        end: 'right'
+      }[horizontal]);
       var button = document.createElement('button');
       button.type = 'button';
-      button.title = "".concat(vertical, " ").concat(horizontal);
-      button.setAttribute('aria-label', "".concat(vertical, " ").concat(horizontal));
-      button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      button.setAttribute('role', 'radio');
+      button.setAttribute('aria-checked', String(selected));
       button.classList.toggle('is-active', selected);
+      button.title = isGrid ? "Align ".concat(name) : "Align ".concat(name, ". Double-click to ").concat(spread ? 'pack together' : 'spread out');
+      button.setAttribute('aria-label', "Align ".concat(name));
+      // The mark is a small picture of the result: three layers of different lengths, lined up
+      // on the side this cell stands for (or all as long as the frame, when they stretch).
       var mark = document.createElement('span');
       mark.className = 'ink-v2-alignment-mark';
-      var markCount = selected ? display === 'grid' ? 4 : 3 : 1;
-      for (var index = 0; index < markCount; index += 1) mark.appendChild(document.createElement('i'));
+      mark.style.setProperty('--ink-mark-align', css(cross));
+      var lengths = isGrid ? [4, 4, 4, 4] : selected && stretched ? [14, 14, 14] : [9, 14, 6];
+      (spread && selected ? [lengths[isRow ? x : y]] : lengths).forEach(function (length) {
+        var bar = document.createElement('i');
+        bar.style.setProperty('--ink-bar', "".concat(length, "px"));
+        mark.appendChild(bar);
+      });
       button.appendChild(mark);
-      button.addEventListener('click', function () {
-        var css = function css(value) {
-          return value === 'start' ? 'flex-start' : value === 'end' ? 'flex-end' : 'center';
-        };
+      button.addEventListener('click', function (event) {
+        var flip = event.detail === 2 && !isGrid;
         panel.runtime.history.begin('Change content alignment');
-        panel.setValue(c(direction.startsWith('row') ? 'justify-content' : 'align-items'), node, css(horizontal));
-        panel.setValue(c(direction.startsWith('row') ? 'align-items' : 'justify-content'), node, css(vertical));
+        if (flip) panel.setValue(c('justify-content'), node, spread ? css(main) : 'space-between');else if (!spread) panel.setValue(c('justify-content'), node, css(main));
+        panel.setValue(c('align-items'), node, css(cross));
         panel.runtime.history.commit();
       });
       alignment.appendChild(button);
@@ -20664,10 +21135,10 @@ function alignmentGap(panel, control, node, _value, row) {
   });
   unit.value = gaps.unit || 'px';
   var distribution = document.createElement('select');
-  [['Packed', 'flex-start'], ['Center', 'center'], ['Space between', 'space-between'], ['Space around', 'space-around'], ['Space evenly', 'space-evenly']].forEach(function (_ref34) {
-    var _ref35 = _slicedToArray(_ref34, 2),
-      label = _ref35[0],
-      value = _ref35[1];
+  [['Packed', 'flex-start'], ['Center', 'center'], ['Space between', 'space-between'], ['Space around', 'space-around'], ['Space evenly', 'space-evenly']].forEach(function (_ref36) {
+    var _ref37 = _slicedToArray(_ref36, 2),
+      label = _ref37[0],
+      value = _ref37[1];
     return distribution.add(new Option(label, value));
   });
   distribution.value = justify;
@@ -20694,10 +21165,10 @@ function alignmentGap(panel, control, node, _value, row) {
   paddingPopover.appendChild(paddingUnit);
   host.appendChild(paddingPopover);
   var closePopovers = function closePopovers(except) {
-    [[popover, settings], [paddingPopover, individual]].forEach(function (_ref36) {
-      var _ref37 = _slicedToArray(_ref36, 2),
-        menu = _ref37[0],
-        button = _ref37[1];
+    [[popover, settings], [paddingPopover, individual]].forEach(function (_ref38) {
+      var _ref39 = _slicedToArray(_ref38, 2),
+        menu = _ref39[0],
+        button = _ref39[1];
       if (menu !== except) {
         menu.hidden = true;
         button.classList.remove('is-active');
@@ -20779,7 +21250,7 @@ function dimensions(panel, control, node, value, row) {
     _unit.setAttribute('aria-label', 'Radius unit');
     var individual = document.createElement('button');
     individual.type = 'button';
-    individual.textContent = '⌗';
+    individual.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V4.5a2 2 0 0 1 2-2H6M10 2.5h1.5a2 2 0 0 1 2 2V6M13.5 10v1.5a2 2 0 0 1-2 2H10M6 13.5H4.5a2 2 0 0 1-2-2V10"/></svg>';
     individual.title = 'Individual corners';
     individual.setAttribute('aria-label', individual.title);
     var fields = document.createElement('div');
@@ -20832,6 +21303,8 @@ function dimensions(panel, control, node, value, row) {
   }
   var inputs = document.createElement('div');
   inputs.className = 'ink-v2-dimensions';
+  var auto = (0,_cssValues_js__WEBPACK_IMPORTED_MODULE_2__.sidesWithAuto)(value);
+  if (auto) Object.assign(dimensions, auto);
   var linked = dimensions.linked !== false;
   ['top', 'right', 'bottom', 'left'].forEach(function (side) {
     var _dimensions$side;
@@ -20840,8 +21313,9 @@ function dimensions(panel, control, node, value, row) {
     // "—" marks a side the design leaves to the browser instead of an empty unknown field.
     var input = document.createElement('input');
     input.type = 'number';
-    input.value = (_dimensions$side = dimensions[side]) !== null && _dimensions$side !== void 0 ? _dimensions$side : '';
-    input.placeholder = '—';
+    input.value = dimensions[side] === 'auto' ? '' : (_dimensions$side = dimensions[side]) !== null && _dimensions$side !== void 0 ? _dimensions$side : '';
+    input.placeholder = dimensions[side] === 'auto' ? 'auto' : '—';
+    input.setAttribute('aria-label', "".concat(control.label || control.name, " ").concat(side));
     field.prepend(input);
     inputs.appendChild(field);
   });
@@ -20868,6 +21342,14 @@ function dimensions(panel, control, node, value, row) {
     if (linked && source) sides.forEach(function (input) {
       if (input !== source) input.value = source.value;
     });
+    // A side left on "auto" stays there: it is what keeps the layer centred.
+    var kept = _toConsumableArray(sides).map(function (input) {
+      return input.value === '' && input.placeholder === 'auto' ? 'auto' : "".concat(Number(input.value) || 0).concat(unit.value);
+    });
+    if (kept.includes('auto')) {
+      panel.setValue(control, node, kept.join(' '));
+      return;
+    }
     panel.setValue(control, node, {
       top: Number(sides[0].value) || 0,
       right: Number(sides[1].value) || 0,
@@ -20930,10 +21412,10 @@ var colorChannels = function colorChannels(source) {
     a: 1
   };
 };
-var colorHex = function colorHex(_ref38) {
-  var r = _ref38.r,
-    g = _ref38.g,
-    b = _ref38.b;
+var colorHex = function colorHex(_ref40) {
+  var r = _ref40.r,
+    g = _ref40.g,
+    b = _ref40.b;
   return "#".concat([r, g, b].map(function (value) {
     return Math.round(clamp(value, 0, 255)).toString(16).padStart(2, '0');
   }).join(''));
@@ -20987,10 +21469,10 @@ var projectPalette = function projectPalette(panel, selectedNode) {
   });
   return found;
 };
-var rgbToHsv = function rgbToHsv(_ref39) {
-  var r = _ref39.r,
-    g = _ref39.g,
-    b = _ref39.b;
+var rgbToHsv = function rgbToHsv(_ref41) {
+  var r = _ref41.r,
+    g = _ref41.g,
+    b = _ref41.b;
   var rr = r / 255;
   var gg = g / 255;
   var bb = b / 255;
@@ -21005,12 +21487,12 @@ var rgbToHsv = function rgbToHsv(_ref39) {
     v: max
   };
 };
-var hsvToRgb = function hsvToRgb(_ref40) {
-  var h = _ref40.h,
-    s = _ref40.s,
-    v = _ref40.v,
-    _ref40$a = _ref40.a,
-    a = _ref40$a === void 0 ? 1 : _ref40$a;
+var hsvToRgb = function hsvToRgb(_ref42) {
+  var h = _ref42.h,
+    s = _ref42.s,
+    v = _ref42.v,
+    _ref42$a = _ref42.a,
+    a = _ref42$a === void 0 ? 1 : _ref42$a;
   var c = v * s;
   var x = c * (1 - Math.abs(h / 60 % 2 - 1));
   var m = v - c;
@@ -21213,18 +21695,19 @@ function computedHint(panel, control, node) {
   var shown = ((_panel$computedValue = panel.computedValue) === null || _panel$computedValue === void 0 ? void 0 : _panel$computedValue.call(panel, control, node)) || '';
   if (!shown || ['normal', 'auto', 'none', '0px'].includes(shown)) return '';
   var px = /^(-?\d+(?:\.\d+)?)px$/.exec(shown);
-  return px ? String(Math.round(Number(px[1]) * 100) / 100) : shown;
+  // Whole pixels for sizes, two decimals only where they matter (type).
+  return px ? String(Math.abs(px[1]) >= 40 ? Math.round(px[1]) : Math.round(Number(px[1]) * 100) / 100) : shown;
 }
 var THEME_COLOR_NAMES = [['accent', 'Accent'], ['text', 'Text'], ['muted', 'Muted'], ['bg', 'Background'], ['surface', 'Surface'], ['border', 'Border'], ['accent-contrast', 'On accent']];
 
 // Theme colours the page's design system defines. Picking one stores `var(--ink-t-…)`, so the
 // layer follows the theme when it changes, the way Framer's colour styles do.
 function themeColors(panel) {
-  var variables = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_2__.tokenVariables)((0,_designTokens_js__WEBPACK_IMPORTED_MODULE_2__.tokensFromPageSettings)(panel.runtime.document.data.settings || {}));
-  return THEME_COLOR_NAMES.map(function (_ref42) {
-    var _ref43 = _slicedToArray(_ref42, 2),
-      key = _ref43[0],
-      name = _ref43[1];
+  var variables = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.tokenVariables)((0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.tokensFromPageSettings)(panel.runtime.document.data.settings || {}));
+  return THEME_COLOR_NAMES.map(function (_ref44) {
+    var _ref45 = _slicedToArray(_ref44, 2),
+      key = _ref45[0],
+      name = _ref45[1];
     return {
       name: name,
       token: "var(--ink-t-".concat(key, ")"),
@@ -21289,13 +21772,13 @@ function cssFilters(panel, control, node, value, row) {
   var add = document.createElement('select');
   add.setAttribute('aria-label', 'Add filter');
   add.add(new Option('Add filter…', ''));
-  definitions.filter(function (_ref44) {
-    var _ref45 = _slicedToArray(_ref44, 1),
-      name = _ref45[0];
-    return filters[name] === undefined;
-  }).forEach(function (_ref46) {
+  definitions.filter(function (_ref46) {
     var _ref47 = _slicedToArray(_ref46, 1),
       name = _ref47[0];
+    return filters[name] === undefined;
+  }).forEach(function (_ref48) {
+    var _ref49 = _slicedToArray(_ref48, 1),
+      name = _ref49[0];
     return add.add(new Option(name[0].toUpperCase() + name.slice(1), name));
   });
   add.disabled = add.options.length === 1;
@@ -21303,17 +21786,17 @@ function cssFilters(panel, control, node, value, row) {
     if (add.value) panel.setValue(control, node, _objectSpread(_objectSpread({}, filters), {}, _defineProperty({}, add.value, ['blur', 'hue'].includes(add.value) ? 0 : 100)));
   });
   wrapper.appendChild(add);
-  definitions.filter(function (_ref48) {
-    var _ref49 = _slicedToArray(_ref48, 1),
-      name = _ref49[0];
+  definitions.filter(function (_ref50) {
+    var _ref51 = _slicedToArray(_ref50, 1),
+      name = _ref51[0];
     return filters[name] !== undefined;
-  }).forEach(function (_ref50) {
+  }).forEach(function (_ref52) {
     var _filters$name;
-    var _ref51 = _slicedToArray(_ref50, 4),
-      name = _ref51[0],
-      min = _ref51[1],
-      max = _ref51[2],
-      step = _ref51[3];
+    var _ref53 = _slicedToArray(_ref52, 4),
+      name = _ref53[0],
+      min = _ref53[1],
+      max = _ref53[2],
+      step = _ref53[3];
     var label = document.createElement('label');
     label.textContent = name;
     var input = document.createElement('input');
@@ -21650,7 +22133,7 @@ function media(panel, control, node, value, row) {
   library.type = 'button';
   library.textContent = 'Choose';
   library.addEventListener('click', function () {
-    return (0,_MediaPicker_js__WEBPACK_IMPORTED_MODULE_1__.pickMedia)(function (next) {
+    return (0,_MediaPicker_js__WEBPACK_IMPORTED_MODULE_3__.pickMedia)(function (next) {
       return panel.setValue(control, node, mediaValue(value, next));
     });
   });
@@ -21658,7 +22141,7 @@ function media(panel, control, node, value, row) {
   upload.type = 'button';
   upload.textContent = 'Upload';
   upload.addEventListener('click', function () {
-    return (0,_MediaPicker_js__WEBPACK_IMPORTED_MODULE_1__.uploadMedia)(panel.runtime.assetUploadHandler, control.accept, function (next) {
+    return (0,_MediaPicker_js__WEBPACK_IMPORTED_MODULE_3__.uploadMedia)(panel.runtime.assetUploadHandler, control.accept, function (next) {
       return panel.setValue(control, node, mediaValue(value, next));
     });
   });
@@ -21715,14 +22198,14 @@ function importedBackground(panel, control, node, value, row) {
   library.textContent = 'Choose';
   library.disabled = !imageNode;
   library.addEventListener('click', function () {
-    return (0,_MediaPicker_js__WEBPACK_IMPORTED_MODULE_1__.pickMedia)(replace);
+    return (0,_MediaPicker_js__WEBPACK_IMPORTED_MODULE_3__.pickMedia)(replace);
   });
   var upload = document.createElement('button');
   upload.type = 'button';
   upload.textContent = 'Upload';
   upload.disabled = !imageNode;
   upload.addEventListener('click', function () {
-    return (0,_MediaPicker_js__WEBPACK_IMPORTED_MODULE_1__.uploadMedia)(panel.runtime.assetUploadHandler, 'image/*', replace);
+    return (0,_MediaPicker_js__WEBPACK_IMPORTED_MODULE_3__.uploadMedia)(panel.runtime.assetUploadHandler, 'image/*', replace);
   });
   var remove = document.createElement('button');
   remove.type = 'button';
@@ -21763,7 +22246,7 @@ function gallery(panel, control, node, value, row) {
   add.type = 'button';
   add.textContent = 'Add images';
   add.addEventListener('click', function () {
-    return (0,_MediaPicker_js__WEBPACK_IMPORTED_MODULE_1__.pickMedia)(function (url) {
+    return (0,_MediaPicker_js__WEBPACK_IMPORTED_MODULE_3__.pickMedia)(function (url) {
       return panel.setValue(control, node, [].concat(_toConsumableArray(images), [{
         url: url
       }]));
@@ -21822,15 +22305,15 @@ function url(panel, control, node, value, row) {
   var input = document.createElement('input');
   input.type = 'url';
   input.placeholder = 'https://';
-  input.value = link.url || '';
+  input.value = link.url === '#' ? '' : link.url || '';
   var options = document.createElement('details');
   var summary = document.createElement('summary');
   summary.textContent = '⚙';
   options.appendChild(summary);
-  [['isExternal', 'Open in new window'], ['nofollow', 'Add nofollow']].forEach(function (_ref52) {
-    var _ref53 = _slicedToArray(_ref52, 2),
-      name = _ref53[0],
-      text = _ref53[1];
+  [['isExternal', 'Open in new window'], ['nofollow', 'Add nofollow']].forEach(function (_ref54) {
+    var _ref55 = _slicedToArray(_ref54, 2),
+      name = _ref55[0],
+      text = _ref55[1];
     var label = document.createElement('label');
     var checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
@@ -21847,7 +22330,7 @@ function url(panel, control, node, value, row) {
   options.appendChild(attributes);
   var commit = function commit() {
     var next = {
-      url: input.value,
+      url: input.value || (link.url === '#' ? '#' : ''),
       customAttributes: attributes.value
     };
     options.querySelectorAll('[data-url-option]').forEach(function (checkbox) {
@@ -21865,7 +22348,7 @@ function url(panel, control, node, value, row) {
 }
 function icon(panel, control, node, value, row) {
   row.classList.add('ink-v2-icons');
-  var resolved = (0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.resolveIcon)(value);
+  var resolved = (0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.resolveIcon)(value);
   var libraries = ['material', 'phosphor', 'lucide'];
   var tabs = document.createElement('div');
   tabs.className = 'ink-v2-icon-libs';
@@ -21878,7 +22361,7 @@ function icon(panel, control, node, value, row) {
   grid.className = 'ink-v2-icon-grid';
   var draw = function draw() {
     grid.replaceChildren();
-    var all = (0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.iconNames)(active);
+    var all = (0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.iconNames)(active);
     var query = search.value.trim().toLowerCase().replace(/[^a-z0-9]/g, '-');
     var shown = query ? all.filter(function (name) {
       return name.includes(query);
@@ -21894,9 +22377,9 @@ function icon(panel, control, node, value, row) {
       button.title = name;
       button.className = resolved.library === active && resolved.name === name ? 'is-active' : '';
       button.setAttribute('aria-label', name);
-      button.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.renderIcon)(document, (0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.iconValue)(active, name)));
+      button.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.renderIcon)(document, (0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.iconValue)(active, name)));
       button.addEventListener('click', function () {
-        return panel.setValue(control, node, (0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.iconValue)(active, name));
+        return panel.setValue(control, node, (0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.iconValue)(active, name));
       });
       fragment.appendChild(button);
     });
@@ -21905,7 +22388,8 @@ function icon(panel, control, node, value, row) {
   libraries.forEach(function (library) {
     var tab = document.createElement('button');
     tab.type = 'button';
-    tab.textContent = "".concat((0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.libraryTitle)(library), " \xB7 ").concat((0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.iconCount)(library));
+    tab.textContent = (0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.libraryTitle)(library).replace(/ Symbols$/i, '');
+    tab.title = "".concat((0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.iconCount)(library), " icons");
     tab.className = library === active ? 'is-active' : '';
     tab.addEventListener('click', function () {
       active = library;
@@ -22068,10 +22552,10 @@ function border(panel, control, node, value, row) {
   var legacy = value && _typeof(value) === 'object' ? value : {};
   var current = panel.currentValue(styleControl, node) || legacy.style || '';
   var style = document.createElement('select');
-  [["", 'Default'], ['none', 'None'], ['solid', 'Solid'], ['double', 'Double'], ['dotted', 'Dotted'], ['dashed', 'Dashed'], ['groove', 'Groove']].forEach(function (_ref54) {
-    var _ref55 = _slicedToArray(_ref54, 2),
-      name = _ref55[0],
-      label = _ref55[1];
+  [["", 'Default'], ['none', 'None'], ['solid', 'Solid'], ['double', 'Double'], ['dotted', 'Dotted'], ['dashed', 'Dashed'], ['groove', 'Groove']].forEach(function (_ref56) {
+    var _ref57 = _slicedToArray(_ref56, 2),
+      name = _ref57[0],
+      label = _ref57[1];
     return style.add(new Option(label, name));
   });
   style.value = current;
@@ -22125,10 +22609,10 @@ function repeater(panel, control, node, value, row) {
     summary.innerHTML = "<span>\u22EE\u22EE</span><strong>".concat(item[control.titleField] || item.title || "Item ".concat(index + 1), "</strong>");
     var tools = document.createElement('span');
     tools.className = 'ink-v2-repeater-tools';
-    [['↑', -1], ['↓', 1]].forEach(function (_ref56) {
-      var _ref57 = _slicedToArray(_ref56, 2),
-        label = _ref57[0],
-        direction = _ref57[1];
+    [['↑', -1], ['↓', 1]].forEach(function (_ref58) {
+      var _ref59 = _slicedToArray(_ref58, 2),
+        label = _ref59[0],
+        direction = _ref59[1];
       var button = document.createElement('button');
       button.type = 'button';
       button.textContent = label;
@@ -22136,9 +22620,9 @@ function repeater(panel, control, node, value, row) {
       button.addEventListener('click', function (event) {
         event.preventDefault();
         var next = _toConsumableArray(items);
-        var _ref58 = [next[index + direction], next[index]];
-        next[index] = _ref58[0];
-        next[index + direction] = _ref58[1];
+        var _ref60 = [next[index + direction], next[index]];
+        next[index] = _ref60[0];
+        next[index + direction] = _ref60[1];
         update(next);
       });
       tools.appendChild(button);
@@ -22168,7 +22652,7 @@ function repeater(panel, control, node, value, row) {
     var fields = document.createElement('div');
     fields.className = 'ink-v2-repeater-fields';
     (control.fields || []).forEach(function (field) {
-      var _ref59, _item$field$name;
+      var _ref61, _item$field$name;
       var label = document.createElement('label');
       label.textContent = field.label || field.name;
       var input;
@@ -22181,7 +22665,7 @@ function repeater(panel, control, node, value, row) {
         input = document.createElement(field.type === 'textarea' ? 'textarea' : 'input');
         if (input.tagName === 'INPUT') input.type = field.type === 'number' ? 'number' : 'text';
       }
-      input.value = (_ref59 = (_item$field$name = item[field.name]) !== null && _item$field$name !== void 0 ? _item$field$name : field["default"]) !== null && _ref59 !== void 0 ? _ref59 : '';
+      input.value = (_ref61 = (_item$field$name = item[field.name]) !== null && _item$field$name !== void 0 ? _item$field$name : field["default"]) !== null && _ref61 !== void 0 ? _ref61 : '';
       input.addEventListener('change', function () {
         var next = structuredClone(items);
         next[index][field.name] = field.type === 'number' ? Number(input.value) : input.value;
@@ -22266,11 +22750,11 @@ function background(panel, control, node, value, row) {
   choices.setAttribute('aria-label', overlay ? 'Overlay fill type' : 'Fill type');
   var backgroundChoices = [['classic', 'square', 'Solid'], ['gradient', 'blend', 'Gradient'], ['image', 'image', 'Image'], ['pattern', 'grid-2x2', 'Pattern']];
   if (!overlay && (control.state || 'base') === 'base') backgroundChoices.push(['video', 'square-play', 'Video'], ['slideshow', 'images', 'Slideshow'], ['shader', 'waves', 'Shader']);
-  backgroundChoices.forEach(function (_ref60) {
-    var _ref61 = _slicedToArray(_ref60, 3),
-      choiceValue = _ref61[0],
-      iconName = _ref61[1],
-      title = _ref61[2];
+  backgroundChoices.forEach(function (_ref62) {
+    var _ref63 = _slicedToArray(_ref62, 3),
+      choiceValue = _ref63[0],
+      iconName = _ref63[1],
+      title = _ref63[2];
     var button = document.createElement('button');
     button.type = 'button';
     button.title = title;
@@ -22279,7 +22763,7 @@ function background(panel, control, node, value, row) {
     button.setAttribute('aria-checked', mode === choiceValue ? 'true' : 'false');
     button.setAttribute('aria-pressed', mode === choiceValue ? 'true' : 'false');
     button.classList.toggle('is-active', mode === choiceValue);
-    button.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_4__.renderIcon)(document, "lucide:".concat(iconName), 'ink-v2-background-choice-icon'));
+    button.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_6__.renderIcon)(document, "lucide:".concat(iconName), 'ink-v2-background-choice-icon'));
     button.addEventListener('click', function () {
       panel.runtime.history.begin('Change fill type');
       try {
@@ -22379,11 +22863,11 @@ function background(panel, control, node, value, row) {
     var patterns = [['Dots', 'radial-gradient(circle, #81818a 1px, transparent 1px)', '12px 12px'], ['Lines', 'repeating-linear-gradient(45deg, transparent 0px 9px, #81818a 9px 10px)', 'auto'], ['Grid', 'linear-gradient(#81818a 1px, transparent 1px), linear-gradient(90deg, #81818a 1px, transparent 1px)', '20px 20px'], ['Checker', 'conic-gradient(#81818a 25%, transparent 0% 50%, #81818a 0% 75%, transparent 0%)', '24px 24px']];
     var _gallery = document.createElement('div');
     _gallery.className = 'ink-shader-gallery';
-    patterns.forEach(function (_ref62) {
-      var _ref63 = _slicedToArray(_ref62, 3),
-        title = _ref63[0],
-        image = _ref63[1],
-        size = _ref63[2];
+    patterns.forEach(function (_ref64) {
+      var _ref65 = _slicedToArray(_ref64, 3),
+        title = _ref65[0],
+        image = _ref65[1],
+        size = _ref65[2];
       var button = document.createElement('button');
       button.type = 'button';
       button.textContent = title;
@@ -22591,10 +23075,10 @@ function background(panel, control, node, value, row) {
   if (typeof fillImage === 'string') swatch.style.backgroundImage = fillImage;
   if (typeof fillColor === 'string') swatch.style.backgroundColor = fillColor;
   var name = document.createElement('span');
-  name.textContent = displayedMode === 'shader' ? ((_SHADER_PRESETS$find = _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.find(function (_ref64) {
+  name.textContent = displayedMode === 'shader' ? ((_SHADER_PRESETS$find = _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.find(function (_ref66) {
     var _node$settings$shader;
-    var _ref65 = _slicedToArray(_ref64, 1),
-      id = _ref65[0];
+    var _ref67 = _slicedToArray(_ref66, 1),
+      id = _ref67[0];
     return id === ((_node$settings$shader = node.settings.shaderFill) === null || _node$settings$shader === void 0 ? void 0 : _node$settings$shader.preset);
   })) === null || _SHADER_PRESETS$find === void 0 ? void 0 : _SHADER_PRESETS$find[1]) || 'Custom shader' : displayedMode === 'gradient' ? 'Gradient' : ['video', 'slideshow'].includes(displayedMode) ? displayedMode[0].toUpperCase() + displayedMode.slice(1) : fillImage ? 'Image' : fillColor || 'Add fill…';
   trigger.append(swatch, name);
@@ -22673,13 +23157,13 @@ function renderShaderFill(panel, node, wrapper) {
   gallery.className = 'ink-shader-gallery';
   gallery.setAttribute('role', 'listbox');
   gallery.setAttribute('aria-label', 'Shader styles');
-  _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.forEach(function (_ref66) {
-    var _ref67 = _slicedToArray(_ref66, 5),
-      id = _ref67[0],
-      title = _ref67[1],
-      a = _ref67[2],
-      b = _ref67[3],
-      c = _ref67[4];
+  _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.forEach(function (_ref68) {
+    var _ref69 = _slicedToArray(_ref68, 5),
+      id = _ref69[0],
+      title = _ref69[1],
+      a = _ref69[2],
+      b = _ref69[3],
+      c = _ref69[4];
     var button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('role', 'option');
@@ -22720,10 +23204,10 @@ function renderShaderFill(panel, node, wrapper) {
   proxy.setValue = function (control, _node, value) {
     return update(_defineProperty({}, control.name, value));
   };
-  [['colorA', 'Base'], ['colorB', 'Primary'], ['colorC', 'Highlight']].forEach(function (_ref68) {
-    var _ref69 = _slicedToArray(_ref68, 2),
-      name = _ref69[0],
-      label = _ref69[1];
+  [['colorA', 'Base'], ['colorB', 'Primary'], ['colorC', 'Highlight']].forEach(function (_ref70) {
+    var _ref71 = _slicedToArray(_ref70, 2),
+      name = _ref71[0],
+      label = _ref71[1];
     var row = document.createElement('div');
     row.className = 'ink-v2-control';
     row.append(label);
@@ -22874,10 +23358,10 @@ function shapeDivider(panel, control, node, value, row) {
   };
   var type = document.createElement('select');
   type.add(new Option('None', ''));
-  Object.entries(_elementorShapes_js__WEBPACK_IMPORTED_MODULE_6__.ELEMENTOR_SHAPES).forEach(function (_ref70) {
-    var _ref71 = _slicedToArray(_ref70, 2),
-      key = _ref71[0],
-      shape = _ref71[1];
+  Object.entries(_elementorShapes_js__WEBPACK_IMPORTED_MODULE_8__.ELEMENTOR_SHAPES).forEach(function (_ref72) {
+    var _ref73 = _slicedToArray(_ref72, 2),
+      key = _ref73[0],
+      shape = _ref73[1];
     return type.add(new Option(shape.title, key));
   });
   type.value = dividerValue.type || '';
@@ -22888,7 +23372,7 @@ function shapeDivider(panel, control, node, value, row) {
   });
   field('Type', type);
   if (dividerValue.type) {
-    var shapeMeta = _elementorShapes_js__WEBPACK_IMPORTED_MODULE_6__.ELEMENTOR_SHAPES[dividerValue.type] || {};
+    var shapeMeta = _elementorShapes_js__WEBPACK_IMPORTED_MODULE_8__.ELEMENTOR_SHAPES[dividerValue.type] || {};
     var colorInput = document.createElement('input');
     colorInput.type = 'color';
     colorInput.value = /^#[0-9a-f]{6}$/i.test(dividerValue.color || '') ? dividerValue.color : '#ffffff';
@@ -22898,15 +23382,15 @@ function shapeDivider(panel, control, node, value, row) {
       });
     });
     field('Color', colorInput);
-    [].concat(_toConsumableArray(shapeMeta.heightOnly ? [] : [['Width', 'width', 100, 300, 100, '%']]), [['Height', 'height', 0, 500, 100, 'px']]).forEach(function (_ref72) {
+    [].concat(_toConsumableArray(shapeMeta.heightOnly ? [] : [['Width', 'width', 100, 300, 100, '%']]), [['Height', 'height', 0, 500, 100, 'px']]).forEach(function (_ref74) {
       var _dividerValue$key;
-      var _ref73 = _slicedToArray(_ref72, 6),
-        labelText = _ref73[0],
-        key = _ref73[1],
-        min = _ref73[2],
-        max = _ref73[3],
-        fallback = _ref73[4],
-        unit = _ref73[5];
+      var _ref75 = _slicedToArray(_ref74, 6),
+        labelText = _ref75[0],
+        key = _ref75[1],
+        min = _ref75[2],
+        max = _ref75[3],
+        fallback = _ref75[4],
+        unit = _ref75[5];
       var group = document.createElement('div');
       group.className = 'ink-v2-shape-range';
       var range = document.createElement('input');
@@ -22938,10 +23422,10 @@ function shapeDivider(panel, control, node, value, row) {
       group.append(range, number, suffix);
       field(labelText, group);
     });
-    [].concat(_toConsumableArray(shapeMeta.flip ? [['Flip', 'flip']] : []), _toConsumableArray(shapeMeta.negative ? [['Invert', 'invert']] : []), [['Bring to Front', 'front']]).forEach(function (_ref74) {
-      var _ref75 = _slicedToArray(_ref74, 2),
-        labelText = _ref75[0],
-        key = _ref75[1];
+    [].concat(_toConsumableArray(shapeMeta.flip ? [['Flip', 'flip']] : []), _toConsumableArray(shapeMeta.negative ? [['Invert', 'invert']] : []), [['Bring to Front', 'front']]).forEach(function (_ref76) {
+      var _ref77 = _slicedToArray(_ref76, 2),
+        labelText = _ref77[0],
+        key = _ref77[1];
       var _switchControl3 = switchControl({
           checked: !!dividerValue[key],
           ariaLabel: labelText
@@ -22964,7 +23448,10 @@ function typography(panel, control, node, value, row) {
   trigger.type = 'button';
   trigger.className = 'ink-v2-background-trigger';
   trigger.setAttribute('aria-expanded', 'false');
-  trigger.innerHTML = '<span class="material-symbols-rounded">text_fields</span><span>Typography</span>';
+  trigger.innerHTML = '<span class="material-symbols-rounded">tune</span><span>More type settings</span>';
+  // What people change most is in plain sight; the rest folds away beneath it.
+  var essentials = document.createElement('div');
+  essentials.className = 'ink-v2-typography-essentials';
   var body = document.createElement('div');
   body.className = 'ink-v2-background-body';
   var sub = function sub(partial) {
@@ -22974,20 +23461,20 @@ function typography(panel, control, node, value, row) {
       section: control.section
     }, partial), node);
   };
-  body.appendChild(sub({
+  essentials.appendChild(sub({
     name: 'font-family',
     type: 'font',
-    label: 'Font family',
-    options: ['inherit', 'system-ui, sans-serif'].concat(_toConsumableArray((0,_fonts_js__WEBPACK_IMPORTED_MODULE_5__.availableFonts)(panel.runtime.document)))
+    label: 'Font',
+    options: ['inherit', 'system-ui, sans-serif'].concat(_toConsumableArray((0,_fonts_js__WEBPACK_IMPORTED_MODULE_7__.availableFonts)(panel.runtime.document)))
   }));
-  body.appendChild(sub({
+  essentials.appendChild(sub({
     name: 'font-size',
     type: 'size',
     label: 'Size',
     units: ['px', 'rem', 'em', 'vw'],
     responsive: true
   }));
-  body.appendChild(sub({
+  essentials.appendChild(sub({
     name: 'font-weight',
     type: 'select',
     label: 'Weight',
@@ -23011,17 +23498,17 @@ function typography(panel, control, node, value, row) {
     label: 'Decoration',
     options: ['none', 'underline', 'line-through', 'overline']
   }));
-  body.appendChild(sub({
+  essentials.appendChild(sub({
     name: 'line-height',
     type: 'size',
-    label: 'Line height',
+    label: 'Line',
     units: ['', 'px', 'em'],
     responsive: true
   }));
-  body.appendChild(sub({
+  essentials.appendChild(sub({
     name: 'letter-spacing',
     type: 'size',
-    label: 'Letter spacing',
+    label: 'Letter',
     units: ['px', 'em'],
     responsive: true
   }));
@@ -23047,7 +23534,7 @@ function typography(panel, control, node, value, row) {
   body.appendChild(sub({
     name: 'font-feature-settings',
     type: 'text',
-    label: 'OpenType features',
+    label: 'OpenType',
     placeholder: '"liga" 1, "ss01" 1',
     description: 'Enable ligatures, stylistic sets, and other OpenType features.'
   }));
@@ -23068,7 +23555,8 @@ function typography(panel, control, node, value, row) {
     toggle();
   });
   wrapper.append(trigger, body);
-  row.appendChild(wrapper);
+  row.classList.add('is-typography');
+  row.append(essentials, wrapper);
   return row;
 }
 function structure(panel, control, node, value, row) {
@@ -23148,7 +23636,7 @@ function wysiwyg(panel, control, node, value, row) {
   wrapper.className = 'ink-v2-wysiwyg';
   var toolbar = document.createElement('div');
   toolbar.className = 'ink-v2-wysiwyg-toolbar';
-  var adapter = new _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_3__.RichTextAdapter();
+  var adapter = new _RichTextAdapter_js__WEBPACK_IMPORTED_MODULE_5__.RichTextAdapter();
   var commands = [[0, 'toggleBold', 'B', 'bold', null], [1, 'toggleItalic', 'I', 'italic', null], [2, 'toggleUnderline', 'U', 'underline', null], [3, 'toggleStrike', 'S', 'strike', null], [4, 'toggleBulletList', '• List', 'bulletList', null], [5, 'toggleOrderedList', '1. List', 'orderedList', null], [6, 'setParagraph', '¶', 'paragraph', null], [7, 'toggleHeading', 'H1', 'heading', {
     level: 1
   }], [8, 'toggleHeading', 'H2', 'heading', {
@@ -23157,25 +23645,25 @@ function wysiwyg(panel, control, node, value, row) {
     level: 3
   }], [10, 'toggleBlockquote', '❝', 'blockquote', null], [11, 'toggleCodeBlock', '</>', 'codeBlock', null], [12, 'setHorizontalRule', '—', null, null]];
   var refreshActive = function refreshActive() {
-    commands.forEach(function (_ref76) {
-      var _ref77 = _slicedToArray(_ref76, 5),
-        index = _ref77[0],
-        command = _ref77[1],
-        label = _ref77[2],
-        stateCommand = _ref77[3],
-        arg = _ref77[4];
+    commands.forEach(function (_ref78) {
+      var _ref79 = _slicedToArray(_ref78, 5),
+        index = _ref79[0],
+        command = _ref79[1],
+        label = _ref79[2],
+        stateCommand = _ref79[3],
+        arg = _ref79[4];
       if (!stateCommand) return;
       var button = toolbar.querySelector("[data-cmd=\"".concat(index, "\"]"));
       if (button) button.classList.toggle('is-active', adapter.isActive(stateCommand));
     });
   };
-  commands.forEach(function (_ref78) {
-    var _ref79 = _slicedToArray(_ref78, 5),
-      index = _ref79[0],
-      command = _ref79[1],
-      label = _ref79[2],
-      stateCommand = _ref79[3],
-      arg = _ref79[4];
+  commands.forEach(function (_ref80) {
+    var _ref81 = _slicedToArray(_ref80, 5),
+      index = _ref81[0],
+      command = _ref81[1],
+      label = _ref81[2],
+      stateCommand = _ref81[3],
+      arg = _ref81[4];
     var button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
@@ -23247,10 +23735,10 @@ function dataBinding(panel, control, node, _value, row) {
   var sourceSelect = document.createElement('select');
   sourceSelect.setAttribute('aria-label', 'Data source');
   sourceSelect.add(new Option('Static', ''));
-  Object.entries(sources).forEach(function (_ref80) {
-    var _ref81 = _slicedToArray(_ref80, 2),
-      key = _ref81[0],
-      def = _ref81[1];
+  Object.entries(sources).forEach(function (_ref82) {
+    var _ref83 = _slicedToArray(_ref82, 2),
+      key = _ref83[0],
+      def = _ref83[1];
     return sourceSelect.add(new Option(def.label || key, key));
   });
   sourceSelect.value = currentSource;
@@ -23265,10 +23753,10 @@ function dataBinding(panel, control, node, _value, row) {
       return;
     }
     fieldSelect.add(new Option('Choose field…', ''));
-    Object.entries(def.fields || {}).forEach(function (_ref82) {
-      var _ref83 = _slicedToArray(_ref82, 2),
-        path = _ref83[0],
-        label = _ref83[1];
+    Object.entries(def.fields || {}).forEach(function (_ref84) {
+      var _ref85 = _slicedToArray(_ref84, 2),
+        path = _ref85[0],
+        label = _ref85[1];
       return fieldSelect.add(new Option(label, path));
     });
     fieldSelect.value = currentField;
@@ -23305,7 +23793,7 @@ function dataBinding(panel, control, node, _value, row) {
 // Component states: the named variants an element can be in (e.g. "monthly, yearly"). They feed
 // the state switcher in the panel and compile to [data-ink-state="…"] rules. See states.js.
 function stateNames(panel, control, node, value, row) {
-  var list = (0,_states_js__WEBPACK_IMPORTED_MODULE_7__.normalizeStateList)(value);
+  var list = (0,_states_js__WEBPACK_IMPORTED_MODULE_9__.normalizeStateList)(value);
   var wrapper = document.createElement('div');
   wrapper.className = 'ink-v2-state-names';
   var input = document.createElement('input');
@@ -23314,7 +23802,7 @@ function stateNames(panel, control, node, value, row) {
   input.value = list.join(', ');
   input.setAttribute('aria-label', control.label || 'Component states');
   commitOnFinish(input, function () {
-    return panel.setValue(control, node, (0,_states_js__WEBPACK_IMPORTED_MODULE_7__.normalizeStateList)(input.value));
+    return panel.setValue(control, node, (0,_states_js__WEBPACK_IMPORTED_MODULE_9__.normalizeStateList)(input.value));
   });
   var hint = document.createElement('small');
   hint.className = 'ink-v2-control-description';
@@ -23327,11 +23815,11 @@ function stateNames(panel, control, node, value, row) {
 // Interactions: an event on this element that changes a target. Declarative element data, so it
 // runs in Preview and published pages and is undoable — never hand-written script.
 function interactions(panel, control, node, value, row) {
-  var list = (0,_states_js__WEBPACK_IMPORTED_MODULE_7__.normalizeInteractions)(value);
+  var list = (0,_states_js__WEBPACK_IMPORTED_MODULE_9__.normalizeInteractions)(value);
   var wrapper = document.createElement('div');
   wrapper.className = 'ink-v2-interactions';
   var commit = function commit() {
-    return panel.setValue(control, node, (0,_states_js__WEBPACK_IMPORTED_MODULE_7__.normalizeInteractions)(list));
+    return panel.setValue(control, node, (0,_states_js__WEBPACK_IMPORTED_MODULE_9__.normalizeInteractions)(list));
   };
   var field = function field(labelText, input) {
     var label = document.createElement('label');
@@ -23366,19 +23854,19 @@ function interactions(panel, control, node, value, row) {
     };
     var header = document.createElement('div');
     header.className = 'ink-v2-interaction-head';
-    header.appendChild(field('When', select(_states_js__WEBPACK_IMPORTED_MODULE_7__.INTERACTION_EVENTS, _states_js__WEBPACK_IMPORTED_MODULE_7__.INTERACTION_EVENT_LABELS, record.on, function (next) {
+    header.appendChild(field('When', select(_states_js__WEBPACK_IMPORTED_MODULE_9__.INTERACTION_EVENTS, _states_js__WEBPACK_IMPORTED_MODULE_9__.INTERACTION_EVENT_LABELS, record.on, function (next) {
       return update({
         on: next
       });
     })));
-    header.appendChild(field('Do', select(_states_js__WEBPACK_IMPORTED_MODULE_7__.INTERACTION_ACTIONS, _states_js__WEBPACK_IMPORTED_MODULE_7__.INTERACTION_ACTION_LABELS, record.action, function (next) {
+    header.appendChild(field('Do', select(_states_js__WEBPACK_IMPORTED_MODULE_9__.INTERACTION_ACTIONS, _states_js__WEBPACK_IMPORTED_MODULE_9__.INTERACTION_ACTION_LABELS, record.action, function (next) {
       return update(_objectSpread({
         action: next
       }, ['toggleState', 'setState'].includes(next) && !record.state ? {
         state: 'open'
       } : {}));
     })));
-    header.appendChild(field('Target', select(_states_js__WEBPACK_IMPORTED_MODULE_7__.INTERACTION_TARGETS, _states_js__WEBPACK_IMPORTED_MODULE_7__.INTERACTION_TARGET_LABELS, record.target, function (next) {
+    header.appendChild(field('Target', select(_states_js__WEBPACK_IMPORTED_MODULE_9__.INTERACTION_TARGETS, _states_js__WEBPACK_IMPORTED_MODULE_9__.INTERACTION_TARGET_LABELS, record.target, function (next) {
       return update(_objectSpread({
         target: next
       }, next === 'query' && !record.selector ? {
@@ -23404,7 +23892,7 @@ function interactions(panel, control, node, value, row) {
       state.placeholder = 'open';
       commitOnFinish(state, function () {
         return update({
-          state: (0,_states_js__WEBPACK_IMPORTED_MODULE_7__.normalizeStateName)(state.value)
+          state: (0,_states_js__WEBPACK_IMPORTED_MODULE_9__.normalizeStateName)(state.value)
         });
       });
       detail.appendChild(field('State', state));
@@ -23848,6 +24336,114 @@ function convertFormPicker(panel, control, node, value, row) {
   });
   if (state.status === 'idle') convertForms.load();
   return row;
+}
+
+/***/ }),
+
+/***/ "./src/core/cssValues.js":
+/*!*******************************!*\
+  !*** ./src/core/cssValues.js ***!
+  \*******************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   sidesWithAuto: () => (/* binding */ sidesWithAuto),
+/* harmony export */   structuredValue: () => (/* binding */ structuredValue)
+/* harmony export */ });
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+// Templates, imports and the AI often store spacing the way CSS writes it ("0px 28px"). The panel
+// edits structured values, so read one as the other; anything that does not translate exactly
+// ("0 auto", mixed units) is left as it was rather than shown as a wrong number.
+var BOX = new Set(['padding', 'margin', 'border-radius', 'border-width']);
+var LENGTH = /^(-?\d*\.?\d+)(px|%|em|rem|vw|vh)?$/;
+
+// "0 auto": a centred layer. Each side reads as its number, or "auto".
+function sidesWithAuto(value) {
+  var parts = typeof value === 'string' ? value.trim().split(/\s+/) : [];
+  if (!parts.includes('auto') || parts.length > 4 || parts.some(function (part) {
+    return part !== 'auto' && !LENGTH.test(part);
+  })) return null;
+  var _parts = _slicedToArray(parts, 4),
+    top = _parts[0],
+    _parts$ = _parts[1],
+    right = _parts$ === void 0 ? top : _parts$,
+    _parts$2 = _parts[2],
+    bottom = _parts$2 === void 0 ? top : _parts$2,
+    _parts$3 = _parts[3],
+    left = _parts$3 === void 0 ? right : _parts$3;
+  var unit = parts.map(function (part) {
+    var _LENGTH$exec;
+    return (_LENGTH$exec = LENGTH.exec(part)) === null || _LENGTH$exec === void 0 ? void 0 : _LENGTH$exec[2];
+  }).find(Boolean) || 'px';
+  var read = function read(part) {
+    return part === 'auto' ? 'auto' : Number(LENGTH.exec(part)[1]);
+  };
+  return {
+    top: read(top),
+    right: read(right),
+    bottom: read(bottom),
+    left: read(left),
+    unit: unit,
+    linked: false
+  };
+}
+function structuredValue(name, value) {
+  if (typeof value !== 'string' || !(BOX.has(name) || name === 'gap')) return value;
+  var parts = value.trim().split(/\s+/).map(function (part) {
+    return LENGTH.exec(part);
+  });
+  if (!parts.length || parts.length > (name === 'gap' ? 2 : 4) || parts.some(function (part) {
+    return !part;
+  })) return value;
+  var units = _toConsumableArray(new Set(parts.filter(function (part) {
+    return Number(part[1]) !== 0;
+  }).map(function (part) {
+    return part[2];
+  })));
+  if (units.length > 1 || units.length && !units[0]) return value;
+  var unit = units[0] || parts[0][2] || 'px';
+  var n = parts.map(function (part) {
+    return Number(part[1]);
+  });
+  if (name === 'gap') {
+    var _n = _slicedToArray(n, 2),
+      row = _n[0],
+      _n$ = _n[1],
+      column = _n$ === void 0 ? row : _n$;
+    return {
+      row: row,
+      column: column,
+      unit: unit,
+      linked: row === column
+    };
+  }
+  var _n2 = _slicedToArray(n, 4),
+    top = _n2[0],
+    _n2$ = _n2[1],
+    right = _n2$ === void 0 ? top : _n2$,
+    _n2$2 = _n2[2],
+    bottom = _n2$2 === void 0 ? top : _n2$2,
+    _n2$3 = _n2[3],
+    left = _n2$3 === void 0 ? right : _n2$3;
+  return {
+    top: top,
+    right: right,
+    bottom: bottom,
+    left: left,
+    unit: unit,
+    linked: new Set([top, right, bottom, left]).size === 1
+  };
 }
 
 /***/ }),
@@ -25337,6 +25933,446 @@ function bezierPath(points) {
     }
   };
 }
+
+/***/ }),
+
+/***/ "./src/core/editorCommands.js":
+/*!************************************!*\
+  !*** ./src/core/editorCommands.js ***!
+  \************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   GROUPS: () => (/* binding */ GROUPS),
+/* harmony export */   createCommands: () => (/* binding */ createCommands),
+/* harmony export */   displayKey: () => (/* binding */ displayKey),
+/* harmony export */   keyOf: () => (/* binding */ keyOf),
+/* harmony export */   labelOf: () => (/* binding */ labelOf),
+/* harmony export */   matchCommand: () => (/* binding */ matchCommand)
+/* harmony export */ });
+/* harmony import */ var _layerActions_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./layerActions.js */ "./src/core/layerActions.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
+
+// One list of everything the editor can do from the keyboard. The key handler, the right-click
+// menu, ⌘K and the shortcut sheet all read it, so they can never disagree. Keys follow Framer
+// first and Figma second; our older keys keep working where they do not clash.
+//
+// Key names: "mod" is ⌘ or Ctrl, then "ctrl" (a real Control key), "shift", "alt", then the key.
+
+var isMac = function isMac() {
+  var _globalThis$navigator;
+  return /Mac|iP(hone|ad)/.test(((_globalThis$navigator = globalThis.navigator) === null || _globalThis$navigator === void 0 ? void 0 : _globalThis$navigator.platform) || '');
+};
+function keyOf(event) {
+  var _event$key;
+  var key = ((_event$key = event.key) === null || _event$key === void 0 ? void 0 : _event$key.toLowerCase()) || '';
+  var code = event.code || '';
+  // Option and Shift change the character ("å", "!"), so those presses go by the physical key.
+  if (event.altKey || !/^[a-z]$/.test(key)) {
+    var _code$match;
+    var physical = {
+      BracketLeft: '[',
+      BracketRight: ']',
+      Semicolon: ';',
+      Period: '.',
+      Slash: '/',
+      Backslash: '\\',
+      Minus: '-',
+      Equal: '='
+    }[code] || ((_code$match = code.match(/^(?:Key|Digit)(.)$/)) === null || _code$match === void 0 || (_code$match = _code$match[1]) === null || _code$match === void 0 ? void 0 : _code$match.toLowerCase());
+    if (physical && !(physical === '/' && key === '?')) key = physical;
+  }
+  if (key === '+') key = '=';
+  if (key === ' ') key = 'space';
+  var mac = isMac();
+  var mod = event.metaKey || event.ctrlKey && !(mac && event.altKey);
+  var ctrl = mac && event.ctrlKey && event.altKey && !event.metaKey;
+  return "".concat(mod ? 'mod+' : '').concat(ctrl ? 'ctrl+' : '').concat(event.shiftKey && key !== '?' ? 'shift+' : '').concat(event.altKey ? 'alt+' : '').concat(key);
+}
+var GLYPHS = {
+  mod: '⌘',
+  ctrl: '⌃',
+  shift: '⇧',
+  alt: '⌥',
+  enter: '↩',
+  backspace: '⌫',
+  "delete": '⌦',
+  escape: 'Esc',
+  arrowup: '↑',
+  arrowdown: '↓',
+  arrowleft: '←',
+  arrowright: '→',
+  space: 'Space',
+  tab: 'Tab',
+  '-': '−',
+  '=': '+'
+};
+function displayKey(key) {
+  var parts = key.split('+').map(function (part) {
+    return part || '+';
+  });
+  if (!isMac()) return parts.map(function (part) {
+    return {
+      mod: 'Ctrl',
+      ctrl: 'Ctrl',
+      shift: 'Shift',
+      alt: 'Alt',
+      enter: 'Enter',
+      backspace: 'Backspace',
+      "delete": 'Del'
+    }[part] || GLYPHS[part] || part.toUpperCase();
+  }).join('+');
+  var order = ['ctrl', 'alt', 'shift', 'mod'];
+  var mods = order.filter(function (name) {
+    return parts.includes(name);
+  });
+  var last = parts.at(-1);
+  return "".concat(mods.map(function (name) {
+    return GLYPHS[name];
+  }).join('')).concat(GLYPHS[last] || last.toUpperCase());
+}
+var GROUPS = ['Insert', 'Edit', 'Select', 'Arrange', 'View', 'File'];
+function createCommands(builder) {
+  var runtime = builder.runtime;
+  var selection = runtime.selection;
+  var has = function has() {
+    return Boolean(selection.selectedId);
+  };
+  var node = function node() {
+    return runtime.document.get(selection.selectedId);
+  };
+  // The studio and viewport mount after the runtime, so they are looked up when a command runs.
+  var view = function view() {
+    return builder.viewport;
+  };
+  var desk = function desk() {
+    return builder.studio;
+  };
+  var inspector = function inspector() {
+    return runtime.settingsPanel;
+  };
+  var command = function command(id, group, label, keys, run) {
+    var extra = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : {};
+    return _objectSpread({
+      id: id,
+      group: group,
+      label: label,
+      keys: [].concat(keys || []),
+      run: run,
+      when: function when() {
+        return true;
+      }
+    }, extra);
+  };
+  var component = function component() {
+    return has() && runtime.componentOf(selection.selectedId);
+  };
+  return [command('insert', 'Insert', 'Insert menu', 'i', function () {
+    return builder.openPanelScreen('elements', {
+      preserveSelection: true
+    });
+  }), command('frame-tool', 'Insert', 'Frame', 'f', function () {
+    return desk().insert('frame');
+  }), command('stack-tool', 'Insert', 'Stack', 's', function () {
+    return desk().draw('stack');
+  }), command('text-tool', 'Insert', 'Text', 't', function () {
+    return desk().insertText();
+  }), command('rectangle-tool', 'Insert', 'Rectangle', 'r', function () {
+    return desk().draw('rectangle');
+  }), command('oval-tool', 'Insert', 'Oval', 'o', function () {
+    return desk().draw('oval');
+  }), command('image-tool', 'Insert', 'Image', 'shift+i', function () {
+    return desk().insert('image');
+  }), command('video-tool', 'Insert', 'Video', 'shift+v', function () {
+    return desk().insert('video');
+  }), command('rows-tool', 'Insert', 'Rows', 'shift+r', function () {
+    return desk().draw('rows');
+  }), command('columns-tool', 'Insert', 'Columns', 'shift+c', function () {
+    return desk().draw('columns');
+  }), command('grid-tool', 'Insert', 'Grid', 'shift+g', function () {
+    return desk().draw('grid');
+  }), command('select-tool', 'Insert', 'Select tool', 'v', function () {
+    return desk().setTool('select');
+  }), command('hand-tool', 'Insert', 'Hand tool', 'h', function () {
+    return desk().setTool('hand');
+  }), command('comment-tool', 'Insert', 'Comment', 'c', function () {
+    return desk().setTool('comment');
+  }), command('undo', 'Edit', 'Undo', 'mod+z', function () {
+    return runtime.history.undo();
+  }), command('redo', 'Edit', 'Redo', ['mod+shift+z', 'mod+y'], function () {
+    return runtime.history.redo();
+  }), command('cut', 'Edit', 'Cut', 'mod+x', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.cut(runtime);
+  }, {
+    when: has,
+    menu: 1
+  }), command('copy', 'Edit', 'Copy', 'mod+c', function () {
+    return runtime.copy(selection.selectedId);
+  }, {
+    when: has,
+    menu: 1
+  }), command('paste', 'Edit', 'Paste', 'mod+v', function () {
+    return runtime.paste(selection.selectedId);
+  }, {
+    when: function when() {
+      return Boolean(runtime.clipboard);
+    },
+    menu: 1
+  }), command('duplicate', 'Edit', 'Duplicate', 'mod+d', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.duplicateSelection(runtime);
+  }, {
+    when: has,
+    menu: 1
+  }), command('delete', 'Edit', 'Delete', ['backspace', 'delete'], function () {
+    return runtime.removeMany(selection.selectedIds);
+  }, {
+    when: has,
+    menu: 9,
+    danger: true
+  }), command('copy-styles', 'Edit', 'Copy style', ['mod+alt+c', 'mod+shift+c'], function () {
+    return runtime.copyStyles(selection.selectedId);
+  }, {
+    when: has,
+    menu: 2
+  }), command('paste-styles', 'Edit', 'Paste style', ['mod+alt+v', 'mod+shift+v'], function () {
+    return runtime.pasteStyles(selection.selectedId);
+  }, {
+    when: function when() {
+      return has() && Boolean(runtime.styleClipboard);
+    },
+    menu: 2
+  }), command('reset-styles', 'Edit', 'Reset style', null, function () {
+    return runtime.resetStyles(selection.selectedId);
+  }, {
+    when: has,
+    menu: 2
+  }), command('rename', 'Edit', 'Rename', ['mod+r', 'f2'], function () {
+    return desk().rename();
+  }, {
+    when: has,
+    menu: 3
+  }), command('lock', 'Edit', function () {
+    var _node;
+    return (_node = node()) !== null && _node !== void 0 && _node.settings.locked ? 'Unlock' : 'Lock';
+  }, ['mod+l', 'mod+shift+l'], function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.toggleSetting(runtime, 'locked', 'Lock layer', 'Unlock layer');
+  }, {
+    when: has,
+    menu: 3,
+    name: 'Lock or unlock'
+  }), command('hide', 'Edit', function () {
+    var _node2;
+    return (_node2 = node()) !== null && _node2 !== void 0 && _node2.settings.hidden ? 'Show' : 'Hide';
+  }, ['mod+;', 'mod+shift+h'], function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.toggleSetting(runtime, 'hidden', 'Hide layer', 'Show layer');
+  }, {
+    when: has,
+    menu: 3,
+    name: 'Hide or show'
+  }), command('link', 'Edit', 'Edit link', 'l', function () {
+    return inspector().revealControl('link') || inspector().revealControl('url');
+  }, {
+    when: has
+  }), command('select-all', 'Select', 'Select all', ['mod+a', 'mod+shift+a'], function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.selectSiblings(runtime);
+  }), command('select-parent', 'Select', 'Select parent', ['escape', 'shift+enter'], function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.selectParent(runtime);
+  }, {
+    when: has,
+    menu: 4
+  }), command('select-child', 'Select', 'Go inside, or edit text', 'enter', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.selectChild(runtime);
+  }, {
+    when: has
+  }), command('deselect', 'Select', 'Deselect', 'mod+escape', function () {
+    return selection.clear();
+  }, {
+    when: has
+  }), command('next-sibling', 'Select', 'Next layer', 'tab', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.selectSibling(runtime, 1);
+  }, {
+    when: has
+  }), command('previous-sibling', 'Select', 'Previous layer', 'shift+tab', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.selectSibling(runtime, -1);
+  }, {
+    when: has
+  }), command('wrap-frame', 'Arrange', 'Add frame', ['mod+enter', 'mod+alt+g'], function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.wrap(runtime, 'frame');
+  }, {
+    when: function when() {
+      return has() && _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.canWrap(runtime);
+    },
+    menu: 5
+  }), command('wrap-stack', 'Arrange', 'Add stack', 'mod+alt+enter', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.wrap(runtime, 'stack');
+  }, {
+    when: function when() {
+      return has() && _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.canWrap(runtime);
+    },
+    menu: 5
+  }), command('unwrap', 'Arrange', 'Remove wrapper', ['mod+backspace', 'mod+shift+g'], function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.unwrap(runtime);
+  }, {
+    when: function when() {
+      return has() && _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.canUnwrap(runtime);
+    },
+    menu: 5
+  }), command('group', 'Arrange', 'Group', 'mod+g', function () {
+    return runtime.groupSelection();
+  }, {
+    when: function when() {
+      return runtime.canGroupSelection();
+    },
+    menu: 5,
+    hideDisabled: true
+  }), command('auto-layout', 'Arrange', 'Add stack layout', 'shift+a', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.autoLayout(runtime, true);
+  }, {
+    when: has
+  }), command('remove-auto-layout', 'Arrange', 'Remove stack layout', 'shift+alt+a', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.autoLayout(runtime, false);
+  }, {
+    when: has
+  }), command('front', 'Arrange', 'Bring to front', ']', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.reorder(runtime, 'front');
+  }, {
+    when: has,
+    menu: 6
+  }), command('back', 'Arrange', 'Send to back', '[', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.reorder(runtime, 'back');
+  }, {
+    when: has,
+    menu: 6
+  }), command('forward', 'Arrange', 'Bring forward', ['mod+alt+arrowup', 'mod+]'], function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.reorder(runtime, 'forward');
+  }, {
+    when: has
+  }), command('backward', 'Arrange', 'Send backward', ['mod+alt+arrowdown', 'mod+['], function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.reorder(runtime, 'backward');
+  }, {
+    when: has
+  })].concat(_toConsumableArray([['left', 'a', 'left'], ['center', 'h', 'centre'], ['right', 'd', 'right'], ['top', 'w', 'top'], ['middle', 'v', 'middle'], ['bottom', 's', 'bottom']].map(function (_ref) {
+    var _ref2 = _slicedToArray(_ref, 3),
+      edge = _ref2[0],
+      key = _ref2[1],
+      label = _ref2[2];
+    return command("align-".concat(edge), 'Arrange', "Align ".concat(label), "alt+".concat(key), function () {
+      return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.align(runtime, edge);
+    }, {
+      when: has
+    });
+  })), [command('distribute-horizontal', 'Arrange', 'Distribute horizontally', 'ctrl+alt+h', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.distribute(runtime, 'horizontal');
+  }, {
+    when: function when() {
+      return selection.selectedIds.size > 2;
+    }
+  }), command('distribute-vertical', 'Arrange', 'Distribute vertically', 'ctrl+alt+v', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.distribute(runtime, 'vertical');
+  }, {
+    when: function when() {
+      return selection.selectedIds.size > 2;
+    }
+  }), command('create-component', 'Arrange', 'Create component', 'mod+alt+k', function () {
+    return runtime.createComponent(selection.selectedId);
+  }, {
+    when: function when() {
+      return has() && !component();
+    },
+    menu: 7,
+    hideDisabled: true
+  }), command('push-component', 'Arrange', 'Update all copies', null, function () {
+    return runtime.pushComponent();
+  }, {
+    when: component,
+    menu: 7,
+    hideDisabled: true
+  }), command('reset-component', 'Arrange', 'Reset to component', null, function () {
+    return runtime.resetComponent();
+  }, {
+    when: component,
+    menu: 7,
+    hideDisabled: true
+  }), command('detach-component', 'Arrange', 'Detach from component', null, function () {
+    return runtime.detachComponent();
+  }, {
+    when: component,
+    menu: 7,
+    hideDisabled: true
+  }), command('zoom-in', 'View', 'Zoom in', ['mod+=', '=', 'mod+shift+=', 'shift+='], function () {
+    return view().setScale(view().scale * 1.2);
+  }), command('zoom-out', 'View', 'Zoom out', ['mod+-', '-'], function () {
+    return view().setScale(view().scale / 1.2);
+  }), command('zoom-100', 'View', 'Zoom to 100%', ['mod+0', 'shift+0'], function () {
+    return view().setScale(1);
+  }), command('zoom-fit', 'View', 'Zoom to fit', ['shift+1', 'mod+1'], function () {
+    return view().fitScale();
+  }), command('zoom-selection', 'View', 'Zoom to selection', ['shift+2', 'mod+2'], function () {
+    return view().focusSelection();
+  }), command('toggle-interface', 'View', 'Show or hide the panels', ['mod+.', 'mod+\\'], function () {
+    document.body.classList.toggle('ink-ui-hidden');
+    window.dispatchEvent(new Event('resize'));
+  }), command('show-layers', 'View', 'Show layers', 'alt+1', function () {
+    return desk().openExplorer('layers');
+  }), command('show-insert', 'View', 'Show insert', 'alt+2', function () {
+    return desk().openExplorer('insert');
+  }), command('show-page', 'View', 'Show page settings', 'alt+3', function () {
+    return desk().openExplorer('page');
+  }), command('collapse-layers', 'View', 'Collapse layers', 'alt+l', function () {
+    return desk().collapseLayers();
+  }), command('find', 'View', 'Quick actions', ['mod+k', 'mod+/'], function () {
+    return builder.finder.toggle();
+  }, {
+    anywhere: true,
+    hideInFinder: true
+  }), command('shortcuts', 'View', 'Keyboard shortcuts', '?', function () {
+    return builder.toggleHotkeys();
+  }, {
+    anywhere: true
+  }), command('preview', 'File', 'Preview', ['mod+p', 'p'], function () {
+    var _window$toggleDesignM, _window;
+    return (_window$toggleDesignM = (_window = window).toggleDesignMode) === null || _window$toggleDesignM === void 0 ? void 0 : _window$toggleDesignM.call(_window);
+  }, {
+    anywhere: true
+  }), command('publish', 'File', 'Publish', 'mod+shift+p', function () {
+    var _document$getElementB;
+    return (_document$getElementB = document.getElementById('btn-save')) === null || _document$getElementB === void 0 ? void 0 : _document$getElementB.click();
+  }), command('save', 'File', 'Save draft', 'mod+s', function () {
+    return desk().saveDraft();
+  }, {
+    anywhere: true
+  }), command('history', 'File', 'Version history', null, function () {
+    return builder.openPanelScreen('history', {
+      preserveSelection: true
+    });
+  })]);
+}
+function matchCommand(commands, key) {
+  return commands.find(function (item) {
+    return item.keys.includes(key);
+  });
+}
+var labelOf = function labelOf(command) {
+  return typeof command.label === 'function' ? command.label() : command.label;
+};
 
 /***/ }),
 
@@ -27218,6 +28254,9 @@ var vectorAdvanced = [{
   min: 0,
   max: 1,
   step: 0.05,
+  scale: 100,
+  suffix: '%',
+  "default": 1,
   responsive: true
 }, {
   tab: 'advanced',
@@ -28033,10 +29072,19 @@ function registerInkElements(registry) {
         label: 'Display',
         options: ['block', 'flex', 'grid', 'inline', 'inline-flex']
       }], spacing),
-      render: function render(_ref15) {
+      render: function render(_ref15, node) {
         var domDocument = _ref15.domDocument;
         var root = domDocument.createElement(tag);
         root.dataset.inkChildren = '';
+        if (tag === 'form') {
+          var _ref17, _action$url;
+          var _ref16 = node.settings || {},
+            action = _ref16.action,
+            method = _ref16.method;
+          var _url = String((_ref17 = (_action$url = action === null || action === void 0 ? void 0 : action.url) !== null && _action$url !== void 0 ? _action$url : action) !== null && _ref17 !== void 0 ? _ref17 : '').trim();
+          if (/^(https?:\/\/|\/|#|\?|mailto:)/i.test(_url)) root.setAttribute('action', _url);
+          if (['get', 'post'].includes(method)) root.setAttribute('method', method);
+        }
         return root;
       }
     });
@@ -28104,8 +29152,8 @@ function registerInkElements(registry) {
         };
       },
       controls: [typographyControls].concat(spacing),
-      render: function render(_ref16) {
-        var domDocument = _ref16.domDocument;
+      render: function render(_ref18) {
+        var domDocument = _ref18.domDocument;
         var root = make(domDocument, tag, "ink-el-".concat(type));
         root.dataset.inkChildren = '';
         return root;
@@ -28133,8 +29181,8 @@ function registerInkElements(registry) {
       };
     },
     controls: [typographyControls].concat(spacing),
-    render: function render(_ref17) {
-      var domDocument = _ref17.domDocument;
+    render: function render(_ref19) {
+      var domDocument = _ref19.domDocument;
       var root = make(domDocument, 'li', 'ink-el-list-item');
       root.dataset.inkChildren = '';
       return root;
@@ -28181,8 +29229,8 @@ function registerInkElements(registry) {
       type: 'text',
       label: 'Media query'
     }],
-    render: function render(_ref18, node) {
-      var domDocument = _ref18.domDocument;
+    render: function render(_ref20, node) {
+      var domDocument = _ref20.domDocument;
       var root = domDocument.createElement('source');
       ['src', 'srcset', 'type', 'media'].forEach(function (name) {
         if (node.settings[name]) root.setAttribute(name, node.settings[name]);
@@ -28246,13 +29294,13 @@ function registerInkElements(registry) {
       type: 'border',
       label: 'Border'
     }].concat(spacing),
-    render: function render(_ref19, node) {
-      var domDocument = _ref19.domDocument;
+    render: function render(_ref21, node) {
+      var domDocument = _ref21.domDocument;
       var root = domDocument.createElement('input');
       root.type = node.settings.inputType || 'text';
       root.name = node.settings.name || '';
       root.placeholder = node.settings.placeholder || '';
-      root.value = node.settings.value || '';
+      if (node.settings.value) root.setAttribute('value', node.settings.value);
       return root;
     }
   });
@@ -28304,12 +29352,12 @@ function registerInkElements(registry) {
       type: 'border',
       label: 'Border'
     }].concat(spacing),
-    render: function render(_ref20, node) {
-      var domDocument = _ref20.domDocument;
+    render: function render(_ref22, node) {
+      var domDocument = _ref22.domDocument;
       var root = domDocument.createElement('textarea');
       root.name = node.settings.name || '';
       root.placeholder = node.settings.placeholder || '';
-      root.value = node.settings.text || '';
+      root.textContent = node.settings.text || '';
       return root;
     }
   });
@@ -28343,8 +29391,8 @@ function registerInkElements(registry) {
     inlineEditable: {
       setting: 'text'
     },
-    render: function render(_ref21, node) {
-      var domDocument = _ref21.domDocument;
+    render: function render(_ref23, node) {
+      var domDocument = _ref23.domDocument;
       var root = make(domDocument, 'label', 'ink-el-label', node.settings.text || '');
       if (node.settings.forId) root.htmlFor = node.settings.forId;
       return root;
@@ -28380,7 +29428,7 @@ function registerInkElements(registry) {
       label: 'Style',
       options: [{
         value: '',
-        label: 'As designed in Convert'
+        label: 'From Convert'
       }, {
         value: 'page',
         label: 'Match this page'
@@ -28452,8 +29500,8 @@ function registerInkElements(registry) {
         look: 'page'
       }
     }].concat(spacing),
-    render: function render(_ref22, node) {
-      var domDocument = _ref22.domDocument;
+    render: function render(_ref24, node) {
+      var domDocument = _ref24.domDocument;
       var settings = node.settings || {};
       var clientConfig = typeof window !== 'undefined' && window.inkBuilderClientConfig && window.inkBuilderClientConfig.convert || {};
       var layout = settings.layout === 'inline' ? 'inline' : 'stacked';
@@ -28473,10 +29521,10 @@ function registerInkElements(registry) {
           'field-border': settings.fieldBorderColor,
           button: settings.buttonColor,
           'button-text': settings.buttonTextColor
-        }).forEach(function (_ref23) {
-          var _ref24 = _slicedToArray(_ref23, 2),
-            name = _ref24[0],
-            value = _ref24[1];
+        }).forEach(function (_ref25) {
+          var _ref26 = _slicedToArray(_ref25, 2),
+            name = _ref26[0],
+            value = _ref26[1];
           if (value) root.style.setProperty("--ink-form-".concat(name), String(value));
         });
         var radius = Number.parseFloat(settings.fieldRadius);
@@ -28545,13 +29593,13 @@ function registerInkElements(registry) {
         type: 'color',
         label: 'Stroke'
       }], spacing, vectorAdvanced),
-      render: function render(_ref25, node) {
-        var domDocument = _ref25.domDocument;
+      render: function render(_ref27, node) {
+        var domDocument = _ref27.domDocument;
         var root = domDocument.createElementNS('http://www.w3.org/2000/svg', tag);
-        Object.entries(node.settings || {}).forEach(function (_ref26) {
-          var _ref27 = _slicedToArray(_ref26, 2),
-            name = _ref27[0],
-            value = _ref27[1];
+        Object.entries(node.settings || {}).forEach(function (_ref28) {
+          var _ref29 = _slicedToArray(_ref28, 2),
+            name = _ref29[0],
+            value = _ref29[1];
           if (!['cssClasses', 'cssId', 'markup'].includes(name) && value !== '' && value != null) root.setAttribute(name, String(value));
         });
         if (tag === 'svg') appendSafeSvgMarkup(domDocument, root, node.settings.markup);
@@ -28851,8 +29899,8 @@ function registerInkElements(registry) {
       type: 'box-shadow',
       label: 'Box shadow'
     }].concat(spacing),
-    render: function render(_ref28, node) {
-      var domDocument = _ref28.domDocument;
+    render: function render(_ref30, node) {
+      var domDocument = _ref30.domDocument;
       var requested = String(node.settings.tag || 'div').toLowerCase();
       var tag = /^[a-z][a-z0-9-]*$/.test(requested) && !['html', 'head', 'body', 'script', 'style', 'link', 'meta', 'base'].includes(requested) ? requested : 'div';
       var namespace = String(node.settings.namespace || 'http://www.w3.org/1999/xhtml');
@@ -28865,10 +29913,10 @@ function registerInkElements(registry) {
           attributes = {};
         }
       }
-      Object.entries(attributes || {}).forEach(function (_ref29) {
-        var _ref30 = _slicedToArray(_ref29, 2),
-          name = _ref30[0],
-          value = _ref30[1];
+      Object.entries(attributes || {}).forEach(function (_ref31) {
+        var _ref32 = _slicedToArray(_ref31, 2),
+          name = _ref32[0],
+          value = _ref32[1];
         if (!name || /^on/i.test(name) || ['srcdoc'].includes(name.toLowerCase()) || value == null) return;
         try {
           root.setAttribute(name, String(value));
@@ -28876,11 +29924,11 @@ function registerInkElements(registry) {
       });
       return root;
     },
-    appendChildren: function appendChildren(_ref31) {
-      var element = _ref31.element,
-        node = _ref31.node,
-        create = _ref31.create,
-        domDocument = _ref31.domDocument;
+    appendChildren: function appendChildren(_ref33) {
+      var element = _ref33.element,
+        node = _ref33.node,
+        create = _ref33.create,
+        domDocument = _ref33.domDocument;
       var segments = node.settings.textSegments || [];
       if (typeof segments === 'string') {
         try {
@@ -28954,8 +30002,8 @@ function registerInkElements(registry) {
       units: ['px', 'rem'],
       responsive: true
     }].concat(spacing),
-    render: function render(_ref32, node) {
-      var domDocument = _ref32.domDocument;
+    render: function render(_ref34, node) {
+      var domDocument = _ref34.domDocument;
       var root = icon(domDocument, node.settings.icon, 'ink-el-icon');
       root.setAttribute('aria-label', node.settings.label || '');
       if (Number(node.settings.rotate)) root.style.transform = "rotate(".concat(Number(node.settings.rotate), "deg)");
@@ -29089,8 +30137,8 @@ function registerInkElements(registry) {
         property: 'color',
         part: 'description'
       }], spacing),
-      render: function render(_ref33, node) {
-        var domDocument = _ref33.domDocument;
+      render: function render(_ref35, node) {
+        var domDocument = _ref35.domDocument;
         var root = make(domDocument, 'div', "ink-el-".concat(type));
         var content = make(domDocument, 'div', 'ink-el-box-copy');
         content.append(make(domDocument, 'h3', 'ink-el-box-title', node.settings.title), make(domDocument, 'p', 'ink-el-box-desc', node.settings.description));
@@ -29174,8 +30222,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'text'
     }].concat(spacing),
-    render: function render(_ref34, node) {
-      var domDocument = _ref34.domDocument;
+    render: function render(_ref36, node) {
+      var domDocument = _ref36.domDocument;
       var root = make(domDocument, 'ul', 'ink-el-icon-list');
       (node.settings.items || []).forEach(function (item) {
         var li = make(domDocument, 'li');
@@ -29255,8 +30303,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'title'
     }].concat(spacing),
-    render: function render(_ref35, node) {
-      var domDocument = _ref35.domDocument;
+    render: function render(_ref37, node) {
+      var domDocument = _ref37.domDocument;
       var root = make(domDocument, 'div', 'ink-el-counter');
       var number = make(domDocument, 'div', 'ink-el-counter-number');
       var prefix = node.settings.prefix ? make(domDocument, 'span', '', node.settings.prefix) : null;
@@ -29309,8 +30357,8 @@ function registerInkElements(registry) {
       label: 'Bar color',
       part: 'bar'
     }].concat(spacing),
-    render: function render(_ref36, node) {
-      var domDocument = _ref36.domDocument;
+    render: function render(_ref38, node) {
+      var domDocument = _ref38.domDocument;
       var root = make(domDocument, 'div', 'ink-el-progress');
       var track = make(domDocument, 'div', 'ink-el-progress-track');
       var bar = make(domDocument, 'div', 'ink-el-progress-value');
@@ -29373,8 +30421,8 @@ function registerInkElements(registry) {
       property: 'font-size',
       part: 'icon'
     }].concat(spacing),
-    render: function render(_ref37, node) {
-      var domDocument = _ref37.domDocument;
+    render: function render(_ref39, node) {
+      var domDocument = _ref39.domDocument;
       var root = make(domDocument, 'div', 'ink-el-rating');
       root.setAttribute('role', 'img');
       root.setAttribute('aria-label', "".concat(node.settings.label, ": ").concat(node.settings.rating, " out of ").concat(node.settings.scale || 5));
@@ -29471,8 +30519,8 @@ function registerInkElements(registry) {
       property: 'border-radius',
       part: 'avatar'
     }].concat(spacing),
-    render: function render(_ref38, node) {
-      var domDocument = _ref38.domDocument;
+    render: function render(_ref40, node) {
+      var domDocument = _ref40.domDocument;
       var root = make(domDocument, 'figure', 'ink-el-testimonial');
       root.append(make(domDocument, 'blockquote', '', node.settings.quote));
       var caption = make(domDocument, 'figcaption');
@@ -29545,8 +30593,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'panel'
     }].concat(spacing),
-    render: function render(_ref39, node) {
-      var domDocument = _ref39.domDocument;
+    render: function render(_ref41, node) {
+      var domDocument = _ref41.domDocument;
       var root = make(domDocument, 'div', 'ink-el-tabs');
       var panels = (node.children || []).filter(function (child) {
         return child.type === 'tab-panel';
@@ -29590,10 +30638,10 @@ function registerInkElements(registry) {
     },
     // Panel children render as plain store children, so they need their tabpanel wiring here
     // (text-mode panels get theirs in render above).
-    appendChildren: function appendChildren(_ref40) {
-      var childrenRoot = _ref40.childrenRoot,
-        node = _ref40.node,
-        create = _ref40.create;
+    appendChildren: function appendChildren(_ref42) {
+      var childrenRoot = _ref42.childrenRoot,
+        node = _ref42.node,
+        create = _ref42.create;
       (node.children || []).forEach(function (child, index) {
         var element = create(child);
         element.classList.add('ink-el-tab-panel');
@@ -29630,8 +30678,8 @@ function registerInkElements(registry) {
       label: 'Tab label',
       description: "Label shown on the tab button for this panel."
     }],
-    render: function render(_ref41, node) {
-      var domDocument = _ref41.domDocument;
+    render: function render(_ref43, node) {
+      var domDocument = _ref43.domDocument;
       var root = make(domDocument, 'div', 'ink-el-tab-panel');
       root.dataset.inkChildren = '';
       root.dataset.inkPanelLabel = String(node.settings.label || 'Tab');
@@ -29681,8 +30729,8 @@ function registerInkElements(registry) {
         property: 'color',
         part: 'content'
       }].concat(spacing),
-      render: function render(_ref42, node) {
-        var domDocument = _ref42.domDocument;
+      render: function render(_ref44, node) {
+        var domDocument = _ref44.domDocument;
         var root = make(domDocument, 'div', 'ink-el-accordion');
         (node.settings.items || []).forEach(function (item, index) {
           var detail = make(domDocument, 'details');
@@ -29813,8 +30861,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'content'
     }].concat(spacing),
-    render: function render(_ref43, node) {
-      var domDocument = _ref43.domDocument;
+    render: function render(_ref45, node) {
+      var domDocument = _ref45.domDocument;
       var root = make(domDocument, 'div', 'ink-el-timeline-accordion');
       (node.settings.items || []).forEach(function (item) {
         var article = make(domDocument, 'article', 'ink-el-timeline-item');
@@ -29832,10 +30880,10 @@ function registerInkElements(registry) {
       });
       return root;
     },
-    mount: function mount(_ref44) {
+    mount: function mount(_ref46) {
       var _node$settings$defaul;
-      var element = _ref44.element,
-        node = _ref44.node;
+      var element = _ref46.element,
+        node = _ref46.node;
       var imported = !!node.settings.importedDom;
       // The importer marks the trigger/content pair it inferred on any site, so an imported
       // timeline is driven by structure rather than by one framework's layer names.
@@ -29898,9 +30946,9 @@ function registerInkElements(registry) {
         element.removeEventListener('keydown', keydown, true);
       };
     },
-    unmount: function unmount(_ref45) {
+    unmount: function unmount(_ref47) {
       var _element$__inkTimelin;
-      var element = _ref45.element;
+      var element = _ref47.element;
       return (_element$__inkTimelin = element.__inkTimelineCleanup) === null || _element$__inkTimelin === void 0 ? void 0 : _element$__inkTimelin.call(element);
     }
   });
@@ -29962,8 +31010,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'message'
     }].concat(spacing),
-    render: function render(_ref46, node) {
-      var domDocument = _ref46.domDocument;
+    render: function render(_ref48, node) {
+      var domDocument = _ref48.domDocument;
       var colors = {
         info: '#2563eb',
         success: '#16a34a',
@@ -30001,8 +31049,8 @@ function registerInkElements(registry) {
       type: 'media',
       label: 'Audio file'
     }].concat(spacing),
-    render: function render(_ref47, node) {
-      var domDocument = _ref47.domDocument;
+    render: function render(_ref49, node) {
+      var domDocument = _ref49.domDocument;
       var root = make(domDocument, 'audio', 'ink-el-audio');
       root.src = node.settings.src || '';
       root.controls = true;
@@ -30038,8 +31086,8 @@ function registerInkElements(registry) {
       type: 'media',
       label: 'Poster'
     }].concat(spacing),
-    render: function render(_ref48, node) {
-      var domDocument = _ref48.domDocument;
+    render: function render(_ref50, node) {
+      var domDocument = _ref50.domDocument;
       var root = make(domDocument, 'video', 'ink-el-video');
       root.src = node.settings.src || '';
       root.poster = node.settings.poster || '';
@@ -30075,8 +31123,8 @@ function registerInkElements(registry) {
       min: 1,
       max: 20
     }].concat(spacing),
-    render: function render(_ref49, node) {
-      var domDocument = _ref49.domDocument;
+    render: function render(_ref51, node) {
+      var domDocument = _ref51.domDocument;
       var root = make(domDocument, 'iframe', 'ink-el-map');
       root.loading = 'lazy';
       root.referrerPolicy = 'no-referrer-when-downgrade';
@@ -30113,8 +31161,8 @@ function registerInkElements(registry) {
     icon: 'collections',
     defaults: galleryDefaults,
     controls: galleryControls,
-    render: function render(_ref50, node) {
-      var domDocument = _ref50.domDocument;
+    render: function render(_ref52, node) {
+      var domDocument = _ref52.domDocument;
       var root = make(domDocument, 'div', 'ink-el-gallery');
       root.dataset.lightbox = node.settings.lightbox === false ? 'false' : 'true';
       galleryItems(node).forEach(function (item) {
@@ -30178,8 +31226,8 @@ function registerInkElements(registry) {
       max: 12000,
       step: 500
     }].concat(spacing),
-    render: function render(_ref51, node) {
-      var domDocument = _ref51.domDocument;
+    render: function render(_ref53, node) {
+      var domDocument = _ref53.domDocument;
       var root = make(domDocument, 'div', 'ink-el-carousel');
       root.dataset.autoplay = node.settings.autoplay ? 'true' : 'false';
       root.dataset.loop = node.settings.loop ? 'true' : 'false';
@@ -30244,8 +31292,8 @@ function registerInkElements(registry) {
       }
     },
     controls: [items('items', [textField('label', 'Label'), textField('icon', 'Icon'), textField('url', 'URL')])].concat(spacing),
-    render: function render(_ref52, node) {
-      var domDocument = _ref52.domDocument;
+    render: function render(_ref54, node) {
+      var domDocument = _ref54.domDocument;
       var root = make(domDocument, 'div', 'ink-el-social');
       (node.settings.items || []).forEach(function (item) {
         var link = make(domDocument, 'a');
@@ -30284,8 +31332,8 @@ function registerInkElements(registry) {
       type: 'number',
       label: 'Offset'
     }].concat(spacing),
-    render: function render(_ref53, node) {
-      var domDocument = _ref53.domDocument;
+    render: function render(_ref55, node) {
+      var domDocument = _ref55.domDocument;
       var root = make(domDocument, 'span', 'ink-el-anchor');
       root.id = node.settings.id || '';
       root.style.setProperty('--anchor-offset', "".concat(node.settings.offset || 0, "px"));
@@ -30318,8 +31366,8 @@ function registerInkElements(registry) {
       type: 'url',
       label: 'URL'
     }, typographyControls].concat(spacing),
-    render: function render(_ref54, node) {
-      var domDocument = _ref54.domDocument;
+    render: function render(_ref56, node) {
+      var domDocument = _ref56.domDocument;
       var root = make(domDocument, 'a', 'ink-el-read-more', node.settings.text);
       root.href = url(node.settings.url) || '#';
       root.append(icon(domDocument, 'arrow_forward'));
@@ -30360,8 +31408,8 @@ function registerInkElements(registry) {
       type: 'code',
       label: 'JSON payload'
     }].concat(spacing),
-    render: function render(_ref55, node) {
-      var domDocument = _ref55.domDocument;
+    render: function render(_ref57, node) {
+      var domDocument = _ref57.domDocument;
       var root = make(domDocument, 'div', 'ink-el-plugin', node.settings.provider && node.settings.widget ? "".concat(node.settings.provider, " / ").concat(node.settings.widget) : 'Choose an installed Ink extension widget');
       root.dataset.inkPluginProvider = node.settings.provider || '';
       root.dataset.inkPluginWidget = node.settings.widget || '';
@@ -32419,7 +33467,7 @@ function registerInkFoundationElements(registry) {
       section: 'Image',
       name: 'image-max-width',
       type: 'size',
-      label: 'Maximum width',
+      label: 'Max width',
       units: ['px', '%', 'vw'],
       responsive: true
     }, {
@@ -32428,7 +33476,7 @@ function registerInkFoundationElements(registry) {
       section: 'Image',
       name: 'image-max-height',
       type: 'size',
-      label: 'Maximum height',
+      label: 'Max height',
       units: ['px', 'vh'],
       responsive: true
     }, {
@@ -32811,17 +33859,17 @@ var notifications = [{
   icon: '📜',
   title: 'New event',
   time: '2m ago',
-  body: 'Magic UI'
+  body: 'Added to your calendar'
 }, {
   icon: '💬',
   title: 'New message',
   time: '5m ago',
-  body: 'Magic UI'
+  body: 'Someone replied'
 }, {
   icon: '👤',
   title: 'User signed up',
   time: '10m ago',
-  body: 'Magic UI'
+  body: 'Welcome aboard'
 }];
 var commonAdvanced = [{
   tab: 'advanced',
@@ -33511,7 +34559,9 @@ function registerInkShaderElement(registry) {
       label: 'Opacity',
       min: 0,
       max: 1,
-      step: .01,
+      step: 0.05,
+      scale: 100,
+      suffix: '%',
       "default": 1,
       responsive: true
     }, {
@@ -33567,6 +34617,308 @@ function registerInkShaderElement(registry) {
 
 /***/ }),
 
+/***/ "./src/core/inspectorLayout.js":
+/*!*************************************!*\
+  !*** ./src/core/inspectorLayout.js ***!
+  \*************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   SECTIONS: () => (/* binding */ SECTIONS),
+/* harmony export */   isSet: () => (/* binding */ isSet),
+/* harmony export */   layoutInspector: () => (/* binding */ layoutInspector),
+/* harmony export */   sectionFor: () => (/* binding */ sectionFor)
+/* harmony export */ });
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+// Where every property lives in the inspector, in the order and with the names people already know
+// from Framer and Figma. Element definitions keep declaring their own sections; this module is the
+// one place that turns them into: content, Position, Size, Layout, Text, Styles, Effects,
+// Transforms, Link, then the rare things. Nothing is ever dropped: a property that is not set and
+// not essential waits behind its section's "+", and search finds all of them.
+
+var SECTIONS = ['Position', 'Size', 'Layout', 'Text', 'Styles', 'Effects', 'Transforms', 'Link', 'Component', 'Dynamic data', 'Advanced'];
+var SECTION_FOR = {
+  Positioning: 'Position',
+  Position: 'Position',
+  Constraints: 'Size',
+  Sizing: 'Size',
+  'Image sizing': 'Size',
+  'Flex item': 'Size',
+  'Grid item': 'Size',
+  Layout: 'Layout',
+  Container: 'Layout',
+  Frame: 'Layout',
+  Grid: 'Layout',
+  Spacing: 'Layout',
+  Alignment: 'Layout',
+  Typography: 'Text',
+  'Text shadow': 'Text',
+  Font: 'Text',
+  Appearance: 'Styles',
+  Fill: 'Styles',
+  Background: 'Styles',
+  Stroke: 'Styles',
+  Border: 'Styles',
+  Shadow: 'Styles',
+  Overlay: 'Styles',
+  Surface: 'Styles',
+  Effects: 'Styles',
+  Decorations: 'Styles',
+  'Shape divider': 'Styles',
+  Filter: 'Styles',
+  Transform: 'Transforms',
+  Motion: 'Effects',
+  Animation: 'Effects',
+  'Exit animation': 'Effects',
+  Sticky: 'Effects',
+  Interaction: 'Effects',
+  States: 'Component',
+  'Component states': 'Component',
+  Data: 'Dynamic data',
+  Semantics: 'Advanced',
+  Accessibility: 'Advanced',
+  Attributes: 'Advanced',
+  'Custom attributes': 'Advanced',
+  'Additional Options': 'Advanced',
+  Anchor: 'Advanced',
+  Reference: 'Advanced'
+};
+
+// Names an element's own sections use for things that only mean "style" when they sit on the style
+// tab: a filter gallery's "Filter" or a nav's "Layout" choices on the content tab are content.
+var CONTENT_KEEPS = new Set(['Filter', 'Interaction', 'Animation', 'Container', 'Grid', 'Overlay', 'Background', 'Text']);
+var SIZE_NAMES = new Set(['width', 'height', 'min-width', 'max-width', 'min-height', 'max-height', 'aspect-ratio', 'image-width', 'image-height', 'image-max-width', 'image-max-height', 'image-aspect-ratio']);
+var STYLE_NAMES = new Set(['opacity', 'border-radius', 'overflow', 'cursor', 'pointer-events', 'mix-blend-mode', 'box-shadow', 'filter', 'backdrop-blur', 'backdrop-filter', 'background', 'background-color', 'background-image', 'clip-shape', 'mask-fade']);
+var TEXT_NAMES = new Set(['typography', 'color', 'text-align', 'text-shadow', '-webkit-text-stroke', 'text-fill', 'line-clamp', 'text-wrap', 'link-color', 'textReveal']);
+
+// What Framer calls it. The element's own wording stays searchable.
+var LABELS = {
+  '__layout-flow': 'Type',
+  '__positioning': 'Type',
+  '__resizing': 'Size',
+  '__alignment-gap': 'Align',
+  'border-radius': 'Radius',
+  border: 'Border',
+  'box-shadow': 'Shadow',
+  'mix-blend-mode': 'Blending',
+  'z-index': 'Z index',
+  'min-width': 'Min width',
+  'max-width': 'Max width',
+  'min-height': 'Min height',
+  'max-height': 'Max height',
+  interactions: 'Interactions',
+  motion: 'Animation',
+  cursor: 'Cursor',
+  translate: 'Offset',
+  filter: 'Filters',
+  'background-overlay': 'Overlay',
+  background: 'Fill',
+  transform: 'Custom',
+  'aspect-ratio': 'Ratio',
+  'justify-content': 'Justify',
+  'align-content': 'Rows',
+  'image-max-width': 'Max width',
+  'image-max-height': 'Max height'
+};
+var ESSENTIAL_TYPES = new Set(['positioning', 'resizing', 'layout-flow', 'alignment-gap', 'background', 'typography', 'structure']);
+var ESSENTIAL_NAMES = new Set(['width', 'height', 'image-width', 'image-height', 'color', 'text-align', 'background-color', 'border-radius', 'opacity', 'gap', 'columns']);
+var ORDER = {
+  Position: ['__positioning', 'z-index', 'sticky'],
+  Size: ['__resizing', 'width', 'height', 'image-width', 'image-height', 'min-width', 'max-width', 'min-height', 'max-height', 'aspect-ratio'],
+  Layout: ['__layout-flow', '__alignment-gap', 'columns', 'gap', 'padding', 'margin'],
+  Text: ['typography', 'color', 'text-align'],
+  Styles: ['opacity', 'background', 'background-color', 'background-overlay', 'border-radius', 'border', 'box-shadow', 'filter', 'backdrop-blur', 'overflow', 'mix-blend-mode', 'cursor'],
+  Effects: ['motion', 'textReveal', 'interactions', 'sticky', 'motionGroup', 'shared-name'],
+  Transforms: ['rotate', 'scale', 'translate']
+};
+function sectionFor(control) {
+  var type = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+  var name = control.name,
+    section = control.section,
+    tab = control.tab;
+  if (control.type === 'data-binding') return 'Dynamic data';
+  if (control.type === 'state-names') return 'Component';
+  if (control.type === 'interactions' || control.type === 'motion' || control.type === 'motion-group' || control.type === 'sticky' || name === 'shared-name' || name === 'textReveal') return 'Effects';
+  if (control.type === 'positioning') return 'Position';
+  if (control.type === 'resizing') return 'Size';
+  if (control.type === 'layout-flow' || control.type === 'alignment-gap') return 'Layout';
+  if (name === 'link' && tab === 'content') return 'Link';
+  if (name === 'tag' && tab === 'content' && ['Content', 'Semantics'].includes(section)) return 'Advanced';
+  if (name === 'icon' && tab === 'content' && section === 'Layout') return 'Content';
+  // Layers inside an element (a quote's author, a card's title) keep their own heading, so two
+  // "Color" rows are never mixed up.
+  var known = SECTION_FOR[section];
+  if (control.target === 'styles' && known) {
+    if (SIZE_NAMES.has(name)) return 'Size';
+    if (STYLE_NAMES.has(name)) return 'Styles';
+    if (TEXT_NAMES.has(name) && known !== 'Styles') return 'Text';
+    if (name === 'padding' || name === 'margin') return 'Layout';
+    if (name === 'transform-origin' || name === 'rotate') return 'Transforms';
+  }
+  if (type === 'button' && ['Button', 'Surface'].includes(section)) return name === 'color' ? 'Text' : name === 'padding' ? 'Layout' : 'Styles';
+  if (!known || tab === 'content' && CONTENT_KEEPS.has(section) && control.target !== 'styles') return section || 'Content';
+  return known;
+}
+var blank = function blank(value) {
+  return value === undefined || value === null || value === '' || value === 'none' || value === false;
+};
+var _stripped = function stripped(value) {
+  if (blank(value)) return null;
+  if (Array.isArray(value)) return value.length ? value.map(_stripped) : null;
+  if (_typeof(value) === 'object') {
+    var entries = Object.entries(value).filter(function (_ref) {
+      var _ref2 = _slicedToArray(_ref, 2),
+        key = _ref2[0],
+        item = _ref2[1];
+      return !['unit', 'linked'].includes(key) && _stripped(item) !== null;
+    });
+    return entries.length ? Object.fromEntries(entries.sort(function (_ref3, _ref4) {
+      var _ref5 = _slicedToArray(_ref3, 1),
+        a = _ref5[0];
+      var _ref6 = _slicedToArray(_ref4, 1),
+        b = _ref6[0];
+      return a.localeCompare(b);
+    }).map(function (_ref7) {
+      var _ref8 = _slicedToArray(_ref7, 2),
+        key = _ref8[0],
+        item = _ref8[1];
+      return [key, _stripped(item)];
+    })) : null;
+  }
+  return value;
+};
+
+// Has the author (or the template) given this property a value of its own?
+function isSet(control, node) {
+  var fresh = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
+  var none = function none(value) {
+    var _value$size;
+    return /^min-/.test(control.name) && /^0(px|%|v[wh]|r?em)?$/.test(String((_value$size = value === null || value === void 0 ? void 0 : value.size) !== null && _value$size !== void 0 ? _value$size : value).trim());
+  }; // no minimum
+  var differs = function differs(value, base) {
+    var mine = none(value) ? null : _stripped(value);
+    return mine !== null && JSON.stringify(mine) !== JSON.stringify(_stripped(base));
+  };
+  if (control.target === 'settings' || control.target !== 'styles' && control.tab === 'content') {
+    var _node$settings, _fresh$settings$contr, _fresh$settings;
+    return differs((_node$settings = node.settings) === null || _node$settings === void 0 ? void 0 : _node$settings[control.name], (_fresh$settings$contr = fresh === null || fresh === void 0 || (_fresh$settings = fresh.settings) === null || _fresh$settings === void 0 ? void 0 : _fresh$settings[control.name]) !== null && _fresh$settings$contr !== void 0 ? _fresh$settings$contr : control["default"]);
+  }
+  // A value stored for any screen size or state counts: hiding it would make a phone-only
+  // override impossible to find from the desktop view.
+  return Object.entries(node.styles || {}).some(function (_ref9) {
+    var _ref10 = _slicedToArray(_ref9, 2),
+      device = _ref10[0],
+      states = _ref10[1];
+    return Object.entries(states || {}).some(function (_ref11) {
+      var _fresh$styles;
+      var _ref12 = _slicedToArray(_ref11, 2),
+        state = _ref12[0],
+        values = _ref12[1];
+      return values && _typeof(values) === 'object' && differs(values[control.name], fresh === null || fresh === void 0 || (_fresh$styles = fresh.styles) === null || _fresh$styles === void 0 || (_fresh$styles = _fresh$styles[device]) === null || _fresh$styles === void 0 || (_fresh$styles = _fresh$styles[state]) === null || _fresh$styles === void 0 ? void 0 : _fresh$styles[control.name]);
+    });
+  });
+}
+
+// Turn an element's controls into ordered inspector entries.
+//   shown     on screen without asking
+//   optional  can be added from "+" and taken away again
+//   relevant  offered in "+"; the rest (grid settings outside a grid) is still found by search
+function layoutInspector(controls) {
+  var _ref13 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+    node = _ref13.node,
+    _ref13$fresh = _ref13.fresh,
+    fresh = _ref13$fresh === void 0 ? null : _ref13$fresh,
+    _ref13$parentDisplay = _ref13.parentDisplay,
+    parentDisplay = _ref13$parentDisplay === void 0 ? '' : _ref13$parentDisplay,
+    _ref13$pinned = _ref13.pinned,
+    pinned = _ref13$pinned === void 0 ? new Set() : _ref13$pinned;
+  var entries = controls.map(function (control, index) {
+    var section = sectionFor(control, node.type);
+    var generic = SECTIONS.includes(section);
+    var set = isSet(control, node, fresh);
+    var essential = !generic || ESSENTIAL_TYPES.has(control.type) && control.name !== 'background-overlay' || ESSENTIAL_NAMES.has(control.name) && section !== 'Advanced'
+    // An element's own choices that share a standard section ("Alignment" of a button, a
+    // gallery's columns) are the reason the author picked that element.
+    || control.tab === 'content' && ['Layout', 'Styles', 'Text'].includes(section) && control.target !== 'styles';
+    var flexItem = control.section === 'Flex item',
+      gridItem = control.section === 'Grid item';
+    var relevant = flexItem ? /flex|grid/.test(parentDisplay) && (control.name === 'align-self' || /flex/.test(parentDisplay)) : gridItem ? /grid/.test(parentDisplay) : true;
+    return {
+      control: _objectSpread(_objectSpread({}, control), {}, {
+        section: section,
+        label: generic && !control.part ? LABELS[control.name] || control.label : control.label
+      }),
+      section: section,
+      generic: generic,
+      index: index,
+      set: set,
+      optional: !essential,
+      relevant: relevant,
+      shown: essential || set || pinned.has(control.name),
+      text: "".concat(control.label || '', " ").concat(LABELS[control.name] || '', " ").concat(control.name || '', " ").concat(control.section || '', " ").concat(section, " ").concat(control.type || '').toLowerCase()
+    };
+  });
+  var own = _toConsumableArray(new Set(entries.filter(function (entry) {
+    return !entry.generic;
+  }).map(function (entry) {
+    return entry.section;
+  })));
+  var contentOwn = own.filter(function (name) {
+    return entries.some(function (entry) {
+      return entry.section === name && entry.control.tab === 'content';
+    });
+  }).sort(function (a, b) {
+    return (b === 'Content') - (a === 'Content');
+  });
+  var styleOwn = own.filter(function (name) {
+    return !contentOwn.includes(name);
+  });
+  var cut = SECTIONS.indexOf('Styles') + 1;
+  var order = [].concat(_toConsumableArray(contentOwn), _toConsumableArray(SECTIONS.slice(0, cut)), _toConsumableArray(styleOwn), _toConsumableArray(SECTIONS.slice(cut)));
+  var rank = function rank(entry) {
+    var at = (ORDER[entry.section] || []).indexOf(entry.control.name);
+    return at === -1 ? 100 + entry.index : at;
+  };
+  return order.map(function (name) {
+    var list = entries.filter(function (entry) {
+      return entry.section === name;
+    }).sort(function (a, b) {
+      return rank(a) - rank(b);
+    });
+    if (!list.length) return null;
+    var generic = SECTIONS.includes(name);
+    // An element's own style parts open once they are used; its content is always open.
+    var open = generic || contentOwn.includes(name) || list.some(function (entry) {
+      return entry.set || entry.control.target === 'settings';
+    });
+    return {
+      name: name,
+      generic: generic,
+      open: open,
+      entries: list
+    };
+  }).filter(Boolean);
+}
+
+/***/ }),
+
 /***/ "./src/core/interactionRuntime.js":
 /*!****************************************!*\
   !*** ./src/core/interactionRuntime.js ***!
@@ -33590,6 +34942,503 @@ function _taggedTemplateLiteral(e, t) { return t || (t = e.slice(0)), Object.fre
 // Keep this string free of ERB-sensitive tokens ({{ }}, <% %>): the saved page HTML is later
 // rendered as a live template.
 var INTERACTION_RUNTIME = String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["(function () {\n  if (window.__inkInteractions) return;\n  window.__inkInteractions = true;\n\n  function closest(el, sel) {\n    while (el && el.nodeType === 1) { if (el.matches(sel)) return el; el = el.parentNode; }\n    return null;\n  }\n  function hostOf(el) { return closest(el, '[data-ink-interactions]'); }\n  function paused() { return document.body.classList.contains('ink-builder-design'); }\n  function records(host) {\n    try {\n      var parsed = JSON.parse(host.getAttribute('data-ink-interactions') || '[]');\n      return Array.isArray(parsed) ? parsed : [];\n    } catch (error) { return []; }\n  }\n  function resolveTarget(host, record) {\n    switch (record.target) {\n      case 'parent': return closest(host.parentElement, '.ink-element, .ink-imported-element') || host.parentElement;\n      case 'next': return host.nextElementSibling;\n      case 'previous': return host.previousElementSibling;\n      case 'query': try { return host.ownerDocument.querySelector(record.selector); } catch (error) { return null; }\n      case 'children': return host.firstElementChild;\n      default: return host;\n    }\n  }\n\n  // A state group is the set of elements that share one state vocabulary (data-ink-state-group).\n  // Exclusive groups behave like an accordion: only one member may carry the state at a time.\n  function members(host) {\n    var group = host.getAttribute('data-ink-state-group');\n    if (!group) return [host];\n    return Array.prototype.slice.call(host.ownerDocument.querySelectorAll('[data-ink-state-group=\"' + CSS.escape(group) + '\"]'));\n  }\n  function applyState(host, state, toggle, exclusive) {\n    var current = host.getAttribute('data-ink-state');\n    var next = toggle && current === state ? null : state;\n    if (exclusive) members(host).forEach(function (member) { if (member !== host) member.removeAttribute('data-ink-state'); });\n    if (next) host.setAttribute('data-ink-state', next); else host.removeAttribute('data-ink-state');\n    host.dispatchEvent(new CustomEvent('ink:statechange', { bubbles: true, detail: { state: host.getAttribute('data-ink-state') } }));\n  }\n  function setHidden(target, hidden) {\n    if (!target) return;\n    target.hidden = hidden;\n    if (hidden) target.setAttribute('data-ink-hidden-by-interaction', ''); else target.removeAttribute('data-ink-hidden-by-interaction');\n  }\n  function playMotion(target) {\n    if (!target) return;\n    target.style.animation = 'none';\n    void target.offsetWidth;\n    target.style.animation = '';\n  }\n\n  function run(host, record) {\n    var target = resolveTarget(host, record);\n    if (!target) return;\n    var fire = function () {\n      if (record.action === 'toggleState' || record.action === 'setState') {\n        applyState(target, record.state, record.action === 'toggleState', record.exclusive === true);\n      } else if (record.action === 'toggleClass') {\n        target.classList.toggle(record.className);\n      } else if (record.action === 'show') {\n        setHidden(target, false);\n      } else if (record.action === 'hide') {\n        setHidden(target, true);\n      } else if (record.action === 'scrollTo') {\n        target.scrollIntoView({ behavior: 'smooth', block: 'start' });\n      } else if (record.action === 'playMotion') {\n        playMotion(target);\n      }\n    };\n    if (record.delay) setTimeout(fire, record.delay); else fire();\n  }\n\n  function handle(event, name) {\n    if (paused()) return;\n    var host = hostOf(event.target);\n    if (!host) return;\n    records(host).forEach(function (record) { if (record.on === name) run(host, record); });\n  }\n\n  document.addEventListener('click', function (event) { handle(event, 'click'); }, true);\n  document.addEventListener('keydown', function (event) {\n    if (event.key !== 'Enter' && event.key !== ' ') return;\n    if (event.target && event.target.tagName === 'BUTTON') return;\n    handle(event, 'click');\n  }, true);\n  document.addEventListener('mouseover', function (event) {\n    if (event.relatedTarget && event.target.contains(event.relatedTarget)) return;\n    handle(event, 'hover');\n  }, true);\n\n  // The enter event fires once when the host first crosses into the viewport.\n  function observe() {\n    if (paused() || typeof IntersectionObserver !== 'function') return;\n    var observer = new IntersectionObserver(function (entries) {\n      entries.forEach(function (entry) {\n        if (!entry.isIntersecting) return;\n        observer.unobserve(entry.target);\n        records(entry.target).forEach(function (record) { if (record.on === 'enter') run(entry.target, record); });\n      });\n    }, { threshold: 0.25 });\n    return observer;\n  }\n  var observer = observe();\n  function scan() {\n    if (!observer || paused()) return;\n    document.querySelectorAll('[data-ink-interactions]').forEach(function (host) {\n      if (host.dataset.inkInteractionObserved) return;\n      var needsEnter = records(host).some(function (record) { return record.on === 'enter'; });\n      if (!needsEnter) return;\n      host.dataset.inkInteractionObserved = '1';\n      observer.observe(host);\n    });\n  }\n  scan();\n  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });\n\n  // Scroll interactions are levels, not events: past the offset the action holds, above it the\n  // action is undone, so scrolling back to the top restores the authored state.\n  var scrollHosts = [];\n  function collectScroll() {\n    scrollHosts = [];\n    document.querySelectorAll('[data-ink-interactions]').forEach(function (host) {\n      records(host).forEach(function (record) { if (record.on === 'scroll') { var t = resolveTarget(host, record); scrollHosts.push({ host: host, record: record, active: null, initial: t ? t.getAttribute('data-ink-state') : null }); } });\n    });\n    onScroll();\n  }\n  var scrollQueued = false;\n  function onScroll() {\n    if (scrollQueued) return;\n    scrollQueued = true;\n    requestAnimationFrame(function () {\n      scrollQueued = false;\n      if (paused()) return;\n      var y = window.scrollY || document.documentElement.scrollTop || 0;\n      scrollHosts.forEach(function (entry) {\n        var past = y > (Number(entry.record.offset) || 0);\n        if (past === entry.active) return;\n        entry.active = past;\n        var target = resolveTarget(entry.host, entry.record);\n        if (!target) return;\n        var r = entry.record;\n        if (r.action === 'setState' || r.action === 'toggleState') {\n          if (past) applyState(target, r.state, false, r.exclusive === true);\n          else if (target.getAttribute('data-ink-state') === r.state) { if (entry.initial && entry.initial !== r.state) applyState(target, entry.initial, false, false); else applyState(target, r.state, true, false); }\n        } else if (r.action === 'toggleClass') target.classList.toggle(r.className, past);\n        else if (r.action === 'show') setHidden(target, !past);\n        else if (r.action === 'hide') setHidden(target, past);\n      });\n    });\n  }\n  addEventListener('scroll', onScroll, { passive: true });\n  var collectTimer = null;\n  new MutationObserver(function () { clearTimeout(collectTimer); collectTimer = setTimeout(collectScroll, 60); }).observe(document.body, { childList: true, subtree: true });\n  collectScroll();\n\n  function fireLoad() {\n    if (paused()) return;\n    document.querySelectorAll('[data-ink-interactions]').forEach(function (host) {\n      records(host).forEach(function (record) { if (record.on === 'load') run(host, record); });\n    });\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fireLoad);\n  else fireLoad();\n})();"])));
+
+/***/ }),
+
+/***/ "./src/core/layerActions.js":
+/*!**********************************!*\
+  !*** ./src/core/layerActions.js ***!
+  \**********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   align: () => (/* binding */ align),
+/* harmony export */   alignmentPatches: () => (/* binding */ alignmentPatches),
+/* harmony export */   autoLayout: () => (/* binding */ autoLayout),
+/* harmony export */   canUnwrap: () => (/* binding */ canUnwrap),
+/* harmony export */   canWrap: () => (/* binding */ canWrap),
+/* harmony export */   cut: () => (/* binding */ cut),
+/* harmony export */   distribute: () => (/* binding */ distribute),
+/* harmony export */   duplicateSelection: () => (/* binding */ duplicateSelection),
+/* harmony export */   editText: () => (/* binding */ editText),
+/* harmony export */   reorder: () => (/* binding */ reorder),
+/* harmony export */   selectChild: () => (/* binding */ selectChild),
+/* harmony export */   selectMany: () => (/* binding */ selectMany),
+/* harmony export */   selectParent: () => (/* binding */ selectParent),
+/* harmony export */   selectSibling: () => (/* binding */ selectSibling),
+/* harmony export */   selectSiblings: () => (/* binding */ selectSiblings),
+/* harmony export */   setOpacity: () => (/* binding */ setOpacity),
+/* harmony export */   toggleSetting: () => (/* binding */ toggleSetting),
+/* harmony export */   unwrap: () => (/* binding */ unwrap),
+/* harmony export */   wrap: () => (/* binding */ wrap)
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+// What a design tool lets you do to a selection, on top of the runtime: select around the tree,
+// cut, hide, lock, reorder, wrap, align. Every change is one undo step and never edits a locked layer.
+
+var topmost = function topmost(runtime) {
+  var ids = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : _toConsumableArray(runtime.selection.selectedIds);
+  return ids.map(function (id) {
+    return runtime.document.get(id);
+  }).filter(Boolean).filter(function (node) {
+    return !runtime.document.pathTo(node.id).slice(0, -1).some(function (ancestor) {
+      return ids.includes(ancestor.id);
+    });
+  });
+};
+var siblingsOf = function siblingsOf(runtime, id) {
+  return (runtime.document.parentOf(id) || runtime.document.data).children;
+};
+var elementOf = function elementOf(runtime, id) {
+  var _runtime$canvas$insta;
+  return (_runtime$canvas$insta = runtime.canvas.instances.get(id)) === null || _runtime$canvas$insta === void 0 ? void 0 : _runtime$canvas$insta.element;
+};
+var styleOf = function styleOf(element) {
+  return element.ownerDocument.defaultView.getComputedStyle(element);
+};
+var isPositioned = function isPositioned(element) {
+  return ['absolute', 'fixed'].includes(styleOf(element).position);
+};
+var px = function px(size) {
+  return {
+    size: Math.round(size),
+    unit: 'px'
+  };
+};
+function selectMany(runtime, ids) {
+  if (!ids.length) {
+    runtime.selection.clear();
+    return;
+  }
+  ids.forEach(function (id, index) {
+    if (index === 0 || !runtime.selection.selectedIds.has(id)) runtime.selection.select(id, {
+      additive: index > 0
+    });
+  });
+}
+function selectParent(runtime) {
+  var selectedId = runtime.selection.selectedId;
+  if (!selectedId) return false;
+  var parent = runtime.document.parentOf(selectedId);
+  if (parent !== null && parent !== void 0 && parent.id && runtime.document.get(parent.id)) runtime.selection.select(parent.id);else runtime.selection.clear();
+  return true;
+}
+
+// Return goes one level in: to the first layer inside, or into the words of a text layer.
+function selectChild(runtime) {
+  var _node$children;
+  var node = runtime.document.get(runtime.selection.selectedId);
+  if (!node) return false;
+  if ((_node$children = node.children) !== null && _node$children !== void 0 && _node$children.length) {
+    runtime.selection.select(node.children[0].id);
+    return true;
+  }
+  return editText(runtime, node.id);
+}
+function editText(runtime) {
+  var id = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : runtime.selection.selectedId;
+  var node = runtime.document.get(id),
+    element = node && elementOf(runtime, id);
+  if (!element || node.settings.locked || !runtime.elements.get(node.type).inlineEditable) return false;
+  element.dispatchEvent(new element.ownerDocument.defaultView.MouseEvent('dblclick', {
+    bubbles: false,
+    cancelable: true
+  }));
+  return true;
+}
+function selectSibling(runtime, step) {
+  var selectedId = runtime.selection.selectedId;
+  if (!selectedId) return false;
+  var siblings = siblingsOf(runtime, selectedId);
+  var at = siblings.findIndex(function (node) {
+    return node.id === selectedId;
+  });
+  runtime.selection.select(siblings[(at + step + siblings.length) % siblings.length].id);
+  return true;
+}
+function selectSiblings(runtime) {
+  var selectedId = runtime.selection.selectedId;
+  selectMany(runtime, (selectedId ? siblingsOf(runtime, selectedId) : runtime.document.data.children).map(function (node) {
+    return node.id;
+  }));
+}
+function cut(runtime) {
+  var selectedId = runtime.selection.selectedId;
+  if (!selectedId) return false;
+  runtime.copy(selectedId);
+  runtime.removeMany([selectedId]);
+  return true;
+}
+function duplicateSelection(runtime) {
+  var nodes = topmost(runtime);
+  if (!nodes.length) return false;
+  runtime.history.begin(nodes.length > 1 ? "Duplicate ".concat(nodes.length, " layers") : 'Duplicate layer');
+  var copies = nodes.map(function (node) {
+    var _runtime$duplicate;
+    return (_runtime$duplicate = runtime.duplicate(node.id)) === null || _runtime$duplicate === void 0 ? void 0 : _runtime$duplicate.id;
+  }).filter(Boolean);
+  runtime.history.commit();
+  selectMany(runtime, copies);
+  return true;
+}
+
+// Hide or lock: a mixed selection is turned on first, then off.
+function toggleSetting(runtime, name, on, off) {
+  var nodes = topmost(runtime);
+  if (!nodes.length) return false;
+  var value = !nodes.every(function (node) {
+    return node.settings[name];
+  });
+  runtime.history.begin(value ? on : off);
+  nodes.forEach(function (node) {
+    return runtime.update(node.id, {
+      settings: _defineProperty({}, name, value)
+    }, value ? on : off);
+  });
+  runtime.history.commit();
+  return true;
+}
+
+// Later siblings paint on top, so "front" is the end of the list.
+function reorder(runtime, where) {
+  var _runtime$document$par;
+  var selectedId = runtime.selection.selectedId;
+  var node = runtime.document.get(selectedId);
+  if (!node || node.settings.locked) return false;
+  var siblings = siblingsOf(runtime, selectedId),
+    at = siblings.indexOf(node),
+    last = siblings.length - 1;
+  var to = {
+    front: last,
+    back: 0,
+    forward: Math.min(last, at + 1),
+    backward: Math.max(0, at - 1)
+  }[where];
+  if (to === at) return true;
+  runtime.move(selectedId, {
+    parentId: ((_runtime$document$par = runtime.document.parentOf(selectedId)) === null || _runtime$document$par === void 0 ? void 0 : _runtime$document$par.id) || null,
+    index: to > at ? to + 1 : to
+  });
+  runtime.selection.select(selectedId);
+  return true;
+}
+var WRAPPERS = {
+  frame: {
+    label: 'Frame',
+    base: {
+      display: 'block',
+      position: 'relative'
+    }
+  },
+  stack: {
+    label: 'Stack',
+    base: {
+      display: 'flex',
+      'flex-direction': 'column',
+      gap: {
+        row: 16,
+        column: 16,
+        unit: 'px',
+        linked: true
+      }
+    }
+  }
+};
+function canWrap(runtime) {
+  var nodes = topmost(runtime);
+  if (!nodes.length || nodes.some(function (node) {
+    return node.settings.locked || ['header', 'footer', 'column', 'site-part'].includes(node.type);
+  })) return false;
+  var parent = runtime.document.parentOf(nodes[0].id);
+  return nodes.every(function (node) {
+    return runtime.document.parentOf(node.id) === parent;
+  }) && (!(parent !== null && parent !== void 0 && parent.id) || !parent.type || runtime.elements.accepts(parent, runtime.create('frame')));
+}
+function wrap(runtime) {
+  var kind = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'frame';
+  if (!canWrap(runtime)) return false;
+  var nodes = topmost(runtime);
+  // Several freely placed layers need their shared bounds measured; the runtime already does that.
+  if (kind === 'frame' && nodes.length > 1) return Boolean(runtime.frameSelection(nodes.map(function (node) {
+    return node.id;
+  })));
+  var _WRAPPERS$kind = WRAPPERS[kind],
+    label = _WRAPPERS$kind.label,
+    base = _WRAPPERS$kind.base;
+  var parent = runtime.document.parentOf(nodes[0].id),
+    siblings = siblingsOf(runtime, nodes[0].id);
+  var ordered = nodes.slice().sort(function (a, b) {
+    return siblings.indexOf(a) - siblings.indexOf(b);
+  });
+  var index = siblings.indexOf(ordered[0]);
+  var styles = structuredClone(base);
+  // Side by side stays side by side.
+  var rects = ordered.map(function (node) {
+    var _elementOf;
+    return (_elementOf = elementOf(runtime, node.id)) === null || _elementOf === void 0 ? void 0 : _elementOf.getBoundingClientRect();
+  });
+  if (kind === 'stack' && ordered.length > 1 && rects.every(Boolean) && Math.abs(rects[0].top - rects.at(-1).top) < Math.min(rects[0].height, rects.at(-1).height) / 2) styles['flex-direction'] = 'row';
+  var placed = ordered.filter(function (node) {
+    var element = elementOf(runtime, node.id);
+    return element && isPositioned(element);
+  });
+  var wrapper = runtime.create('frame', {
+    settings: {
+      label: label
+    }
+  });
+  if (placed.length) {
+    var _elementOf$offsetPare;
+    var parentRect = ((_elementOf$offsetPare = elementOf(runtime, placed[0].id).offsetParent) === null || _elementOf$offsetPare === void 0 ? void 0 : _elementOf$offsetPare.getBoundingClientRect()) || {
+      left: 0,
+      top: 0
+    };
+    Object.assign(styles, {
+      position: 'absolute',
+      left: px(Math.min.apply(Math, _toConsumableArray(rects.map(function (rect) {
+        return rect.left;
+      }))) - parentRect.left),
+      top: px(Math.min.apply(Math, _toConsumableArray(rects.map(function (rect) {
+        return rect.top;
+      }))) - parentRect.top)
+    });
+  }
+  Object.assign(wrapper.styles.desktop.base, styles);
+  runtime.snapshotStep("Wrap in ".concat(label.toLowerCase()), function () {
+    wrapper.children = ordered.map(function (node) {
+      var _runtime$document$rem;
+      return (_runtime$document$rem = runtime.document.remove(node.id)) === null || _runtime$document$rem === void 0 ? void 0 : _runtime$document$rem.node;
+    }).filter(Boolean);
+    placed.forEach(function (_ref) {
+      var id = _ref.id;
+      var child = wrapper.children.find(function (item) {
+        return item.id === id;
+      });
+      Object.values((child === null || child === void 0 ? void 0 : child.styles) || {}).forEach(function (states) {
+        if (states !== null && states !== void 0 && states.base) ['position', 'left', 'top', 'right', 'bottom'].forEach(function (name) {
+          if (name in states.base) states.base[name] = '';
+        });
+      });
+      if (child) child.styles.desktop.base.position = 'relative';
+    });
+    runtime.document.insert(wrapper, {
+      parentId: (parent === null || parent === void 0 ? void 0 : parent.id) || null,
+      index: index
+    });
+  });
+  runtime.selection.select(wrapper.id);
+  return true;
+}
+var canUnwrap = function canUnwrap(runtime) {
+  var _node$children2;
+  var id = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : runtime.selection.selectedId;
+  var node = runtime.document.get(id);
+  if (!(node !== null && node !== void 0 && (_node$children2 = node.children) !== null && _node$children2 !== void 0 && _node$children2.length) || node.settings.locked) return false;
+  if (!['frame', 'group', 'div', 'container'].includes(node.type)) return false;
+  var parent = runtime.document.parentOf(id);
+  return !(parent !== null && parent !== void 0 && parent.type) || parent.type === 'page' || node.children.every(function (child) {
+    return runtime.elements.accepts(parent, child);
+  });
+};
+function unwrap(runtime) {
+  var _runtime$document$par2;
+  var id = runtime.selection.selectedId;
+  if (!canUnwrap(runtime, id)) return false;
+  var node = runtime.document.get(id);
+  if (node.type === 'group' && node.settings.grouping) return runtime.ungroup(id);
+  if (node.type === 'frame' && node.settings.frameSelection) return runtime.unframe(id);
+  var parentId = ((_runtime$document$par2 = runtime.document.parentOf(id)) === null || _runtime$document$par2 === void 0 ? void 0 : _runtime$document$par2.id) || null,
+    index = siblingsOf(runtime, id).indexOf(node);
+  var ids = node.children.map(function (child) {
+    return child.id;
+  });
+  runtime.snapshotStep('Remove wrapper', function () {
+    var children = runtime.document.remove(id).node.children;
+    children.forEach(function (child, offset) {
+      return runtime.document.insert(child, {
+        parentId: parentId,
+        index: index + offset
+      });
+    });
+  });
+  selectMany(runtime, ids);
+  return true;
+}
+
+// Align a freely placed layer inside its parent, several of them to each other, and a layer in a
+// stack or grid across it. Returns the CSS each layer needs, so the panel can grey out what
+// cannot move.
+function alignmentPatches(runtime, edge) {
+  var horizontal = ['left', 'center', 'right'].includes(edge);
+  var nodes = topmost(runtime).filter(function (node) {
+    return !node.settings.locked && elementOf(runtime, node.id);
+  });
+  var placed = nodes.filter(function (node) {
+    return isPositioned(elementOf(runtime, node.id));
+  });
+  var rects = placed.map(function (node) {
+    return elementOf(runtime, node.id).getBoundingClientRect();
+  });
+  var _ref2 = horizontal ? ['left', 'right', 'width'] : ['top', 'bottom', 'height'],
+    _ref3 = _slicedToArray(_ref2, 3),
+    near = _ref3[0],
+    far = _ref3[1],
+    size = _ref3[2];
+  var together = placed.length > 1 ? {
+    near: Math.min.apply(Math, _toConsumableArray(rects.map(function (rect) {
+      return rect[near];
+    }))),
+    far: Math.max.apply(Math, _toConsumableArray(rects.map(function (rect) {
+      return rect[far];
+    })))
+  } : null;
+  return nodes.map(function (node) {
+    var element = elementOf(runtime, node.id),
+      at = placed.indexOf(node);
+    if (at !== -1) {
+      var view = element.ownerDocument.defaultView,
+        host = element.offsetParent;
+      var frame = host ? host.getBoundingClientRect() : {
+        left: 0,
+        top: 0
+      };
+      var origin = frame[near] + (host ? horizontal ? host.clientLeft - host.scrollLeft : host.clientTop - host.scrollTop : 0);
+      var extent = host ? horizontal ? host.clientWidth : host.clientHeight : horizontal ? view.innerWidth : view.innerHeight;
+      var box = together || {
+        near: origin,
+        far: origin + extent
+      };
+      var own = rects[at][size];
+      var start = ['left', 'top'].includes(edge) ? box.near : ['right', 'bottom'].includes(edge) ? box.far - own : (box.near + box.far - own) / 2;
+      return {
+        id: node.id,
+        patch: _defineProperty(_defineProperty({}, near, px(start - origin)), far, '')
+      };
+    }
+    var parent = element.parentElement && styleOf(element.parentElement);
+    if (!parent) return null;
+    var row = parent.flexDirection.startsWith('row');
+    var value = ['left', 'top'].includes(edge) ? 'flex-start' : ['right', 'bottom'].includes(edge) ? 'flex-end' : 'center';
+    if (parent.display.includes('grid')) return {
+      id: node.id,
+      patch: _defineProperty({}, horizontal ? 'justify-self' : 'align-self', value.replace('flex-', ''))
+    };
+    if (parent.display.includes('flex') && horizontal !== row) return {
+      id: node.id,
+      patch: {
+        'align-self': value
+      }
+    };
+    return null;
+  }).filter(Boolean);
+}
+function align(runtime, edge) {
+  var patches = alignmentPatches(runtime, edge);
+  if (!patches.length) return false;
+  var device = runtime.responsive.device;
+  runtime.history.begin("Align ".concat(edge));
+  patches.forEach(function (_ref4) {
+    var id = _ref4.id,
+      patch = _ref4.patch;
+    return runtime.update(id, {
+      styles: _defineProperty({}, device, {
+        base: patch
+      })
+    }, 'Align');
+  });
+  runtime.history.commit();
+  return true;
+}
+function distribute(runtime, axis) {
+  var horizontal = axis === 'horizontal',
+    _ref5 = horizontal ? ['left', 'width'] : ['top', 'height'],
+    _ref6 = _slicedToArray(_ref5, 2),
+    near = _ref6[0],
+    size = _ref6[1];
+  var items = topmost(runtime).filter(function (node) {
+    return !node.settings.locked && elementOf(runtime, node.id) && isPositioned(elementOf(runtime, node.id));
+  }).map(function (node) {
+    var element = elementOf(runtime, node.id);
+    return {
+      id: node.id,
+      element: element,
+      rect: element.getBoundingClientRect()
+    };
+  }).sort(function (a, b) {
+    return a.rect[near] - b.rect[near];
+  });
+  if (items.length < 3) return false;
+  var last = items.at(-1),
+    total = items.reduce(function (sum, item) {
+      return sum + item.rect[size];
+    }, 0);
+  var gap = (last.rect[near] + last.rect[size] - items[0].rect[near] - total) / (items.length - 1);
+  var cursor = items[0].rect[near];
+  runtime.history.begin('Distribute layers');
+  items.forEach(function (item) {
+    var host = item.element.offsetParent,
+      origin = host ? host.getBoundingClientRect()[near] + (horizontal ? host.clientLeft : host.clientTop) : 0;
+    runtime.update(item.id, {
+      styles: _defineProperty({}, runtime.responsive.device, {
+        base: _defineProperty(_defineProperty({}, near, px(cursor - origin)), horizontal ? 'right' : 'bottom', '')
+      })
+    }, 'Distribute');
+    cursor += item.rect[size] + gap;
+  });
+  runtime.history.commit();
+  return true;
+}
+function setOpacity(runtime, value) {
+  var nodes = topmost(runtime);
+  if (!nodes.length) return false;
+  runtime.history.begin("Set opacity to ".concat(Math.round(value * 100), "%"));
+  nodes.forEach(function (node) {
+    return runtime.update(node.id, {
+      styles: _defineProperty({}, runtime.responsive.device, {
+        base: {
+          opacity: value
+        }
+      })
+    }, 'Opacity');
+  });
+  runtime.history.commit();
+  return true;
+}
+
+// ⇧A: a plain frame becomes a stack; anything else is wrapped in one. ⌥⇧A turns it back.
+function autoLayout(runtime) {
+  var on = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+  var node = runtime.document.get(runtime.selection.selectedId);
+  if (!node) return false;
+  var container = ['frame', 'div', 'container', 'section'].includes(node.type) && runtime.selection.selectedIds.size === 1;
+  if (!container) return on ? wrap(runtime, 'stack') : false;
+  runtime.update(node.id, {
+    styles: _defineProperty({}, runtime.responsive.device, {
+      base: on ? {
+        display: 'flex',
+        'flex-direction': 'column'
+      } : {
+        display: 'block'
+      }
+    })
+  }, on ? 'Add stack layout' : 'Remove stack layout');
+  return true;
+}
 
 /***/ }),
 
@@ -34310,6 +36159,48 @@ function groupOrchestrates(group, child) {
   var _child$settings3;
   if (!group || group.trigger === 'inherit') return false;
   return Boolean(child === null || child === void 0 || (_child$settings3 = child.settings) === null || _child$settings3 === void 0 ? void 0 : _child$settings3.motion);
+}
+
+/***/ }),
+
+/***/ "./src/core/optionLabels.js":
+/*!**********************************!*\
+  !*** ./src/core/optionLabels.js ***!
+  \**********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   optionLabel: () => (/* binding */ optionLabel)
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+// Choices are often written the way CSS spells them. People read words, so "flex-start" shows as
+// "Start" and "is-narrow" as "Narrow". The stored value never changes.
+var WORDS = {
+  'flex-start': 'Start',
+  'flex-end': 'End',
+  nowrap: 'No wrap',
+  'wrap-reverse': 'Wrap reverse',
+  'inline-flex': 'Inline flex',
+  'row-reverse': 'Row reverse',
+  'column-reverse': 'Column reverse',
+  '50% 50%': 'Center',
+  url: 'URL',
+  tel: 'Phone',
+  'datetime-local': 'Date and time',
+  get: 'GET',
+  post: 'POST'
+};
+// HTML tags are names, not words.
+var TAGS = new Set('a article aside blockquote code div em footer h1 h2 h3 h4 h5 h6 header li main mark nav ol p pre section small span strong sub sup time ul px rem em vh vw deg fr s ms'.split(' '));
+function optionLabel(option) {
+  if (option && _typeof(option) === 'object') return option.label;
+  var text = String(option);
+  if (WORDS[text]) return WORDS[text];
+  if (TAGS.has(text) || !/^[a-z][a-z0-9-]*$/.test(text)) return text.replace(/^([a-z]+)-([a-z])/, '$1 $2');
+  var words = text.replace(/^is-/, '').replace(/-/g, ' ');
+  return words[0].toUpperCase() + words.slice(1);
 }
 
 /***/ }),

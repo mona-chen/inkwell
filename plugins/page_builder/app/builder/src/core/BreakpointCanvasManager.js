@@ -87,7 +87,7 @@ export default class BreakpointCanvasManager {
         this.previews.forEach(({ host }, device) => { host.hidden = !this.enabled || device === this.viewport.device; });
         if (!this.enabled) return;
         const clone = this.builder.iframeDoc.documentElement.cloneNode(true);
-        clone.querySelectorAll('script,[data-ink-editor-only],#ink-editor-canvas-styles').forEach((node) => node.remove());
+        clone.querySelectorAll('script,[data-ink-editor-only]:not(.ink-el-convert-form-preview, .ink-el-convert-form-preview *),#ink-editor-canvas-styles').forEach((node) => node.remove());
         clone.querySelectorAll('.ink-is-selected').forEach((node) => node.classList.remove('ink-is-selected'));
         // Text reveals show their finished state: nothing plays here, so nothing may wait to.
         clone.querySelectorAll('.ink-rv-ready, [data-ink-text-reveal]').forEach((node) => node.classList.add('is-revealed'));

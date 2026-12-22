@@ -20,7 +20,7 @@
 .ink-explorer-tree .ink-v2-navigator-row.is-selected { background: var(--ink-editor-accent-soft); }
 .builder-sidebar { order: 3; border-left: 1px solid var(--ink-editor-border); box-shadow: none; }
 .ink-v2-panel-resizer { right: auto; left: -3px; }
-.ink-v2-panel-collapse { right: auto; left: -14px; width: 14px; height: 38px; border-radius: 5px 0 0 5px; }
+.ink-v2-panel-collapse { right: auto; left: -16px; width: 16px; height: 38px; border-radius: 5px 0 0 5px; }
 .ink-copilot-dock { order: 4; }
 .ink-canvas-stage { position: relative; overflow: hidden; padding: 0; display: block; background: var(--ink-editor-stage); }
 .ink-canvas-stage > .content-container { position: absolute; left: 0; top: 0; min-width: 0; flex: none; margin: 0; transform-origin: top left; transform: translate(var(--ink-preview-x, 48px), var(--ink-preview-y, 64px)) scale(var(--ink-preview-scale, 1)); transition: none; box-shadow: 0 0 0 1px rgba(127,127,127,.15), 0 10px 40px rgba(0,0,0,.12); }
@@ -73,18 +73,6 @@
 .ink-inspector-states { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
 .ink-inspector-states-label { color: var(--ink-editor-faint); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
 .ink-inspector-states select { flex: 1; min-height: 26px; padding: 0 6px; border: 1px solid var(--ink-editor-border); border-radius: 5px; background: var(--ink-editor-surface); color: var(--ink-editor-text); font-size: 11px; }
-// Two levels of grouping: groups are the inspector's top level (uppercase rail), sections live
-// inside them, so an author scans ~7 buckets and opens only the one they need.
-.ink-v2-section-group { display: block; border-top: 1px solid var(--ink-editor-border); }
-.ink-v2-section-group:first-child { border-top: 0; }
-.ink-v2-section-group[hidden] { display: none !important; }
-.ink-v2-section-group > summary { display: flex; min-height: 30px; align-items: center; justify-content: space-between; padding: 0 12px; background: color-mix(in srgb, var(--ink-editor-text) 3%, transparent); color: var(--ink-editor-faint); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; list-style: none; }
-.ink-v2-section-group > summary:hover { color: var(--ink-editor-text); }
-.ink-v2-section-group > summary::-webkit-details-marker { display: none; }
-.ink-v2-section-group:not([open]) > summary .ink-v2-section-chevron { transform: rotate(-90deg); }
-.ink-v2-section-list { display: block; }
-.ink-v2-section-list .ink-v2-control-section > summary { padding-left: 14px; color: var(--ink-editor-muted); font-weight: 500; }
-.ink-v2-section-list .ink-v2-control-section > summary:hover { color: var(--ink-editor-text); }
 .ink-inspector-layout { padding: 12px; border-bottom: 1px solid var(--ink-editor-border); }
 .ink-inspector-layout > strong { display: block; margin-bottom: 10px; font-size: 11px; }
 .ink-inspector-layout > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; background: var(--ink-editor-surface); border-radius: 6px; }
@@ -102,14 +90,10 @@
 @media (max-width: 850px) { .ink-explorer { flex-basis: 180px; width: 180px; } .builder-sidebar { --ink-editor-panel-width: 230px; } .ink-canvas-toolbar { gap: 0; padding: 3px; } .ink-canvas-toolbar button { min-width: 26px; padding: 0 4px; } .ink-canvas-toolbar hr { margin: 0 1px; } }
 @media (prefers-reduced-motion: reduce) { .ink-editor-design *, .ink-appbar * { transition: none !important; scroll-behavior: auto !important; } }
 // Property rows follow the label/value rhythm used throughout the inspector.
-.ink-v2-control:is([data-control-type="text"],[data-control-type="number"],[data-control-type="select"],[data-control-type="url"],[data-control-type="size"],[data-control-type="choose"],[data-control-type="switch"],[data-control-type="color"]) { grid-template-columns: 76px minmax(0,1fr); align-items: center; gap: 8px; padding: 5px 12px; }
-.ink-v2-control:is([data-control-type="text"],[data-control-type="number"],[data-control-type="select"],[data-control-type="url"],[data-control-type="size"],[data-control-type="choose"],[data-control-type="switch"],[data-control-type="color"]) > label { color: var(--ink-editor-muted); font-size: 10px; }
+.ink-v2-control:is([data-control-type="text"],[data-control-type="number"],[data-control-type="select"],[data-control-type="url"],[data-control-type="size"],[data-control-type="choose"],[data-control-type="switch"],[data-control-type="switcher"],[data-control-type="color"]) { grid-template-columns: 76px minmax(0,1fr); align-items: center; gap: 8px; padding: 5px 12px; }
+.ink-v2-control:is([data-control-type="text"],[data-control-type="number"],[data-control-type="select"],[data-control-type="url"],[data-control-type="size"],[data-control-type="choose"],[data-control-type="switch"],[data-control-type="switcher"],[data-control-type="color"]) > label { color: var(--ink-editor-muted); font-size: 10px; }
 .ink-v2-control > .ink-v2-control-description { grid-column: 1 / -1; }
 .ink-v2-control input, .ink-v2-control select, .ink-v2-control textarea { border-color: transparent; min-height: 28px; }
-.ink-v2-control-tabs { background: var(--ink-editor-panel); padding: 4px 8px; gap: 2px; }
-.ink-v2-control-tabs button { border: 0; border-radius: 5px; font-size: 10px; min-height: 28px; }
-.ink-v2-control-tabs button .material-symbols-rounded { display: none; }
-.ink-v2-control-tabs button.is-active { background: var(--ink-editor-surface); color: var(--ink-editor-text); box-shadow: none; }
 .content-container .ink-v2-responsive-bar { top: auto; bottom: calc(100% + 8px / var(--ink-preview-scale, 1)); right: auto; width: calc(100% * var(--ink-preview-scale, 1)); transform: scale(calc(1 / var(--ink-preview-scale, 1))); transform-origin: bottom left; }
 .ink-canvas-chrome { position: absolute; pointer-events: none; z-index: 12; }
 .ink-canvas-chrome[hidden] { display: none; }
@@ -122,7 +106,6 @@
 .ink-canvas-selection-actions button:hover { background: var(--ink-editor-surface); color: var(--ink-editor-text); }
 .ink-canvas-selection-actions button:disabled { opacity: .3; }
 .ink-canvas-selection-actions .ink-studio-icon { width: 13px; height: 13px; }
-.ink-v2-control-tabs { grid-template-columns: repeat(4, minmax(0,1fr)); }
 .ink-v2-control[data-control-type="choose"] { grid-template-columns: 1fr; }
 .ink-v2-control[data-control-type="choose"] .ink-v2-choose { overflow: auto; }
 .ink-breakpoint-preview { position: absolute; top: 0; left: 0; transform-origin: top left; background: #fff; box-shadow: 0 0 0 1px rgba(127,127,127,.15); }
@@ -163,16 +146,12 @@ body:has([data-tab="copilot"].active) #copilotButton { color: var(--ink-editor-a
 .ink-v2-control input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: var(--ink-editor-text); }
 .ink-v2-control input[type="range"]:focus-visible { outline: 1px solid var(--ink-editor-accent); outline-offset: 2px; }
 .ink-v2-css-filters label { grid-template-columns: 60px minmax(0, 1fr) 48px; gap: 8px; }
-.ink-v2-slider { grid-template-columns: minmax(0, 1fr) 58px; }
-.ink-v2-slider:has(> select) { grid-template-columns: minmax(0, 1fr) 50px 42px; }
-.ink-v2-control-section:not([open]) > summary .ink-v2-section-chevron { font-size: 0; }
-.ink-v2-control-section:not([open]) > summary .ink-v2-section-chevron::after { content: '+'; font: 18px/1 var(--ink-editor-font); }
+.ink-v2-slider { grid-template-columns: minmax(0, 1fr) 60px; }
+.ink-v2-slider input[type="number"] { padding-inline: 6px; appearance: textfield; }
+.ink-v2-slider input[type="number"]::-webkit-inner-spin-button { display: none; }
+.ink-v2-slider-value input[type="number"] { padding-right: 18px; }
+.ink-v2-slider:has(> select) { grid-template-columns: minmax(0, 1fr) 52px 50px; }
 
-.ink-inspector-filter { border-bottom: 1px solid var(--ink-editor-border); }
-.ink-inspector-filter > summary { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; list-style: none; font-size: 10px; color: var(--ink-editor-muted); cursor: pointer; }
-.ink-inspector-filter > summary::-webkit-details-marker { display: none; }
-.ink-inspector-filter > summary::after { content: '⌄'; }
-.ink-inspector-filter[open] > summary::after { content: '⌃'; }
 .ink-v2-control-section > summary { text-transform: none; }
 
 .ink-studio-zoom-menu { position: absolute; bottom: calc(100% + 8px); right: 0; width: 170px; padding: 6px; background: var(--ink-editor-panel); border: 1px solid var(--ink-editor-border); border-radius: 8px; box-shadow: 0 6px 24px #0003; }
@@ -186,7 +165,9 @@ body:has([data-tab="copilot"].active) #copilotButton { color: var(--ink-editor-a
 .ink-v2-size { grid-template-columns: minmax(0, 1fr) 42px; }
 .ink-v2-size .ink-v2-unit { padding-left: 4px; padding-right: 14px; font-size: 10px; }
 
-.ink-v2-radius-control { display: grid; grid-template-columns: minmax(0,1fr) 42px 28px; gap: 3px; }
+.ink-v2-radius-control { display: grid; grid-template-columns: minmax(0,1fr) 50px 28px; gap: 3px; }
+.ink-v2-radius-control button { display: grid; place-items: center; }
+.ink-v2-radius-control button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 .ink-v2-radius-control button { border: 0; border-radius: 4px; color: var(--ink-editor-muted); background: var(--ink-editor-surface); }
 .ink-v2-radius-corners { display: grid; grid-template-columns: 1fr 1fr; grid-column: 1 / -1; gap: 8px; padding-top: 8px; }
 .ink-v2-radius-corners[hidden] { display: none; }
@@ -312,16 +293,11 @@ body:has([data-tab="copilot"].active) #copilotButton { color: var(--ink-editor-a
 .ink-inspector-path button:last-child { color: var(--ink-editor-muted); }
 .ink-inspector-path-more { padding: 2px 4px; letter-spacing: .05em; }
 .ink-inspector-states-label { font-weight: 500; letter-spacing: .08em; }
-// A section named after its own group ("Content" under CONTENT) keeps its place in the DOM but
-// drops the second title, so its controls continue the group instead of restating it.
-.ink-v2-control-section[data-redundant="1"] > summary { display: none; }
-.ink-v2-section-group { border-top-color: color-mix(in srgb, var(--ink-editor-border) 55%, transparent); }
-.ink-v2-section-group > summary { background: color-mix(in srgb, var(--ink-editor-text) 2%, transparent); }
-.ink-inspector-identity, .ink-inspector-filter { border-bottom-color: color-mix(in srgb, var(--ink-editor-border) 60%, transparent); }
+.ink-inspector-identity { border-bottom-color: color-mix(in srgb, var(--ink-editor-border) 60%, transparent); }
 
 // Inline rows read like a design tool's inspector: a muted one-line label, a bright value. The
 // per-breakpoint switcher shrinks to a 16px glyph so short labels ("Z-index", "Overflow") never wrap.
-.ink-v2-control:is([data-control-type="text"],[data-control-type="number"],[data-control-type="select"],[data-control-type="url"],[data-control-type="size"],[data-control-type="choose"],[data-control-type="switch"],[data-control-type="color"]) {
+.ink-v2-control:is([data-control-type="text"],[data-control-type="number"],[data-control-type="select"],[data-control-type="url"],[data-control-type="size"],[data-control-type="choose"],[data-control-type="switch"],[data-control-type="switcher"],[data-control-type="color"]) {
   grid-template-columns: 84px minmax(0,1fr);
   > label { color: var(--ink-editor-muted); white-space: nowrap; gap: 4px; }
   > label > .ink-v2-responsive-switcher { width: 16px; min-width: 16px; max-width: 16px; flex-basis: 16px; }
@@ -342,3 +318,96 @@ body:has([data-tab="copilot"].active) #copilotButton { color: var(--ink-editor-a
 .ink-form-picker-list strong { overflow: hidden; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .ink-form-picker-list span { font-size: 11px; font-weight: 400; color: var(--ink-editor-muted); }
 .ink-form-picker-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+
+// One flat list of sections, the way Framer and Figma lay out a properties panel: a title, the
+// properties in use, and a "+" for the rest.
+.ink-inspector-identity { padding: 12px 12px 10px; }
+.ink-inspector-head { display: flex; gap: 2px; align-items: center; }
+.ink-inspector-head > input { flex: 1; min-width: 0; }
+.ink-inspector-count { flex: none; padding: 1px 7px; border-radius: 99px; background: var(--ink-editor-accent-soft); color: var(--ink-editor-accent-bright); font-size: 10px; }
+.ink-inspector-tool, .ink-inspector-add, .ink-inspector-remove { display: grid; place-items: center; flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--ink-editor-muted); cursor: pointer; }
+.ink-inspector-tool svg, .ink-inspector-add svg, .ink-inspector-align svg { width: 14px; height: 14px; }
+.ink-inspector-tool:hover, .ink-inspector-add:hover { background: var(--ink-editor-hover); color: var(--ink-editor-text); }
+.ink-inspector-tool[aria-pressed="true"] { background: var(--ink-editor-accent-soft); color: var(--ink-editor-accent-bright); }
+.ink-inspector-states select { min-height: 24px; }
+.ink-v2-control-search[hidden] { display: none; }
+.ink-v2-control-search { margin: 8px 10px; }
+.ink-v2-control-section { padding-bottom: 6px; }
+.ink-v2-control-section:not([open]), .ink-v2-control-section.is-empty { padding-bottom: 0; }
+.ink-v2-control-section > summary { min-height: 38px; padding: 0 8px 0 12px; font-weight: 600; }
+.ink-v2-control-section.is-empty > summary { color: var(--ink-editor-muted); font-weight: 500; }
+.ink-v2-control-section.is-empty > summary:hover { color: var(--ink-editor-text); }
+.ink-v2-control-section > summary .ink-v2-section-chevron { width: 24px; text-align: center; }
+.ink-inspector-align { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin: 0 12px 6px; padding: 2px; border-radius: 6px; background: var(--ink-editor-surface); }
+.ink-inspector-align button { display: grid; place-items: center; height: 26px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--ink-editor-muted); cursor: pointer; }
+.ink-inspector-align button:hover:not(:disabled) { background: var(--ink-editor-hover); color: var(--ink-editor-text); }
+.ink-inspector-align button:disabled { opacity: .3; cursor: default; }
+// In the margin left of the name: always reachable, drawn when pointed at, on top of nothing.
+.ink-v2-control.is-optional { position: relative; }
+.ink-inspector-remove { position: absolute; top: 6px; left: 0; width: 11px; height: 24px; opacity: 0; }
+.ink-inspector-remove svg { width: 10px; height: 10px; }
+.ink-v2-control:hover .ink-inspector-remove, .ink-inspector-remove:focus-visible { opacity: 1; }
+.ink-inspector-remove:hover { color: #e8918c; }
+
+.ink-inspector-add-menu, .ink-layer-menu { position: fixed; z-index: 10002; display: flex; flex-direction: column; min-width: 190px; max-height: 70vh; overflow: auto; padding: 5px; border: 1px solid var(--ink-editor-border); border-radius: 9px; background: var(--ink-editor-panel); box-shadow: 0 10px 34px #0005; font: 12px/16px var(--ink-editor-font); color: var(--ink-editor-text); outline: 0; }
+.ink-layer-menu { width: 226px; max-height: calc(100vh - 16px); }
+.ink-inspector-add-menu button, .ink-layer-menu button { display: flex; flex: none; align-items: center; justify-content: space-between; min-height: 27px; padding: 0 9px; border: 0; border-radius: 5px; background: transparent; color: var(--ink-editor-text); font: inherit; text-align: left; cursor: pointer; }
+.ink-inspector-add-menu button:is(:hover, :focus), .ink-layer-menu button:is(:hover, :focus):not(:disabled) { outline: 0; background: var(--ink-editor-accent); color: #fff; }
+.ink-layer-menu button:disabled { color: var(--ink-editor-faint); opacity: .6; cursor: default; }
+.ink-layer-menu kbd { padding: 0; border: 0; background: transparent; color: var(--ink-editor-faint); font: inherit; font-size: 11px; }
+.ink-layer-menu button:is(:hover, :focus):not(:disabled) kbd { color: #fffc; }
+.ink-layer-menu hr { flex: none; height: 1px; margin: 4px 6px; border: 0; background: var(--ink-editor-border); opacity: 1; }
+.ink-finder-command { justify-content: space-between !important; }
+.ink-finder-command kbd { padding: 0; border: 0; background: transparent; color: var(--ink-editor-faint); font: inherit; }
+
+.ink-hotkeys-surface { width: min(1180px, calc(100vw - 32px)); }
+.ink-hotkeys-surface header small { flex: 1; margin-left: 10px; color: var(--ink-editor-faint); font-size: 11px; }
+.ink-hotkeys-surface { display: flex; flex-direction: column; max-height: calc(100vh - 48px); }
+// Four columns, each filled to the same height, so every group shows without sideways scrolling.
+.ink-hotkeys-groups { flex: 1; min-height: 0; padding: 16px 20px; overflow: hidden auto; }
+.ink-hotkeys-columns { columns: 4 230px; column-gap: 28px; }
+.ink-hotkeys-groups section { margin-bottom: 18px; }
+.ink-hotkeys-groups h3 { margin: 0 0 6px; color: var(--ink-editor-text); font-size: 11px; font-weight: 600; break-after: avoid; }
+.ink-hotkeys-groups dl { max-height: none; padding: 0; overflow: visible; }
+.ink-hotkeys-groups dl > div { padding: 3px 0; border: 0; break-inside: avoid; }
+.ink-hotkeys-groups dt { color: var(--ink-editor-muted); font-size: 11px; font-weight: 400; }
+
+// ⌘. clears everything but the design.
+.ink-ui-hidden { .ink-explorer, .builder-sidebar, .ink-canvas-toolbar { display: none !important; } }
+// Layer arrows were cut off by the panel edge.
+.ink-explorer-tree .ink-v2-navigator { padding-left: 6px; }
+.ink-v2-control.is-typography > :is(label, .ink-v2-control-label) { display: none; }
+.ink-v2-typography-essentials { display: grid; }
+.ink-v2-typography-essentials .ink-v2-control { padding-inline: 0; }
+.ink-v2-control select.is-inherited { color: var(--ink-editor-faint); }
+.ink-v2-control select.is-inherited option { color: var(--ink-editor-text); }
+
+// One look for every row: names in one size and colour, fields starting on one line.
+.ink-v2-control { padding-inline: 12px; }
+.ink-v2-control > label, .ink-v2-control > .ink-v2-control-label { color: var(--ink-editor-muted) !important; font-size: 11px !important; }
+.ink-v2-control:is([data-control-type="switch"],[data-control-type="switcher"]) { grid-template-columns: minmax(0,1fr) auto; }
+// Help sits under the field it explains, not between the name and the field.
+.ink-v2-control > .ink-v2-control-description { order: 1; }
+.ink-v2-section-chevron { display: grid; place-items: center; }
+.ink-v2-section-chevron svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ink-inspector-states select { padding-right: 22px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23888' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E"); background-position: right 6px center; background-size: 14px; background-repeat: no-repeat; }
+.ink-inspector-states-label { font-size: 11px; letter-spacing: 0; text-transform: none; }
+.ink-v2-repeater-fields :is(input, select, textarea) { background-color: var(--ink-editor-hover); }
+.ink-v2-icon-libs { gap: 2px; padding: 2px; border: 0; border-radius: 6px; background: var(--ink-editor-surface); }
+.ink-v2-icon-libs button { padding: 5px 4px; border: 0; border-radius: 4px; background: transparent; font: 400 11px/16px var(--ink-editor-font); letter-spacing: 0; text-transform: none; }
+.ink-v2-icon-libs button.is-active { background: var(--ink-editor-hover); color: var(--ink-editor-text); }
+.ink-v2-motion-group-control .ink-v2-easing-head { grid-template-columns: minmax(0, 1fr); }
+
+// Page tab: every block shares the panel's 12px margins, and "use site styles" is a quiet choice.
+.ink-v2-site-settings .ink-v2-control-note { margin: 0; padding: 0 12px 10px; }
+.ink-v2-site-settings .ink-v2-control-section > .ink-v2-action-button { width: calc(100% - 24px); margin: 0 12px 10px; }
+.ink-v2-site-settings .ink-v2-control-section:has(> .ink-v2-design-presets) > .ink-v2-action-button { border: 1px solid var(--ink-editor-border); background: transparent; color: var(--ink-editor-text); }
+.ink-v2-site-settings .ink-v2-design-presets { padding: 0 12px 12px; }
+.ink-v2-site-part-action small { font-size: 10px; }
+.ink-studio-empty kbd, .ink-explorer-footer kbd { opacity: 1; border: 0; color: var(--ink-editor-muted); font: 400 11px var(--ink-editor-font); }
+.ink-v2-responsive-bar strong { color: var(--ink-editor-text); }
+// The selected layer is highlighted across the panel, the way Figma and Framer draw it.
+.ink-explorer .ink-v2-navigator-row > button[data-ink-navigator-id] { min-width: 0; }
+.ink-page-overview-action > .material-symbols-rounded { width: 18px; text-align: center; }
+.ink-explorer-tree :is(.ink-v2-navigator, .ink-v2-navigator ul, .ink-v2-navigator-row) { width: 100%; }
+.ink-page-overview-action small { text-transform: none; }

@@ -31,7 +31,7 @@ const vectorAdvanced = [
     { tab: 'advanced', target: 'styles', section: 'Transform', name: 'translate', type: 'text', label: 'Translate', placeholder: '0px 0px', responsive: true },
     { tab: 'advanced', target: 'styles', section: 'Transform', name: 'rotate', type: 'size', label: 'Rotate', units: ['deg', 'turn'], responsive: true },
     { tab: 'advanced', target: 'styles', section: 'Transform', name: 'scale', type: 'number', label: 'Scale', responsive: true },
-    { tab: 'advanced', target: 'styles', section: 'Effects', name: 'opacity', type: 'slider', label: 'Opacity', min: 0, max: 1, step: 0.05, responsive: true },
+    { tab: 'advanced', target: 'styles', section: 'Effects', name: 'opacity', type: 'slider', label: 'Opacity', min: 0, max: 1, step: 0.05, scale: 100, suffix: '%', default: 1, responsive: true },
     { tab: 'advanced', target: 'styles', section: 'Effects', name: 'filter', type: 'css-filters', label: 'CSS filters' },
     { tab: 'advanced', target: 'settings', section: 'Motion', name: 'motion', type: 'motion', label: 'Animation', description: 'Native keyframes run in Preview and published pages; Design mode stays stable and editable.' },
     { tab: 'advanced', target: 'settings', section: 'Motion', name: 'motionGroup', type: 'motion-group', label: 'Motion group', description: 'Orchestrate this layer\'s children as one timeline: a shared trigger, a stagger between them, and for scroll groups the reference they scrub against.' },
@@ -252,7 +252,15 @@ export default function registerInkElements(registry) {
         acceptsChildren: true,
         defaults: { settings: {}, styles: { base: {} }, children: [] },
         controls: [...controls, { tab: 'style', target: 'styles', section: 'Layout', name: 'display', type: 'select', label: 'Display', options: ['block', 'flex', 'grid', 'inline', 'inline-flex'] }, ...spacing],
-        render: ({ domDocument }) => { const root = domDocument.createElement(tag); root.dataset.inkChildren = ''; return root; },
+        render: ({ domDocument }, node) => {
+            const root = domDocument.createElement(tag); root.dataset.inkChildren = '';
+            if (tag === 'form') {
+                const { action, method } = node.settings || {}; const url = String(action?.url ?? action ?? '').trim();
+                if (/^(https?:\/\/|\/|#|\?|mailto:)/i.test(url)) root.setAttribute('action', url);
+                if (['get', 'post'].includes(method)) root.setAttribute('method', method);
+            }
+            return root;
+        },
     });
     nativeContainer('picture', 'Responsive Picture', 'picture', 'Media');
     nativeContainer('form', 'Form', 'form', 'Form', [
@@ -312,7 +320,7 @@ export default function registerInkElements(registry) {
             { tab: 'content', section: 'Field', name: 'value', type: 'text', label: 'Value' },
             typographyControls, { tab: 'style', target: 'styles', section: 'Field', name: 'background', type: 'background', label: 'Background' }, { tab: 'style', target: 'styles', section: 'Field', name: 'border', type: 'border', label: 'Border' }, ...spacing,
         ],
-        render: ({ domDocument }, node) => { const root = domDocument.createElement('input'); root.type = node.settings.inputType || 'text'; root.name = node.settings.name || ''; root.placeholder = node.settings.placeholder || ''; root.value = node.settings.value || ''; return root; },
+        render: ({ domDocument }, node) => { const root = domDocument.createElement('input'); root.type = node.settings.inputType || 'text'; root.name = node.settings.name || ''; root.placeholder = node.settings.placeholder || ''; if (node.settings.value) root.setAttribute('value', node.settings.value); return root; },
     });
     register(registry, {
         type: 'textarea', title: 'Textarea', icon: 'notes', category: 'Form',
@@ -323,7 +331,7 @@ export default function registerInkElements(registry) {
             { tab: 'content', section: 'Field', name: 'text', type: 'textarea', label: 'Default value' },
             typographyControls, { tab: 'style', target: 'styles', section: 'Field', name: 'background', type: 'background', label: 'Background' }, { tab: 'style', target: 'styles', section: 'Field', name: 'border', type: 'border', label: 'Border' }, ...spacing,
         ],
-        render: ({ domDocument }, node) => { const root = domDocument.createElement('textarea'); root.name = node.settings.name || ''; root.placeholder = node.settings.placeholder || ''; root.value = node.settings.text || ''; return root; },
+        render: ({ domDocument }, node) => { const root = domDocument.createElement('textarea'); root.name = node.settings.name || ''; root.placeholder = node.settings.placeholder || ''; root.textContent = node.settings.text || ''; return root; },
     });
     register(registry, {
         type: 'label', title: 'Field Label', icon: 'label', category: 'Form',
@@ -338,7 +346,7 @@ export default function registerInkElements(registry) {
         defaults: { settings: { form_id: '', layout: 'stacked', button_text: '' }, styles: { base: {} } },
         controls: [
             { tab: 'content', section: 'Convert form', name: 'form_id', type: 'convert-form-picker', label: 'Form' },
-            { tab: 'content', section: 'Look', name: 'look', type: 'select', label: 'Style', options: [{ value: '', label: 'As designed in Convert' }, { value: 'page', label: 'Match this page' }], description: 'Matching uses this page’s font and the colours below, without the form’s own card.' },
+            { tab: 'content', section: 'Look', name: 'look', type: 'select', label: 'Style', options: [{ value: '', label: 'From Convert' }, { value: 'page', label: 'Match this page' }], description: 'Matching uses this page’s font and the colours below, without the form’s own card.' },
             { tab: 'content', section: 'Look', name: 'hideIntro', type: 'switcher', label: 'Hide the form’s title and text', condition: { look: 'page' } },
             { tab: 'content', section: 'Look', name: 'fieldColor', type: 'color', label: 'Field background', condition: { look: 'page' } },
             { tab: 'content', section: 'Look', name: 'fieldTextColor', type: 'color', label: 'Field text', condition: { look: 'page' } },

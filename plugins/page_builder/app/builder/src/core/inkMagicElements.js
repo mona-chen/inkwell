@@ -11,9 +11,9 @@ const files = [
 ];
 
 const notifications = [
-    { icon: '📜', title: 'New event', time: '2m ago', body: 'Magic UI' },
-    { icon: '💬', title: 'New message', time: '5m ago', body: 'Magic UI' },
-    { icon: '👤', title: 'User signed up', time: '10m ago', body: 'Magic UI' },
+    { icon: '📜', title: 'New event', time: '2m ago', body: 'Added to your calendar' },
+    { icon: '💬', title: 'New message', time: '5m ago', body: 'Someone replied' },
+    { icon: '👤', title: 'User signed up', time: '10m ago', body: 'Welcome aboard' },
 ];
 
 const commonAdvanced = [

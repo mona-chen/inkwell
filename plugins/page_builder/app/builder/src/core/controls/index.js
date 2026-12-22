@@ -5,6 +5,8 @@ import { SHADER_PRESETS, CUSTOM_SHADER_EXAMPLE, normalizeShader, validateCustomS
 // Each renderer uses only the panel context (setValue/currentValue/renderControl/
 // runtime) — no private PanelManager state.
 
+import { optionLabel } from '../optionLabels.js';
+import { sidesWithAuto } from '../cssValues.js';
 import { pickMedia, uploadMedia } from '../MediaPicker.js';
 import { tokenVariables, tokensFromPageSettings } from '../designTokens.js';
 import { RichTextAdapter } from '../RichTextAdapter.js';
@@ -23,7 +25,7 @@ import { clampValue, parseValueInput, scrubDelta, stepValue } from '../valueInpu
 import { EASING_PRESETS, SPRING_DEFAULTS, bezierPath, easingBox, easingCss, parseEasing, springSettleMs, springToBezier, validateEasing } from '../easing.js';
 import { TRACK_UNITS, parseTracks, serializeTracks, resizeTracks, tracksFromCount, trackText } from '../gridTracks.js';
 
-const labelFor = (option) => typeof option === 'object' ? option.label : String(option).replace(/-/g, ' ');
+const labelFor = optionLabel;
 const valueFor = (option) => typeof option === 'object' ? option.value : option;
 
 // Native inputs in custom controls must commit like the generic PanelManager inputs.
@@ -541,9 +543,15 @@ export function number(panel, control, node, value, row) {
 
 // A size always carries a unit, so "24" can become 24px, 24rem, or 24% — the author types the unit
 // they mean instead of hunting for the select.
+// "14vw" is a number and a unit however it was stored, so the unit beside it always agrees.
+const measured = (value, units = ['px']) => {
+    const match = typeof value === 'string' && value.trim().match(/^(-?\d*\.?\d+)([a-z%]*)$/i);
+    return match && units.includes(match[2]) ? { size: Number(match[1]), unit: match[2] } : value;
+};
+
 export function size(panel, control, node, value, row) {
     const field = numericField({
-        value, units: control.units || ['px'], defaultUnit: control.units?.[0] || 'px',
+        value: measured(value, control.units), units: control.units || ['px'], defaultUnit: control.units?.[0] || 'px',
         min: control.min ?? null, max: control.max ?? null, step: control.step ?? 1,
         ariaLabel: control.label || control.name, placeholder: control.placeholder || computedHint(panel, control, node),
         handle: row.querySelector(':scope > label'),
@@ -621,7 +629,7 @@ export function motion(panel, control, node, value, row) {
 
     const trigger = document.createElement('select'); Object.entries({ load: 'Page load', hover: 'Hover', enter: 'Section enters view', scroll: 'Section scroll progress' }).forEach(([name, label]) => trigger.add(new Option(label, name))); trigger.value = current.trigger || 'load';
     const iterations = document.createElement('input'); iterations.type = 'text'; iterations.value = current.iterations ?? 1; iterations.placeholder = '1 or infinite'; iterations.setAttribute('aria-label', 'Iterations');
-    const direction = document.createElement('select'); ['normal', 'reverse', 'alternate', 'alternate-reverse'].forEach((name) => direction.add(new Option(name, name))); direction.value = current.direction || 'normal'; direction.setAttribute('aria-label', 'Direction');
+    const direction = document.createElement('select'); ['normal', 'reverse', 'alternate', 'alternate-reverse'].forEach((name) => direction.add(new Option(labelFor(name), name))); direction.value = current.direction || 'normal'; direction.setAttribute('aria-label', 'Direction');
 
     // Authored state lives here, so every commit writes one coherent motion object and the easing
     // that reaches the page is always a string the stylesheet accepts.
@@ -939,12 +947,14 @@ const renderResizingFields = (panel, control, node) => {
         const current = panel.currentValue(c(property), node);
         const raw = current && typeof current === 'object' ? current.size : current;
         const currentUnit = current && typeof current === 'object' ? current.unit || 'px' : typeof current === 'string' && /%$/.test(current) ? '%' : 'px';
-        const inferred = sizingMode(raw, property, currentUnit);
+        // Nobody has set this size: show what it measures, and call it Auto rather than Fixed.
+        const unset = raw === '' || raw === undefined || raw === null || raw === 'auto'; const guess = sizingMode(raw, property, currentUnit);
+        const inferred = unset && guess === 'fixed' ? 'auto' : guess;
         const field = document.createElement('div'); field.className = 'ink-v2-resize-field';
         const prefix = document.createElement('span'); prefix.textContent = axis;
-        const number = document.createElement('input'); number.type = 'number'; number.value = ['fixed', 'relative'].includes(inferred) ? parseFloat(raw) || '' : ''; number.hidden = !['fixed', 'relative'].includes(inferred); number.setAttribute('aria-label', `${axis === 'W' ? 'Width' : 'Height'} value`);
+        const number = document.createElement('input'); number.type = 'number'; number.value = ['fixed', 'relative'].includes(inferred) ? parseFloat(raw) || '' : ''; number.hidden = !['fixed', 'relative', 'auto'].includes(inferred); if (inferred === 'auto') number.placeholder = String(Math.round(parseFloat(panel.computedValue(c(property), node)) || 0) || ''); number.setAttribute('aria-label', `${axis === 'W' ? 'Width' : 'Height'} value`);
         const unit = document.createElement('select'); (property === 'width' ? ['px', '%', 'vw', 'rem'] : ['px', '%', 'vh', 'rem']).forEach((name) => unit.add(new Option(name, name))); unit.value = currentUnit; unit.hidden = !['fixed', 'relative'].includes(inferred); unit.setAttribute('aria-label', `${axis === 'W' ? 'Width' : 'Height'} unit`);
-        const mode = document.createElement('button'); mode.type = 'button'; mode.textContent = inferred === 'fixed' ? 'Fixed' : inferred === 'relative' ? 'Relative' : inferred === 'fill' ? 'Fill' : 'Hug'; mode.title = `${axis === 'W' ? 'Width' : 'Height'} resizing`; mode.setAttribute('aria-label', mode.title);
+        const mode = document.createElement('button'); mode.type = 'button'; mode.textContent = inferred === 'auto' ? 'Auto' : inferred === 'fixed' ? 'Fixed' : inferred === 'relative' ? 'Relative' : inferred === 'fill' ? 'Fill' : 'Hug'; mode.title = `${axis === 'W' ? 'Width' : 'Height'} resizing`; mode.setAttribute('aria-label', mode.title);
         const menu = document.createElement('div'); menu.className = 'ink-v2-resize-menu'; menu.hidden = true;
         [['fixed', 'Fixed'], ['relative', 'Relative'], ['hug', 'Hug contents'], ['fill', 'Fill container']].forEach(([nextMode, label]) => {
             const option = document.createElement('button'); option.type = 'button'; option.dataset.mode = nextMode; option.classList.toggle('is-active', inferred === nextMode); option.innerHTML = `<span>${inferred === nextMode ? '✓' : ''}</span>${label}`;
@@ -1011,7 +1021,8 @@ export function positioning(panel, control, node, _value, row) {
         button.addEventListener('click', () => panel.setValue(c('position'), node, value)); modes.appendChild(button);
     });
     host.appendChild(modes);
-    if (current !== 'static') {
+    // Pins place a layer that has left the flow; an ordinary one only shows them if it has some.
+    if (activeMode !== 'flow' || ['top', 'right', 'bottom', 'left'].some((side) => { const pin = panel.currentValue(c(side), node); return pin !== '' && pin !== undefined && pin !== null; })) {
         const pins = document.createElement('div'); pins.className = 'ink-v2-position-pins';
         ['top', 'right', 'bottom', 'left'].forEach((side) => {
             const pinControl = c(side); const existing = panel.currentValue(pinControl, node); const raw = existing && typeof existing === 'object' ? existing.size : existing;
@@ -1035,23 +1046,39 @@ export function alignmentGap(panel, control, node, _value, row) {
     const gap = panel.currentValue(c('gap'), node); const gaps = gap && typeof gap === 'object' ? gap : { row: 0, column: 0, unit: 'px', linked: true };
     const paddingValue = panel.currentValue(c('padding'), node); const padding = paddingValue && typeof paddingValue === 'object' ? paddingValue : { top: 0, right: 0, bottom: 0, left: 0, unit: 'px', linked: false };
     const host = document.createElement('div'); host.className = `ink-v2-auto-layout is-${display === 'grid' ? 'grid' : display === 'block' ? 'free' : direction.startsWith('row') ? 'horizontal' : 'vertical'}`;
-    const sizingLabel = document.createElement('span'); sizingLabel.className = 'ink-v2-auto-layout-label'; sizingLabel.textContent = 'Resizing'; host.appendChild(sizingLabel);
-    host.appendChild(renderResizingFields(panel, control, node));
+    if (!control.hideSizing) {
+        const sizingLabel = document.createElement('span'); sizingLabel.className = 'ink-v2-auto-layout-label'; sizingLabel.textContent = 'Resizing'; host.appendChild(sizingLabel);
+        host.appendChild(renderResizingFields(panel, control, node));
+    }
     const top = document.createElement('div'); top.className = 'ink-v2-auto-layout-grid';
     const alignmentField = document.createElement('div'); alignmentField.className = 'ink-v2-auto-layout-field'; alignmentField.innerHTML = '<span>Alignment</span>';
     const alignment = document.createElement('div'); alignment.className = 'ink-v2-alignment-grid'; alignment.setAttribute('role', 'radiogroup'); alignment.setAttribute('aria-label', 'Content alignment');
     const normalize = (value) => value === 'flex-start' || value === 'start' ? 'start' : value === 'flex-end' || value === 'end' ? 'end' : value === 'center' ? 'center' : '';
-    const horizontalValue = (direction.startsWith('row') ? normalize(justify) : normalize(align)) || 'start';
-    const verticalValue = (direction.startsWith('row') ? normalize(align) : normalize(justify)) || 'start';
-    ['start', 'center', 'end'].forEach((vertical) => ['start', 'center', 'end'].forEach((horizontal) => {
-        const selected = horizontalValue === horizontal && verticalValue === vertical;
-        const button = document.createElement('button'); button.type = 'button'; button.title = `${vertical} ${horizontal}`; button.setAttribute('aria-label', `${vertical} ${horizontal}`); button.setAttribute('aria-pressed', selected ? 'true' : 'false'); button.classList.toggle('is-active', selected);
-        const mark = document.createElement('span'); mark.className = 'ink-v2-alignment-mark'; const markCount = selected ? (display === 'grid' ? 4 : 3) : 1; for (let index = 0; index < markCount; index += 1) mark.appendChild(document.createElement('i')); button.appendChild(mark);
-        button.addEventListener('click', () => {
-            const css = (value) => value === 'start' ? 'flex-start' : value === 'end' ? 'flex-end' : 'center';
+    const css = (value) => value === 'start' ? 'flex-start' : value === 'end' ? 'flex-end' : 'center';
+    const isRow = direction.startsWith('row'); const isGrid = display === 'grid';
+    const mainValue = normalize(justify) || 'start', crossValue = normalize(align) || 'start';
+    const spread = !isGrid && String(justify).startsWith('space-'); const stretched = !isGrid && ['stretch', 'normal', ''].includes(String(align));
+    alignment.classList.toggle('is-spread', spread);
+    const places = ['start', 'center', 'end'];
+    places.forEach((vertical, y) => places.forEach((horizontal, x) => {
+        const [main, cross] = isRow ? [horizontal, vertical] : [vertical, horizontal];
+        // Spread out, the layers take the whole line: one bar in each of its three cells.
+        const selected = cross === crossValue && (spread || main === mainValue);
+        const name = vertical === 'center' && horizontal === 'center' ? 'centre' : `${{ start: 'top', center: 'middle', end: 'bottom' }[vertical]} ${{ start: 'left', center: 'centre', end: 'right' }[horizontal]}`;
+        const button = document.createElement('button'); button.type = 'button'; button.setAttribute('role', 'radio'); button.setAttribute('aria-checked', String(selected)); button.classList.toggle('is-active', selected);
+        button.title = isGrid ? `Align ${name}` : `Align ${name}. Double-click to ${spread ? 'pack together' : 'spread out'}`; button.setAttribute('aria-label', `Align ${name}`);
+        // The mark is a small picture of the result: three layers of different lengths, lined up
+        // on the side this cell stands for (or all as long as the frame, when they stretch).
+        const mark = document.createElement('span'); mark.className = 'ink-v2-alignment-mark'; mark.style.setProperty('--ink-mark-align', css(cross));
+        const lengths = isGrid ? [4, 4, 4, 4] : selected && stretched ? [14, 14, 14] : [9, 14, 6];
+        (spread && selected ? [lengths[isRow ? x : y]] : lengths).forEach((length) => { const bar = document.createElement('i'); bar.style.setProperty('--ink-bar', `${length}px`); mark.appendChild(bar); });
+        button.appendChild(mark);
+        button.addEventListener('click', (event) => {
+            const flip = event.detail === 2 && !isGrid;
             panel.runtime.history.begin('Change content alignment');
-            panel.setValue(c(direction.startsWith('row') ? 'justify-content' : 'align-items'), node, css(horizontal));
-            panel.setValue(c(direction.startsWith('row') ? 'align-items' : 'justify-content'), node, css(vertical));
+            if (flip) panel.setValue(c('justify-content'), node, spread ? css(main) : 'space-between');
+            else if (!spread) panel.setValue(c('justify-content'), node, css(main));
+            panel.setValue(c('align-items'), node, css(cross));
             panel.runtime.history.commit();
         });
         alignment.appendChild(button);
@@ -1103,7 +1130,7 @@ export function dimensions(panel, control, node, value, row) {
         const sides = ['top', 'right', 'bottom', 'left']; const equal = sides.every((side) => (dimensions[side] || 0) === (dimensions.top || 0));
         number.value = equal ? dimensions.top || 0 : ''; number.placeholder = 'Mixed'; number.setAttribute('aria-label', 'Corner radius');
         const unit = document.createElement('select'); (control.units || ['px']).forEach((name) => unit.add(new Option(name, name))); unit.value = dimensions.unit || 'px'; unit.setAttribute('aria-label', 'Radius unit');
-        const individual = document.createElement('button'); individual.type = 'button'; individual.textContent = '⌗'; individual.title = 'Individual corners'; individual.setAttribute('aria-label', individual.title);
+        const individual = document.createElement('button'); individual.type = 'button'; individual.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V4.5a2 2 0 0 1 2-2H6M10 2.5h1.5a2 2 0 0 1 2 2V6M13.5 10v1.5a2 2 0 0 1-2 2H10M6 13.5H4.5a2 2 0 0 1-2-2V10"/></svg>'; individual.title = 'Individual corners'; individual.setAttribute('aria-label', individual.title);
         const fields = document.createElement('div'); fields.className = 'ink-v2-radius-corners'; fields.hidden = equal;
         const inputs = sides.map((side, index) => { const label = document.createElement('label'); label.textContent = ['Top left', 'Top right', 'Bottom right', 'Bottom left'][index]; const input = document.createElement('input'); input.type = 'number'; input.min = 0; input.value = dimensions[side] || 0; input.setAttribute('aria-label', label.textContent); label.appendChild(input); fields.appendChild(label); return input; });
         const commitAll = () => panel.setValue(control, node, { ...Object.fromEntries(sides.map((side) => [side, Math.max(0, Number(number.value) || 0)])), unit: unit.value, linked: true });
@@ -1114,11 +1141,12 @@ export function dimensions(panel, control, node, value, row) {
         wrapper.append(number, unit, individual, fields); row.appendChild(wrapper); return row;
     }
     const inputs = document.createElement('div'); inputs.className = 'ink-v2-dimensions';
+    const auto = sidesWithAuto(value); if (auto) Object.assign(dimensions, auto);
     let linked = dimensions.linked !== false;
     ['top', 'right', 'bottom', 'left'].forEach((side) => {
         const field = document.createElement('label'); field.innerHTML = `<span>${side[0].toUpperCase()}</span>`;
         // "—" marks a side the design leaves to the browser instead of an empty unknown field.
-        const input = document.createElement('input'); input.type = 'number'; input.value = dimensions[side] ?? ''; input.placeholder = '—';
+        const input = document.createElement('input'); input.type = 'number'; input.value = dimensions[side] === 'auto' ? '' : dimensions[side] ?? ''; input.placeholder = dimensions[side] === 'auto' ? 'auto' : '—'; input.setAttribute('aria-label', `${control.label || control.name} ${side}`);
         field.prepend(input); inputs.appendChild(field);
     });
     const unit = document.createElement('select'); unit.className = 'ink-v2-unit';
@@ -1128,6 +1156,9 @@ export function dimensions(panel, control, node, value, row) {
     const commit = (source) => {
         const sides = inputs.querySelectorAll('input');
         if (linked && source) sides.forEach((input) => { if (input !== source) input.value = source.value; });
+        // A side left on "auto" stays there: it is what keeps the layer centred.
+        const kept = [...sides].map((input) => (input.value === '' && input.placeholder === 'auto' ? 'auto' : `${Number(input.value) || 0}${unit.value}`));
+        if (kept.includes('auto')) { panel.setValue(control, node, kept.join(' ')); return; }
         panel.setValue(control, node, { top: Number(sides[0].value) || 0, right: Number(sides[1].value) || 0, bottom: Number(sides[2].value) || 0, left: Number(sides[3].value) || 0, unit: unit.value, linked });
     };
     inputs.querySelectorAll('input').forEach((input) => input.addEventListener('change', () => commit(input))); unit.addEventListener('change', () => commit()); link.addEventListener('click', () => { linked = !linked; link.classList.toggle('is-active', linked); if (linked) commit(inputs.querySelector('input')); });
@@ -1229,7 +1260,8 @@ function computedHint(panel, control, node) {
     const shown = panel.computedValue?.(control, node) || '';
     if (!shown || ['normal', 'auto', 'none', '0px'].includes(shown)) return '';
     const px = /^(-?\d+(?:\.\d+)?)px$/.exec(shown);
-    return px ? String(Math.round(Number(px[1]) * 100) / 100) : shown;
+    // Whole pixels for sizes, two decimals only where they matter (type).
+    return px ? String(Math.abs(px[1]) >= 40 ? Math.round(px[1]) : Math.round(Number(px[1]) * 100) / 100) : shown;
 }
 
 const THEME_COLOR_NAMES = [['accent', 'Accent'], ['text', 'Text'], ['muted', 'Muted'], ['bg', 'Background'], ['surface', 'Surface'], ['border', 'Border'], ['accent-contrast', 'On accent']];
@@ -1422,11 +1454,11 @@ export function imageDimensions(panel, control, node, value, row) {
 export function url(panel, control, node, value, row) {
     const link = value && typeof value === 'object' ? value : { url: value || '' };
     const wrapper = document.createElement('div'); wrapper.className = 'ink-v2-url';
-    const input = document.createElement('input'); input.type = 'url'; input.placeholder = 'https://'; input.value = link.url || '';
+    const input = document.createElement('input'); input.type = 'url'; input.placeholder = 'https://'; input.value = link.url === '#' ? '' : link.url || '';
     const options = document.createElement('details'); const summary = document.createElement('summary'); summary.textContent = '⚙'; options.appendChild(summary);
     [['isExternal', 'Open in new window'], ['nofollow', 'Add nofollow']].forEach(([name, text]) => { const label = document.createElement('label'); const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = !!link[name]; checkbox.dataset.urlOption = name; label.append(checkbox, text); options.appendChild(label); });
     const attributes = document.createElement('input'); attributes.type = 'text'; attributes.placeholder = 'key|value, key|value'; attributes.value = link.customAttributes || ''; attributes.dataset.urlAttributes = ''; options.appendChild(attributes);
-    const commit = () => { const next = { url: input.value, customAttributes: attributes.value }; options.querySelectorAll('[data-url-option]').forEach((checkbox) => { next[checkbox.dataset.urlOption] = checkbox.checked; }); panel.setValue(control, node, control.multiple || typeof value === 'object' ? next : next.url); };
+    const commit = () => { const next = { url: input.value || (link.url === '#' ? '#' : ''), customAttributes: attributes.value }; options.querySelectorAll('[data-url-option]').forEach((checkbox) => { next[checkbox.dataset.urlOption] = checkbox.checked; }); panel.setValue(control, node, control.multiple || typeof value === 'object' ? next : next.url); };
     commitOnFinish(input, commit); options.querySelectorAll('input').forEach((field) => commitOnFinish(field, commit)); wrapper.append(input, options); row.appendChild(wrapper); return row;
 }
 
@@ -1455,7 +1487,7 @@ export function icon(panel, control, node, value, row) {
         grid.appendChild(fragment);
     };
     libraries.forEach((library) => {
-        const tab = document.createElement('button'); tab.type = 'button'; tab.textContent = `${libraryTitle(library)} · ${iconCount(library)}`; tab.className = library === active ? 'is-active' : '';
+        const tab = document.createElement('button'); tab.type = 'button'; tab.textContent = libraryTitle(library).replace(/ Symbols$/i, ''); tab.title = `${iconCount(library)} icons`; tab.className = library === active ? 'is-active' : '';
         tab.addEventListener('click', () => { active = library; tabs.querySelectorAll('button').forEach((b) => b.classList.toggle('is-active', b === tab)); draw(); });
         tabs.appendChild(tab);
     });
@@ -1777,23 +1809,25 @@ export function shapeDivider(panel, control, node, value, row) {
 export function typography(panel, control, node, value, row) {
     const wrapper = document.createElement('div'); wrapper.className = 'ink-v2-background ink-v2-typography';
     const trigger = document.createElement('button'); trigger.type = 'button'; trigger.className = 'ink-v2-background-trigger'; trigger.setAttribute('aria-expanded', 'false');
-    trigger.innerHTML = '<span class="material-symbols-rounded">text_fields</span><span>Typography</span>';
+    trigger.innerHTML = '<span class="material-symbols-rounded">tune</span><span>More type settings</span>';
+    // What people change most is in plain sight; the rest folds away beneath it.
+    const essentials = document.createElement('div'); essentials.className = 'ink-v2-typography-essentials';
     const body = document.createElement('div'); body.className = 'ink-v2-background-body';
     const sub = (partial) => panel.renderControl({ tab: control.tab, target: control.target, section: control.section, ...partial }, node);
-    body.appendChild(sub({ name: 'font-family', type: 'font', label: 'Font family', options: ['inherit', 'system-ui, sans-serif', ...availableFonts(panel.runtime.document)] }));
-    body.appendChild(sub({ name: 'font-size', type: 'size', label: 'Size', units: ['px', 'rem', 'em', 'vw'], responsive: true }));
-    body.appendChild(sub({ name: 'font-weight', type: 'select', label: 'Weight', options: ['100', '200', '300', '400', '500', '600', '700', '800', '900'] }));
+    essentials.appendChild(sub({ name: 'font-family', type: 'font', label: 'Font', options: ['inherit', 'system-ui, sans-serif', ...availableFonts(panel.runtime.document)] }));
+    essentials.appendChild(sub({ name: 'font-size', type: 'size', label: 'Size', units: ['px', 'rem', 'em', 'vw'], responsive: true }));
+    essentials.appendChild(sub({ name: 'font-weight', type: 'select', label: 'Weight', options: ['100', '200', '300', '400', '500', '600', '700', '800', '900'] }));
     body.appendChild(sub({ name: 'font-style', type: 'select', label: 'Style', options: ['normal', 'italic', 'oblique'] }));
     body.appendChild(sub({ name: 'text-transform', type: 'select', label: 'Transform', options: ['none', 'uppercase', 'lowercase', 'capitalize'] }));
     body.appendChild(sub({ name: 'text-decoration', type: 'select', label: 'Decoration', options: ['none', 'underline', 'line-through', 'overline'] }));
-    body.appendChild(sub({ name: 'line-height', type: 'size', label: 'Line height', units: ['', 'px', 'em'], responsive: true }));
-    body.appendChild(sub({ name: 'letter-spacing', type: 'size', label: 'Letter spacing', units: ['px', 'em'], responsive: true }));
+    essentials.appendChild(sub({ name: 'line-height', type: 'size', label: 'Line', units: ['', 'px', 'em'], responsive: true }));
+    essentials.appendChild(sub({ name: 'letter-spacing', type: 'size', label: 'Letter', units: ['px', 'em'], responsive: true }));
     body.appendChild(sub({ name: 'text-wrap', type: 'choose', label: 'Wrapping', options: [{ value: 'wrap', label: 'Wrap' }, { value: 'balance', label: 'Balance' }, { value: 'pretty', label: 'Pretty' }, { value: 'nowrap', label: 'No wrap' }], responsive: true }));
-    body.appendChild(sub({ name: 'font-feature-settings', type: 'text', label: 'OpenType features', placeholder: '"liga" 1, "ss01" 1', description: 'Enable ligatures, stylistic sets, and other OpenType features.' }));
+    body.appendChild(sub({ name: 'font-feature-settings', type: 'text', label: 'OpenType', placeholder: '"liga" 1, "ss01" 1', description: 'Enable ligatures, stylistic sets, and other OpenType features.' }));
     body.appendChild(sub({ name: 'font-variation-settings', type: 'text', label: 'Variable axes', placeholder: '"wght" 650, "wdth" 90', description: 'Set axes exposed by a variable font.' }));
     const toggle = () => { const open = wrapper.classList.toggle('is-open'); trigger.setAttribute('aria-expanded', open ? 'true' : 'false'); };
     trigger.addEventListener('click', (event) => { event.preventDefault(); event.stopPropagation(); toggle(); });
-    wrapper.append(trigger, body); row.appendChild(wrapper); return row;
+    wrapper.append(trigger, body); row.classList.add('is-typography'); row.append(essentials, wrapper); return row;
 }
 
 export function structure(panel, control, node, value, row) {

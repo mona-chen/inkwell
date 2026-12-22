@@ -2,8 +2,21 @@ import BreakpointCanvasManager from './BreakpointCanvasManager.js';
 import CanvasChromeManager from './CanvasChromeManager.js';
 import PanelManager from './PanelManager.js';
 import { renderIcon } from './icons.js';
+import { editText, setOpacity } from './layerActions.js';
 
-const editable = (target) => target?.isContentEditable || target?.closest?.('input,textarea,select,[role="textbox"],.CodeMirror');
+const pixels = (size) => ({ size, unit: 'px' });
+const gap = (size) => ({ row: size, column: size, unit: 'px', linked: true });
+const cells = (runtime, count) => Array.from({ length: count }, () => {
+    const cell = runtime.create('frame'); Object.assign(cell.styles.desktop.base, { 'flex-grow': 1, 'min-height': pixels(80), 'background-color': '#ececec' }); return cell;
+});
+const DRAW_PRESETS = {
+    stack: () => ({ label: 'Stack', base: { display: 'flex', 'flex-direction': 'column', gap: gap(16) } }),
+    rectangle: () => ({ label: 'Rectangle', base: { 'background-color': '#d9d9d9' } }),
+    oval: () => ({ label: 'Oval', base: { 'background-color': '#d9d9d9', 'border-radius': { top: 50, right: 50, bottom: 50, left: 50, unit: '%', linked: true } } }),
+    rows: (runtime) => ({ label: 'Rows', base: { display: 'flex', 'flex-direction': 'column', gap: gap(16) }, children: cells(runtime, 2) }),
+    columns: (runtime) => ({ label: 'Columns', base: { display: 'flex', 'flex-direction': 'row', gap: gap(16) }, children: cells(runtime, 2) }),
+    grid: (runtime) => ({ label: 'Grid', base: { display: 'grid', 'grid-template-columns': 'repeat(2, minmax(0, 1fr))', gap: gap(16) }, children: cells(runtime, 4) }),
+};
 
 // Source-owned workspace coordination. Every design action goes through the live runtime;
 // navigation, zoom and panel state never become part of the page document.
@@ -15,7 +28,7 @@ export default class StudioManager {
         if (!host) return this;
         this.layers = new PanelManager({ runtime: this.runtime, container: host, role: 'navigator' }).mount();
         document.querySelectorAll('[data-explorer]').forEach((button) => button.addEventListener('click', () => this.openExplorer(button.dataset.explorer), { signal: this.abort.signal }));
-        document.querySelectorAll('[data-studio-insert]').forEach((button) => button.addEventListener('click', () => this.insert(button.dataset.studioInsert), { signal: this.abort.signal }));
+        document.querySelectorAll('[data-studio-insert]').forEach((button) => button.addEventListener('click', () => { const type = button.dataset.studioInsert; if (type === 'text') this.insertText(); else if (type === 'stack') this.draw('stack'); else this.insert(type); }, { signal: this.abort.signal }));
         document.querySelector('[data-action="studio-finder"]')?.addEventListener('click', () => this.builder.finder.show(), { signal: this.abort.signal });
         this.openExplorer(this.runtime.document.data.children.length ? 'layers' : 'insert');
         this.builder.breakpoints = new BreakpointCanvasManager(this.builder).mount();
@@ -115,29 +128,41 @@ export default class StudioManager {
         this.spaceHeld = false; this.builder.viewport.setPanMode(this.tool === 'hand');
     }
 
-    onKeyDown(event) {
-        if (editable(event.target) || event.defaultPrevented || this.builder.mode !== 'design' || !this.builder.finder.dialog.hidden || !this.builder.hotkeys.hidden) return false;
-        const command = event.metaKey || event.ctrlKey, key = event.key.toLowerCase();
-        if (command && key === 's') { event.preventDefault(); this.saveDraft(); return true; }
-        if (command || event.altKey) return false;
-        if (event.key.startsWith('Arrow') && this.nudge(event.key, event.shiftKey ? 10 : 1)) { event.preventDefault(); return true; }
-        let action;
-        if (event.code === 'Space') action = () => { this.spaceHeld = true; this.builder.viewport.setPanMode(true); };
-        else if (key === 'v' || key === 'escape') action = () => this.setTool('select');
-        else if (key === 'c') action = () => this.setTool('comment');
-        else if (key === 'h') action = () => this.setTool('hand');
-        else if (key === 'f') action = () => this.insert('frame');
-        else if (key === 't') action = () => this.insert('heading');
-        else if (key === 'i') action = () => this.builder.openPanelScreen('elements', { preserveSelection: true });
-        else if (event.shiftKey && (event.code === 'Digit1' || key === '!')) action = () => this.builder.viewport.fitScale();
-        else if (event.shiftKey && (event.code === 'Digit2' || key === '@')) action = () => this.builder.viewport.focusSelection();
-        else if (key === '0') action = () => this.builder.viewport.setScale(1);
-        else if (key === '+' || key === '=') action = () => this.builder.viewport.setScale(this.builder.viewport.scale * 1.2);
-        else if (key === '-') action = () => this.builder.viewport.setScale(this.builder.viewport.scale / 1.2);
-        if (!action) return false;
-        event.preventDefault(); if (!event.repeat) action();
-        return key !== 'escape';
+    // Keys that act while held or depend on what is selected; everything else is a command.
+    onKeyDown(event, key) {
+        const arrow = key.match(/^(shift\+)?arrow(left|right|up|down)$/);
+        if (arrow && this.nudge(event.key, arrow[1] ? 10 : 1)) { event.preventDefault(); return true; }
+        if (key === 'space') { event.preventDefault(); if (!event.repeat) { this.spaceHeld = true; this.builder.viewport.setPanMode(true); } return true; }
+        if (/^[0-9]$/.test(key)) {
+            event.preventDefault();
+            if (this.runtime.selection.selectedId) setOpacity(this.runtime, key === '0' ? 1 : Number(key) / 10);
+            else if (key === '0') this.builder.viewport.setScale(1);
+            return true;
+        }
+        return false;
     }
+
+    // Draw a shape or a ready-made layout: the same drag as Frame, already styled.
+    draw(preset) {
+        if (this.builder.mode !== 'design') return;
+        this.runtime.panel.insertionParentId = null;
+        this.runtime.events.emit('frame:draw', { parentId: null, preset: DRAW_PRESETS[preset](this.runtime) });
+    }
+
+    // T drops a text layer after the selection and puts the cursor in it.
+    insertText() {
+        this.insert('paragraph');
+        requestAnimationFrame(() => editText(this.runtime));
+    }
+
+    rename() {
+        const { selectedId } = this.runtime.selection; const node = this.runtime.document.get(selectedId); if (!node) return;
+        this.openExplorer('layers'); this.layers.revealNavigatorSelection(); this.layers.render();
+        const button = this.layers.container.querySelector(`[data-ink-navigator-id="${CSS.escape(selectedId)}"]`);
+        if (button) { button.scrollIntoView({ block: 'nearest' }); this.layers.renameNavigatorNode(node, button); }
+    }
+
+    collapseLayers() { this.layers.expandedNodes.clear(); this.layers.persistNavigatorExpansion(); this.layers.render(); }
 
     nudge(key, distance) {
         const horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
