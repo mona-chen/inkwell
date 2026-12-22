@@ -53,15 +53,19 @@ body.ink-builder-design .ink-imported-floating-chrome.is-container{border-color:
 body.ink-builder-design .ink-imported-floating-chrome>.ink-editor-toolbar{top:-24px;right:0;opacity:1;pointer-events:auto;background:var(--ink-editor-accent,#0099ff)}
 body.ink-builder-design .ink-imported-floating-chrome.is-container>.ink-editor-toolbar{left:50%;right:auto;padding-inline:8px;transform:translateX(-50%);background:#0099ff;color:#17191c;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%)}
 
-/* Empty canvas/container insertion surface — Elementor's full-width dashed area */
-body.ink-builder-design .ink-editor-empty,body.ink-builder-design .ink-editor-root-empty{position:relative;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;border:2px dashed #b7bcc7;background:rgba(255,255,255,.4);color:#a4afb7}
-body.ink-builder-design .ink-editor-root-empty{width:100%;max-width:1160px;min-height:180px;margin:24px auto;padding:40px 16px;border-radius:4px}
-body.ink-builder-design .ink-editor-empty{width:100%;min-height:100px;margin:2px;padding:20px 12px;border-radius:4px}
-body.ink-builder-design .ink-empty-actions{display:flex;gap:10px;align-items:center;justify-content:center}
-body.ink-builder-design .ink-empty-action{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:0;border-radius:50%;background:#54595f;color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:background .15s,transform .1s}
-body.ink-builder-design .ink-empty-action:hover{background:var(--ink-editor-accent,#0099ff);transform:scale(1.06)}
-body.ink-builder-design .ink-empty-action .material-symbols-rounded{font-size:22px}
-body.ink-builder-design .ink-empty-caption{font-size:13px;font-style:italic}
+/* Empty frame — a quiet tinted slot with one clear way to fill it, not a dashed drop zone */
+body.ink-builder-design .ink-editor-empty,body.ink-builder-design .ink-editor-root-empty{position:relative;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid rgba(124,92,255,.18);background:rgba(124,92,255,.035);color:#8a8f98;font-family:Inter,system-ui,sans-serif;transition:background .15s,border-color .15s}
+body.ink-builder-design .ink-editor-empty:hover,body.ink-builder-design .ink-editor-root-empty:hover{border-color:rgba(124,92,255,.45);background:rgba(124,92,255,.06)}
+body.ink-builder-design .ink-editor-root-empty{width:100%;max-width:1160px;min-height:220px;margin:32px auto;padding:40px 16px;border-radius:12px}
+body.ink-builder-design .ink-editor-empty{width:100%;min-height:72px;padding:14px 12px;border-radius:8px}
+body.ink-builder-design .ink-empty-actions{display:flex;gap:6px;align-items:center;justify-content:center}
+body.ink-builder-design .ink-empty-action{display:inline-flex;height:28px;gap:4px;align-items:center;justify-content:center;padding:0 10px 0 8px;border:1px solid rgba(17,24,39,.1);border-radius:999px;background:#fff;color:#374151;font:500 12px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(17,24,39,.06);transition:border-color .15s,color .15s,box-shadow .15s}
+body.ink-builder-design .ink-empty-action.is-primary{border-color:transparent;background:#7c5cff;color:#fff;box-shadow:0 1px 2px rgba(124,92,255,.3)}
+body.ink-builder-design .ink-empty-action:hover{border-color:rgba(124,92,255,.5);color:#5b3fe0;box-shadow:0 2px 6px rgba(17,24,39,.08)}
+body.ink-builder-design .ink-empty-action.is-primary:hover{background:#6a48f5;color:#fff}
+body.ink-builder-design .ink-empty-action .material-symbols-rounded{font-size:16px}
+body.ink-builder-design .ink-empty-caption{font-size:11px;line-height:1.4;color:#9aa0a8}
+body.ink-builder-design .ink-editor-empty .ink-empty-caption{display:none}
 
 /* Structure preset gallery — a wide visual state, not an overlapping popover */
 body.ink-builder-design .ink-empty-presets{display:flex;width:100%;max-width:650px;flex-direction:column;gap:14px}

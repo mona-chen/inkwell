@@ -594,12 +594,12 @@ export default class CanvasRenderer {
         const doc = this.root.ownerDocument;
         const view = doc.createElement('div'); view.className = root ? 'ink-editor-root-empty' : 'ink-editor-empty'; view.dataset.inkEditorOnly = ''; view.dataset.inkEmptyState = 'actions';
         const actions = doc.createElement('div'); actions.className = 'ink-empty-actions';
-        const add = doc.createElement('button'); add.type = 'button'; add.className = 'ink-empty-action is-primary'; add.dataset.emptyAction = 'add'; add.title = 'Add element'; add.setAttribute('aria-label', 'Add element'); add.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">add</span>';
+        const add = doc.createElement('button'); add.type = 'button'; add.className = 'ink-empty-action is-primary'; add.dataset.emptyAction = 'add'; add.title = 'Add element'; add.setAttribute('aria-label', 'Add element'); add.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">add</span><span>Add</span>';
         add.addEventListener('click', (event) => { event.preventDefault(); event.stopPropagation(); this.events.emit('element:action', { action: 'add', id: parentId }); });
-        const structure = doc.createElement('button'); structure.type = 'button'; structure.className = 'ink-empty-action'; structure.dataset.emptyAction = 'structure'; structure.title = 'Add container / structure'; structure.setAttribute('aria-label', 'Add container or structure'); structure.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">view_column</span>';
+        const structure = doc.createElement('button'); structure.type = 'button'; structure.className = 'ink-empty-action'; structure.dataset.emptyAction = 'structure'; structure.title = 'Add container / structure'; structure.setAttribute('aria-label', 'Add container or structure'); structure.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">view_column</span><span>Layout</span>';
         structure.addEventListener('click', (event) => { event.preventDefault(); event.stopPropagation(); const gallery = view.querySelector('.ink-empty-presets'); if (gallery) this.setState(gallery, 'presets'); });
         actions.append(add, structure);
-        const caption = doc.createElement('span'); caption.className = 'ink-empty-caption'; caption.textContent = 'Drag widgets here';
+        const caption = doc.createElement('span'); caption.className = 'ink-empty-caption'; caption.textContent = root ? 'Start with a section, or drop layers here' : 'Empty frame';
         view.append(actions, caption, this.presetGallery(parentId));
         return view;
     }
