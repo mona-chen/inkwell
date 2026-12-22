@@ -48,6 +48,20 @@ RSpec.describe "Funnels", type: :request do
       expect(funnel.steps.first.page.site).to eq(site)
     end
 
+    it "fills each step with a finished page, and links the pages in order" do
+      InstalledPlugin.find_or_create_by!(slug: "page_builder") { |plugin| plugin.name = "Page Builder" }.update!(active: true)
+      post "/plugins/funnels", params: { name: "Oil launch", template: "sales" }
+      sales, checkout, thanks = Funnels::Funnel.find_by!(name: "Oil launch").steps.map(&:page)
+      html = ->(page) { page.draft_content.first["data"]["html"] }
+
+      expect(html[sales]).to include(%(href="#{checkout.url}"), "Low Light")
+      # Paying happens elsewhere: the order page must never lead to "thank you" by itself.
+      expect(html[checkout]).to include("Pay $38")
+      expect(html[checkout]).not_to include(thanks.url)
+      expect(html[thanks]).to include("Your order is in")
+      expect([ sales, checkout, thanks ].map(&:content_blocks)).to all(be_empty)
+    end
+
     it "lists and shows funnels, and adds, moves and removes steps" do
       funnel = Funnels::Funnel.create!(site: site, name: "Webinar")
       get "/plugins/funnels?new=1"

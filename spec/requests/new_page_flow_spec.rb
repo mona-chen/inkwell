@@ -35,6 +35,20 @@ RSpec.describe "New page flow", type: :request do
     expect(response).to redirect_to("/builder/page/#{site.pages.find_by!(title: "Untitled page").id}")
   end
 
+  it "creates a designed page from a template, ready to edit" do
+    get "/admin/pages/new"
+    expect(response.body).to include("Ready-made designs", "/page_template_previews/guide.webp")
+
+    post "/admin/pages/start", params: { title: "Oil", template: "low-light" }
+    page = site.pages.find_by!(title: "Oil")
+    expect(response).to redirect_to("/builder/page/#{page.id}")
+    expect(page.draft_content.first["data"]["store"]["settings"]["title"]).to eq("Oil")
+    expect(page).to have_attributes(status: "draft", content_blocks: [])
+
+    expect { post "/admin/pages/start", params: { template: "nope" } }.not_to change(Page, :count)
+    expect(response).to redirect_to("/admin/pages/new")
+  end
+
   it "refuses an unknown starting point and keeps the text editor reachable" do
     expect { post "/admin/pages/start", params: { starter: "nope" } }.not_to change(Page, :count)
     expect(response).to redirect_to("/admin/pages/new")

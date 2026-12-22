@@ -51,8 +51,32 @@ export function formProblems(nodes, { status, forms } = state) {
 
 const COLOR = /^#[0-9a-f]{3,8}$/i;
 
+const SAMPLE_BLOCKS = [{ type: 'text', label: 'First name' }, { type: 'email', label: 'Email address' }, { type: 'submit', text: 'Send it to me' }];
+
+// "Match this page" previews with Convert's own class names, so the canvas and the live page are
+// drawn by the same rules. Before a form is chosen it shows sample fields, so the design still reads.
+function matchedPreview(domDocument, id, settings) {
+    const make = (tag, className, text) => { const element = domDocument.createElement(tag); element.className = className; if (text) element.textContent = text; return element; };
+    const form = convertForms.find(id);
+    const root = make('div', 'cv-form'); const content = make('div', 'cv-content'); root.append(content);
+    const hint = form ? (form.status === 'published' ? '' : 'Draft in Convert, hidden from visitors') : !id ? 'Sample fields. Choose your Convert form in the panel.' : state.status === 'ready' ? 'This form is no longer in Convert' : '';
+    if (hint) content.append(make('div', 'cv-block ink-form-hint', hint));
+    (form?.blocks || SAMPLE_BLOCKS).forEach((block) => {
+        const wrap = make('div', 'cv-block');
+        if (block.type === 'heading') wrap.append(make('h2', block.size || 'medium', block.text));
+        else if (block.type === 'submit') wrap.append(make('span', 'cv-submit', block.text || 'Submit'));
+        else if (block.type === 'consent') { const label = make('label', 'cv-consent'); label.append(make('span', 'ink-form-box'), make('span', '', block.text)); wrap.append(label); }
+        else if (block.label) { const label = make('label', ''); label.append(make('span', '', `${block.label}${block.required ? ' *' : ''}`), make('span', 'ink-form-field', block.placeholder || '\u00a0')); wrap.append(label); }
+        else if (block.text) wrap.append(make('p', '', block.text));
+        else return;
+        content.append(wrap);
+    });
+    return root;
+}
+
 // A likeness of the form for the canvas; the live one is drawn by Convert's own script.
-export function formPreview(domDocument, id) {
+export function formPreview(domDocument, id, settings = {}) {
+    if (settings.look === 'page') return matchedPreview(domDocument, id, settings);
     const make = (tag, css, text) => { const element = domDocument.createElement(tag); element.style.cssText = css; if (text) element.textContent = text; return element; };
     const form = convertForms.find(id);
     if (!form) {

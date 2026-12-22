@@ -4,10 +4,11 @@ module Admin
   # "New page": name it, pick a starting point, land in the Builder. One form, one click per
   # starter; the text editor stays available for plain written pages.
   class NewPagePage < ApplicationComponent
-    GROUPS = [ [ "campaign", "Campaigns" ], [ "site", "Your site" ] ].freeze
+    GROUPS = [ [ "campaign", "Simple layouts" ], [ "site", "Your site" ] ].freeze
 
-    def initialize(starters:, page: nil, text_editor: true)
+    def initialize(starters:, templates: [], page: nil, text_editor: true)
       @starters = starters
+      @templates = templates
       @page = page
       @text_editor = text_editor
     end
@@ -31,6 +32,9 @@ module Admin
           @starters.select { |starter| starter.group == "start" }.each { |starter| wide_choice(starter) }
           text_choice if @text_editor
         end
+
+        template_group("main", "Ready-made designs", "np-templates")
+        template_group("follow_up", "Pages that follow a sign-up or sale", "np-templates np-templates--small")
 
         GROUPS.each do |group, title|
           starters = @starters.select { |starter| starter.group == group }
@@ -57,6 +61,23 @@ module Admin
       a(href: new_admin_page_path(editor: "text"), class: "np-wide") do
         span(class: "np-wide__icon") { render Icon.new(:file_text, size: :sm) }
         span { strong { "Text page" }; small { "Just writing, like terms or a policy. Uses your theme." } }
+      end
+    end
+
+    def template_group(group, title, css)
+      templates = @templates.select { |template| template.group == group }
+      return if templates.empty?
+
+      section(class: "np-group", aria: { labelledby: "np-#{group}" }) do
+        h2(id: "np-#{group}") { title }
+        div(class: css) do
+          templates.each do |template|
+            button(type: "submit", name: "template", value: template.key, class: "np-card np-card--design") do
+              span(class: "np-shot", aria: { hidden: "true" }) { img(src: template.preview, alt: "", loading: "lazy", decoding: "async") }
+              span(class: "np-card__body") { strong { template.label }; small { template.description } }
+            end
+          end
+        end
       end
     end
 

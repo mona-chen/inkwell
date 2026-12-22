@@ -80,7 +80,7 @@ module Funnels
     end
 
     def new_funnel_dialog
-      render Dialog.new(id: "new-funnel-dialog", title: "New funnel", open: @creating, description: "Pick a starting shape. We create a draft page for each step; you can add, remove or reorder steps later.") do
+      render Dialog.new(id: "new-funnel-dialog", title: "New funnel", open: @creating, description: "Pick a design. Every step gets a finished draft page to make your own, and you can add, remove or reorder steps later.") do
         form_with(url: "/plugins/funnels", method: :post, class: "ink-dialog__form") do
           div(class: "ink-fields") do
             div(class: "ink-field") do
@@ -93,13 +93,17 @@ module Funnels
                 @templates.each_with_index do |(key, template), index|
                   label(class: "fnl-template") do
                     input(type: "radio", name: "template", value: key, checked: index.zero?)
+                    previews = template[:steps].filter_map { |(_name, _kind, design)| PageTemplates.find(design) }
+                    if previews.any?
+                      span(class: "fnl-template__shots", aria: { hidden: "true" }) { previews.each { |design| img(src: design.preview, alt: "", loading: "lazy") } }
+                    end
                     span(class: "fnl-template__body") do
                       strong { template[:label] }
                       span(class: "fnl-template__path") do
                         if template[:steps].empty?
                           plain "Add your own steps"
                         else
-                          template[:steps].each_with_index do |(name, _kind), i|
+                          template[:steps].each_with_index do |(name, _kind, _design), i|
                             span(class: "fnl-template__arrow") { "→" } if i.positive?
                             span(class: "fnl-chip") { name }
                           end

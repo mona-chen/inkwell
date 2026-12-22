@@ -23,6 +23,8 @@ module Admin
     end
 
     def start
+      return start_from_template if params[:template].present?
+
       starter = PageStarters.find(Current.site, params[:starter])
       return redirect_to(new_admin_page_path, alert: "Pick a starting point.") unless starter
 
@@ -107,9 +109,22 @@ module Admin
 
     private
 
+    def start_from_template
+      template = PageTemplates.find(params[:template])
+      return redirect_to(new_admin_page_path, alert: "Pick a starting point.") unless template
+
+      title = params[:title].to_s.strip.presence || template.label
+      @page = Current.site.pages.build(
+        title: title, author: current_user, status: "draft", template: "landing",
+        draft_content: PageTemplates.blocks(template, site: Current.site, title: title)
+      )
+      authorize @page, :create?
+      @page.save ? redirect_to(PageStarters.builder_path(@page)) : render_starters(status: :unprocessable_entity)
+    end
+
     def render_starters(status: :ok)
       render Admin::NewPagePage.new(
-        starters: PageStarters.all(Current.site), page: @page, text_editor: !Current.site.customer_tier?
+        starters: PageStarters.all(Current.site), templates: PageTemplates.all, page: @page, text_editor: !Current.site.customer_tier?
       ), status: status
     end
 

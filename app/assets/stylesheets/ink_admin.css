@@ -520,6 +520,8 @@ html[data-admin] [data-ink="app-navigation"] > div:last-child { border-top-color
 .fnl-template:hover { background: var(--ink-surface-subtle); }
 .fnl-template:has(input:checked) { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 7%, transparent); }
 .fnl-template input { margin-top: 3px; accent-color: var(--primary); }
+.fnl-template__shots { display: flex; flex: none; order: 2; gap: 4px; margin-left: auto; }
+.fnl-template__shots img { width: 44px; height: 58px; object-fit: cover; object-position: top; border-radius: 4px; box-shadow: 0 0 0 1px var(--border); }
 .fnl-template__body { display: grid; gap: 6px; }
 .fnl-template__body strong { font-size: 13.5px; font-weight: 600; }
 .fnl-template__path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; color: var(--muted-foreground); }
@@ -580,6 +582,14 @@ html[data-admin] [data-ink="app-navigation"] > div:last-child { border-top-color
 .np-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 14px; }
 .np-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color 140ms var(--ink-ease); }
 .np-card__body { padding: 12px 14px 14px; }
+.np-templates { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+.np-templates--small { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+/* The top of the page; pointing at it scrolls through the rest. */
+.np-shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; container-type: size; border-bottom: 1px solid var(--border); background: var(--ink-surface-subtle); }
+.np-shot img { display: block; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: top; transition: transform 700ms var(--ink-ease); }
+@media (prefers-reduced-motion: no-preference) {
+  .np-card--design:is(:hover, :focus-visible) .np-shot img { transform: translateY(calc(-100% + 100cqh)); transition-duration: 3.2s; transition-timing-function: cubic-bezier(.4, 0, .3, 1); }
+}
 .np-thumb { display: block; height: 168px; overflow: hidden; padding: 16px 18px 0; border-bottom: 1px solid var(--border); background: var(--ink-surface-subtle); }
 .np-sheet { display: flex; flex-direction: column; gap: 11px; height: 220px; padding: 11px 12px; border-radius: 7px 7px 0 0; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 10px 24px -14px rgb(0 0 0 / 0.35); transition: transform 260ms var(--ink-ease); }
 @media (prefers-reduced-motion: no-preference) { .np-card:hover .np-sheet { transform: translateY(-14px); } }

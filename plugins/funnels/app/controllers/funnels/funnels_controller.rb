@@ -1,9 +1,9 @@
 module Funnels
   class FunnelsController < Admin::BaseController
     TEMPLATES = {
-      "lead" => { label: "Lead capture", steps: [["Landing page", "optin"], ["Thank you", "thank_you"]] },
-      "webinar" => { label: "Webinar or event", steps: [["Registration", "optin"], ["Confirmation", "thank_you"]] },
-      "sales" => { label: "Sales", steps: [["Sales page", "sales"], ["Checkout", "checkout"], ["Thank you", "thank_you"]] },
+      "lead" => { label: "Free guide", steps: [["Landing page", "optin", "guide"], ["Thank you", "thank_you", "guide-thanks"]] },
+      "webinar" => { label: "Webinar or event", steps: [["Registration", "optin", "ten-talks"], ["Confirmation", "thank_you", "ten-talks-thanks"]] },
+      "sales" => { label: "Product sale", steps: [["Sales page", "sales", "low-light"], ["Checkout", "checkout", "low-light-checkout"], ["Thank you", "thank_you", "low-light-thanks"]] },
       "blank" => { label: "Start empty", steps: [] }
     }.freeze
 
@@ -23,12 +23,14 @@ module Funnels
       funnel = Funnels::Funnel.new(site: Current.site, name: params[:name].to_s.strip.presence || template[:label])
       Funnels::Funnel.transaction do
         funnel.save!
-        template[:steps].each do |(name, kind)|
-          page = Current.site.pages.create!(title: "#{funnel.name} · #{name}", author: current_user, template: "default", status: "draft")
+        pages = template[:steps].map do |(name, kind, _design)|
+          page = Current.site.pages.create!(title: "#{funnel.name} · #{name}", author: current_user, template: "landing", status: "draft")
           funnel.steps.create!(name: name, kind: kind, page: page)
+          page
         end
+        design_pages(pages, template[:steps])
       end
-      redirect_to "/plugins/funnels/#{funnel.id}", notice: template[:steps].any? ? "Funnel created with #{template[:steps].size} draft pages. Design each step, then go live." : "Funnel created."
+      redirect_to "/plugins/funnels/#{funnel.id}", notice: template[:steps].any? ? "Funnel created with #{template[:steps].size} draft pages. Make them yours, then go live." : "Funnel created."
     rescue ActiveRecord::RecordInvalid => error
       redirect_to "/plugins/funnels", alert: "Couldn't create the funnel: #{error.record.errors.full_messages.to_sentence}"
     end
@@ -55,6 +57,16 @@ module Funnels
     end
 
     private
+
+    # Each page arrives in the funnel's design, with its "next" buttons leading to the step after it.
+    def design_pages(pages, steps)
+      pages.each_with_index do |page, index|
+        design = PageTemplates.find(steps[index][2])
+        next unless design
+
+        page.update!(draft_content: PageTemplates.blocks(design, site: Current.site, title: page.title, next_url: pages[index + 1]&.url))
+      end
+    end
 
     def set_funnel
       @funnel = Funnels::Funnel.where(site_id: Current.site.id).find(params[:id])

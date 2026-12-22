@@ -23,6 +23,9 @@ class PageStarters
 
   def self.find(site, key) = all(site).find { |starter| starter.key == key.to_s }
 
+  # Whether this site has forms to put on a page (Convert adds the "lead" starter when it does).
+  def self.collects_signups?(site) = find(site, "lead").present?
+
   # Starters are composed by the Builder, so without it "New page" stays the text editor.
   def self.available? = InstalledPlugin.exists?(slug: "page_builder", active: true)
 

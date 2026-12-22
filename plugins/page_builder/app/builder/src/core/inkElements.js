@@ -338,6 +338,14 @@ export default function registerInkElements(registry) {
         defaults: { settings: { form_id: '', layout: 'stacked', button_text: '' }, styles: { base: {} } },
         controls: [
             { tab: 'content', section: 'Convert form', name: 'form_id', type: 'convert-form-picker', label: 'Form' },
+            { tab: 'content', section: 'Look', name: 'look', type: 'select', label: 'Style', options: [{ value: '', label: 'As designed in Convert' }, { value: 'page', label: 'Match this page' }], description: 'Matching uses this page’s font and the colours below, without the form’s own card.' },
+            { tab: 'content', section: 'Look', name: 'hideIntro', type: 'switcher', label: 'Hide the form’s title and text', condition: { look: 'page' } },
+            { tab: 'content', section: 'Look', name: 'fieldColor', type: 'color', label: 'Field background', condition: { look: 'page' } },
+            { tab: 'content', section: 'Look', name: 'fieldTextColor', type: 'color', label: 'Field text', condition: { look: 'page' } },
+            { tab: 'content', section: 'Look', name: 'fieldBorderColor', type: 'color', label: 'Field border', condition: { look: 'page' } },
+            { tab: 'content', section: 'Look', name: 'buttonColor', type: 'color', label: 'Button', condition: { look: 'page' } },
+            { tab: 'content', section: 'Look', name: 'buttonTextColor', type: 'color', label: 'Button text', condition: { look: 'page' } },
+            { tab: 'content', section: 'Look', name: 'fieldRadius', type: 'number', label: 'Corner radius', min: 0, max: 40, condition: { look: 'page' } },
             ...spacing,
         ],
         render: ({ domDocument }, node) => {
@@ -349,10 +357,19 @@ export default function registerInkElements(registry) {
             root.dataset.convertUrl = clientConfig.url || '';
             root.dataset.convertLayout = layout;
             if (settings.button_text) root.dataset.convertButtonText = settings.button_text;
+            // "Match this page" keeps the form's fields and wording but draws them with the page's own type
+            // and colours. Convert's script sets its colours inline, so the canvas stylesheet overrides them.
+            if (settings.look === 'page') {
+                root.classList.add('is-matched');
+                if (settings.hideIntro) root.classList.add('is-fields-only');
+                Object.entries({ field: settings.fieldColor, 'field-text': settings.fieldTextColor, 'field-border': settings.fieldBorderColor, button: settings.buttonColor, 'button-text': settings.buttonTextColor }).forEach(([name, value]) => { if (value) root.style.setProperty(`--ink-form-${name}`, String(value)); });
+                const radius = Number.parseFloat(settings.fieldRadius);
+                if (Number.isFinite(radius)) root.style.setProperty('--ink-form-radius', `${Math.min(40, Math.max(0, radius))}px`);
+            }
             const preview = make(domDocument, 'div', 'ink-el-convert-form-preview');
             preview.dataset.inkEditorOnly = '';
             preview.setAttribute('aria-hidden', 'true');
-            preview.appendChild(formPreview(domDocument, String(settings.form_id || '').trim()));
+            preview.appendChild(formPreview(domDocument, String(settings.form_id || '').trim(), settings));
             root.appendChild(preview);
             return root;
         },

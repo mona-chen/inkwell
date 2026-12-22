@@ -23688,9 +23688,52 @@ function formProblems(nodes) {
   });
 }
 var COLOR = /^#[0-9a-f]{3,8}$/i;
+var SAMPLE_BLOCKS = [{
+  type: 'text',
+  label: 'First name'
+}, {
+  type: 'email',
+  label: 'Email address'
+}, {
+  type: 'submit',
+  text: 'Send it to me'
+}];
+
+// "Match this page" previews with Convert's own class names, so the canvas and the live page are
+// drawn by the same rules. Before a form is chosen it shows sample fields, so the design still reads.
+function matchedPreview(domDocument, id, settings) {
+  var make = function make(tag, className, text) {
+    var element = domDocument.createElement(tag);
+    element.className = className;
+    if (text) element.textContent = text;
+    return element;
+  };
+  var form = convertForms.find(id);
+  var root = make('div', 'cv-form');
+  var content = make('div', 'cv-content');
+  root.append(content);
+  var hint = form ? form.status === 'published' ? '' : 'Draft in Convert, hidden from visitors' : !id ? 'Sample fields. Choose your Convert form in the panel.' : state.status === 'ready' ? 'This form is no longer in Convert' : '';
+  if (hint) content.append(make('div', 'cv-block ink-form-hint', hint));
+  ((form === null || form === void 0 ? void 0 : form.blocks) || SAMPLE_BLOCKS).forEach(function (block) {
+    var wrap = make('div', 'cv-block');
+    if (block.type === 'heading') wrap.append(make('h2', block.size || 'medium', block.text));else if (block.type === 'submit') wrap.append(make('span', 'cv-submit', block.text || 'Submit'));else if (block.type === 'consent') {
+      var label = make('label', 'cv-consent');
+      label.append(make('span', 'ink-form-box'), make('span', '', block.text));
+      wrap.append(label);
+    } else if (block.label) {
+      var _label = make('label', '');
+      _label.append(make('span', '', "".concat(block.label).concat(block.required ? ' *' : '')), make('span', 'ink-form-field', block.placeholder || "\xA0"));
+      wrap.append(_label);
+    } else if (block.text) wrap.append(make('p', '', block.text));else return;
+    content.append(wrap);
+  });
+  return root;
+}
 
 // A likeness of the form for the canvas; the live one is drawn by Convert's own script.
 function formPreview(domDocument, id) {
+  var settings = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+  if (settings.look === 'page') return matchedPreview(domDocument, id, settings);
   var make = function make(tag, css, text) {
     var element = domDocument.createElement(tag);
     element.style.cssText = css;
@@ -24820,7 +24863,10 @@ var COMPONENT_CSS = ".ink-canvas-root .ink-arch-price-yearly{display:none}\n.ink
 // Specificity is deliberate. `.ink-canvas-root :where(...)` is one class: it outranks the canvas
 // defaults (one class, earlier stylesheet) and always loses to the compiler's per-element rules
 // (`.ink-canvas-root .ink-el-<id>`, two classes), so an authored value is never overridden.
-var BASE_CSS = ".ink-canvas-root :where(.ink-el-heading){margin:0;color:var(--ink-t-text);font-family:var(--ink-t-heading-font);font-weight:var(--ink-t-heading-weight);line-height:1.15;letter-spacing:var(--ink-t-heading-tracking);text-wrap:balance}\n.ink-canvas-root :where(h1.ink-el-heading){font-size:var(--ink-t-h1)}\n.ink-canvas-root :where(h2.ink-el-heading){font-size:var(--ink-t-h2)}\n.ink-canvas-root :where(h3.ink-el-heading){font-size:var(--ink-t-h3)}\n.ink-canvas-root :where(h4.ink-el-heading){font-size:var(--ink-t-h4)}\n.ink-canvas-root :where(h5.ink-el-heading){font-size:var(--ink-t-h5)}\n.ink-canvas-root :where(h6.ink-el-heading){font-size:var(--ink-t-small)}\n.ink-canvas-root :where(.ink-el-paragraph){margin:0;color:var(--ink-t-text);font-family:var(--ink-t-font);font-size:var(--ink-t-base);line-height:var(--ink-t-line);max-width:var(--ink-t-text-width)}\n.ink-canvas-root :where(.ink-el-link){color:inherit;text-decoration:none}\n.ink-canvas-root :where(.ink-el-link):hover{color:var(--ink-t-accent)}";
+//
+// Text inherits its colour, and the root sets the palette's: a dark section only has to set its own
+// text colour once for everything inside it to follow.
+var BASE_CSS = ".ink-canvas-root{color:var(--ink-t-text);font-family:var(--ink-t-font)}\n.ink-canvas-root :where(.ink-el-heading){margin:0;color:inherit;font-family:var(--ink-t-heading-font);font-weight:var(--ink-t-heading-weight);line-height:1.15;letter-spacing:var(--ink-t-heading-tracking);text-wrap:balance}\n.ink-canvas-root :where(h1.ink-el-heading){font-size:var(--ink-t-h1)}\n.ink-canvas-root :where(h2.ink-el-heading){font-size:var(--ink-t-h2)}\n.ink-canvas-root :where(h3.ink-el-heading){font-size:var(--ink-t-h3)}\n.ink-canvas-root :where(h4.ink-el-heading){font-size:var(--ink-t-h4)}\n.ink-canvas-root :where(h5.ink-el-heading){font-size:var(--ink-t-h5)}\n.ink-canvas-root :where(h6.ink-el-heading){font-size:var(--ink-t-small)}\n.ink-canvas-root :where(.ink-el-paragraph){margin:0;color:inherit;font-family:var(--ink-t-font);font-size:var(--ink-t-base);line-height:var(--ink-t-line);max-width:var(--ink-t-text-width)}\n.ink-canvas-root :where(.ink-el-link){color:inherit;text-decoration:none}\n.ink-canvas-root :where(.ink-el-link):hover{color:var(--ink-t-accent)}";
 
 // The rules that CONSUME the token variables: archetype vocabulary, section rhythm, component
 // states, and the base layer above.
@@ -26252,6 +26298,84 @@ var GOOGLE_FONTS = [{
   label: 'Cormorant Garamond',
   weights: '300;400;500;600;700',
   italic: true
+}, {
+  value: 'Anton',
+  label: 'Anton',
+  weights: '400'
+}, {
+  value: 'Archivo',
+  label: 'Archivo',
+  weights: '400;500;600;700;800;900'
+}, {
+  value: 'Archivo Narrow',
+  label: 'Archivo Narrow',
+  weights: '400;500;600;700'
+}, {
+  value: 'Barlow Condensed',
+  label: 'Barlow Condensed',
+  weights: '400;500;600;700;800;900',
+  italic: true
+}, {
+  value: 'Big Shoulders Display',
+  label: 'Big Shoulders Display',
+  weights: '400;600;700;800;900'
+}, {
+  value: 'Bricolage Grotesque',
+  label: 'Bricolage Grotesque',
+  weights: '300;400;500;600;700;800'
+}, {
+  value: 'Familjen Grotesk',
+  label: 'Familjen Grotesk',
+  weights: '400;500;600;700',
+  italic: true
+}, {
+  value: 'Figtree',
+  label: 'Figtree',
+  weights: '300;400;500;600;700;800',
+  italic: true
+}, {
+  value: 'Gloock',
+  label: 'Gloock',
+  weights: '400'
+}, {
+  value: 'Hanken Grotesk',
+  label: 'Hanken Grotesk',
+  weights: '300;400;500;600;700;800',
+  italic: true
+}, {
+  value: 'Manrope',
+  label: 'Manrope',
+  weights: '300;400;500;600;700;800'
+}, {
+  value: 'Outfit',
+  label: 'Outfit',
+  weights: '300;400;500;600;700;800'
+}, {
+  value: 'Plus Jakarta Sans',
+  label: 'Plus Jakarta Sans',
+  weights: '300;400;500;600;700;800',
+  italic: true
+}, {
+  value: 'Schibsted Grotesk',
+  label: 'Schibsted Grotesk',
+  weights: '400;500;600;700;800;900',
+  italic: true
+}, {
+  value: 'Sora',
+  label: 'Sora',
+  weights: '300;400;500;600;700;800'
+}, {
+  value: 'Syne',
+  label: 'Syne',
+  weights: '400;500;600;700;800'
+}, {
+  value: 'Unbounded',
+  label: 'Unbounded',
+  weights: '300;400;500;600;700;800'
+}, {
+  value: 'Young Serif',
+  label: 'Young Serif',
+  weights: '400'
 }, {
   value: 'JetBrains Mono',
   label: 'JetBrains Mono (Mono)',
@@ -28248,6 +28372,85 @@ function registerInkElements(registry) {
       name: 'form_id',
       type: 'convert-form-picker',
       label: 'Form'
+    }, {
+      tab: 'content',
+      section: 'Look',
+      name: 'look',
+      type: 'select',
+      label: 'Style',
+      options: [{
+        value: '',
+        label: 'As designed in Convert'
+      }, {
+        value: 'page',
+        label: 'Match this page'
+      }],
+      description: 'Matching uses this page’s font and the colours below, without the form’s own card.'
+    }, {
+      tab: 'content',
+      section: 'Look',
+      name: 'hideIntro',
+      type: 'switcher',
+      label: 'Hide the form’s title and text',
+      condition: {
+        look: 'page'
+      }
+    }, {
+      tab: 'content',
+      section: 'Look',
+      name: 'fieldColor',
+      type: 'color',
+      label: 'Field background',
+      condition: {
+        look: 'page'
+      }
+    }, {
+      tab: 'content',
+      section: 'Look',
+      name: 'fieldTextColor',
+      type: 'color',
+      label: 'Field text',
+      condition: {
+        look: 'page'
+      }
+    }, {
+      tab: 'content',
+      section: 'Look',
+      name: 'fieldBorderColor',
+      type: 'color',
+      label: 'Field border',
+      condition: {
+        look: 'page'
+      }
+    }, {
+      tab: 'content',
+      section: 'Look',
+      name: 'buttonColor',
+      type: 'color',
+      label: 'Button',
+      condition: {
+        look: 'page'
+      }
+    }, {
+      tab: 'content',
+      section: 'Look',
+      name: 'buttonTextColor',
+      type: 'color',
+      label: 'Button text',
+      condition: {
+        look: 'page'
+      }
+    }, {
+      tab: 'content',
+      section: 'Look',
+      name: 'fieldRadius',
+      type: 'number',
+      label: 'Corner radius',
+      min: 0,
+      max: 40,
+      condition: {
+        look: 'page'
+      }
     }].concat(spacing),
     render: function render(_ref22, node) {
       var domDocument = _ref22.domDocument;
@@ -28259,10 +28462,30 @@ function registerInkElements(registry) {
       root.dataset.convertUrl = clientConfig.url || '';
       root.dataset.convertLayout = layout;
       if (settings.button_text) root.dataset.convertButtonText = settings.button_text;
+      // "Match this page" keeps the form's fields and wording but draws them with the page's own type
+      // and colours. Convert's script sets its colours inline, so the canvas stylesheet overrides them.
+      if (settings.look === 'page') {
+        root.classList.add('is-matched');
+        if (settings.hideIntro) root.classList.add('is-fields-only');
+        Object.entries({
+          field: settings.fieldColor,
+          'field-text': settings.fieldTextColor,
+          'field-border': settings.fieldBorderColor,
+          button: settings.buttonColor,
+          'button-text': settings.buttonTextColor
+        }).forEach(function (_ref23) {
+          var _ref24 = _slicedToArray(_ref23, 2),
+            name = _ref24[0],
+            value = _ref24[1];
+          if (value) root.style.setProperty("--ink-form-".concat(name), String(value));
+        });
+        var radius = Number.parseFloat(settings.fieldRadius);
+        if (Number.isFinite(radius)) root.style.setProperty('--ink-form-radius', "".concat(Math.min(40, Math.max(0, radius)), "px"));
+      }
       var preview = make(domDocument, 'div', 'ink-el-convert-form-preview');
       preview.dataset.inkEditorOnly = '';
       preview.setAttribute('aria-hidden', 'true');
-      preview.appendChild((0,_convertForms_js__WEBPACK_IMPORTED_MODULE_0__.formPreview)(domDocument, String(settings.form_id || '').trim()));
+      preview.appendChild((0,_convertForms_js__WEBPACK_IMPORTED_MODULE_0__.formPreview)(domDocument, String(settings.form_id || '').trim(), settings));
       root.appendChild(preview);
       return root;
     }
@@ -28322,13 +28545,13 @@ function registerInkElements(registry) {
         type: 'color',
         label: 'Stroke'
       }], spacing, vectorAdvanced),
-      render: function render(_ref23, node) {
-        var domDocument = _ref23.domDocument;
+      render: function render(_ref25, node) {
+        var domDocument = _ref25.domDocument;
         var root = domDocument.createElementNS('http://www.w3.org/2000/svg', tag);
-        Object.entries(node.settings || {}).forEach(function (_ref24) {
-          var _ref25 = _slicedToArray(_ref24, 2),
-            name = _ref25[0],
-            value = _ref25[1];
+        Object.entries(node.settings || {}).forEach(function (_ref26) {
+          var _ref27 = _slicedToArray(_ref26, 2),
+            name = _ref27[0],
+            value = _ref27[1];
           if (!['cssClasses', 'cssId', 'markup'].includes(name) && value !== '' && value != null) root.setAttribute(name, String(value));
         });
         if (tag === 'svg') appendSafeSvgMarkup(domDocument, root, node.settings.markup);
@@ -28628,8 +28851,8 @@ function registerInkElements(registry) {
       type: 'box-shadow',
       label: 'Box shadow'
     }].concat(spacing),
-    render: function render(_ref26, node) {
-      var domDocument = _ref26.domDocument;
+    render: function render(_ref28, node) {
+      var domDocument = _ref28.domDocument;
       var requested = String(node.settings.tag || 'div').toLowerCase();
       var tag = /^[a-z][a-z0-9-]*$/.test(requested) && !['html', 'head', 'body', 'script', 'style', 'link', 'meta', 'base'].includes(requested) ? requested : 'div';
       var namespace = String(node.settings.namespace || 'http://www.w3.org/1999/xhtml');
@@ -28642,10 +28865,10 @@ function registerInkElements(registry) {
           attributes = {};
         }
       }
-      Object.entries(attributes || {}).forEach(function (_ref27) {
-        var _ref28 = _slicedToArray(_ref27, 2),
-          name = _ref28[0],
-          value = _ref28[1];
+      Object.entries(attributes || {}).forEach(function (_ref29) {
+        var _ref30 = _slicedToArray(_ref29, 2),
+          name = _ref30[0],
+          value = _ref30[1];
         if (!name || /^on/i.test(name) || ['srcdoc'].includes(name.toLowerCase()) || value == null) return;
         try {
           root.setAttribute(name, String(value));
@@ -28653,11 +28876,11 @@ function registerInkElements(registry) {
       });
       return root;
     },
-    appendChildren: function appendChildren(_ref29) {
-      var element = _ref29.element,
-        node = _ref29.node,
-        create = _ref29.create,
-        domDocument = _ref29.domDocument;
+    appendChildren: function appendChildren(_ref31) {
+      var element = _ref31.element,
+        node = _ref31.node,
+        create = _ref31.create,
+        domDocument = _ref31.domDocument;
       var segments = node.settings.textSegments || [];
       if (typeof segments === 'string') {
         try {
@@ -28731,8 +28954,8 @@ function registerInkElements(registry) {
       units: ['px', 'rem'],
       responsive: true
     }].concat(spacing),
-    render: function render(_ref30, node) {
-      var domDocument = _ref30.domDocument;
+    render: function render(_ref32, node) {
+      var domDocument = _ref32.domDocument;
       var root = icon(domDocument, node.settings.icon, 'ink-el-icon');
       root.setAttribute('aria-label', node.settings.label || '');
       if (Number(node.settings.rotate)) root.style.transform = "rotate(".concat(Number(node.settings.rotate), "deg)");
@@ -28866,8 +29089,8 @@ function registerInkElements(registry) {
         property: 'color',
         part: 'description'
       }], spacing),
-      render: function render(_ref31, node) {
-        var domDocument = _ref31.domDocument;
+      render: function render(_ref33, node) {
+        var domDocument = _ref33.domDocument;
         var root = make(domDocument, 'div', "ink-el-".concat(type));
         var content = make(domDocument, 'div', 'ink-el-box-copy');
         content.append(make(domDocument, 'h3', 'ink-el-box-title', node.settings.title), make(domDocument, 'p', 'ink-el-box-desc', node.settings.description));
@@ -28951,8 +29174,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'text'
     }].concat(spacing),
-    render: function render(_ref32, node) {
-      var domDocument = _ref32.domDocument;
+    render: function render(_ref34, node) {
+      var domDocument = _ref34.domDocument;
       var root = make(domDocument, 'ul', 'ink-el-icon-list');
       (node.settings.items || []).forEach(function (item) {
         var li = make(domDocument, 'li');
@@ -29032,8 +29255,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'title'
     }].concat(spacing),
-    render: function render(_ref33, node) {
-      var domDocument = _ref33.domDocument;
+    render: function render(_ref35, node) {
+      var domDocument = _ref35.domDocument;
       var root = make(domDocument, 'div', 'ink-el-counter');
       var number = make(domDocument, 'div', 'ink-el-counter-number');
       var prefix = node.settings.prefix ? make(domDocument, 'span', '', node.settings.prefix) : null;
@@ -29086,8 +29309,8 @@ function registerInkElements(registry) {
       label: 'Bar color',
       part: 'bar'
     }].concat(spacing),
-    render: function render(_ref34, node) {
-      var domDocument = _ref34.domDocument;
+    render: function render(_ref36, node) {
+      var domDocument = _ref36.domDocument;
       var root = make(domDocument, 'div', 'ink-el-progress');
       var track = make(domDocument, 'div', 'ink-el-progress-track');
       var bar = make(domDocument, 'div', 'ink-el-progress-value');
@@ -29150,8 +29373,8 @@ function registerInkElements(registry) {
       property: 'font-size',
       part: 'icon'
     }].concat(spacing),
-    render: function render(_ref35, node) {
-      var domDocument = _ref35.domDocument;
+    render: function render(_ref37, node) {
+      var domDocument = _ref37.domDocument;
       var root = make(domDocument, 'div', 'ink-el-rating');
       root.setAttribute('role', 'img');
       root.setAttribute('aria-label', "".concat(node.settings.label, ": ").concat(node.settings.rating, " out of ").concat(node.settings.scale || 5));
@@ -29248,8 +29471,8 @@ function registerInkElements(registry) {
       property: 'border-radius',
       part: 'avatar'
     }].concat(spacing),
-    render: function render(_ref36, node) {
-      var domDocument = _ref36.domDocument;
+    render: function render(_ref38, node) {
+      var domDocument = _ref38.domDocument;
       var root = make(domDocument, 'figure', 'ink-el-testimonial');
       root.append(make(domDocument, 'blockquote', '', node.settings.quote));
       var caption = make(domDocument, 'figcaption');
@@ -29322,8 +29545,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'panel'
     }].concat(spacing),
-    render: function render(_ref37, node) {
-      var domDocument = _ref37.domDocument;
+    render: function render(_ref39, node) {
+      var domDocument = _ref39.domDocument;
       var root = make(domDocument, 'div', 'ink-el-tabs');
       var panels = (node.children || []).filter(function (child) {
         return child.type === 'tab-panel';
@@ -29367,10 +29590,10 @@ function registerInkElements(registry) {
     },
     // Panel children render as plain store children, so they need their tabpanel wiring here
     // (text-mode panels get theirs in render above).
-    appendChildren: function appendChildren(_ref38) {
-      var childrenRoot = _ref38.childrenRoot,
-        node = _ref38.node,
-        create = _ref38.create;
+    appendChildren: function appendChildren(_ref40) {
+      var childrenRoot = _ref40.childrenRoot,
+        node = _ref40.node,
+        create = _ref40.create;
       (node.children || []).forEach(function (child, index) {
         var element = create(child);
         element.classList.add('ink-el-tab-panel');
@@ -29407,8 +29630,8 @@ function registerInkElements(registry) {
       label: 'Tab label',
       description: "Label shown on the tab button for this panel."
     }],
-    render: function render(_ref39, node) {
-      var domDocument = _ref39.domDocument;
+    render: function render(_ref41, node) {
+      var domDocument = _ref41.domDocument;
       var root = make(domDocument, 'div', 'ink-el-tab-panel');
       root.dataset.inkChildren = '';
       root.dataset.inkPanelLabel = String(node.settings.label || 'Tab');
@@ -29458,8 +29681,8 @@ function registerInkElements(registry) {
         property: 'color',
         part: 'content'
       }].concat(spacing),
-      render: function render(_ref40, node) {
-        var domDocument = _ref40.domDocument;
+      render: function render(_ref42, node) {
+        var domDocument = _ref42.domDocument;
         var root = make(domDocument, 'div', 'ink-el-accordion');
         (node.settings.items || []).forEach(function (item, index) {
           var detail = make(domDocument, 'details');
@@ -29590,8 +29813,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'content'
     }].concat(spacing),
-    render: function render(_ref41, node) {
-      var domDocument = _ref41.domDocument;
+    render: function render(_ref43, node) {
+      var domDocument = _ref43.domDocument;
       var root = make(domDocument, 'div', 'ink-el-timeline-accordion');
       (node.settings.items || []).forEach(function (item) {
         var article = make(domDocument, 'article', 'ink-el-timeline-item');
@@ -29609,10 +29832,10 @@ function registerInkElements(registry) {
       });
       return root;
     },
-    mount: function mount(_ref42) {
+    mount: function mount(_ref44) {
       var _node$settings$defaul;
-      var element = _ref42.element,
-        node = _ref42.node;
+      var element = _ref44.element,
+        node = _ref44.node;
       var imported = !!node.settings.importedDom;
       // The importer marks the trigger/content pair it inferred on any site, so an imported
       // timeline is driven by structure rather than by one framework's layer names.
@@ -29675,9 +29898,9 @@ function registerInkElements(registry) {
         element.removeEventListener('keydown', keydown, true);
       };
     },
-    unmount: function unmount(_ref43) {
+    unmount: function unmount(_ref45) {
       var _element$__inkTimelin;
-      var element = _ref43.element;
+      var element = _ref45.element;
       return (_element$__inkTimelin = element.__inkTimelineCleanup) === null || _element$__inkTimelin === void 0 ? void 0 : _element$__inkTimelin.call(element);
     }
   });
@@ -29739,8 +29962,8 @@ function registerInkElements(registry) {
       property: 'color',
       part: 'message'
     }].concat(spacing),
-    render: function render(_ref44, node) {
-      var domDocument = _ref44.domDocument;
+    render: function render(_ref46, node) {
+      var domDocument = _ref46.domDocument;
       var colors = {
         info: '#2563eb',
         success: '#16a34a',
@@ -29778,8 +30001,8 @@ function registerInkElements(registry) {
       type: 'media',
       label: 'Audio file'
     }].concat(spacing),
-    render: function render(_ref45, node) {
-      var domDocument = _ref45.domDocument;
+    render: function render(_ref47, node) {
+      var domDocument = _ref47.domDocument;
       var root = make(domDocument, 'audio', 'ink-el-audio');
       root.src = node.settings.src || '';
       root.controls = true;
@@ -29815,8 +30038,8 @@ function registerInkElements(registry) {
       type: 'media',
       label: 'Poster'
     }].concat(spacing),
-    render: function render(_ref46, node) {
-      var domDocument = _ref46.domDocument;
+    render: function render(_ref48, node) {
+      var domDocument = _ref48.domDocument;
       var root = make(domDocument, 'video', 'ink-el-video');
       root.src = node.settings.src || '';
       root.poster = node.settings.poster || '';
@@ -29852,8 +30075,8 @@ function registerInkElements(registry) {
       min: 1,
       max: 20
     }].concat(spacing),
-    render: function render(_ref47, node) {
-      var domDocument = _ref47.domDocument;
+    render: function render(_ref49, node) {
+      var domDocument = _ref49.domDocument;
       var root = make(domDocument, 'iframe', 'ink-el-map');
       root.loading = 'lazy';
       root.referrerPolicy = 'no-referrer-when-downgrade';
@@ -29890,8 +30113,8 @@ function registerInkElements(registry) {
     icon: 'collections',
     defaults: galleryDefaults,
     controls: galleryControls,
-    render: function render(_ref48, node) {
-      var domDocument = _ref48.domDocument;
+    render: function render(_ref50, node) {
+      var domDocument = _ref50.domDocument;
       var root = make(domDocument, 'div', 'ink-el-gallery');
       root.dataset.lightbox = node.settings.lightbox === false ? 'false' : 'true';
       galleryItems(node).forEach(function (item) {
@@ -29955,8 +30178,8 @@ function registerInkElements(registry) {
       max: 12000,
       step: 500
     }].concat(spacing),
-    render: function render(_ref49, node) {
-      var domDocument = _ref49.domDocument;
+    render: function render(_ref51, node) {
+      var domDocument = _ref51.domDocument;
       var root = make(domDocument, 'div', 'ink-el-carousel');
       root.dataset.autoplay = node.settings.autoplay ? 'true' : 'false';
       root.dataset.loop = node.settings.loop ? 'true' : 'false';
@@ -30021,8 +30244,8 @@ function registerInkElements(registry) {
       }
     },
     controls: [items('items', [textField('label', 'Label'), textField('icon', 'Icon'), textField('url', 'URL')])].concat(spacing),
-    render: function render(_ref50, node) {
-      var domDocument = _ref50.domDocument;
+    render: function render(_ref52, node) {
+      var domDocument = _ref52.domDocument;
       var root = make(domDocument, 'div', 'ink-el-social');
       (node.settings.items || []).forEach(function (item) {
         var link = make(domDocument, 'a');
@@ -30061,8 +30284,8 @@ function registerInkElements(registry) {
       type: 'number',
       label: 'Offset'
     }].concat(spacing),
-    render: function render(_ref51, node) {
-      var domDocument = _ref51.domDocument;
+    render: function render(_ref53, node) {
+      var domDocument = _ref53.domDocument;
       var root = make(domDocument, 'span', 'ink-el-anchor');
       root.id = node.settings.id || '';
       root.style.setProperty('--anchor-offset', "".concat(node.settings.offset || 0, "px"));
@@ -30095,8 +30318,8 @@ function registerInkElements(registry) {
       type: 'url',
       label: 'URL'
     }, typographyControls].concat(spacing),
-    render: function render(_ref52, node) {
-      var domDocument = _ref52.domDocument;
+    render: function render(_ref54, node) {
+      var domDocument = _ref54.domDocument;
       var root = make(domDocument, 'a', 'ink-el-read-more', node.settings.text);
       root.href = url(node.settings.url) || '#';
       root.append(icon(domDocument, 'arrow_forward'));
@@ -30137,8 +30360,8 @@ function registerInkElements(registry) {
       type: 'code',
       label: 'JSON payload'
     }].concat(spacing),
-    render: function render(_ref53, node) {
-      var domDocument = _ref53.domDocument;
+    render: function render(_ref55, node) {
+      var domDocument = _ref55.domDocument;
       var root = make(domDocument, 'div', 'ink-el-plugin', node.settings.provider && node.settings.widget ? "".concat(node.settings.provider, " / ").concat(node.settings.widget) : 'Choose an installed Ink extension widget');
       root.dataset.inkPluginProvider = node.settings.provider || '';
       root.dataset.inkPluginWidget = node.settings.widget || '';
@@ -37492,7 +37715,7 @@ module.exports = ".ink-magic-aurora-text {\n  display: flex;\n  align-items: bas
 /***/ ((module) => {
 
 "use strict";
-module.exports = ".ink-icon-svg {\n  width: 1em;\n  height: 1em;\n  flex: none;\n  vertical-align: middle;\n}\n\n.ink-element[data-ink-kind=container] {\n  position: relative;\n}\n\n.ink-layer {\n  position: relative;\n  min-width: 0;\n  isolation: isolate;\n}\n\n.ink-layer::before {\n  content: \"\";\n  position: absolute;\n  z-index: -1;\n  inset: 0;\n  border-radius: inherit;\n  pointer-events: none;\n  transition: opacity var(--ink-overlay-transition, 0s) ease, filter var(--ink-overlay-transition, 0s) ease, background-color var(--ink-overlay-transition, 0s) ease, background-image var(--ink-overlay-transition, 0s) ease;\n}\n\n.ink-layer.is-boxed {\n  padding-left: max(var(--ink-pad-l, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n  padding-right: max(var(--ink-pad-r, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n}\n\n.ink-el-stage {\n  position: sticky;\n  top: 0;\n  width: 100%;\n  min-height: 100vh;\n  display: inherit;\n  flex-direction: inherit;\n  flex-wrap: inherit;\n  justify-content: inherit;\n  align-items: inherit;\n  align-content: inherit;\n  gap: inherit;\n  grid-template-columns: inherit;\n  grid-template-rows: inherit;\n  grid-auto-flow: inherit;\n  justify-items: inherit;\n}\n\n.ink-el-frame {\n  min-width: 0;\n}\n\n.ink-el-group {\n  display: contents;\n}\n\n.ink-el-section {\n  width: 100%;\n  display: flex;\n  flex-direction: column;\n}\n\n.ink-el-container {\n  display: flex;\n  width: 100%;\n  flex-direction: column;\n  transition: background-color var(--ink-background-transition, 0s) ease, background-image var(--ink-background-transition, 0s) ease, border-color var(--ink-border-transition, 0s) ease, border-width var(--ink-border-transition, 0s) ease, border-radius var(--ink-border-transition, 0s) ease, box-shadow var(--ink-border-transition, 0s) ease;\n}\n\n.ink-el-container > *, .ink-el-section > * {\n  min-width: 0;\n  max-width: 100%;\n}\n\n.ink-el-background-media {\n  position: absolute;\n  z-index: -2;\n  inset: 0;\n  overflow: hidden;\n  border-radius: inherit;\n  background-position: center;\n  background-size: cover;\n  pointer-events: none;\n}\n\n.ink-el-background-video video {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.ink-el-background-video iframe {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 177.78vh;\n  min-width: 100%;\n  height: 56.25vw;\n  min-height: 100%;\n  border: 0;\n  transform: translate(-50%, -50%);\n}\n\n.ink-el-background-slide {\n  position: absolute;\n  inset: -1px;\n  opacity: 0;\n  overflow: hidden;\n  transition: opacity var(--ink-slide-transition, 500ms) ease, transform var(--ink-slide-transition, 500ms) ease;\n}\n\n.ink-el-background-slide > img {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n.ink-el-background-slide.is-active {\n  z-index: 1;\n  opacity: 1;\n  transform: translate(0);\n}\n\n.ink-el-background-slideshow.is-slide_right .ink-el-background-slide {\n  transform: translateX(-8%);\n}\n\n.ink-el-background-slideshow.is-slide_left .ink-el-background-slide {\n  transform: translateX(8%);\n}\n\n.ink-el-background-slideshow.is-slide_up .ink-el-background-slide {\n  transform: translateY(8%);\n}\n\n.ink-el-background-slideshow.is-slide_down .ink-el-background-slide {\n  transform: translateY(-8%);\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns {\n  animation-duration: var(--ink-slide-duration, 5000ms);\n  animation-timing-function: ease-in-out;\n  animation-fill-mode: both;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-in {\n  animation-name: ink-ken-burns-in;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-out {\n  animation-name: ink-ken-burns-out;\n}\n\n@keyframes ink-ken-burns-in {\n  from {\n    transform: scale(1);\n  }\n  to {\n    transform: scale(1.15);\n  }\n}\n@keyframes ink-ken-burns-out {\n  from {\n    transform: scale(1.15);\n  }\n  to {\n    transform: scale(1);\n  }\n}\n.ink-el-shape-divider {\n  position: absolute;\n  z-index: -1;\n  left: 0;\n  width: 100%;\n  overflow: hidden;\n  line-height: 0;\n  pointer-events: none;\n}\n\n.ink-el-shape-divider-top {\n  top: 0;\n}\n\n.ink-el-shape-divider-bottom {\n  bottom: 0;\n}\n\n.ink-el-shape-divider svg {\n  position: relative;\n  left: 50%;\n  display: block;\n  width: var(--ink-shape-width, 100%);\n  height: var(--ink-shape-height, 100px);\n  transform: translateX(-50%);\n  fill: var(--ink-shape-color, #fff);\n}\n\n.ink-el-shape-divider-top svg {\n  transform: translateX(-50%) rotate(180deg);\n}\n\n.ink-el-shape-divider.is-flipped svg {\n  transform: translateX(-50%) rotateY(180deg);\n}\n\n.ink-el-shape-divider-top.is-flipped svg {\n  transform: translateX(-50%) rotate(180deg) rotateY(180deg);\n}\n\n.ink-el-shape-divider.is-front {\n  z-index: 3;\n}\n\n.ink-el-columns {\n  display: flex;\n  flex-wrap: nowrap;\n  width: 100%;\n  gap: var(--ink-column-gap, 20px);\n}\n\n.ink-el-column {\n  display: flex;\n  min-width: 0;\n  flex: 1 1 0%;\n  flex-direction: column;\n}\n\n.ink-el-columns.is-50-50 > .ink-el-column {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-33-33-33 > .ink-el-column {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-25-25-25-25 > .ink-el-column {\n  flex: 1 1 25%;\n}\n\n.ink-el-columns.is-20-20-20-20-20 > .ink-el-column {\n  flex: 1 1 20%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:first-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:last-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:first-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:last-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:first-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:last-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:nth-child(2) {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:not(:nth-child(2)) {\n  flex: 1 1 25%;\n}\n\n@media (max-width: 767px) {\n  .ink-el-background-video.is-desktop-only {\n    display: none;\n  }\n  .ink-el-columns {\n    flex-wrap: wrap;\n  }\n  .ink-el-columns.is-50-50 > .ink-el-column,\n  .ink-el-columns.is-33-33-33 > .ink-el-column,\n  .ink-el-columns.is-25-25-25-25 > .ink-el-column,\n  .ink-el-columns.is-20-20-20-20-20 > .ink-el-column,\n  .ink-el-columns.is-60-40 > .ink-el-column,\n  .ink-el-columns.is-40-60 > .ink-el-column,\n  .ink-el-columns.is-66-34 > .ink-el-column,\n  .ink-el-columns.is-34-66 > .ink-el-column,\n  .ink-el-columns.is-33-67 > .ink-el-column,\n  .ink-el-columns.is-25-50-25 > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n  .ink-el-columns > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n}\nimg.is-placeholder {\n  display: block;\n  max-width: 100%;\n  height: auto;\n  object-fit: cover;\n  background: #eef0f3;\n}\n\n.ink-el-box-media {\n  display: block;\n  width: 100%;\n  height: auto;\n  object-fit: cover;\n}\n\n.ink-el-avatar.is-placeholder {\n  width: 40px;\n  height: 40px;\n  border-radius: 999px;\n}\n\n.ink-el-heading, .ink-el-heading a {\n  line-height: 1.2;\n  padding: 0;\n  margin: 0;\n}\n\n.ink-el-heading.ink-size-small {\n  font-size: 15px;\n}\n\n.ink-el-heading.ink-size-medium {\n  font-size: 19px;\n}\n\n.ink-el-heading.ink-size-large {\n  font-size: 29px;\n}\n\n.ink-el-heading.ink-size-xl {\n  font-size: 39px;\n}\n\n.ink-el-heading.ink-size-xxl {\n  font-size: 59px;\n}\n\n.ink-el-paragraph {\n  margin: 0;\n}\n\n.ink-el-paragraph p {\n  margin: 0 0 1em;\n}\n\n.ink-el-paragraph p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor {\n  line-height: 1.6;\n}\n\n.ink-el-text-editor p:first-child {\n  margin-top: 0;\n}\n\n.ink-el-text-editor p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor :where(ul, ol),\n.ink-el-unordered-list,\n.ink-el-ordered-list {\n  margin: 0 0 1em;\n  padding-inline-start: 1.5em;\n}\n\n.ink-el-text-editor ul,\n.ink-el-unordered-list {\n  list-style: disc outside;\n}\n\n.ink-el-text-editor ol,\n.ink-el-ordered-list {\n  list-style: decimal outside;\n}\n\n.ink-el-text-editor li,\n.ink-el-list-item {\n  display: list-item;\n  padding-inline-start: 0.2em;\n}\n\n.ink-el-text-editor :where(ul, ol) :where(ul, ol) {\n  margin-block: 0.35em;\n}\n\n.ink-el-divider {\n  width: 100%;\n  max-width: 100%;\n  border: 0;\n  border-top: 1px solid var(--ink-t-border, #e5e7eb);\n  height: 1px;\n}\n\n.ink-el-spacer {\n  display: block;\n}\n\n.ink-el-read-more {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.35rem;\n  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n  font-weight: 600;\n  text-decoration: none;\n}\n\n.ink-el-read-more:hover {\n  color: #4054b2;\n}\n\n.ink-el-anchor {\n  display: block;\n  position: relative;\n  top: calc(-1 * var(--anchor-offset, 0px));\n  visibility: hidden;\n}\n\n.ink-rv {\n  display: inline-block;\n  overflow: hidden;\n  vertical-align: top;\n  padding-bottom: 0.12em;\n  margin-bottom: -0.12em;\n}\n\n.ink-rv-word {\n  display: inline-block;\n  white-space: nowrap;\n}\n\n.ink-rv-i {\n  display: inline-block;\n  transform: translateY(105%);\n  opacity: 0;\n  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;\n  transition-delay: calc(var(--ink-rv-delay, 0ms) + var(--i, 0) * var(--ink-rv-stagger, 45ms));\n}\n\n.is-revealed .ink-rv-i {\n  transform: none;\n  opacity: 1;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ink-rv-i {\n    transform: none;\n    opacity: 1;\n    transition: none;\n  }\n}\n.ink-el-button {\n  display: inline-flex;\n  width: fit-content;\n  height: fit-content;\n  align-items: flex-end;\n  padding: 0 0 var(--ink-button-depth, 0);\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-decoration: none;\n  cursor: pointer;\n  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;\n}\n\n.ink-el-button-surface {\n  display: inline-flex;\n  width: 100%;\n  min-width: 0;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ink-icon-gap, 8px);\n  overflow: hidden;\n  color: inherit;\n  fill: currentColor;\n  text-align: center;\n  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;\n}\n\n.ink-el-button:hover, .ink-el-button:focus, .ink-el-button:visited {\n  color: inherit;\n}\n\n.ink-el-button:active .ink-el-button-surface {\n  transform: translateY(min(var(--ink-button-depth, 0px), 3px));\n}\n\n.ink-el-button:focus-visible {\n  outline: 2px solid var(--ink-color-primary);\n  outline-offset: 2px;\n}\n\n.ink-el-button.is-align-left, .ink-el-button.is-align-center, .ink-el-button.is-align-right {\n  display: flex;\n  width: fit-content;\n}\n\n.ink-el-button.is-align-left {\n  margin-right: auto;\n}\n\n.ink-el-button.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-button.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-button-icon {\n  display: inline-flex;\n  align-items: center;\n}\n\n.ink-el-button-icon .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-image {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\n.ink-el-image-link {\n  display: block;\n  max-width: 100%;\n}\n\n.ink-el-image-figure {\n  margin: 0;\n  max-width: 100%;\n  display: flex;\n  flex-direction: column;\n}\n\n.ink-el-image-figure img {\n  display: block;\n  width: 100%;\n  height: auto;\n}\n\n.ink-el-image-figure > img, .ink-el-image-figure > .ink-el-image-link {\n  flex: 1 1 auto;\n  min-height: 0;\n}\n\n.ink-el-image-figure > .ink-el-image-link > img {\n  height: 100%;\n}\n\n.ink-el-image-figure figcaption {\n  margin-top: 0.5em;\n  color: var(--ink-t-muted, #6b7280);\n  font-size: 0.9em;\n  text-align: center;\n}\n\n.ink-el-image.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-image.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-icon {\n  display: inline-grid;\n  place-items: center;\n  font-size: 2.5rem;\n  line-height: 1;\n}\n\n.ink-el-icon-box {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n  gap: 0;\n}\n\n.ink-el-icon-box .ink-el-icon {\n  margin-bottom: 15px;\n  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n  font-size: 40px;\n  transition: color 0.3s;\n}\n\n.ink-el-icon-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-icon-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: var(--ink-t-muted, #6b7280);\n  line-height: 1.5;\n}\n\n.ink-el-image-box {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  text-align: left;\n}\n\n.ink-el-image-box > img {\n  width: 100%;\n  margin-bottom: 15px;\n  object-fit: cover;\n}\n\n.ink-el-image-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-image-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: var(--ink-t-muted, #6b7280);\n  line-height: 1.5;\n}\n\n.ink-el-icon-list {\n  display: grid;\n  gap: 0.6rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.ink-el-icon-list li {\n  display: flex;\n  gap: 0.7rem;\n  align-items: center;\n}\n\n.ink-el-icon-list .material-symbols-rounded, .ink-el-icon-list .ink-el-icon {\n  flex: none;\n  font-size: 1.05em;\n  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n}\n\n.ink-el-icon-list a {\n  color: inherit;\n  text-decoration: none;\n}\n\n.ink-el-social {\n  display: flex;\n  gap: 0.5rem;\n}\n\n.ink-el-social a {\n  display: grid;\n  width: 40px;\n  height: 40px;\n  place-items: center;\n  border-radius: 50%;\n  background: var(--ink-t-text, #111827);\n  color: #fff;\n  text-decoration: none;\n  transition: background 0.3s;\n}\n\n.ink-el-social a:hover {\n  background: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n}\n\n.ink-el-social .material-symbols-rounded {\n  font-size: 20px;\n}\n\n.ink-el-counter {\n  display: flex;\n  justify-content: center;\n  align-items: stretch;\n  flex-direction: column-reverse;\n}\n\n.ink-el-counter-number {\n  display: flex;\n  justify-content: center;\n  font-size: 69px;\n  font-weight: 600;\n  line-height: 1;\n  text-align: center;\n}\n\n.ink-el-counter-title {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 0;\n  padding: 0;\n  font-size: 19px;\n  font-weight: 400;\n  line-height: 2.5;\n  text-align: center;\n}\n\n.ink-el-progress {\n  text-align: left;\n}\n\n.ink-el-progress-track {\n  position: relative;\n  height: 30px;\n  overflow: hidden;\n  border-radius: 2px;\n  background: #e8eaeb;\n}\n\n.ink-el-progress-value {\n  display: flex;\n  height: 100%;\n  align-items: center;\n  background: #818a91;\n  border-radius: 2px;\n  font-size: 11px;\n  line-height: 30px;\n  color: #fff;\n  transition: width 1s ease-in-out;\n}\n\n.ink-el-progress-value span {\n  flex: 1;\n  padding-inline-start: 15px;\n}\n\n.ink-el-progress-value b {\n  padding-inline-end: 15px;\n  font-weight: 400;\n}\n\n.ink-el-rating {\n  display: flex;\n  gap: 0.1em;\n  font-size: 1.5rem;\n  line-height: 1;\n  color: #818a91;\n}\n\n.ink-el-rating .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-rating .is-rated {\n  color: #f0ad4e;\n}\n\n.ink-el-testimonial {\n  display: flex;\n  flex-direction: column;\n  gap: 1rem;\n}\n\n.ink-el-testimonial blockquote {\n  margin: 0;\n  font-size: 1.1rem;\n  line-height: 1.6;\n}\n\n.ink-el-testimonial figcaption {\n  display: flex;\n  gap: 0.75rem;\n  align-items: center;\n}\n\n.ink-el-testimonial img, .ink-el-avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.ink-el-testimonial-name {\n  font-weight: 600;\n}\n\n.ink-el-testimonial-role {\n  color: var(--ink-t-muted, #6b7280);\n  font-size: 0.9rem;\n}\n\n.ink-builder-design .ink-el-query-loop {\n  outline: 1px dashed rgba(127, 127, 127, 0.35);\n  outline-offset: 3px;\n}\n\n.ink-builder-design .ink-el-post-content {\n  display: flex;\n  min-height: 96px;\n  align-items: center;\n  justify-content: center;\n  border: 1px dashed rgba(127, 127, 127, 0.5);\n  border-radius: 8px;\n  color: #8a8a8a;\n  font-size: 12px;\n  font-weight: 500;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n}\n\n.ink-el-tabs-nav {\n  display: flex;\n  gap: 0;\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-tabs-nav button {\n  position: relative;\n  padding: 0.75rem 1rem;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\n\n.ink-el-tabs-nav button.is-active {\n  border-bottom-color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n}\n\n.ink-el-tab-panel {\n  padding: 1rem 0;\n  line-height: 1.6;\n}\n\n/* Panel mode: the host only positions designed tab panels, it adds no chrome of its own. */\n.ink-el-tabs-panels {\n  display: block;\n}\n\n.ink-el-tabs-panels > .ink-el-tab-panel {\n  padding: 1rem 0;\n}\n\n.ink-el-tab-panel[hidden] {\n  display: none;\n}\n\n.ink-el-accordion {\n  display: grid;\n  border-top: 1px solid var(--ink-t-border, #d4d4d8);\n}\n\n.ink-el-accordion details {\n  border-bottom: 1px solid var(--ink-t-border, #d4d4d8);\n}\n\n.ink-el-accordion summary {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1.5rem;\n  padding: 1.35rem 0;\n  font-weight: 500;\n  font-size: 1.05em;\n  letter-spacing: -0.01em;\n  cursor: pointer;\n  list-style: none;\n}\n\n.ink-el-accordion summary::-webkit-details-marker {\n  display: none;\n}\n\n.ink-el-accordion summary::after {\n  content: \"\";\n  flex: 0 0 auto;\n  width: 30px;\n  height: 30px;\n  border-radius: 999px;\n  border: 1px solid var(--ink-t-border, #d4d4d8);\n  background: linear-gradient(currentColor, currentColor) center/10px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center/1.5px 10px no-repeat;\n  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;\n}\n\n.ink-el-accordion details[open] > summary::after {\n  transform: rotate(45deg);\n}\n\n.ink-el-accordion summary:hover::after {\n  background-color: color-mix(in srgb, currentColor 6%, transparent);\n}\n\n.ink-el-accordion details > div {\n  padding: 0 3.5rem 1.4rem 0;\n  line-height: 1.65;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ink-el-accordion summary::after {\n    transition: none;\n  }\n}\n.ink-el-timeline-accordion {\n  display: grid;\n  gap: 1rem;\n}\n\n.ink-el-timeline-item {\n  overflow: hidden;\n  border-radius: 1.5rem;\n  background: #111;\n  color: #fff;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-question {\n  display: flex;\n  width: 100%;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 1.35rem 1.5rem;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.ink-el-timeline-copy, .ink-el-timeline-eyebrow, .ink-el-timeline-title {\n  display: block;\n}\n\n.ink-el-timeline-eyebrow {\n  margin-bottom: 0.35rem;\n  color: #a970ff;\n  font-size: 0.75rem;\n  font-weight: 700;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n}\n\n.ink-el-timeline-title {\n  font-size: clamp(1rem, 2vw, 1.35rem);\n}\n\n.ink-el-timeline-glyph {\n  font-size: 1.6rem;\n  font-weight: 300;\n  transition: transform var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-content {\n  padding: 0 1.5rem 1.5rem;\n  color: #aaa;\n  line-height: 1.65;\n}\n\n.ink-el-timeline-item:not(.is-open) > .ink-el-timeline-content {\n  display: none;\n}\n\n.ink-el-timeline-item.is-open .ink-el-timeline-glyph {\n  transform: rotate(45deg);\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item] {\n  overflow: hidden !important;\n  height: auto !important;\n  min-height: 0 !important;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item]:not(.is-open) [data-ink-timeline-content] {\n  display: none !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-question] {\n  cursor: pointer;\n}\n\n.ink-el-alert {\n  display: flex;\n  gap: 0.75rem;\n  padding: 1rem;\n  border: 1px solid color-mix(in srgb, var(--alert-color) 35%, transparent);\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--alert-color) 8%, white);\n}\n\n.ink-el-alert > .material-symbols-rounded {\n  flex: none;\n  color: var(--alert-color);\n}\n\n.ink-el-alert strong, .ink-el-alert span {\n  display: block;\n}\n\n.ink-el-audio {\n  width: 100%;\n}\n\n.ink-el-video {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-map {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-gallery {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 0.75rem;\n}\n\n.ink-el-gallery img {\n  width: 100%;\n  aspect-ratio: 1;\n  object-fit: cover;\n}\n\n.ink-el-gallery[data-lightbox=true] img {\n  cursor: zoom-in;\n}\n\n.ink-el-carousel {\n  position: relative;\n  overflow: hidden;\n}\n\n.ink-el-carousel-track {\n  display: flex;\n  transition: transform 0.45s ease;\n}\n\n.ink-el-carousel-slide {\n  flex: 0 0 100%;\n  min-width: 0;\n}\n\n.ink-el-carousel-slide img {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  object-fit: cover;\n}\n\n.ink-el-carousel-nav {\n  position: absolute;\n  z-index: 2;\n  top: 50%;\n  display: flex;\n  width: 40px;\n  height: 40px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(0, 0, 0, 0.45);\n  color: #fff;\n  cursor: pointer;\n  transform: translateY(-50%);\n  transition: background 0.15s;\n}\n\n.ink-el-carousel-nav:hover {\n  background: rgba(0, 0, 0, 0.65);\n}\n\n.ink-el-carousel-nav:disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n\n.ink-el-carousel-nav.is-prev {\n  left: 10px;\n}\n\n.ink-el-carousel-nav.is-next {\n  right: 10px;\n}\n\n.ink-el-carousel-nav .material-symbols-rounded, .ink-el-carousel-nav .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-carousel-dots {\n  position: absolute;\n  z-index: 2;\n  right: 0;\n  bottom: 10px;\n  left: 0;\n  display: flex;\n  gap: 7px;\n  justify-content: center;\n}\n\n.ink-el-carousel-dot {\n  width: 9px;\n  height: 9px;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.6);\n  cursor: pointer;\n  transition: background 0.15s, transform 0.15s;\n}\n\n.ink-el-carousel-dot.is-active, .ink-el-carousel-dot:hover {\n  background: #fff;\n}\n\n.ink-el-carousel-dot.is-active {\n  transform: scale(1.25);\n}\n\n/* Gallery lightbox (ephemeral overlay created by the widget runtime) */\n.ink-lightbox {\n  position: fixed;\n  inset: 0;\n  z-index: 100000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: rgba(0, 0, 0, 0.92);\n}\n\n.ink-lightbox-image {\n  max-width: 86vw;\n  max-height: 82vh;\n  box-shadow: 0 8px 50px rgba(0, 0, 0, 0.55);\n}\n\n.ink-lightbox-close, .ink-lightbox-prev, .ink-lightbox-next {\n  position: absolute;\n  z-index: 2;\n  display: flex;\n  width: 42px;\n  height: 42px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.15);\n  color: #fff;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.ink-lightbox-close:hover, .ink-lightbox-prev:hover, .ink-lightbox-next:hover {\n  background: rgba(255, 255, 255, 0.3);\n}\n\n.ink-lightbox-close {\n  top: 14px;\n  right: 14px;\n}\n\n.ink-lightbox-prev {\n  top: 50%;\n  left: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox-next {\n  top: 50%;\n  right: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox .material-symbols-rounded, .ink-lightbox .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-plugin {\n  padding: 1rem;\n  border: 1px dashed #d1d5db;\n  background: #f8fafc;\n  color: #4b5563;\n  font: 13px ui-monospace, monospace;\n}\n\n@media (max-width: 767px) {\n  .ink-el-gallery {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .ink-el-icon-box, .ink-el-image-box {\n    align-items: center;\n    text-align: center;\n  }\n  .ink-el-image-box > img {\n    width: 100%;\n  }\n}";
+module.exports = ".ink-icon-svg {\n  width: 1em;\n  height: 1em;\n  flex: none;\n  vertical-align: middle;\n}\n\n.ink-element[data-ink-kind=container] {\n  position: relative;\n}\n\n.ink-layer {\n  position: relative;\n  min-width: 0;\n  isolation: isolate;\n}\n\n.ink-layer::before {\n  content: \"\";\n  position: absolute;\n  z-index: -1;\n  inset: 0;\n  border-radius: inherit;\n  pointer-events: none;\n  transition: opacity var(--ink-overlay-transition, 0s) ease, filter var(--ink-overlay-transition, 0s) ease, background-color var(--ink-overlay-transition, 0s) ease, background-image var(--ink-overlay-transition, 0s) ease;\n}\n\n.ink-layer.is-boxed {\n  padding-left: max(var(--ink-pad-l, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n  padding-right: max(var(--ink-pad-r, 0px), (100% - min(100%, var(--ink-boxed-width, var(--ink-content-width, 1140px)))) / 2);\n}\n\n.ink-el-stage {\n  position: sticky;\n  top: 0;\n  width: 100%;\n  min-height: 100vh;\n  display: inherit;\n  flex-direction: inherit;\n  flex-wrap: inherit;\n  justify-content: inherit;\n  align-items: inherit;\n  align-content: inherit;\n  gap: inherit;\n  grid-template-columns: inherit;\n  grid-template-rows: inherit;\n  grid-auto-flow: inherit;\n  justify-items: inherit;\n}\n\n.ink-el-frame {\n  min-width: 0;\n}\n\n.ink-el-group {\n  display: contents;\n}\n\n.ink-el-section {\n  width: 100%;\n  display: flex;\n  flex-direction: column;\n}\n\n.ink-el-container {\n  display: flex;\n  width: 100%;\n  flex-direction: column;\n  transition: background-color var(--ink-background-transition, 0s) ease, background-image var(--ink-background-transition, 0s) ease, border-color var(--ink-border-transition, 0s) ease, border-width var(--ink-border-transition, 0s) ease, border-radius var(--ink-border-transition, 0s) ease, box-shadow var(--ink-border-transition, 0s) ease;\n}\n\n.ink-el-container > *, .ink-el-section > * {\n  min-width: 0;\n  max-width: 100%;\n}\n\n.ink-el-background-media {\n  position: absolute;\n  z-index: -2;\n  inset: 0;\n  overflow: hidden;\n  border-radius: inherit;\n  background-position: center;\n  background-size: cover;\n  pointer-events: none;\n}\n\n.ink-el-background-video video {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n.ink-el-background-video iframe {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 177.78vh;\n  min-width: 100%;\n  height: 56.25vw;\n  min-height: 100%;\n  border: 0;\n  transform: translate(-50%, -50%);\n}\n\n.ink-el-background-slide {\n  position: absolute;\n  inset: -1px;\n  opacity: 0;\n  overflow: hidden;\n  transition: opacity var(--ink-slide-transition, 500ms) ease, transform var(--ink-slide-transition, 500ms) ease;\n}\n\n.ink-el-background-slide > img {\n  display: block;\n  width: 100%;\n  height: 100%;\n}\n\n.ink-el-background-slide.is-active {\n  z-index: 1;\n  opacity: 1;\n  transform: translate(0);\n}\n\n.ink-el-background-slideshow.is-slide_right .ink-el-background-slide {\n  transform: translateX(-8%);\n}\n\n.ink-el-background-slideshow.is-slide_left .ink-el-background-slide {\n  transform: translateX(8%);\n}\n\n.ink-el-background-slideshow.is-slide_up .ink-el-background-slide {\n  transform: translateY(8%);\n}\n\n.ink-el-background-slideshow.is-slide_down .ink-el-background-slide {\n  transform: translateY(-8%);\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns {\n  animation-duration: var(--ink-slide-duration, 5000ms);\n  animation-timing-function: ease-in-out;\n  animation-fill-mode: both;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-in {\n  animation-name: ink-ken-burns-in;\n}\n\n.ink-el-background-slide.is-active > img.has-ken-burns.is-zoom-out {\n  animation-name: ink-ken-burns-out;\n}\n\n@keyframes ink-ken-burns-in {\n  from {\n    transform: scale(1);\n  }\n  to {\n    transform: scale(1.15);\n  }\n}\n@keyframes ink-ken-burns-out {\n  from {\n    transform: scale(1.15);\n  }\n  to {\n    transform: scale(1);\n  }\n}\n.ink-el-shape-divider {\n  position: absolute;\n  z-index: -1;\n  left: 0;\n  width: 100%;\n  overflow: hidden;\n  line-height: 0;\n  pointer-events: none;\n}\n\n.ink-el-shape-divider-top {\n  top: 0;\n}\n\n.ink-el-shape-divider-bottom {\n  bottom: 0;\n}\n\n.ink-el-shape-divider svg {\n  position: relative;\n  left: 50%;\n  display: block;\n  width: var(--ink-shape-width, 100%);\n  height: var(--ink-shape-height, 100px);\n  transform: translateX(-50%);\n  fill: var(--ink-shape-color, #fff);\n}\n\n.ink-el-shape-divider-top svg {\n  transform: translateX(-50%) rotate(180deg);\n}\n\n.ink-el-shape-divider.is-flipped svg {\n  transform: translateX(-50%) rotateY(180deg);\n}\n\n.ink-el-shape-divider-top.is-flipped svg {\n  transform: translateX(-50%) rotate(180deg) rotateY(180deg);\n}\n\n.ink-el-shape-divider.is-front {\n  z-index: 3;\n}\n\n.ink-el-columns {\n  display: flex;\n  flex-wrap: nowrap;\n  width: 100%;\n  gap: var(--ink-column-gap, 20px);\n}\n\n.ink-el-column {\n  display: flex;\n  min-width: 0;\n  flex: 1 1 0%;\n  flex-direction: column;\n}\n\n.ink-el-columns.is-50-50 > .ink-el-column {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-33-33-33 > .ink-el-column {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-25-25-25-25 > .ink-el-column {\n  flex: 1 1 25%;\n}\n\n.ink-el-columns.is-20-20-20-20-20 > .ink-el-column {\n  flex: 1 1 20%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:first-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-60-40 > .ink-el-column:last-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:first-child {\n  flex: 1 1 40%;\n}\n\n.ink-el-columns.is-40-60 > .ink-el-column:last-child {\n  flex: 1 1 60%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:first-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-66-34 > .ink-el-column:last-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-34-66 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:first-child {\n  flex: 1 1 33.3333%;\n}\n\n.ink-el-columns.is-33-67 > .ink-el-column:last-child {\n  flex: 1 1 66.6666%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:nth-child(2) {\n  flex: 1 1 50%;\n}\n\n.ink-el-columns.is-25-50-25 > .ink-el-column:not(:nth-child(2)) {\n  flex: 1 1 25%;\n}\n\n@media (max-width: 767px) {\n  .ink-el-background-video.is-desktop-only {\n    display: none;\n  }\n  .ink-el-columns {\n    flex-wrap: wrap;\n  }\n  .ink-el-columns.is-50-50 > .ink-el-column,\n  .ink-el-columns.is-33-33-33 > .ink-el-column,\n  .ink-el-columns.is-25-25-25-25 > .ink-el-column,\n  .ink-el-columns.is-20-20-20-20-20 > .ink-el-column,\n  .ink-el-columns.is-60-40 > .ink-el-column,\n  .ink-el-columns.is-40-60 > .ink-el-column,\n  .ink-el-columns.is-66-34 > .ink-el-column,\n  .ink-el-columns.is-34-66 > .ink-el-column,\n  .ink-el-columns.is-33-67 > .ink-el-column,\n  .ink-el-columns.is-25-50-25 > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n  .ink-el-columns > .ink-el-column {\n    flex: 1 1 100% !important;\n  }\n}\nimg.is-placeholder {\n  display: block;\n  max-width: 100%;\n  height: auto;\n  object-fit: cover;\n  background: #eef0f3;\n}\n\n.ink-el-box-media {\n  display: block;\n  width: 100%;\n  height: auto;\n  object-fit: cover;\n}\n\n.ink-el-avatar.is-placeholder {\n  width: 40px;\n  height: 40px;\n  border-radius: 999px;\n}\n\n.ink-el-heading, .ink-el-heading a {\n  line-height: 1.2;\n  padding: 0;\n  margin: 0;\n}\n\n.ink-el-heading.ink-size-small {\n  font-size: 15px;\n}\n\n.ink-el-heading.ink-size-medium {\n  font-size: 19px;\n}\n\n.ink-el-heading.ink-size-large {\n  font-size: 29px;\n}\n\n.ink-el-heading.ink-size-xl {\n  font-size: 39px;\n}\n\n.ink-el-heading.ink-size-xxl {\n  font-size: 59px;\n}\n\n.ink-el-paragraph {\n  margin: 0;\n}\n\n.ink-el-paragraph p {\n  margin: 0 0 1em;\n}\n\n.ink-el-paragraph p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor {\n  line-height: 1.6;\n}\n\n.ink-el-text-editor p:first-child {\n  margin-top: 0;\n}\n\n.ink-el-text-editor p:last-child {\n  margin-bottom: 0;\n}\n\n.ink-el-text-editor :where(ul, ol),\n.ink-el-unordered-list,\n.ink-el-ordered-list {\n  margin: 0 0 1em;\n  padding-inline-start: 1.5em;\n}\n\n.ink-el-text-editor ul,\n.ink-el-unordered-list {\n  list-style: disc outside;\n}\n\n.ink-el-text-editor ol,\n.ink-el-ordered-list {\n  list-style: decimal outside;\n}\n\n.ink-el-text-editor li,\n.ink-el-list-item {\n  display: list-item;\n  padding-inline-start: 0.2em;\n}\n\n.ink-el-text-editor :where(ul, ol) :where(ul, ol) {\n  margin-block: 0.35em;\n}\n\n.ink-el-divider {\n  width: 100%;\n  max-width: 100%;\n  border: 0;\n  border-top: 1px solid var(--ink-t-border, #e5e7eb);\n  height: 1px;\n}\n\n.ink-el-spacer {\n  display: block;\n}\n\n.ink-el-read-more {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.35rem;\n  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n  font-weight: 600;\n  text-decoration: none;\n}\n\n.ink-el-read-more:hover {\n  color: #4054b2;\n}\n\n.ink-el-anchor {\n  display: block;\n  position: relative;\n  top: calc(-1 * var(--anchor-offset, 0px));\n  visibility: hidden;\n}\n\n.ink-rv {\n  display: inline-block;\n  overflow: hidden;\n  vertical-align: top;\n  padding-bottom: 0.12em;\n  margin-bottom: -0.12em;\n}\n\n.ink-rv-word {\n  display: inline-block;\n  white-space: nowrap;\n}\n\n.ink-rv-i {\n  display: inline-block;\n  transform: translateY(105%);\n  opacity: 0;\n  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;\n  transition-delay: calc(var(--ink-rv-delay, 0ms) + var(--i, 0) * var(--ink-rv-stagger, 45ms));\n}\n\n.is-revealed .ink-rv-i {\n  transform: none;\n  opacity: 1;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ink-rv-i {\n    transform: none;\n    opacity: 1;\n    transition: none;\n  }\n}\n.ink-el-button {\n  display: inline-flex;\n  width: fit-content;\n  height: fit-content;\n  align-items: flex-end;\n  padding: 0 0 var(--ink-button-depth, 0);\n  border: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-decoration: none;\n  cursor: pointer;\n  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;\n}\n\n.ink-el-button-surface {\n  display: inline-flex;\n  width: 100%;\n  min-width: 0;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ink-icon-gap, 8px);\n  overflow: hidden;\n  color: inherit;\n  fill: currentColor;\n  text-align: center;\n  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;\n}\n\n.ink-el-button:hover, .ink-el-button:focus, .ink-el-button:visited {\n  color: inherit;\n}\n\n.ink-el-button:active .ink-el-button-surface {\n  transform: translateY(min(var(--ink-button-depth, 0px), 3px));\n}\n\n.ink-el-button:focus-visible {\n  outline: 2px solid var(--ink-color-primary);\n  outline-offset: 2px;\n}\n\n.ink-el-button.is-align-left, .ink-el-button.is-align-center, .ink-el-button.is-align-right {\n  display: flex;\n  width: fit-content;\n}\n\n.ink-el-button.is-align-left {\n  margin-right: auto;\n}\n\n.ink-el-button.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-button.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-button-icon {\n  display: inline-flex;\n  align-items: center;\n}\n\n.ink-el-button-icon .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-image {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\n.ink-el-image-link {\n  display: block;\n  max-width: 100%;\n}\n\n.ink-el-image-figure {\n  margin: 0;\n  max-width: 100%;\n  display: flex;\n  flex-direction: column;\n}\n\n.ink-el-image-figure img {\n  display: block;\n  width: 100%;\n  height: auto;\n}\n\n.ink-el-image-figure > img, .ink-el-image-figure > .ink-el-image-link {\n  flex: 1 1 auto;\n  min-height: 0;\n}\n\n.ink-el-image-figure > .ink-el-image-link > img {\n  height: 100%;\n}\n\n.ink-el-image-figure figcaption {\n  margin-top: 0.5em;\n  color: var(--ink-t-muted, #6b7280);\n  font-size: 0.9em;\n  text-align: center;\n}\n\n.ink-el-image.is-align-center {\n  margin-inline: auto;\n}\n\n.ink-el-image.is-align-right {\n  margin-left: auto;\n}\n\n.ink-el-icon {\n  display: inline-grid;\n  place-items: center;\n  font-size: 2.5rem;\n  line-height: 1;\n}\n\n.ink-el-icon-box {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  text-align: center;\n  gap: 0;\n}\n\n.ink-el-icon-box .ink-el-icon {\n  margin-bottom: 15px;\n  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n  font-size: 40px;\n  transition: color 0.3s;\n}\n\n.ink-el-icon-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-icon-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: var(--ink-t-muted, #6b7280);\n  line-height: 1.5;\n}\n\n.ink-el-image-box {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  text-align: left;\n}\n\n.ink-el-image-box > img {\n  width: 100%;\n  margin-bottom: 15px;\n  object-fit: cover;\n}\n\n.ink-el-image-box .ink-el-box-title {\n  width: 100%;\n  margin: 0 0 5px;\n  font-weight: 600;\n}\n\n.ink-el-image-box .ink-el-box-desc {\n  width: 100%;\n  margin: 0;\n  color: var(--ink-t-muted, #6b7280);\n  line-height: 1.5;\n}\n\n.ink-el-icon-list {\n  display: grid;\n  gap: 0.6rem;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.ink-el-icon-list li {\n  display: flex;\n  gap: 0.7rem;\n  align-items: center;\n}\n\n.ink-el-icon-list .material-symbols-rounded, .ink-el-icon-list .ink-el-icon {\n  flex: none;\n  font-size: 1.05em;\n  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n}\n\n.ink-el-icon-list a {\n  color: inherit;\n  text-decoration: none;\n}\n\n.ink-el-social {\n  display: flex;\n  gap: 0.5rem;\n}\n\n.ink-el-social a {\n  display: grid;\n  width: 40px;\n  height: 40px;\n  place-items: center;\n  border-radius: 50%;\n  background: var(--ink-t-text, #111827);\n  color: #fff;\n  text-decoration: none;\n  transition: background 0.3s;\n}\n\n.ink-el-social a:hover {\n  background: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n}\n\n.ink-el-social .material-symbols-rounded {\n  font-size: 20px;\n}\n\n.ink-el-counter {\n  display: flex;\n  justify-content: center;\n  align-items: stretch;\n  flex-direction: column-reverse;\n}\n\n.ink-el-counter-number {\n  display: flex;\n  justify-content: center;\n  font-size: 69px;\n  font-weight: 600;\n  line-height: 1;\n  text-align: center;\n}\n\n.ink-el-counter-title {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 0;\n  padding: 0;\n  font-size: 19px;\n  font-weight: 400;\n  line-height: 2.5;\n  text-align: center;\n}\n\n.ink-el-progress {\n  text-align: left;\n}\n\n.ink-el-progress-track {\n  position: relative;\n  height: 30px;\n  overflow: hidden;\n  border-radius: 2px;\n  background: #e8eaeb;\n}\n\n.ink-el-progress-value {\n  display: flex;\n  height: 100%;\n  align-items: center;\n  background: #818a91;\n  border-radius: 2px;\n  font-size: 11px;\n  line-height: 30px;\n  color: #fff;\n  transition: width 1s ease-in-out;\n}\n\n.ink-el-progress-value span {\n  flex: 1;\n  padding-inline-start: 15px;\n}\n\n.ink-el-progress-value b {\n  padding-inline-end: 15px;\n  font-weight: 400;\n}\n\n.ink-el-rating {\n  display: flex;\n  gap: 0.1em;\n  font-size: 1.5rem;\n  line-height: 1;\n  color: #818a91;\n}\n\n.ink-el-rating .material-symbols-rounded {\n  font-size: 1em;\n}\n\n.ink-el-rating .is-rated {\n  color: #f0ad4e;\n}\n\n.ink-el-testimonial {\n  display: flex;\n  flex-direction: column;\n  gap: 1rem;\n}\n\n.ink-el-testimonial blockquote {\n  margin: 0;\n  font-size: 1.1rem;\n  line-height: 1.6;\n}\n\n.ink-el-testimonial figcaption {\n  display: flex;\n  gap: 0.75rem;\n  align-items: center;\n}\n\n.ink-el-testimonial img, .ink-el-avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: 50%;\n  object-fit: cover;\n}\n\n.ink-el-testimonial-name {\n  font-weight: 600;\n}\n\n.ink-el-testimonial-role {\n  color: var(--ink-t-muted, #6b7280);\n  font-size: 0.9rem;\n}\n\n.ink-builder-design .ink-el-query-loop {\n  outline: 1px dashed rgba(127, 127, 127, 0.35);\n  outline-offset: 3px;\n}\n\n.ink-builder-design .ink-el-post-content {\n  display: flex;\n  min-height: 96px;\n  align-items: center;\n  justify-content: center;\n  border: 1px dashed rgba(127, 127, 127, 0.5);\n  border-radius: 8px;\n  color: #8a8a8a;\n  font-size: 12px;\n  font-weight: 500;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n}\n\n.ink-el-tabs-nav {\n  display: flex;\n  gap: 0;\n  border-bottom: 1px solid #d4d4d8;\n}\n\n.ink-el-tabs-nav button {\n  position: relative;\n  padding: 0.75rem 1rem;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\n\n.ink-el-tabs-nav button.is-active {\n  border-bottom-color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n  color: var(--ink-t-accent, var(--ink-color-primary, #6d5cff));\n}\n\n.ink-el-tab-panel {\n  padding: 1rem 0;\n  line-height: 1.6;\n}\n\n/* Panel mode: the host only positions designed tab panels, it adds no chrome of its own. */\n.ink-el-tabs-panels {\n  display: block;\n}\n\n.ink-el-tabs-panels > .ink-el-tab-panel {\n  padding: 1rem 0;\n}\n\n.ink-el-tab-panel[hidden] {\n  display: none;\n}\n\n.ink-el-accordion {\n  display: grid;\n  border-top: 1px solid var(--ink-t-border, #d4d4d8);\n}\n\n.ink-el-accordion details {\n  border-bottom: 1px solid var(--ink-t-border, #d4d4d8);\n}\n\n.ink-el-accordion summary {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1.5rem;\n  padding: 1.35rem 0;\n  font-weight: 500;\n  font-size: 1.05em;\n  letter-spacing: -0.01em;\n  cursor: pointer;\n  list-style: none;\n}\n\n.ink-el-accordion summary::-webkit-details-marker {\n  display: none;\n}\n\n.ink-el-accordion summary::after {\n  content: \"\";\n  flex: 0 0 auto;\n  width: 30px;\n  height: 30px;\n  border-radius: 999px;\n  border: 1px solid var(--ink-t-border, #d4d4d8);\n  background: linear-gradient(currentColor, currentColor) center/10px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center/1.5px 10px no-repeat;\n  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;\n}\n\n.ink-el-accordion details[open] > summary::after {\n  transform: rotate(45deg);\n}\n\n.ink-el-accordion summary:hover::after {\n  background-color: color-mix(in srgb, currentColor 6%, transparent);\n}\n\n.ink-el-accordion details > div {\n  padding: 0 3.5rem 1.4rem 0;\n  line-height: 1.65;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ink-el-accordion summary::after {\n    transition: none;\n  }\n}\n.ink-el-timeline-accordion {\n  display: grid;\n  gap: 1rem;\n}\n\n.ink-el-timeline-item {\n  overflow: hidden;\n  border-radius: 1.5rem;\n  background: #111;\n  color: #fff;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-question {\n  display: flex;\n  width: 100%;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 1.35rem 1.5rem;\n  border: 0;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.ink-el-timeline-copy, .ink-el-timeline-eyebrow, .ink-el-timeline-title {\n  display: block;\n}\n\n.ink-el-timeline-eyebrow {\n  margin-bottom: 0.35rem;\n  color: #a970ff;\n  font-size: 0.75rem;\n  font-weight: 700;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n}\n\n.ink-el-timeline-title {\n  font-size: clamp(1rem, 2vw, 1.35rem);\n}\n\n.ink-el-timeline-glyph {\n  font-size: 1.6rem;\n  font-weight: 300;\n  transition: transform var(--ink-timeline-duration, 280ms) ease;\n}\n\n.ink-el-timeline-content {\n  padding: 0 1.5rem 1.5rem;\n  color: #aaa;\n  line-height: 1.65;\n}\n\n.ink-el-timeline-item:not(.is-open) > .ink-el-timeline-content {\n  display: none;\n}\n\n.ink-el-timeline-item.is-open .ink-el-timeline-glyph {\n  transform: rotate(45deg);\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item] {\n  overflow: hidden !important;\n  height: auto !important;\n  min-height: 0 !important;\n  transition: background-color var(--ink-timeline-duration, 280ms) ease, box-shadow var(--ink-timeline-duration, 280ms) ease !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-item]:not(.is-open) [data-ink-timeline-content] {\n  display: none !important;\n}\n\n.ink-imported-element[data-framer-name=\"Timeline Wrapper\"] [data-ink-timeline-question] {\n  cursor: pointer;\n}\n\n.ink-el-alert {\n  display: flex;\n  gap: 0.75rem;\n  padding: 1rem;\n  border: 1px solid color-mix(in srgb, var(--alert-color) 35%, transparent);\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--alert-color) 8%, white);\n}\n\n.ink-el-alert > .material-symbols-rounded {\n  flex: none;\n  color: var(--alert-color);\n}\n\n.ink-el-alert strong, .ink-el-alert span {\n  display: block;\n}\n\n.ink-el-audio {\n  width: 100%;\n}\n\n.ink-el-video {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-map {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  border: 0;\n}\n\n.ink-el-gallery {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 0.75rem;\n}\n\n.ink-el-gallery img {\n  width: 100%;\n  aspect-ratio: 1;\n  object-fit: cover;\n}\n\n.ink-el-gallery[data-lightbox=true] img {\n  cursor: zoom-in;\n}\n\n.ink-el-carousel {\n  position: relative;\n  overflow: hidden;\n}\n\n.ink-el-carousel-track {\n  display: flex;\n  transition: transform 0.45s ease;\n}\n\n.ink-el-carousel-slide {\n  flex: 0 0 100%;\n  min-width: 0;\n}\n\n.ink-el-carousel-slide img {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16/9;\n  object-fit: cover;\n}\n\n.ink-el-carousel-nav {\n  position: absolute;\n  z-index: 2;\n  top: 50%;\n  display: flex;\n  width: 40px;\n  height: 40px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(0, 0, 0, 0.45);\n  color: #fff;\n  cursor: pointer;\n  transform: translateY(-50%);\n  transition: background 0.15s;\n}\n\n.ink-el-carousel-nav:hover {\n  background: rgba(0, 0, 0, 0.65);\n}\n\n.ink-el-carousel-nav:disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n\n.ink-el-carousel-nav.is-prev {\n  left: 10px;\n}\n\n.ink-el-carousel-nav.is-next {\n  right: 10px;\n}\n\n.ink-el-carousel-nav .material-symbols-rounded, .ink-el-carousel-nav .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-carousel-dots {\n  position: absolute;\n  z-index: 2;\n  right: 0;\n  bottom: 10px;\n  left: 0;\n  display: flex;\n  gap: 7px;\n  justify-content: center;\n}\n\n.ink-el-carousel-dot {\n  width: 9px;\n  height: 9px;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.6);\n  cursor: pointer;\n  transition: background 0.15s, transform 0.15s;\n}\n\n.ink-el-carousel-dot.is-active, .ink-el-carousel-dot:hover {\n  background: #fff;\n}\n\n.ink-el-carousel-dot.is-active {\n  transform: scale(1.25);\n}\n\n/* Gallery lightbox (ephemeral overlay created by the widget runtime) */\n.ink-lightbox {\n  position: fixed;\n  inset: 0;\n  z-index: 100000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: rgba(0, 0, 0, 0.92);\n}\n\n.ink-lightbox-image {\n  max-width: 86vw;\n  max-height: 82vh;\n  box-shadow: 0 8px 50px rgba(0, 0, 0, 0.55);\n}\n\n.ink-lightbox-close, .ink-lightbox-prev, .ink-lightbox-next {\n  position: absolute;\n  z-index: 2;\n  display: flex;\n  width: 42px;\n  height: 42px;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.15);\n  color: #fff;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n.ink-lightbox-close:hover, .ink-lightbox-prev:hover, .ink-lightbox-next:hover {\n  background: rgba(255, 255, 255, 0.3);\n}\n\n.ink-lightbox-close {\n  top: 14px;\n  right: 14px;\n}\n\n.ink-lightbox-prev {\n  top: 50%;\n  left: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox-next {\n  top: 50%;\n  right: 14px;\n  transform: translateY(-50%);\n}\n\n.ink-lightbox .material-symbols-rounded, .ink-lightbox .ink-icon-svg {\n  font-size: 22px;\n  width: 22px;\n  height: 22px;\n}\n\n.ink-el-plugin {\n  padding: 1rem;\n  border: 1px dashed #d1d5db;\n  background: #f8fafc;\n  color: #4b5563;\n  font: 13px ui-monospace, monospace;\n}\n\n@media (max-width: 767px) {\n  .ink-el-gallery {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n  .ink-el-icon-box, .ink-el-image-box {\n    align-items: center;\n    text-align: center;\n  }\n  .ink-el-image-box > img {\n    width: 100%;\n  }\n}\n.ink-el-convert-form.is-matched {\n  width: 100%;\n}\n.ink-el-convert-form.is-matched .cv-embed-surface {\n  display: block;\n}\n.ink-el-convert-form.is-matched .cv-form {\n  --cv-bg: transparent !important;\n  --cv-text: currentColor !important;\n  --cv-primary: var(--ink-form-button, var(--ink-t-accent, currentColor)) !important;\n  --cv-field-bg: var(--ink-form-field, #fff) !important;\n  --cv-field-text: var(--ink-form-field-text, #16181d) !important;\n  --cv-heading-font: inherit !important;\n  width: 100%;\n  overflow: visible;\n  background: none;\n  box-shadow: none;\n  color: inherit;\n  font-family: inherit !important;\n  font-size: 16px;\n}\n.ink-el-convert-form.is-matched .cv-content {\n  padding: 0;\n}\n.ink-el-convert-form.is-matched .cv-block + .cv-block {\n  margin-top: 12px;\n}\n.ink-el-convert-form.is-matched .cv-form p, .ink-el-convert-form.is-matched .cv-form .cv-consent {\n  font-size: 14px;\n  line-height: 1.45;\n  opacity: 0.82;\n  color: inherit;\n}\n.ink-el-convert-form.is-matched .cv-form label {\n  gap: 7px;\n  font-size: 14px;\n  font-weight: 600;\n}\n.ink-el-convert-form.is-matched .cv-form input:not([type=checkbox]):not([type=radio]), .ink-el-convert-form.is-matched .cv-form textarea, .ink-el-convert-form.is-matched .cv-form select, .ink-el-convert-form.is-matched .ink-form-field, .ink-el-convert-form.is-matched .cv-phone-code {\n  display: block;\n  box-sizing: border-box;\n  width: 100%;\n  min-height: 54px;\n  padding: 14px 16px;\n  border: 1.5px solid var(--ink-form-field-border, transparent);\n  border-radius: var(--ink-form-radius, 10px);\n  background: var(--ink-form-field, #fff);\n  color: var(--ink-form-field-text, #16181d);\n  font: inherit;\n  font-size: 16px;\n  font-weight: 400;\n}\n.ink-el-convert-form.is-matched .cv-form .cv-phone-code {\n  display: inline-flex;\n  width: auto;\n}\n.ink-el-convert-form.is-matched .cv-form input::placeholder, .ink-el-convert-form.is-matched .cv-form textarea::placeholder {\n  color: inherit;\n  opacity: 0.55;\n}\n.ink-el-convert-form.is-matched .ink-form-field {\n  opacity: 1;\n  color: color-mix(in srgb, var(--ink-form-field-text, #16181d) 55%, transparent);\n}\n.ink-el-convert-form.is-matched .cv-form input:focus-visible, .ink-el-convert-form.is-matched .cv-form textarea:focus-visible, .ink-el-convert-form.is-matched .cv-form select:focus-visible, .ink-el-convert-form.is-matched .cv-submit:focus-visible {\n  outline: 3px solid currentColor;\n  outline-offset: 2px;\n}\n.ink-el-convert-form.is-matched .cv-submit {\n  display: grid;\n  place-items: center;\n  box-sizing: border-box;\n  width: 100%;\n  min-height: 56px;\n  padding: 14px 20px;\n  border-radius: var(--ink-form-radius, 10px);\n  background: var(--cv-primary);\n  color: var(--ink-form-button-text, #fff);\n  font: inherit;\n  font-size: 17px;\n  font-weight: 700;\n  transition: filter 0.2s ease;\n}\n.ink-el-convert-form.is-matched .cv-submit:hover {\n  filter: brightness(1.08);\n}\n.ink-el-convert-form.is-matched .cv-success {\n  padding: 24px 0;\n  text-align: left;\n}\n.ink-el-convert-form.is-matched .cv-success > span {\n  color: inherit;\n  font-size: 16px;\n}\n.ink-el-convert-form.is-matched .cv-attribution {\n  margin: 14px 0 0;\n  padding: 4px 8px;\n}\n.ink-el-convert-form.is-matched .ink-form-hint {\n  padding: 8px 12px;\n  border: 1px dashed currentColor;\n  border-radius: 8px;\n  font-size: 13px;\n  line-height: 1.4;\n}\n.ink-el-convert-form.is-matched .ink-form-box {\n  width: 16px;\n  height: 16px;\n  margin-top: 2px;\n  border: 1px solid currentColor;\n  border-radius: 3px;\n}\n.ink-el-convert-form.is-matched .cv-form h2 {\n  margin: 0;\n  font-size: 26px;\n  line-height: 1.15;\n}\n.ink-el-convert-form.is-matched .cv-form p {\n  margin: 0;\n}\n.ink-el-convert-form.is-matched .cv-form label {\n  display: flex;\n  flex-direction: column;\n}\n.ink-el-convert-form.is-matched .cv-form .cv-consent {\n  display: grid;\n  grid-template-columns: 17px 1fr;\n  gap: 9px;\n  align-items: start;\n  font-weight: 400;\n}\n.ink-el-convert-form.is-matched.is-fields-only .cv-block:has(> h2), .ink-el-convert-form.is-matched.is-fields-only .cv-block:has(> p) {\n  display: none;\n}\n.ink-el-convert-form.is-matched.is-fields-only .cv-block:has(> h2) + .cv-block, .ink-el-convert-form.is-matched.is-fields-only .cv-block:has(> p) + .cv-block {\n  margin-top: 0;\n}";
 
 /***/ }),
 

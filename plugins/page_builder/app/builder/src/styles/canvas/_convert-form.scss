@@ -1,0 +1,78 @@
+// A Convert form set to "Match this page". Convert's script writes its colours and fonts inline,
+// so these need !important to win. The canvas preview uses the same class names.
+.ink-el-convert-form.is-matched {
+  width: 100%;
+
+  .cv-embed-surface { display: block; }
+
+  .cv-form {
+    --cv-bg: transparent !important;
+    --cv-text: currentColor !important;
+    --cv-primary: var(--ink-form-button, var(--ink-t-accent, currentColor)) !important;
+    --cv-field-bg: var(--ink-form-field, #fff) !important;
+    --cv-field-text: var(--ink-form-field-text, #16181d) !important;
+    --cv-heading-font: inherit !important;
+    width: 100%;
+    overflow: visible;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font-family: inherit !important;
+    font-size: 16px;
+  }
+  .cv-content { padding: 0; }
+  .cv-block + .cv-block { margin-top: 12px; }
+  .cv-form p, .cv-form .cv-consent { font-size: 14px; line-height: 1.45; opacity: .82; color: inherit; }
+  .cv-form label { gap: 7px; font-size: 14px; font-weight: 600; }
+
+  .cv-form input:not([type="checkbox"]):not([type="radio"]), .cv-form textarea, .cv-form select, .ink-form-field, .cv-phone-code {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--ink-form-field-border, transparent);
+    border-radius: var(--ink-form-radius, 10px);
+    background: var(--ink-form-field, #fff);
+    color: var(--ink-form-field-text, #16181d);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .cv-form .cv-phone-code { display: inline-flex; width: auto; }
+  .cv-form input::placeholder, .cv-form textarea::placeholder { color: inherit; opacity: .55; }
+  .ink-form-field { opacity: 1; color: color-mix(in srgb, var(--ink-form-field-text, #16181d) 55%, transparent); }
+  .cv-form input:focus-visible, .cv-form textarea:focus-visible, .cv-form select:focus-visible, .cv-submit:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+  .cv-submit {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 20px;
+    border-radius: var(--ink-form-radius, 10px);
+    background: var(--cv-primary);
+    color: var(--ink-form-button-text, #fff);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    transition: filter .2s ease;
+  }
+  .cv-submit:hover { filter: brightness(1.08); }
+  .cv-success { padding: 24px 0; text-align: left; }
+  .cv-success > span { color: inherit; font-size: 16px; }
+  .cv-attribution { margin: 14px 0 0; padding: 4px 8px; }
+
+  .ink-form-hint { padding: 8px 12px; border: 1px dashed currentColor; border-radius: 8px; font-size: 13px; line-height: 1.4; }
+  .ink-form-box { width: 16px; height: 16px; margin-top: 2px; border: 1px solid currentColor; border-radius: 3px; }
+
+  // The preview has no Convert stylesheet of its own; these are the few layout rules it relies on.
+  .cv-form h2 { margin: 0; font-size: 26px; line-height: 1.15; }
+  .cv-form p { margin: 0; }
+  .cv-form label { display: flex; flex-direction: column; }
+  .cv-form .cv-consent { display: grid; grid-template-columns: 17px 1fr; gap: 9px; align-items: start; font-weight: 400; }
+
+  &.is-fields-only .cv-block:has(> h2), &.is-fields-only .cv-block:has(> p) { display: none; }
+  &.is-fields-only .cv-block:has(> h2) + .cv-block, &.is-fields-only .cv-block:has(> p) + .cv-block { margin-top: 0; }
+}
