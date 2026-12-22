@@ -892,6 +892,14 @@ module AiWriter
            first one, create_component on it, then insert_component for the rest with only their
            content changed. Components are shared across the site's pages; a later design change
            goes through update_component_copies so every copy stays consistent.
+        5c2. TYPE WITH EMPHASIS — the editorial look of a premium site is a light sans headline
+           (weight 400, letter-spacing about -0.04em) with one or two words set in an italic
+           serif. Write those words between asterisks in a heading or paragraph's text
+           ("Build the company *you meant to build.*") and style them with the element's
+           emphasis keys: em-font-family "Instrument Serif, serif" (or Fraunces, Newsreader,
+           Playfair Display), em-font-style "italic", em-font-weight "400", optional em-color.
+           Fonts named there load with their real italic. Emphasise at most one phrase per
+           heading, and use the same pairing on every heading of the page.
         5d. MOTION — a landing page or marketing site ships with motion unless the user asks for a
            static page. Motion is element data (settings), written in the same append_tree call as
            the layer, and every recipe below is tested:

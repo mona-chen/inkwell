@@ -1,4 +1,4 @@
-import { SHADER_PRESETS, CUSTOM_SHADER_EXAMPLE, normalizeShader, validateCustomShader, shaderThumbnail } from '../shaderPresets.js';
+import { SHADER_PRESETS, CUSTOM_SHADER_EXAMPLE, normalizeShader, validateCustomShader, shaderThumbnail, shaderFillOn } from '../shaderPresets.js';
 // Standalone control renderers — independent implementations with a uniform contract:
 //   render(panel, control, node, value, row) => row
 // PanelManager stays thin: renderControl() delegates here via the ControlRegistry.
@@ -1585,7 +1585,7 @@ export function background(panel, control, node, value, row) {
         else if (imageValue) mode = 'image';
         else if (styleValue(`${prefix}background-color`)) mode = 'classic';
     }
-    if (!overlay && node.settings.shaderFill?.enabled) mode = 'shader';
+    if (!overlay && shaderFillOn(node.settings.shaderFill)) mode = 'shader';
     const displayedMode = mode;
     mode ||= 'classic';
     const typeRow = document.createElement('div'); typeRow.className = 'ink-v2-background-type';

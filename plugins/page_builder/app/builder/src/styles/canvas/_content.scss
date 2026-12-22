@@ -17,11 +17,19 @@
 .ink-el-tabs-panels > .ink-el-tab-panel { padding: 1rem 0; }
 .ink-el-tab-panel[hidden] { display: none; }
 
-.ink-el-accordion { display: grid; }
-.ink-el-accordion details { border-bottom: 1px solid #d4d4d8; }
-.ink-el-accordion summary { padding: 1rem 0; font-weight: 600; cursor: pointer; list-style: none; }
+// Rows separated by hairlines in the theme's border colour, each with a plus that turns into a
+// cross when open. The marker is drawn from currentColor, so a title colour restyles it too.
+.ink-el-accordion { display: grid; border-top: 1px solid var(--ink-t-border, #d4d4d8); }
+.ink-el-accordion details { border-bottom: 1px solid var(--ink-t-border, #d4d4d8); }
+.ink-el-accordion summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.35rem 0; font-weight: 500; font-size: 1.05em; letter-spacing: -0.01em; cursor: pointer; list-style: none; }
 .ink-el-accordion summary::-webkit-details-marker { display: none; }
-.ink-el-accordion details > div { padding: 0 0 1rem; line-height: 1.6; }
+.ink-el-accordion summary::after { content: ""; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--ink-t-border, #d4d4d8);
+  background: linear-gradient(currentColor, currentColor) center / 10px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 10px no-repeat;
+  transition: transform .4s cubic-bezier(.16, 1, .3, 1), background-color .3s ease; }
+.ink-el-accordion details[open] > summary::after { transform: rotate(45deg); }
+.ink-el-accordion summary:hover::after { background-color: color-mix(in srgb, currentColor 6%, transparent); }
+.ink-el-accordion details > div { padding: 0 3.5rem 1.4rem 0; line-height: 1.65; }
+@media (prefers-reduced-motion: reduce) { .ink-el-accordion summary::after { transition: none; } }
 
 // Native timeline accordion. Imported Framer markup receives the data hooks at mount time,
 // while newly-created builder elements use the semantic .ink-el-* structure below.

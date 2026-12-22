@@ -81,9 +81,16 @@ export function validateCustomShader(code, doc = document) {
     gl.deleteShader(shader); gl.getExtension('WEBGL_lose_context')?.loseContext();
     if (error) throw new Error(error);
 }
+// A fill is on when it says so, or when it names a preset and does not say enabled: false — a
+// spec written by hand or by the AI often leaves the flag out, and a fill that silently never
+// draws is worse than one that does.
+export function shaderFillOn(fill) {
+    return !!fill && typeof fill === 'object' && (fill.enabled === true || (fill.enabled === undefined && !!fill.preset));
+}
+
 export function attachShaderFill(element, node) {
     const fill = node.settings.shaderFill;
-    if (!fill?.enabled || element.namespaceURI !== 'http://www.w3.org/1999/xhtml' || ['IMG','INPUT','HR','BR','VIDEO','IFRAME','CANVAS'].includes(element.tagName)) return;
+    if (!shaderFillOn(fill) || element.namespaceURI !== 'http://www.w3.org/1999/xhtml' || ['IMG','INPUT','HR','BR','VIDEO','IFRAME','CANVAS'].includes(element.tagName)) return;
     const values = normalizeShader(fill); const host = element.ownerDocument.createElement('span'); host.className = 'ink-shader-fill'; host.dataset.inkShader = JSON.stringify(values); host.setAttribute('aria-hidden', 'true');
     host.style.background = `radial-gradient(ellipse at 75% 25%, ${values.colorC}, transparent 65%), radial-gradient(ellipse at 20% 80%, ${values.colorB}, ${values.colorA})`;
     host.appendChild(element.ownerDocument.createElement('canvas')); element.classList.add('ink-has-shader-fill'); element.prepend(host);

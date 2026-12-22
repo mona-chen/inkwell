@@ -43,8 +43,13 @@
 
 .ink-el-image { display: block; max-width: 100%; height: auto; }
 .ink-el-image-link { display: block; max-width: 100%; }
-.ink-el-image-figure { margin: 0; max-width: 100%; }
+// The figure is a column so a fixed height set on the image (a 560px arch portrait, a full-bleed
+// background photo) reaches the picture: it grows or shrinks to fill and object-fit crops it.
+// With no height set the picture keeps its natural size, exactly as before.
+.ink-el-image-figure { margin: 0; max-width: 100%; display: flex; flex-direction: column; }
 .ink-el-image-figure img { display: block; width: 100%; height: auto; }
+.ink-el-image-figure > img, .ink-el-image-figure > .ink-el-image-link { flex: 1 1 auto; min-height: 0; }
+.ink-el-image-figure > .ink-el-image-link > img { height: 100%; }
 .ink-el-image-figure figcaption { margin-top: .5em; color: var(--ink-t-muted, #6b7280); font-size: .9em; text-align: center; }
 .ink-el-image.is-align-center { margin-inline: auto; }
 .ink-el-image.is-align-right { margin-left: auto; }

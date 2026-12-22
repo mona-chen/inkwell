@@ -1,12 +1,14 @@
 import { elementorShapeMarkup } from './elementorShapes.js';
 import { isHugSize } from './styleValues.js';
+import { appendEmphasis } from './emphasis.js';
 
 const text = (domDocument, tag, className, value) => {
     const element = domDocument.createElement(tag);
     if (className) element.className = className;
-    element.textContent = value;
+    appendEmphasis(element, value);
     return element;
 };
+
 import { renderIcon } from './icons.js';
 import { setImageSource } from './placeholders.js';
 
@@ -334,7 +336,7 @@ export default function registerInkFoundationElements(registry) {
     registry.register({
         type: 'heading', title: 'Heading', icon: 'title', category: 'Basic', inlineEditable: 'text',
         defaults: { settings: { text: 'Heading', tag: 'h2', size: '', link: '' }, styles: { base: {} } },
-        selectors: { root: '&', link: '.ink-el-heading-link' },
+        selectors: { root: '&', link: '.ink-el-heading-link', em: '.ink-em' },
         controls: [
             { tab: 'content', section: 'Content', name: 'text', type: 'text', label: 'Title' },
             { tab: 'content', section: 'Content', name: '__bind_text', type: 'data-binding', label: 'Dynamic content', bindingFor: 'text' },
@@ -348,6 +350,11 @@ export default function registerInkFoundationElements(registry) {
             { tab: 'style', target: 'styles', section: 'Typography', name: '-webkit-text-stroke', type: 'text-stroke', label: 'Text stroke' },
             { tab: 'style', target: 'styles', section: 'Typography', name: 'mix-blend-mode', type: 'select', label: 'Blend mode', options: ['normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn', 'difference', 'exclusion'] },
             { tab: 'style', target: 'styles', section: 'Typography', name: 'link-color', type: 'color', label: 'Link color', states: true, property: 'color', part: 'link' },
+            { tab: 'style', target: 'styles', section: 'Emphasis', name: 'em-font-family', type: 'font', label: 'Font', property: 'font-family', part: 'em', options: ['inherit', 'Instrument Serif, serif', 'Fraunces, serif', 'Newsreader, serif', 'DM Serif Display, serif', 'Playfair Display, serif', 'Cormorant Garamond, serif', 'Lora, serif'], description: 'Wrap words in *asterisks* in the text to emphasise them.' },
+            { tab: 'style', target: 'styles', section: 'Emphasis', name: 'em-font-style', type: 'choose', label: 'Style', property: 'font-style', part: 'em', options: [{ value: 'italic', label: 'Italic' }, { value: 'normal', label: 'Upright' }] },
+            { tab: 'style', target: 'styles', section: 'Emphasis', name: 'em-font-weight', type: 'select', label: 'Weight', property: 'font-weight', part: 'em', options: ['inherit', '300', '400', '500', '600', '700'] },
+            { tab: 'style', target: 'styles', section: 'Emphasis', name: 'em-color', type: 'color', label: 'Colour', property: 'color', part: 'em' },
+            { tab: 'style', target: 'styles', section: 'Emphasis', name: 'em-letter-spacing', type: 'text', label: 'Letter spacing', property: 'letter-spacing', part: 'em' },
             ...advancedControls,
             { tab: 'advanced', section: 'Custom attributes', name: 'cssId', type: 'text', label: 'CSS ID' },
             { tab: 'advanced', section: 'Custom attributes', name: 'cssClasses', type: 'text', label: 'CSS classes' },
@@ -372,8 +379,12 @@ export default function registerInkFoundationElements(registry) {
     registry.register({
         type: 'paragraph', title: 'Paragraph', icon: 'subject', category: 'Basic', inlineEditable: 'text',
         defaults: { settings: { text: 'Add your text here.' }, styles: { base: {} } },
+        selectors: { root: '&', em: '.ink-em' },
         controls: [
             { tab: 'content', section: 'Content', name: 'text', type: 'textarea', label: 'Text' },
+            { tab: 'style', target: 'styles', section: 'Emphasis', name: 'em-font-family', type: 'font', label: 'Font', property: 'font-family', part: 'em', options: ['inherit', 'Instrument Serif, serif', 'Fraunces, serif', 'Newsreader, serif', 'Playfair Display, serif', 'Lora, serif'], description: 'Wrap words in *asterisks* in the text to emphasise them.' },
+            { tab: 'style', target: 'styles', section: 'Emphasis', name: 'em-font-style', type: 'choose', label: 'Style', property: 'font-style', part: 'em', options: [{ value: 'italic', label: 'Italic' }, { value: 'normal', label: 'Upright' }] },
+            { tab: 'style', target: 'styles', section: 'Emphasis', name: 'em-color', type: 'color', label: 'Colour', property: 'color', part: 'em' },
             { tab: 'content', section: 'Content', name: '__bind_text', type: 'data-binding', label: 'Dynamic content', bindingFor: 'text' },
             typographyControls,
             { tab: 'style', target: 'styles', section: 'Typography', name: 'color', type: 'color', label: 'Color' },

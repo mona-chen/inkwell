@@ -18,10 +18,15 @@ export const GOOGLE_FONTS = [
     { value: 'Source Sans 3', label: 'Source Sans 3', weights: '300;400;600;700' },
     { value: 'Space Grotesk', label: 'Space Grotesk', weights: '300;400;500;600;700' },
     { value: 'IBM Plex Sans', label: 'IBM Plex Sans', weights: '300;400;500;600;700' },
-    { value: 'Playfair Display', label: 'Playfair Display', weights: '400;500;600;700;800;900' },
-    { value: 'Merriweather', label: 'Merriweather', weights: '300;400;700;900' },
-    { value: 'Lora', label: 'Lora', weights: '400;500;600;700' },
-    { value: 'Cormorant Garamond', label: 'Cormorant Garamond', weights: '300;400;500;600;700' },
+    { value: 'Instrument Sans', label: 'Instrument Sans', weights: '400;500;600;700' },
+    { value: 'Instrument Serif', label: 'Instrument Serif', weights: '400', italic: true },
+    { value: 'Fraunces', label: 'Fraunces', weights: '300;400;500;600;700', italic: true },
+    { value: 'Newsreader', label: 'Newsreader', weights: '300;400;500;600', italic: true },
+    { value: 'DM Serif Display', label: 'DM Serif Display', weights: '400', italic: true },
+    { value: 'Playfair Display', label: 'Playfair Display', weights: '400;500;600;700;800;900', italic: true },
+    { value: 'Merriweather', label: 'Merriweather', weights: '300;400;700;900', italic: true },
+    { value: 'Lora', label: 'Lora', weights: '400;500;600;700', italic: true },
+    { value: 'Cormorant Garamond', label: 'Cormorant Garamond', weights: '300;400;500;600;700', italic: true },
     { value: 'JetBrains Mono', label: 'JetBrains Mono (Mono)', weights: '400;500;600;700' },
     { value: 'Fira Code', label: 'Fira Code (Mono)', weights: '300;400;500;600;700' },
     { value: 'IBM Plex Mono', label: 'IBM Plex Mono (Mono)', weights: '400;500;600;700' },
@@ -55,7 +60,14 @@ export function customFontFaces(document) {
 export function fontImportUrl(family) {
     const font = BY_NAME.get(family);
     const weights = font ? font.weights : '400;500;600;700';
-    return `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family).replace(/%20/g, '+')}:wght@${weights}&display=swap`;
+    const name = encodeURIComponent(family).replace(/%20/g, '+');
+    // Serif display faces ship their real italic: a synthesised slant is what made emphasis
+    // words look cheap. The CSS2 API wants every upright pair before every italic pair.
+    if (font?.italic) {
+        const list = weights.split(';');
+        return `https://fonts.googleapis.com/css2?family=${name}:ital,wght@${[...list.map((w) => `0,${w}`), ...list.map((w) => `1,${w}`)].join(';')}&display=swap`;
+    }
+    return `https://fonts.googleapis.com/css2?family=${name}:wght@${weights}&display=swap`;
 }
 
 // Collect distinct Google Font families referenced across a document's element styles.
@@ -64,8 +76,12 @@ export function usedFonts(document) {
     const visit = (node) => {
         Object.values(node.styles || {}).forEach((device) => {
             Object.values(device || {}).forEach((state) => {
-                const family = state?.['font-family'];
-                if (typeof family === 'string' && family && BY_NAME.has(family)) families.add(family);
+                // Part styles name their own font key (em-font-family for heading emphasis).
+                Object.entries(state || {}).forEach(([key, family]) => {
+                    if (!key.endsWith('font-family') || typeof family !== 'string' || !family) return;
+                    const primary = family.split(',')[0].trim().replace(/['"]/g, '');
+                    if (BY_NAME.has(primary)) families.add(primary);
+                });
             });
         });
         (node.children || []).forEach(visit);

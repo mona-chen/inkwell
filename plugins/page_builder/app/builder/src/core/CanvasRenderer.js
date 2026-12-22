@@ -1,4 +1,5 @@
 import { attachShaderFill } from './shaderPresets.js';
+import { appendEmphasis, readEmphasis } from './emphasis.js';
 import { SHADER_RUNTIME } from './shaderRuntime.js';
 import { SCROLL_MOTION_RUNTIME } from './scrollMotionRuntime.js';
 import { normalizeMotionGroup, effectiveMotion } from './motionGroups.js';
@@ -621,8 +622,8 @@ export default class CanvasRenderer {
         if (!target || target.dataset.inkInlineEditing === 'true') return;
         const original = node.settings.text || ''; target.dataset.inkInlineEditing = 'true'; target.contentEditable = 'true'; element.draggable = false; this.selection.select(node.id); target.focus();
         const selection = target.ownerDocument.getSelection(); const range = target.ownerDocument.createRange(); const textNode = [...target.childNodes].find((child) => child.nodeType === Node.TEXT_NODE); textNode ? range.selectNodeContents(textNode) : range.selectNodeContents(target); selection.removeAllRanges(); selection.addRange(range);
-        const readText = () => { const clone = target.cloneNode(true); clone.querySelectorAll('[data-ink-editor-only]').forEach((item) => item.remove()); return clone.textContent; };
-        const finish = (commit = true) => { if (target.dataset.inkInlineEditing !== 'true') return; delete target.dataset.inkInlineEditing; target.removeAttribute('contenteditable'); element.draggable = true; const text = readText(); if (commit && text !== original) this.events.emit('element:inline-change', { id: node.id, text }); else if (!commit) { [...target.childNodes].filter((child) => !child.dataset?.inkEditorOnly).forEach((child) => child.remove()); target.prepend(target.ownerDocument.createTextNode(original)); } };
+        const readText = () => { const clone = target.cloneNode(true); clone.querySelectorAll('[data-ink-editor-only]').forEach((item) => item.remove()); return readEmphasis(clone); };
+        const finish = (commit = true) => { if (target.dataset.inkInlineEditing !== 'true') return; delete target.dataset.inkInlineEditing; target.removeAttribute('contenteditable'); element.draggable = true; const text = readText(); if (commit && text !== original) this.events.emit('element:inline-change', { id: node.id, text }); else if (!commit) { [...target.childNodes].filter((child) => !child.dataset?.inkEditorOnly).forEach((child) => child.remove()); const holder = target.ownerDocument.createElement('span'); appendEmphasis(holder, original); target.prepend(...holder.childNodes); } };
         target.addEventListener('blur', () => finish(true), { once: true });
         target.addEventListener('keydown', (keyEvent) => { if (keyEvent.key === 'Escape') { keyEvent.preventDefault(); finish(false); target.blur(); } else if (keyEvent.key === 'Enter' && node.type === 'heading' && !keyEvent.shiftKey) { keyEvent.preventDefault(); target.blur(); } });
     }
