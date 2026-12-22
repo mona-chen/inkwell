@@ -512,3 +512,55 @@ html[data-admin] [data-ink="app-navigation"] > div:last-child { border-top-color
 
 .platform-workspace-mark.is-initials { background: var(--primary); border-color: transparent; color: var(--primary-foreground); font-size: 12px; font-weight: 650; letter-spacing: -0.01em; }
 
+
+/* ── Funnels ───────────────────────────────────────────────────────────── */
+.fnl-chip { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 6px; font-size: 11px; font-weight: 550; color: var(--muted-foreground); background: var(--ink-surface-subtle); border: 1px solid var(--border); white-space: nowrap; }
+.fnl-templates { display: grid; gap: 8px; margin-top: 6px; }
+.fnl-template { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; transition: border-color 140ms var(--ink-ease), background-color 140ms var(--ink-ease); }
+.fnl-template:hover { background: var(--ink-surface-subtle); }
+.fnl-template:has(input:checked) { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 7%, transparent); }
+.fnl-template input { margin-top: 3px; accent-color: var(--primary); }
+.fnl-template__body { display: grid; gap: 6px; }
+.fnl-template__body strong { font-size: 13.5px; font-weight: 600; }
+.fnl-template__path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; color: var(--muted-foreground); }
+.fnl-template__arrow { color: var(--ink-text-muted); }
+.fnl-notice { display: flex; gap: 10px; align-items: flex-start; margin-top: 20px; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--primary) 8%, transparent); border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent); color: var(--foreground); font-size: 13px; }
+.fnl-notice svg { flex: none; margin-top: 1px; color: var(--primary); }
+.fnl-notice p { margin: 0; }
+.fnl-flow { display: grid; margin-top: 28px; max-width: 980px; }
+.fnl-step { display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
+.fnl-step__rail { display: flex; justify-content: center; padding-top: 18px; }
+.fnl-step__num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--primary); color: var(--primary-foreground); font-size: 12.5px; font-weight: 650; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 4px var(--background); }
+.fnl-step__card { display: grid; grid-template-columns: 200px 1fr; border: 1px solid var(--border); border-radius: 14px; background: var(--card); overflow: hidden; transition: border-color 160ms var(--ink-ease), box-shadow 160ms var(--ink-ease); }
+.fnl-step__card:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); box-shadow: 0 12px 30px -22px rgb(0 0 0 / .45); }
+.fnl-step__preview { position: relative; overflow: hidden; background: var(--ink-surface-subtle); border-right: 1px solid var(--border); min-height: 150px; }
+.fnl-step__preview iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 1100px; border: 0; transform: scale(.15625); transform-origin: 0 0; pointer-events: none; background: #fff; }
+.fnl-step__blank { display: grid; place-items: center; height: 100%; color: var(--ink-text-muted); }
+.fnl-step__open { position: absolute; inset: 0; display: grid; place-items: center; text-decoration: none; background: rgb(0 0 0 / 0); transition: background-color 160ms var(--ink-ease); }
+.fnl-step__open span { padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; background: var(--card); color: var(--foreground); box-shadow: 0 4px 14px rgb(0 0 0 / .2); opacity: 0; translate: 0 4px; transition: opacity 160ms var(--ink-ease), translate 160ms var(--ink-ease); }
+.fnl-step__open:hover, .fnl-step__open:focus-visible { background: rgb(0 0 0 / .32); }
+.fnl-step__open:hover span, .fnl-step__open:focus-visible span { opacity: 1; translate: 0 0; }
+.fnl-step__body { display: grid; gap: 14px; padding: 16px 18px; align-content: start; }
+.fnl-step__head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.fnl-step__title { display: flex; align-items: center; gap: 8px; }
+.fnl-step__title h3 { margin: 0; font-size: 15px; font-weight: 620; letter-spacing: -0.01em; }
+.fnl-step__page { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 12.5px; color: var(--muted-foreground); }
+.fnl-step__page a { color: var(--foreground); font-weight: 500; text-decoration: none; }
+.fnl-step__page a:hover { text-decoration: underline; }
+.fnl-step__url { font-family: var(--ink-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 11.5px; color: var(--ink-text-muted); }
+.fnl-step__metrics { display: flex; gap: 28px; }
+.fnl-metric { display: grid; gap: 1px; }
+.fnl-metric__value { font-size: 20px; line-height: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.fnl-metric__label { font-size: 12px; color: var(--muted-foreground); }
+.fnl-bar { height: 6px; border-radius: 999px; background: var(--ink-surface-subtle); overflow: hidden; }
+.fnl-bar span { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width 400ms var(--ink-ease); }
+.fnl-step__warn { margin: 0; font-size: 12.5px; color: var(--warning, #b45309); }
+.fnl-link { display: grid; grid-template-columns: 36px 1fr; gap: 14px; min-height: 44px; }
+.fnl-link__line { justify-self: center; width: 2px; background: linear-gradient(var(--primary), color-mix(in srgb, var(--primary) 30%, transparent)); border-radius: 2px; }
+.fnl-link__label { align-self: center; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.fnl-add { display: inline-flex; align-items: center; gap: 8px; justify-self: start; margin: 18px 0 0 50px; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px dashed var(--border); background: transparent; color: var(--muted-foreground); font-size: 13px; font-weight: 550; cursor: pointer; transition: color 140ms var(--ink-ease), border-color 140ms var(--ink-ease), background-color 140ms var(--ink-ease); }
+.fnl-add:hover { color: var(--foreground); border-color: var(--primary); background: color-mix(in srgb, var(--primary) 6%, transparent); }
+@media (max-width: 760px) {
+  .fnl-step__card { grid-template-columns: 1fr; }
+  .fnl-step__preview { border-right: 0; border-bottom: 1px solid var(--border); min-height: 180px; }
+}

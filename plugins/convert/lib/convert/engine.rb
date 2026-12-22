@@ -68,6 +68,11 @@ module Convert
         link = site.respond_to?(:convert_site_link) ? site.convert_site_link : nil
         value || (link.present? && link.active?)
       end
+      # Funnels: tell Convert when a known visitor reaches a funnel step, so automations can
+      # start on "Funnel step viewed". Anonymous visitors never leave Inkwell.
+      Inkwell::Hooks.on_action(:funnel_step_viewed, source: plugin_slug) do |step:, visitor_token:, site:, cookies:|
+        Convert::FunnelEvents.relay(step: step, visitor_token: visitor_token, site: site, cookies: cookies)
+      end
       Inkwell::Hooks.on_filter(:public_document, source: plugin_slug) do |document, site:, controller:, request:|
         Convert::PublicDocument.apply!(document, site: site, controller: controller, request: request)
       end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_000002) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -168,6 +168,41 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_000002) do
     t.bigint "user_id", null: false
     t.index ["site_id", "email"], name: "index_convert_sso_identities_on_site_id_and_email", unique: true
     t.index ["user_id"], name: "index_convert_sso_identities_on_user_id"
+  end
+
+  create_table "funnels_funnels", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name", null: false
+    t.bigint "site_id", null: false
+    t.string "status", default: "draft", null: false
+    t.datetime "updated_at", null: false
+    t.index ["site_id", "name"], name: "index_funnels_funnels_on_site_id_and_name"
+    t.index ["site_id"], name: "index_funnels_funnels_on_site_id"
+  end
+
+  create_table "funnels_steps", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "funnel_id", null: false
+    t.string "kind", default: "landing", null: false
+    t.string "name", null: false
+    t.bigint "page_id", null: false
+    t.integer "position", null: false
+    t.datetime "updated_at", null: false
+    t.index ["funnel_id", "position"], name: "index_funnels_steps_on_funnel_id_and_position"
+    t.index ["funnel_id"], name: "index_funnels_steps_on_funnel_id"
+    t.index ["page_id"], name: "index_funnels_steps_on_page_id", unique: true
+  end
+
+  create_table "funnels_visits", force: :cascade do |t|
+    t.datetime "converted_at"
+    t.datetime "created_at", null: false
+    t.bigint "funnel_id", null: false
+    t.bigint "step_id", null: false
+    t.datetime "updated_at", null: false
+    t.string "visitor_token", limit: 32, null: false
+    t.index ["funnel_id", "created_at"], name: "index_funnels_visits_on_funnel_id_and_created_at"
+    t.index ["funnel_id"], name: "index_funnels_visits_on_funnel_id"
+    t.index ["step_id", "visitor_token"], name: "index_funnels_visits_on_step_id_and_visitor_token", unique: true
   end
 
   create_table "github_app_connections", force: :cascade do |t|
@@ -839,6 +874,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_000002) do
   add_foreign_key "convert_site_links", "sites"
   add_foreign_key "convert_sso_identities", "sites", on_delete: :cascade
   add_foreign_key "convert_sso_identities", "users", on_delete: :cascade
+  add_foreign_key "funnels_funnels", "sites"
+  add_foreign_key "funnels_steps", "funnels_funnels", column: "funnel_id", on_delete: :cascade
+  add_foreign_key "funnels_steps", "pages", on_delete: :cascade
+  add_foreign_key "funnels_visits", "funnels_funnels", column: "funnel_id", on_delete: :cascade
+  add_foreign_key "funnels_visits", "funnels_steps", column: "step_id", on_delete: :cascade
   add_foreign_key "github_app_connections", "sites"
   add_foreign_key "github_app_connections", "users"
   add_foreign_key "live_plugin_releases", "live_plugins"

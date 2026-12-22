@@ -8,6 +8,8 @@ module Convert
     VISITOR_SCRIPT = <<~JS.freeze
       (function () {
         if (window.__inkConvertVisitorLoaded) { return; }
+        // Builder previews and admin thumbnails are not visits.
+        if (/^\/builder\//.test(window.location.pathname)) { return; }
         window.__inkConvertVisitorLoaded = true;
         function readCookie(name) {
           var match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
