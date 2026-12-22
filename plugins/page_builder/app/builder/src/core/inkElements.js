@@ -1,6 +1,7 @@
 const make = (document, tag, className = '', text = null) => {
     const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node;
 };
+import { formPreview } from './convertForms.js';
 import { renderIcon } from './icons.js';
 import { boxedLayerStyleMap, renderShell } from './inkFoundationElements.js';
 import { avatarPlaceholder, setImageSource } from './placeholders.js';
@@ -336,9 +337,7 @@ export default function registerInkElements(registry) {
         keywords: ['convert', 'form', 'lead', 'submission'],
         defaults: { settings: { form_id: '', layout: 'stacked', button_text: '' }, styles: { base: {} } },
         controls: [
-            { tab: 'content', section: 'Convert form', name: 'form_id', type: 'text', label: 'Form public ID', placeholder: 'form_abc123', description: 'The public_id of a published form in Convert.' },
-            { tab: 'content', section: 'Convert form', name: 'layout', type: 'select', label: 'Layout', options: [{ value: 'stacked', label: 'Stacked' }, { value: 'inline', label: 'Inline' }] },
-            { tab: 'content', section: 'Convert form', name: 'button_text', type: 'text', label: 'Button text', placeholder: 'Submit' },
+            { tab: 'content', section: 'Convert form', name: 'form_id', type: 'convert-form-picker', label: 'Form' },
             ...spacing,
         ],
         render: ({ domDocument }, node) => {
@@ -350,10 +349,10 @@ export default function registerInkElements(registry) {
             root.dataset.convertUrl = clientConfig.url || '';
             root.dataset.convertLayout = layout;
             if (settings.button_text) root.dataset.convertButtonText = settings.button_text;
-            const preview = make(domDocument, 'div', 'ink-el-convert-form-preview', settings.form_id ? `Convert form · ${settings.form_id}` : 'Convert form — choose a form ID');
+            const preview = make(domDocument, 'div', 'ink-el-convert-form-preview');
             preview.dataset.inkEditorOnly = '';
             preview.setAttribute('aria-hidden', 'true');
-            preview.style.cssText = 'display:flex;align-items:center;justify-content:center;min-height:96px;padding:16px;border:1px dashed currentColor;border-radius:8px;opacity:.72;font-size:13px;';
+            preview.appendChild(formPreview(domDocument, String(settings.form_id || '').trim()));
             root.appendChild(preview);
             return root;
         },

@@ -1,3 +1,4 @@
+import { convertFormPicker, convertForms, formNodes } from './convertForms.js';
 import { curateCatalog } from './elementCatalog.js';
 import registerInkShaderElement from './inkShaderElement.js';
 import EventBus from './EventBus.js';
@@ -44,6 +45,8 @@ export default class EditorRuntime {
             if (node && node.type === 'columns') this.update(id, { settings: { structure } }, 'Resize columns');
         });
         this.registerControls();
+        // Form previews are drawn from Convert's list, which arrives after the canvas does.
+        convertForms.subscribe(() => formNodes(this.document.data.children).forEach((node) => this.events.emit('document:update', { id: node.id })));
     }
 
     // Ask the author to click a layer on the canvas on a control's behalf. Resolves with the
@@ -110,6 +113,7 @@ export default class EditorRuntime {
         controls.register('grid-tracks', controlsModule.gridTracks);
         controls.register('state-names', controlsModule.stateNames);
         controls.register('interactions', controlsModule.interactions);
+        controls.register('convert-form-picker', convertFormPicker);
     }
 
     create(type, overrides) { return this.elements.create(type, overrides); }

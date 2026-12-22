@@ -44,7 +44,8 @@ RSpec.describe "New page flow", type: :request do
   end
 
   it "sends empty pages from the list to the Builder, and written pages to the text editor" do
-    blank = site.pages.create!(title: "Empty", author: admin, status: "draft")
+    # What the text editor saves for a page nobody wrote on.
+    blank = site.pages.create!(title: "Empty", author: admin, status: "draft", draft_content: [ { "type" => "paragraph", "data" => { "text" => "<br>&nbsp;" } } ])
     written = site.pages.create!(title: "Terms", author: admin, status: "draft", content: [ { "type" => "paragraph", "data" => { "text" => "Hi" } } ])
     get "/admin/pages"
     expect(response.body).to include("/builder/page/#{blank.id}", "/admin/pages/#{written.slug}/edit")
@@ -72,6 +73,11 @@ RSpec.describe "New page flow", type: :request do
     expect(body["pages"].to_h { |page| [ page["title"], page["edit_path"] ] }).to eq(
       "Empty" => "/builder/page/#{blank.id}", "Terms" => "/admin/pages/#{written.slug}/edit"
     )
+    blank.update!(draft_content: [ { "type" => "page_builder", "data" => { "html" => "<p>x</p>", "store" => { "children" => [
+      { "type" => "container", "settings" => { "role" => "nav" } }, { "type" => "section", "settings" => { "label" => "Hero" } }, { "type" => "frame", "settings" => {} }
+    ] } } } ])
+    with_env("CONVERT_PLATFORM_SECRET" => platform_secret) { platform_post("/convert/api/sites/#{site.id}/pages", {}) }
+    expect(JSON.parse(response.body)["pages"].find { |page| page["title"] == "Empty" }["outline"]).to eq(%w[nav hero text])
 
     post "/convert/api/sites/#{site.id}/pages", params: "{}", headers: { "CONTENT_TYPE" => "application/json" }
     expect(response.status).to be_in([ 401, 404 ])

@@ -4,6 +4,7 @@ import {
     INTERACTION_ACTIONS, INTERACTION_EVENTS, INTERACTION_TARGETS,
     normalizeInteractions, normalizeStateList, normalizeStateName,
 } from './states.js';
+import { convertForms } from './convertForms.js';
 import { MOTION_GROUP_KINDS, MOTION_GROUP_TRIGGERS, describeMotionGroup, motionGroupItems, normalizeMotionGroup } from './motionGroups.js';
 import {
     DEFAULT_TOKENS, applyDesignTokens, describeTokens, designSystemPatch, normalizeTokens, presetNames, presetTokens, tokenVariables, tokensFromPageSettings,
@@ -833,6 +834,7 @@ export function createCopilotTools(runtime, builder) {
         device: runtime.responsive.device,
         viewport: { width: builder.iframe?.clientWidth, height: builder.iframe?.clientHeight },
         page: clone(runtime.document.data.settings),
+        ...(convertForms.state.forms.length ? { convertForms: convertForms.state.forms.map(({ id, name, status }) => ({ form_id: id, name, status })) } : {}),
         guidance: 'Selected IDs identify this/these layers. Preserve the existing page for targeted edits. Use responsive native styles so inspector controls remain authoritative.',
     });
     const execute = (name, args = {}) => {

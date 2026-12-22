@@ -1,8 +1,9 @@
 module Funnels
   # Funnels list: each funnel's path at a glance, its status and how it converts.
   class IndexPage < ApplicationComponent
-    def initialize(funnels:, templates:)
+    def initialize(funnels:, templates:, creating: false)
       @funnels = funnels
+      @creating = creating
       @templates = templates
     end
 
@@ -79,7 +80,7 @@ module Funnels
     end
 
     def new_funnel_dialog
-      render Dialog.new(id: "new-funnel-dialog", title: "New funnel", description: "Pick a starting shape. We create a draft page for each step; you can add, remove or reorder steps later.") do
+      render Dialog.new(id: "new-funnel-dialog", title: "New funnel", open: @creating, description: "Pick a starting shape. We create a draft page for each step; you can add, remove or reorder steps later.") do
         form_with(url: "/plugins/funnels", method: :post, class: "ink-dialog__form") do
           div(class: "ink-fields") do
             div(class: "ink-field") do

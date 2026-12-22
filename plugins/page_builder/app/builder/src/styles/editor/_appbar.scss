@@ -205,5 +205,6 @@
 .ink-published code { overflow: hidden; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ink-editor-text) 7%, transparent); color: inherit; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .ink-published > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ink-published > div > * { display: grid; height: 32px; place-items: center; border: 1px solid var(--ink-editor-border); border-radius: 8px; background: transparent; color: inherit; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
-.ink-published > div > a { border-color: transparent; background: var(--ink-editor-accent); color: #fff; }
+.ink-published p { margin: 0; line-height: 1.5; color: var(--ink-editor-muted); }
+.ink-published > div > a, .ink-published > div > .is-primary { border-color: transparent; background: var(--ink-editor-accent); color: #fff; }
 .ink-published-close { position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border: 0; background: transparent; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; }

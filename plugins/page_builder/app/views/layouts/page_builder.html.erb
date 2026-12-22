@@ -270,6 +270,7 @@
           document.querySelector('.spin-loader').remove();
           hidePageLoader();
           if (typeof applyCustomCode === 'function') applyCustomCode();
+          builder.convertForms.load();
           var query = new URLSearchParams(window.location.search);
           if (query.get('panel') === 'site') builder.openPanelScreen('site');
           // A page created from "New page" arrives with its starting design. Compose it once, save it,
@@ -370,7 +371,25 @@
       });
     }
 
-    function saveToInkwell() {
+    // A page can go live with a form nobody will see. Say so first, with the fix one click away.
+    function warnAboutForms(problem) {
+      document.getElementById('publishedCard')?.remove();
+      var card = document.createElement('div');
+      card.id = 'publishedCard'; card.className = 'ink-published'; card.setAttribute('role', 'alertdialog'); card.setAttribute('aria-label', 'Form not ready');
+      card.innerHTML = '<strong></strong><p></p><div><button type="button" data-anyway>Publish anyway</button><button type="button" class="is-primary" data-fix></button></div><button type="button" class="ink-published-close" aria-label="Close">×</button>';
+      var draft = problem.reason === 'draft';
+      card.querySelector('strong').textContent = draft ? 'This form isn’t live yet' : 'Choose a form first';
+      card.querySelector('p').textContent = draft ? '“' + problem.name + '” isn’t published in Convert, so visitors won’t see it on this page.' : 'This page has a space for a Convert form, but ' + (problem.reason === 'gone' ? 'the one you chose no longer exists' : 'none is chosen') + '. Visitors won’t be able to sign up.';
+      var fix = card.querySelector('[data-fix]'); fix.textContent = draft ? 'Open in Convert' : 'Choose a form';
+      fix.addEventListener('click', function () { card.remove(); builder.runtime.selection.select(problem.node); if (draft) builder.convertForms.visit(problem.url); });
+      card.querySelector('[data-anyway]').addEventListener('click', function () { card.remove(); saveToInkwell(true); });
+      card.querySelector('.ink-published-close').addEventListener('click', function () { card.remove(); });
+      document.body.appendChild(card); fix.focus();
+    }
+
+    function saveToInkwell(anyway) {
+      var problems = anyway === true ? [] : builder.formProblems();
+      if (problems.length) return warnAboutForms(problems[0]);
       var btn = document.getElementById('btn-save');
       btn.disabled = true;
       btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Publishing...';

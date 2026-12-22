@@ -1463,23 +1463,24 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ BuilderV2)
 /* harmony export */ });
-/* harmony import */ var _EditorRuntime_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./EditorRuntime.js */ "./src/core/EditorRuntime.js");
-/* harmony import */ var _includes_CustomCodeManager_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../includes/CustomCodeManager.js */ "./src/includes/CustomCodeManager.js");
-/* harmony import */ var _ViewportManager_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ViewportManager.js */ "./src/core/ViewportManager.js");
-/* harmony import */ var _StudioManager_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./StudioManager.js */ "./src/core/StudioManager.js");
-/* harmony import */ var _CollaborationManager_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./CollaborationManager.js */ "./src/core/CollaborationManager.js");
-/* harmony import */ var _NavigatorManager_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./NavigatorManager.js */ "./src/core/NavigatorManager.js");
-/* harmony import */ var _FinderManager_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./FinderManager.js */ "./src/core/FinderManager.js");
-/* harmony import */ var _CopilotTools_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./CopilotTools.js */ "./src/core/CopilotTools.js");
-/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
-/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
-/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
-/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
-/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
-/* harmony import */ var _styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../styles/canvas.scss?asString */ "./src/styles/canvas.scss?asString");
-/* harmony import */ var _styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../styles/canvas-editor.scss?asString */ "./src/styles/canvas-editor.scss?asString");
-/* harmony import */ var _styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../styles/canvas-magic.scss?asString */ "./src/styles/canvas-magic.scss?asString");
-/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _convertForms_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./convertForms.js */ "./src/core/convertForms.js");
+/* harmony import */ var _EditorRuntime_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EditorRuntime.js */ "./src/core/EditorRuntime.js");
+/* harmony import */ var _includes_CustomCodeManager_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../includes/CustomCodeManager.js */ "./src/includes/CustomCodeManager.js");
+/* harmony import */ var _ViewportManager_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ViewportManager.js */ "./src/core/ViewportManager.js");
+/* harmony import */ var _StudioManager_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./StudioManager.js */ "./src/core/StudioManager.js");
+/* harmony import */ var _CollaborationManager_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./CollaborationManager.js */ "./src/core/CollaborationManager.js");
+/* harmony import */ var _NavigatorManager_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./NavigatorManager.js */ "./src/core/NavigatorManager.js");
+/* harmony import */ var _FinderManager_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./FinderManager.js */ "./src/core/FinderManager.js");
+/* harmony import */ var _CopilotTools_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./CopilotTools.js */ "./src/core/CopilotTools.js");
+/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
+/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
+/* harmony import */ var _styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../styles/canvas.scss?asString */ "./src/styles/canvas.scss?asString");
+/* harmony import */ var _styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../styles/canvas-editor.scss?asString */ "./src/styles/canvas-editor.scss?asString");
+/* harmony import */ var _styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../styles/canvas-magic.scss?asString */ "./src/styles/canvas-magic.scss?asString");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -1520,6 +1521,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
 
 
+
 var CANVAS_BASE_CSS = "\n:root{--ink-color-primary:#6750ff;--ink-color-secondary:#64748b;--ink-color-text:#1f2328;--ink-color-accent:#8b5cf6;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;color:var(--ink-color-text);background:#fff}\n*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{min-height:100vh}.ink-canvas-root{min-height:100vh}\nimg,svg,video,canvas{display:block;max-width:100%}button,input,select,textarea{font:inherit}a{color:inherit}\n.ink-element{position:relative;min-width:0}.ink-editor-overlay,.ink-editor-empty,.ink-editor-root-empty,.ink-editor-context-menu,.ink-editor-drop-line{display:none}\n";
 var EDITOR_CANVAS_CSS = "\nbody.ink-builder-design .ink-editor-overlay{position:absolute;inset:0;z-index:9990;pointer-events:none;display:block}\nbody.ink-builder-design .ink-canvas-root:has(> .ink-element){padding-top:28px}\nbody.ink-builder-design .ink-element:hover>.ink-editor-overlay{box-shadow:0 0 0 1px #a4afb7}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]:hover>.ink-editor-overlay{box-shadow:none}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]:hover>.ink-editor-overlay::after{content:\"\";position:absolute;inset:1px;outline:1px dashed #6d7882}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"].ink-is-selected>.ink-editor-overlay::after{display:none}\nbody.ink-builder-design .ink-editor-toolbar{position:absolute;top:0;right:0;display:flex;height:24px;overflow:hidden;background:#17191c;color:#fff;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;transition:opacity .12s}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-editor-toolbar{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"widget\"].ink-is-selected>.ink-editor-overlay>.ink-editor-toolbar{background:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-element[data-ink-kind=\"widget\"]>.ink-editor-overlay>.ink-editor-toolbar{border-radius:0 0 0 3px}\nbody.ink-builder-design .ink-element[data-ink-kind=\"section\"]>.ink-editor-overlay>.ink-editor-toolbar{top:auto;right:auto;bottom:0;left:0;flex-direction:row-reverse;border-radius:0 5px 0 0;background:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-editor-toolbar{top:auto;right:auto;bottom:0;left:0;flex-direction:row-reverse;border-radius:0 3px 0 0;background:#2a2d31}\nbody.ink-builder-design .ink-element[data-ink-kind=\"container\"]>.ink-editor-overlay{box-shadow:0 0 0 1px #0099ff}\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"container\"]>.ink-editor-overlay{box-shadow:0 0 0 2px #0099ff}\nbody.ink-builder-design .ink-element[data-ink-kind=\"container\"]>.ink-editor-overlay>.ink-editor-toolbar{top:-24px;right:auto;left:50%;height:24px;transform:translateX(-50%);flex-direction:row;border-radius:0;background:#0099ff;color:#17191c;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);padding-inline:8px}\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"section\"]>.ink-editor-overlay>.ink-editor-toolbar,\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-editor-toolbar,\nbody.ink-builder-design .ink-element.ink-is-selected[data-ink-kind=\"container\"]>.ink-editor-overlay>.ink-editor-toolbar{background:#0099ff}\nbody.ink-builder-design .ink-editor-toolbar button{display:flex;width:28px;height:24px;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;pointer-events:auto}\nbody.ink-builder-design .ink-editor-toolbar button:hover{background:rgba(0,0,0,.18)}body.ink-builder-design .ink-editor-toolbar .material-symbols-rounded{font-size:15px}\nbody.ink-builder-design .ink-editor-toolbar .ink-canvas-action-icon{display:block;width:15px;height:15px;stroke:currentColor}\n/* Imported/native nodes keep their authored DOM pristine. Their editor chrome is portalled to\n   the iframe body, so selection and actions behave like ordinary elements without becoming\n   extra children that break captured :first-child/direct-child selectors. */\nbody.ink-builder-design .ink-imported-floating-chrome{position:fixed;z-index:9992;display:block;border:2px solid var(--ink-editor-accent,#0099ff);pointer-events:none}\nbody.ink-builder-design .ink-imported-floating-chrome.is-container{border-color:#0099ff}\nbody.ink-builder-design .ink-imported-floating-chrome>.ink-editor-toolbar{top:-24px;right:0;opacity:1;pointer-events:auto;background:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-imported-floating-chrome.is-container>.ink-editor-toolbar{left:50%;right:auto;padding-inline:8px;transform:translateX(-50%);background:#0099ff;color:#17191c;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%)}\n\n/* The AI at work: what it just built settles in, and what it touched glows once */\nbody.ink-builder-design .ink-ai-enter{animation:ink-ai-enter .55s cubic-bezier(.2,.7,.2,1) both}\nbody.ink-builder-design .ink-ai-touched{outline:2px solid rgba(124,92,255,.85);outline-offset:-2px;animation:ink-ai-glow 1.6s ease-out forwards}\n@keyframes ink-ai-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n@keyframes ink-ai-glow{0%{outline-color:rgba(124,92,255,.95);box-shadow:0 0 0 6px rgba(124,92,255,.16)}70%{outline-color:rgba(124,92,255,.6);box-shadow:0 0 0 0 rgba(124,92,255,0)}100%{outline-color:rgba(124,92,255,0)}}\n@media (prefers-reduced-motion:reduce){body.ink-builder-design .ink-ai-enter{animation:none}body.ink-builder-design .ink-ai-touched{animation-duration:.01s}}\n\n/* Empty frame \u2014 a quiet tinted slot with one clear way to fill it, not a dashed drop zone */\nbody.ink-builder-design .ink-editor-empty,body.ink-builder-design .ink-editor-root-empty{position:relative;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid rgba(124,92,255,.18);background:rgba(124,92,255,.035);color:#8a8f98;font-family:Inter,system-ui,sans-serif;transition:background .15s,border-color .15s}\nbody.ink-builder-design .ink-editor-empty:hover,body.ink-builder-design .ink-editor-root-empty:hover{border-color:rgba(124,92,255,.45);background:rgba(124,92,255,.06)}\nbody.ink-builder-design .ink-editor-root-empty{width:100%;max-width:1160px;min-height:220px;margin:32px auto;padding:40px 16px;border-radius:12px}\nbody.ink-builder-design .ink-editor-empty{width:100%;min-height:72px;padding:14px 12px;border-radius:8px}\nbody.ink-builder-design .ink-empty-actions{display:flex;gap:6px;align-items:center;justify-content:center}\nbody.ink-builder-design .ink-empty-action{display:inline-flex;height:28px;gap:4px;align-items:center;justify-content:center;padding:0 10px 0 8px;border:1px solid rgba(17,24,39,.1);border-radius:999px;background:#fff;color:#374151;font:500 12px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(17,24,39,.06);transition:border-color .15s,color .15s,box-shadow .15s}\nbody.ink-builder-design .ink-empty-action.is-primary{border-color:transparent;background:#7c5cff;color:#fff;box-shadow:0 1px 2px rgba(124,92,255,.3)}\nbody.ink-builder-design .ink-empty-action:hover{border-color:rgba(124,92,255,.5);color:#5b3fe0;box-shadow:0 2px 6px rgba(17,24,39,.08)}\nbody.ink-builder-design .ink-empty-action.is-primary:hover{background:#6a48f5;color:#fff}\nbody.ink-builder-design .ink-empty-action .material-symbols-rounded{font-size:16px}\nbody.ink-builder-design .ink-empty-caption{font-size:11px;line-height:1.4;color:#9aa0a8}\nbody.ink-builder-design .ink-editor-empty .ink-empty-caption{display:none}\n\n/* Structure preset gallery \u2014 a wide visual state, not an overlapping popover */\nbody.ink-builder-design .ink-empty-presets{display:flex;width:100%;max-width:650px;flex-direction:column;gap:14px}\nbody.ink-builder-design .ink-empty-presets[hidden]{display:none}\nbody.ink-builder-design .ink-empty-presets-header{display:flex;gap:8px;align-items:center}\nbody.ink-builder-design .ink-empty-back{display:flex;width:26px;height:26px;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:#a4afb7;cursor:pointer}\nbody.ink-builder-design .ink-empty-back:hover{background:rgba(0,0,0,.06);color:#495157}\nbody.ink-builder-design .ink-empty-back .material-symbols-rounded{font-size:18px}\nbody.ink-builder-design .ink-empty-presets-title{font-size:13px;font-weight:500;color:#495157}\nbody.ink-builder-design .ink-empty-preset-list{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}\nbody.ink-builder-design .ink-empty-preset{display:flex;flex-direction:column;gap:6px;align-items:center;padding:8px 6px;border:0;background:transparent;color:#495157;font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer}\nbody.ink-builder-design .ink-empty-preset:hover{color:var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-empty-preset-bars{display:flex;width:88px;height:40px;gap:3px;align-items:stretch}\nbody.ink-builder-design .ink-empty-preset-bars i{display:block;border:1px solid #a4afb7;border-radius:2px;background:#fff;transition:background .15s,border-color .15s}\nbody.ink-builder-design .ink-empty-preset:hover .ink-empty-preset-bars i{border-color:var(--ink-editor-accent,#0099ff);background:color-mix(in srgb,var(--ink-editor-accent,#0099ff) 12%,#fff)}\n\n/* Column resize handles + percentage feedback */\nbody.ink-builder-design .ink-el-column-resize{position:absolute;z-index:2;top:0;bottom:0;width:9px;cursor:col-resize;pointer-events:auto}\nbody.ink-builder-design .ink-el-column-resize.is-e{right:-5px}\nbody.ink-builder-design .ink-el-column-resize.is-w{left:-5px}\nbody.ink-builder-design .ink-el-column-resize::after{content:\"\";position:absolute;top:0;bottom:0;left:50%;width:2px;background:transparent;transition:background .15s}\nbody.ink-builder-design .ink-element:hover>.ink-editor-overlay .ink-el-column-resize::after,body.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay .ink-el-column-resize::after{background:rgba(255,255,255,.7)}\nbody.ink-builder-design .ink-el-column-percent{position:fixed;z-index:9999;padding:4px 8px;border-radius:5px;background:#2c2c2c;color:#fff;font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .12s;transform:translate(-50%,-100%)}\n\n/* Drag & drop indicators */\nbody.ink-builder-design .ink-element[data-ink-drop-position=\"inside\"]{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-imported-element[data-ink-drop-position=\"inside\"]{outline:2px solid var(--ink-editor-accent,#0099ff);outline-offset:-2px}\nbody.ink-builder-design .ink-element[data-ink-drop-position=\"inside\"].ink-el-columns>*,body.ink-builder-design .ink-el-columns[data-ink-drop-position=\"inside\"]{box-shadow:none}\nbody.ink-builder-design [data-ink-drop-position=\"before\"]{box-shadow:inset 0 4px 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design [data-ink-drop-position=\"before\"][data-ink-drop-axis=\"row\"]{box-shadow:inset 4px 0 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design [data-ink-drop-position=\"after\"]{box-shadow:inset 0 -4px 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design [data-ink-drop-position=\"after\"][data-ink-drop-axis=\"row\"]{box-shadow:inset -4px 0 0 0 var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design .ink-editor-drop-line{position:absolute;z-index:9995;display:block;background:var(--ink-editor-accent,#0099ff);pointer-events:none;border-radius:2px}\nbody.ink-builder-design .ink-editor-drop-line.is-before{top:0;left:0;right:0;height:4px}\nbody.ink-builder-design .ink-editor-drop-line.is-after{bottom:0;left:0;right:0;height:4px}\n\nbody.ink-builder-design .ink-editor-context-menu{position:fixed;z-index:10000;display:flex;width:180px;flex-direction:column;padding:5px 0;border:1px solid #d5dadf;border-radius:5px;background:#fff;box-shadow:0 2px 15px rgba(0,0,0,.2);font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;color:#495157}\nbody.ink-builder-design .ink-editor-context-menu button{display:flex;gap:10px;align-items:center;padding:8px 14px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}\nbody.ink-builder-design .ink-editor-context-menu button:hover{background:#f1f3f5;color:var(--ink-editor-accent,#0099ff)}body.ink-builder-design .ink-editor-context-menu button:disabled{opacity:.4;cursor:not-allowed}body.ink-builder-design .ink-editor-context-menu span.material-symbols-rounded{font-size:16px}\nbody.ink-builder-design .ink-editor-inline-toolbar{position:absolute;z-index:9996;display:flex;top:calc(100% + 2px);left:0;padding:2px;border-radius:3px;background:#26292c;color:#fff;pointer-events:auto;box-shadow:0 2px 10px rgba(0,0,0,.2)}\nbody.ink-builder-design .ink-editor-inline-toolbar button{display:flex;width:26px;height:26px;align-items:center;justify-content:center;border:0;border-radius:3px;background:transparent;color:#fff;font-size:12px;cursor:pointer}\nbody.ink-builder-design .ink-editor-inline-toolbar button:hover{background:rgba(255,255,255,.15)}\n\nbody.ink-builder-design .ink-element[data-ink-hidden].ink-is-selected>.ink-editor-overlay::after{display:none}\n\n/* Rotate handle \u2014 a drag knob above the selection, Framer-style. Revealed only when the\n   element is selected and never in Preview. The stem connects the knob to the selection. */\nbody.ink-builder-design .ink-rotate-handle{position:absolute;left:50%;top:-32px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink-editor-accent,#0099ff);border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none;opacity:0;cursor:-webkit-grab;cursor:grab;transition:opacity .12s}\nbody.ink-builder-design .ink-rotate-handle::before{content:\"\";position:absolute;left:50%;bottom:-8px;width:1px;height:8px;background:var(--ink-editor-accent,#0099ff);transform:translateX(-50%)}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-rotate-handle{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-rotate-handle{display:none}\nbody.ink-builder-design .ink-rotate-tooltip{position:fixed;z-index:10000;transform:translate(-50%,calc(-100% - 8px));padding:2px 5px;border-radius:3px;background:#17191c;color:#fff;font:10px/14px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.22)}\n/* Resize handles \u2014 corner squares and edge bars, shown on selection */\nbody.ink-builder-design .ink-resize-handle{position:absolute;pointer-events:none;opacity:0;transition:opacity .12s}\nbody.ink-builder-design .ink-resize-handle.is-corner{width:7px;height:7px;background:#fff;border:1.5px solid var(--ink-editor-accent,#0099ff);z-index:9991}\nbody.ink-builder-design .ink-resize-handle.is-edge{background:var(--ink-editor-accent,#0099ff);z-index:9991}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"n\"],body.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"s\"]{left:20%;right:20%;height:4px;border-radius:2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"e\"],body.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"w\"]{top:20%;bottom:20%;width:4px;border-radius:2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"n\"]{top:-2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"s\"]{bottom:-2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"e\"]{right:-2px}\nbody.ink-builder-design .ink-resize-handle.is-edge[data-ink-resize-handle=\"w\"]{left:-2px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"nw\"]{top:-4px;left:-4px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"ne\"]{top:-4px;right:-4px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"se\"]{bottom:-4px;right:-4px}\nbody.ink-builder-design .ink-resize-handle.is-corner[data-ink-resize-handle=\"sw\"]{bottom:-4px;left:-4px}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-resize-handle{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-resize-handle{display:none}\n/* Radius handle \u2014 drag knob inset from the top-right corner, Framer-style.\n   Offset inward to avoid colliding with the NE resize handle. */\nbody.ink-builder-design .ink-radius-handle{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--ink-editor-accent,#0099ff);border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2);pointer-events:none;opacity:0;cursor:crosshair;z-index:9991;transition:opacity .12s}\nbody.ink-builder-design .ink-element.ink-is-selected>.ink-editor-overlay>.ink-radius-handle{opacity:1;pointer-events:auto}\nbody.ink-builder-design .ink-element[data-ink-kind=\"column\"]>.ink-editor-overlay>.ink-radius-handle{display:none}\nbody.ink-builder-design.ink-is-resizing,body.ink-builder-design.ink-is-resizing *{cursor:inherit!important;user-select:none!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"nw\"]{cursor:nwse-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"ne\"]{cursor:nesw-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"se\"]{cursor:nwse-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-corner[data-ink-resize-handle=\"sw\"]{cursor:nesw-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"n\"],body.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"s\"]{cursor:ns-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"e\"],body.ink-builder-design.ink-is-resizing .ink-resize-handle.is-edge[data-ink-resize-handle=\"w\"]{cursor:ew-resize!important}\nbody.ink-builder-design.ink-is-resizing .ink-radius-handle{cursor:crosshair!important}\nbody.ink-builder-design .ink-resize-tooltip{position:fixed;z-index:10000;transform:translate(-50%,calc(-100% - 8px));padding:2px 5px;border-radius:3px;background:#17191c;color:#fff;font:10px/14px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.22)}\nbody.ink-builder-design.ink-is-rotating,body.ink-builder-design.ink-is-rotating *{cursor:grabbing!important;user-select:none!important}\n\n/* Hidden + locked element states (Phase 4 navigator toggles) */\nbody.ink-builder-design .ink-element[data-ink-hidden]{opacity:.4}\nbody.ink-builder-design .ink-element[data-ink-hidden]>.ink-editor-overlay{box-shadow:inset 0 0 0 1px dashed #6d7882}\nbody.ink-builder-design .ink-element[data-ink-hidden]>.ink-editor-overlay::after{content:\"hidden\";position:absolute;top:2px;left:2px;padding:1px 5px;border-radius:2px;background:rgba(84,89,95,.85);color:#fff;font:9px/12px Inter,ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px}\nbody.ink-builder-design .ink-editor-overlay.is-locked{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.04) 0 6px,transparent 6px 12px)}\nbody.ink-builder-design .ink-editor-overlay.is-locked::after{content:\"lock\";font-family:\"Material Symbols Rounded\";position:absolute;right:2px;bottom:2px;font-size:15px;color:#6d7882}\nbody.ink-builder-design .ink-element[data-ink-locked]{cursor:not-allowed}\nbody.ink-builder-design.ink-is-position-dragging,body.ink-builder-design.ink-is-position-dragging *{cursor:grabbing!important;user-select:none!important}\nbody.ink-builder-design .ink-element.ink-is-position-dragging>.ink-editor-overlay{box-shadow:0 0 0 2px var(--ink-editor-accent,#0099ff)}\nbody.ink-builder-design.ink-is-drawing-frame,body.ink-builder-design.ink-is-drawing-frame *{cursor:crosshair!important;user-select:none!important}\nbody.ink-builder-design .ink-frame-draw-preview{position:fixed;z-index:10001;border:1px solid #55b7ff;background:rgba(85,183,255,.12);pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.75) inset}\nbody.ink-builder-design .ink-marquee-selection{position:fixed;z-index:10001;border:1px solid var(--ink-editor-accent,#0099ff);background:color-mix(in srgb,var(--ink-editor-accent,#0099ff) 14%,transparent);pointer-events:none}\nbody.ink-builder-design .ink-position-tooltip{position:fixed;z-index:10000;transform:translate(-50%,calc(-100% - 8px));padding:3px 7px;border-radius:4px;background:#17191c;color:#fff;font:11px/16px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.28)}\nbody.ink-builder-design .ink-snap-guide{position:fixed;z-index:9998;background:#ff4ec7;pointer-events:none}\nbody.ink-builder-design .ink-snap-guide.is-vertical{width:1px}\nbody.ink-builder-design .ink-snap-guide.is-horizontal{height:1px}\nbody.ink-builder-design .ink-snap-guide.is-parent-center{background:#55b7ff}\nbody.ink-builder-design .ink-distance-measure{position:fixed;z-index:9999;color:#ff4ec7;pointer-events:none}\nbody.ink-builder-design .ink-distance-measure.is-horizontal{height:1px;border-top:1px solid currentColor}\nbody.ink-builder-design .ink-distance-measure.is-vertical{width:1px;border-left:1px solid currentColor}\nbody.ink-builder-design .ink-distance-measure::before,body.ink-builder-design .ink-distance-measure::after{content:\"\";position:absolute;background:currentColor}\nbody.ink-builder-design .ink-distance-measure.is-horizontal::before,body.ink-builder-design .ink-distance-measure.is-horizontal::after{top:-3px;width:1px;height:7px}\nbody.ink-builder-design .ink-distance-measure.is-horizontal::before{left:0}body.ink-builder-design .ink-distance-measure.is-horizontal::after{right:0}\nbody.ink-builder-design .ink-distance-measure.is-vertical::before,body.ink-builder-design .ink-distance-measure.is-vertical::after{left:-3px;width:7px;height:1px}\nbody.ink-builder-design .ink-distance-measure.is-vertical::before{top:0}body.ink-builder-design .ink-distance-measure.is-vertical::after{bottom:0}\nbody.ink-builder-design .ink-distance-measure span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:1px 4px;border-radius:3px;background:#17191c;color:#fff;font:10px/14px Inter,ui-sans-serif,system-ui,sans-serif;white-space:nowrap}\n";
 var BuilderV2 = /*#__PURE__*/function () {
@@ -1537,7 +1539,7 @@ var BuilderV2 = /*#__PURE__*/function () {
     this.runtime = null;
     this.pendingDevice = 'desktop';
     this.siteParts = options.siteParts || {};
-    this.customCode = new _includes_CustomCodeManager_js__WEBPACK_IMPORTED_MODULE_1__["default"](this, {
+    this.customCode = new _includes_CustomCodeManager_js__WEBPACK_IMPORTED_MODULE_2__["default"](this, {
       css: options.customCss || '',
       js: options.customJs || ''
     });
@@ -1597,14 +1599,14 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "syncSiteComponents",
     value: function syncSiteComponents() {
-      var unshared = (0,_components_js__WEBPACK_IMPORTED_MODULE_16__.syncWithSite)(this.runtime.document.data, (0,_components_js__WEBPACK_IMPORTED_MODULE_16__.siteComponentsFromHost)());
+      var unshared = (0,_components_js__WEBPACK_IMPORTED_MODULE_17__.syncWithSite)(this.runtime.document.data, (0,_components_js__WEBPACK_IMPORTED_MODULE_17__.siteComponentsFromHost)());
       this.runtime.document.reindex();
       return unshared;
     }
   }, {
     key: "migrateInstalledDesignCss",
     value: function migrateInstalledDesignCss() {
-      var _extractInstalledDesi = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_8__.extractInstalledDesignCss)(this.customCode.getCss()),
+      var _extractInstalledDesi = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.extractInstalledDesignCss)(this.customCode.getCss()),
         css = _extractInstalledDesi.css,
         tokens = _extractInstalledDesi.tokens;
       if (!tokens) return;
@@ -1641,7 +1643,7 @@ var BuilderV2 = /*#__PURE__*/function () {
                 children: []
               };
               store = this.hydrateSiteParts(sourceStore);
-              this.runtime = new _EditorRuntime_js__WEBPACK_IMPORTED_MODULE_0__["default"](store);
+              this.runtime = new _EditorRuntime_js__WEBPACK_IMPORTED_MODULE_1__["default"](store);
               this.migrateInstalledDesignCss();
               this.migrateArchetypeLayers();
               unsharedComponents = this.syncSiteComponents();
@@ -1662,19 +1664,23 @@ var BuilderV2 = /*#__PURE__*/function () {
                 return _this2.runtime.publishComponent(id);
               });
               this.initHotkeys();
-              this.navigator = new _NavigatorManager_js__WEBPACK_IMPORTED_MODULE_5__["default"](this.runtime).mount();
+              this.navigator = new _NavigatorManager_js__WEBPACK_IMPORTED_MODULE_6__["default"](this.runtime).mount();
               this.navigator.onVisibilityChange = function (open) {
                 var button = document.querySelector('#structureButton');
                 if (button) button.classList.toggle('is-active', open);
               };
-              this.finder = new _FinderManager_js__WEBPACK_IMPORTED_MODULE_6__["default"](this.runtime).mount();
-              this.studio = new _StudioManager_js__WEBPACK_IMPORTED_MODULE_3__["default"](this).mount();
+              this.finder = new _FinderManager_js__WEBPACK_IMPORTED_MODULE_7__["default"](this.runtime).mount();
+              this.studio = new _StudioManager_js__WEBPACK_IMPORTED_MODULE_4__["default"](this).mount();
               this.runtime.events.on('components:error', function (_ref) {
                 var message = _ref.message;
                 return _this2.studio.showSaveError(new Error("Component not shared with the site: ".concat(message)));
               });
-              if (this.options.collaboration) this.collaboration = new _CollaborationManager_js__WEBPACK_IMPORTED_MODULE_4__["default"](this, this.options.collaboration).mount();
-              this.copilotTools = (0,_CopilotTools_js__WEBPACK_IMPORTED_MODULE_7__.createCopilotTools)(this.runtime, this);
+              if (this.options.collaboration) this.collaboration = new _CollaborationManager_js__WEBPACK_IMPORTED_MODULE_5__["default"](this, this.options.collaboration).mount();
+              this.copilotTools = (0,_CopilotTools_js__WEBPACK_IMPORTED_MODULE_8__.createCopilotTools)(this.runtime, this);
+              this.convertForms = _convertForms_js__WEBPACK_IMPORTED_MODULE_0__.convertForms;
+              this.formProblems = function () {
+                return (0,_convertForms_js__WEBPACK_IMPORTED_MODULE_0__.formProblems)(_this2.runtime.document.data.children);
+              };
               // One entry point for both the Elements library and section drag & drop, so a dropped
               // section and a clicked one are the same operation.
               this.runtime.events.on('archetype:insert', function () {
@@ -1708,7 +1714,7 @@ var BuilderV2 = /*#__PURE__*/function () {
               this.setDevice(this.pendingDevice);
               document.addEventListener('keydown', this.onKeyDown);
               callback === null || callback === void 0 || callback();
-            case 36:
+            case 38:
             case "end":
               return _context.stop();
           }
@@ -1730,14 +1736,14 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.mainContainer.appendChild(this.iframe);
       this.iframeDoc = this.iframe.contentDocument;
       this.iframeDoc.open();
-      this.iframeDoc.write("<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded\"><style id=\"ink-canvas-base\">".concat(CANVAS_BASE_CSS, "</style><style id=\"ink-site-styles\">").concat(this.options.siteStylesCss || '', "</style><style id=\"ink-canvas-styles\">").concat(_styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_13__, "</style><style id=\"ink-magic-canvas-styles\">").concat(_styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_15__, "</style><style id=\"ink-editor-canvas-styles\">").concat(EDITOR_CANVAS_CSS).concat(_styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_14__, "</style></head><body><main class=\"ink-canvas-root\" data-ink-canvas-root></main></body></html>"));
+      this.iframeDoc.write("<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded\"><style id=\"ink-canvas-base\">".concat(CANVAS_BASE_CSS, "</style><style id=\"ink-site-styles\">").concat(this.options.siteStylesCss || '', "</style><style id=\"ink-canvas-styles\">").concat(_styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_14__, "</style><style id=\"ink-magic-canvas-styles\">").concat(_styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_16__, "</style><style id=\"ink-editor-canvas-styles\">").concat(EDITOR_CANVAS_CSS).concat(_styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_15__, "</style></head><body><main class=\"ink-canvas-root\" data-ink-canvas-root></main></body></html>"));
       this.iframeDoc.close();
-      this.canvasIconObserver = (0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_12__.installLucideIcons)(this.iframeDoc, {
+      this.canvasIconObserver = (0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_13__.installLucideIcons)(this.iframeDoc, {
         filter: function filter(icon) {
           return Boolean(icon.closest('.ink-editor-toolbar, .ink-editor-context-menu, .ink-editor-empty, .ink-empty-action, .ink-empty-back, .ink-lightbox'));
         }
       });
-      this.viewport = new _ViewportManager_js__WEBPACK_IMPORTED_MODULE_2__["default"](this).mount(this.mainContainer);
+      this.viewport = new _ViewportManager_js__WEBPACK_IMPORTED_MODULE_3__["default"](this).mount(this.mainContainer);
       this.canvasRoot = this.iframeDoc.querySelector('[data-ink-canvas-root]');
       this.canvasRoot.addEventListener('click', function (event) {
         var _this3$runtime;
@@ -2136,12 +2142,12 @@ var BuilderV2 = /*#__PURE__*/function () {
         content = _ref12.content,
         media = _ref12.media,
         sticky = _ref12.sticky;
-      var definition = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__.archetype)(name);
+      var definition = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_10__.archetype)(name);
       if (!definition) throw new TypeError("Unknown section \"".concat(name, "\"."));
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_10__.isArchetypeHidden)(name)) throw new TypeError("Section \"".concat(name, "\" is not available on this site."));
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_11__.isArchetypeHidden)(name)) throw new TypeError("Section \"".concat(name, "\" is not available on this site."));
       var runtime = this.runtime;
-      var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_8__.tokensFromPageSettings)(runtime.document.data.settings);
-      var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__.buildSection)(name, {
+      var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.tokensFromPageSettings)(runtime.document.data.settings);
+      var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_10__.buildSection)(name, {
         variant: variant,
         content: content || {},
         media: media,
@@ -2156,7 +2162,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       // drop re-targets, so a drop never silently disappears.
       var probe = runtime.create('section', {});
       while (parent && !runtime.elements.accepts(parent, probe)) parent = runtime.document.parentOf(parent.id);
-      var node = (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_11__.materializeSpec)(runtime, built.spec, parent);
+      var node = (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_12__.materializeSpec)(runtime, built.spec, parent);
       var insertion = {
         parentId: ((_parent = parent) === null || _parent === void 0 ? void 0 : _parent.id) || null,
         index: index == null ? parent ? ((_parent$children = parent.children) === null || _parent$children === void 0 ? void 0 : _parent$children.length) || 0 : runtime.document.data.children.length : index
@@ -2164,7 +2170,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       // The design system rides in page settings (compiled by StyleEngine), in the same undoable
       // step, so a section dropped into an empty page cannot render unstyled and undo removes both.
       var settingsBefore = structuredClone(runtime.document.data.settings);
-      var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_8__.designSystemPatch)(settingsBefore, tokens);
+      var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_9__.designSystemPatch)(settingsBefore, tokens);
       runtime.history.execute({
         label: "Add ".concat(definition.label, " section"),
         "do": function _do() {
@@ -2187,8 +2193,8 @@ var BuilderV2 = /*#__PURE__*/function () {
         archetype: name,
         variant: built.variant,
         role: built.role,
-        nodes: (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_11__.specNodeCount)(built.spec),
-        sectionClass: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_9__.sectionClass)(name)
+        nodes: (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_12__.specNodeCount)(built.spec),
+        sectionClass: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_10__.sectionClass)(name)
       };
     }
   }, {
@@ -5967,19 +5973,20 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./shaderPresets.js */ "./src/core/shaderPresets.js");
 /* harmony import */ var _pageTransitions_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./pageTransitions.js */ "./src/core/pageTransitions.js");
 /* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./states.js */ "./src/core/states.js");
-/* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./motionGroups.js */ "./src/core/motionGroups.js");
-/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
-/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
-/* harmony import */ var _pageStarters_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./pageStarters.js */ "./src/core/pageStarters.js");
-/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
-/* harmony import */ var _designAudit_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./designAudit.js */ "./src/core/designAudit.js");
-/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
-/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
-/* harmony import */ var _mediaTools_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./mediaTools.js */ "./src/core/mediaTools.js");
-/* harmony import */ var _webTools_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./webTools.js */ "./src/core/webTools.js");
-/* harmony import */ var _reviewTools_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./reviewTools.js */ "./src/core/reviewTools.js");
-/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
-/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _convertForms_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./convertForms.js */ "./src/core/convertForms.js");
+/* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./motionGroups.js */ "./src/core/motionGroups.js");
+/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
+/* harmony import */ var _pageStarters_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./pageStarters.js */ "./src/core/pageStarters.js");
+/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
+/* harmony import */ var _designAudit_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./designAudit.js */ "./src/core/designAudit.js");
+/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
+/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
+/* harmony import */ var _mediaTools_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./mediaTools.js */ "./src/core/mediaTools.js");
+/* harmony import */ var _webTools_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./webTools.js */ "./src/core/webTools.js");
+/* harmony import */ var _reviewTools_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./reviewTools.js */ "./src/core/reviewTools.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -5997,6 +6004,7 @@ function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
 
 
 
@@ -6078,7 +6086,7 @@ function createCopilotTools(runtime, builder) {
 
   // The visual reviewer sees pixels, not the store, so it lives beside resolve(): it needs
   // the same path/id targeting every other tool uses to find the layer it should photograph.
-  var review = (0,_reviewTools_js__WEBPACK_IMPORTED_MODULE_13__.createReviewTools)(runtime, builder, resolve);
+  var review = (0,_reviewTools_js__WEBPACK_IMPORTED_MODULE_14__.createReviewTools)(runtime, builder, resolve);
 
   // Behaviour is part of the design, so read_design reports it: a layer's motion, its group
   // membership, sticky pinning, states and interactions are all visible without running anything.
@@ -6086,7 +6094,7 @@ function createCopilotTools(runtime, builder) {
     var _node$settings4, _node$settings5, _node$settings6, _node$settings7, _node$settings8;
     var tags = [];
     if ((_node$settings4 = node.settings) !== null && _node$settings4 !== void 0 && _node$settings4.motion) tags.push("motion:".concat(node.settings.motion.trigger || 'load'));
-    var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.normalizeMotionGroup)((_node$settings5 = node.settings) === null || _node$settings5 === void 0 ? void 0 : _node$settings5.motionGroup);
+    var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_4__.normalizeMotionGroup)((_node$settings5 = node.settings) === null || _node$settings5 === void 0 ? void 0 : _node$settings5.motionGroup);
     if (group) tags.push("group:".concat(group.kind, "/").concat(group.trigger).concat(group.stagger ? "+".concat(group.stagger, "ms") : ''));
     if ((_node$settings6 = node.settings) !== null && _node$settings6 !== void 0 && _node$settings6.sticky) tags.push('sticky');
     var interactions = (_node$settings7 = node.settings) === null || _node$settings7 === void 0 ? void 0 : _node$settings7.interactions;
@@ -6149,7 +6157,7 @@ function createCopilotTools(runtime, builder) {
     // Legacy and shelved types stay registered (existing pages keep rendering, tools can still
     // target them by id), but they are not vocabulary the AI should compose new work from.
     runtime.elements.list().filter(function (definition) {
-      return !definition.internal && !definition.legacy && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.isElementHidden)(definition.type);
+      return !definition.internal && !definition.legacy && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_15__.isElementHidden)(definition.type);
     }).forEach(function (definition) {
       var category = definition.category || 'Other';
       var compact = compactDefinition(definition);
@@ -6213,8 +6221,8 @@ function createCopilotTools(runtime, builder) {
       },
       motionGroup: {
         setting: 'motionGroup',
-        kinds: _motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.MOTION_GROUP_KINDS,
-        triggers: _motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.MOTION_GROUP_TRIGGERS,
+        kinds: _motionGroups_js__WEBPACK_IMPORTED_MODULE_4__.MOTION_GROUP_KINDS,
+        triggers: _motionGroups_js__WEBPACK_IMPORTED_MODULE_4__.MOTION_GROUP_TRIGGERS,
         example: {
           kind: 'stagger',
           trigger: 'enter',
@@ -6238,11 +6246,11 @@ function createCopilotTools(runtime, builder) {
       },
       designSystem: {
         setting: 'theme',
-        tokenGroups: Object.keys(_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_TOKENS),
-        tokenNames: Object.keys((0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.tokenVariables)(_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_TOKENS)),
-        presets: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.presetNames)(),
-        archetypes: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.listArchetypes)(),
-        current: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.describeTokens)(liveTokens()),
+        tokenGroups: Object.keys(_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_TOKENS),
+        tokenNames: Object.keys((0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.tokenVariables)(_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_TOKENS)),
+        presets: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.presetNames)(),
+        archetypes: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_6__.listArchetypes)(),
+        current: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.describeTokens)(liveTokens()),
         guidance: 'The design system is tokens plus named section archetypes. Set the palette once with set_design_tokens (or pass preset), then compose with compose_page/compose_section using archetype names and variants. Archetypes emit real editable elements styled only from tokens, so a human can reproduce any composition from the Elements library and the Theme controls.'
       },
       elements: groups,
@@ -6282,7 +6290,7 @@ function createCopilotTools(runtime, builder) {
         }
       },
       components: {
-        onThisSite: (0,_components_js__WEBPACK_IMPORTED_MODULE_15__.listComponents)(runtime.document.data.settings).map(function (entry) {
+        onThisSite: (0,_components_js__WEBPACK_IMPORTED_MODULE_16__.listComponents)(runtime.document.data.settings).map(function (entry) {
           return {
             id: entry.id,
             name: entry.name
@@ -6294,8 +6302,8 @@ function createCopilotTools(runtime, builder) {
         libraries: ['material', 'lucide', 'phosphor'].map(function (library) {
           return {
             library: library,
-            title: (0,_icons_js__WEBPACK_IMPORTED_MODULE_10__.libraryTitle)(library),
-            count: (0,_icons_js__WEBPACK_IMPORTED_MODULE_10__.iconCount)(library)
+            title: (0,_icons_js__WEBPACK_IMPORTED_MODULE_11__.libraryTitle)(library),
+            count: (0,_icons_js__WEBPACK_IMPORTED_MODULE_11__.iconCount)(library)
           };
         }),
         valueShape: 'A bare name is a Material Symbols ligature and must be a real snake_case Material name ("arrow_forward"). Prefix another library as "lucide:eye-off" or "phosphor:eye-slash" to store that vendored icon.',
@@ -6338,25 +6346,25 @@ function createCopilotTools(runtime, builder) {
       },
       media: {
         listTool: 'list_media',
-        listUrl: (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.mediaLibraryUrl)(),
+        listUrl: (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_12__.mediaLibraryUrl)(),
         searchTool: canSearchImages() ? 'search_images' : null,
-        searchKinds: canSearchImages() ? (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.imageProviders)() : [],
+        searchKinds: canSearchImages() ? (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_12__.imageProviders)() : [],
         generateTool: canGenerateImages() ? 'generate_image' : null,
         guidance: mediaGuidance()
       },
       web: {
         fetchTool: canFetchWeb() ? 'fetch_web_page' : null,
         searchTool: canSearchWeb() ? 'web_search' : null,
-        searchProvider: canSearchWeb() ? (0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.webSearchProvider)() : null,
+        searchProvider: canSearchWeb() ? (0,_webTools_js__WEBPACK_IMPORTED_MODULE_13__.webSearchProvider)() : null,
         guidance: webGuidance()
       },
       customCode: {
-        allowed: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.customCodeAllowed)(),
-        css: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.customCodeAllowed)(),
-        javascript: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.customCodeAllowed)(),
+        allowed: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_15__.customCodeAllowed)(),
+        css: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_15__.customCodeAllowed)(),
+        javascript: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_15__.customCodeAllowed)(),
         designKitClasses: true,
         maximumCharactersEach: MAX_CUSTOM_CODE_LENGTH,
-        guidance: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.customCodeAllowed)() ? 'Custom CSS/JS is allowed but is the last resort: layerStyles covers most effects and stays editable in the panel.' : 'This site cannot save custom CSS or JavaScript; any call that writes it fails. Build every effect from layerStyles, interactions and motion.'
+        guidance: (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_15__.customCodeAllowed)() ? 'Custom CSS/JS is allowed but is the last resort: layerStyles covers most effects and stays editable in the panel.' : 'This site cannot save custom CSS or JavaScript; any call that writes it fails. Build every effect from layerStyles, interactions and motion.'
       },
       shaderFills: {
         presets: _shaderPresets_js__WEBPACK_IMPORTED_MODULE_0__.SHADER_PRESETS.map(function (_ref) {
@@ -6404,22 +6412,22 @@ function createCopilotTools(runtime, builder) {
   // Image generation is a configured capability, not a promise: it is advertised (and
   // offered to the model) only while the site names an image model.
   var canFetchWeb = function canFetchWeb() {
-    return (0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.availableWebTools)().some(function (tool) {
+    return (0,_webTools_js__WEBPACK_IMPORTED_MODULE_13__.availableWebTools)().some(function (tool) {
       return tool.name === 'fetch_web_page';
     });
   };
   var canSearchWeb = function canSearchWeb() {
-    return (0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.availableWebTools)().some(function (tool) {
+    return (0,_webTools_js__WEBPACK_IMPORTED_MODULE_13__.availableWebTools)().some(function (tool) {
       return tool.name === 'web_search';
     });
   };
   var canGenerateImages = function canGenerateImages() {
-    return (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.availableMediaTools)().some(function (tool) {
+    return (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_12__.availableMediaTools)().some(function (tool) {
       return tool.name === 'generate_image';
     });
   };
   var canSearchImages = function canSearchImages() {
-    return (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.availableMediaTools)().some(function (tool) {
+    return (0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_12__.availableMediaTools)().some(function (tool) {
       return tool.name === 'search_images';
     });
   };
@@ -6429,7 +6437,7 @@ function createCopilotTools(runtime, builder) {
   var mediaGuidance = function mediaGuidance() {
     var parts = ['Pictures are real files in the site media library. Call list_media first and place a returned url in an Image element settings.src with its alt text; the owner\'s own pictures win.', 'Always set alt. Never hotlink an outside image and never invent a url.'];
     if (canSearchImages()) {
-      var kinds = _toConsumableArray(new Set((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.imageProviders)().map(function (entry) {
+      var kinds = _toConsumableArray(new Set((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_12__.imageProviders)().map(function (entry) {
         return entry.kind;
       }))).join(', ');
       parts.push("When the library has nothing suitable, search_images reaches libraries outside the site (".concat(kinds, ") and files what it finds into that same library, so the returned url is an ordinary media file; carry any credit the result names."));
@@ -6448,7 +6456,7 @@ function createCopilotTools(runtime, builder) {
   var webGuidance = function webGuidance() {
     var parts = [];
     if (canSearchWeb()) {
-      var provider = (0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.webSearchProvider)();
+      var provider = (0,_webTools_js__WEBPACK_IMPORTED_MODULE_13__.webSearchProvider)();
       parts.push("web_search looks up pages on the open web".concat(provider ? " (via ".concat(provider, ")") : '', " and returns titles, links and snippets; use it for facts, positioning and vocabulary you would otherwise have to invent."));
     }
     if (canFetchWeb()) {
@@ -6461,10 +6469,10 @@ function createCopilotTools(runtime, builder) {
     }
     return parts.join(' ');
   };
-  var countSpec = _elementSpec_js__WEBPACK_IMPORTED_MODULE_7__.specNodeCount;
+  var countSpec = _elementSpec_js__WEBPACK_IMPORTED_MODULE_8__.specNodeCount;
   var materialize = function materialize(spec) {
     var parent = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
-    return (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_7__.materializeSpec)(runtime, spec, parent);
+    return (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_8__.materializeSpec)(runtime, spec, parent);
   };
 
   // The AI writes CSS, and in CSS `display: flex` with no direction is a row. The builder's own
@@ -6521,14 +6529,14 @@ function createCopilotTools(runtime, builder) {
     var problems = [];
     var _hiddenElementProblems = function hiddenElementProblems(spec, path) {
       if (!spec || _typeof(spec) !== 'object' || Array.isArray(spec)) return;
-      if (typeof spec.type === 'string' && (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.isElementHidden)(spec.type)) problems.push("".concat(path, " uses \"").concat(spec.type, "\", which is not available on this site"));
+      if (typeof spec.type === 'string' && (0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_15__.isElementHidden)(spec.type)) problems.push("".concat(path, " uses \"").concat(spec.type, "\", which is not available on this site"));
       if (Array.isArray(spec.children)) spec.children.forEach(function (child, index) {
         return _hiddenElementProblems(child, "".concat(path, ".children[").concat(index, "]"));
       });
     };
     specs.forEach(function (spec, index) {
       var path = "".concat(label === 'replace_page' ? 'children' : 'tree', "[").concat(index, "]");
-      (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_7__.specProblems)(runtime, spec, path, null, problems);
+      (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_8__.specProblems)(runtime, spec, path, null, problems);
       _hiddenElementProblems(spec, path);
     });
     if (!problems.length) return null;
@@ -6549,8 +6557,8 @@ function createCopilotTools(runtime, builder) {
           key = _ref6[0],
           value = _ref6[1];
         if (!value || _typeof(value) !== 'object' || Array.isArray(value)) return;
-        var shape = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_9__.shapeOf)(value);
-        if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_9__.isUnsupportedValue)(value)) warnings.push("styles.".concat(where, ".").concat(key, " = ").concat((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_9__.previewValue)(value), " is not a value the builder can compile; use a CSS string or a documented record."));else if (shape === 'size' && !Object.hasOwn(value, 'size')) warnings.push("styles.".concat(where, ".").concat(key, ": normalized { value, unit } to the canonical { size, unit }."));
+        var shape = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_10__.shapeOf)(value);
+        if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_10__.isUnsupportedValue)(value)) warnings.push("styles.".concat(where, ".").concat(key, " = ").concat((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_10__.previewValue)(value), " is not a value the builder can compile; use a CSS string or a documented record."));else if (shape === 'size' && !Object.hasOwn(value, 'size')) warnings.push("styles.".concat(where, ".").concat(key, ": normalized { value, unit } to the canonical { size, unit }."));
       });
     };
     Object.entries(styles || {}).forEach(function (_ref7) {
@@ -6600,7 +6608,7 @@ function createCopilotTools(runtime, builder) {
   var validateCustomCode = function validateCustomCode(value, label) {
     var text = String(value || '');
     var current = label === 'CSS' ? builder.customCode.getCss() : builder.customCode.getJs();
-    if (text.trim() && text !== current && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.customCodeAllowed)()) {
+    if (text.trim() && text !== current && !(0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_15__.customCodeAllowed)()) {
       throw new TypeError("This site cannot save custom ".concat(label, ". Style layers with node styles instead (get_capabilities.layerStyles lists gradients, blur, shapes, fades, grid placement and theme colours), and use set_interactions / motion for behaviour."));
     }
     if (text.length > MAX_CUSTOM_CODE_LENGTH) throw new RangeError("".concat(label, " exceeds ").concat(MAX_CUSTOM_CODE_LENGTH, " characters."));
@@ -6715,11 +6723,11 @@ function createCopilotTools(runtime, builder) {
   // here any more: the same named, token-driven sections a human picks in the panel are what the
   // model composes, so its ceiling is the builder's ceiling, not one hardcoded layout.
   var liveTokens = function liveTokens() {
-    return (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.tokensFromPageSettings)(runtime.document.data.settings);
+    return (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.tokensFromPageSettings)(runtime.document.data.settings);
   };
   var tokensFromArgs = function tokensFromArgs(args) {
     var _args$tokens;
-    return (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.normalizeTokens)(_objectSpread(_objectSpread(_objectSpread({}, args.preset ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.presetTokens)(args.preset) || {} : {}), args.tokens || {}), {}, {
+    return (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.normalizeTokens)(_objectSpread(_objectSpread(_objectSpread({}, args.preset ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.presetTokens)(args.preset) || {} : {}), args.tokens || {}), {}, {
       colors: _objectSpread(_objectSpread({}, ((_args$tokens = args.tokens) === null || _args$tokens === void 0 ? void 0 : _args$tokens.colors) || {}), Object.fromEntries(Object.entries(args.palette || {}).filter(function (_ref11) {
         var _ref12 = _slicedToArray(_ref11, 2),
           value = _ref12[1];
@@ -6790,13 +6798,13 @@ function createCopilotTools(runtime, builder) {
     var requested = Array.isArray(sections) ? sections : [];
     requested.forEach(function (entry) {
       var name = typeof entry === 'string' ? entry : entry === null || entry === void 0 ? void 0 : entry.name;
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_15__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
     });
   };
   var composeLandingPage = function composeLandingPage(args) {
     assertVisibleSections(args.sections);
     var tokens = tokensFromArgs(args);
-    var composed = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.composePage)(args.sections, {
+    var composed = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_6__.composePage)(args.sections, {
       tokens: tokens,
       content: mergeContent(args),
       media: args.media
@@ -6812,7 +6820,7 @@ function createCopilotTools(runtime, builder) {
   var composeArchetypePage = function composeArchetypePage(args) {
     assertVisibleSections(args.sections);
     var tokens = tokensFromArgs(args);
-    var composed = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.composePage)(args.sections, {
+    var composed = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_6__.composePage)(args.sections, {
       tokens: tokens,
       content: args.content || {},
       media: args.media
@@ -6829,7 +6837,7 @@ function createCopilotTools(runtime, builder) {
       sections: composed.children.map(function (child) {
         return child.settings.role || child.type;
       }),
-      tokens: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.describeTokens)(tokens)
+      tokens: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.describeTokens)(tokens)
     });
   };
 
@@ -6840,15 +6848,15 @@ function createCopilotTools(runtime, builder) {
     // Without a site design of its own the page gets a stronger type scale than the neutral default,
     // so the hero reads as a headline. A site that has set its brand keeps its own scale.
     var live = liveTokens();
-    var neutral = live.typography.scale === _designTokens_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_TOKENS.typography.scale;
-    var tokens = neutral ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.normalizeTokens)(_objectSpread(_objectSpread({}, live), {}, {
+    var neutral = live.typography.scale === _designTokens_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_TOKENS.typography.scale;
+    var tokens = neutral ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.normalizeTokens)(_objectSpread(_objectSpread({}, live), {}, {
       typography: _objectSpread(_objectSpread({}, live.typography), {}, {
         scale: 1.36,
         headingTracking: -0.035
       })
     })) : live;
-    var children = (0,_pageStarters_js__WEBPACK_IMPORTED_MODULE_6__.composeStarter)(name, {
-      composePage: _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.composePage,
+    var children = (0,_pageStarters_js__WEBPACK_IMPORTED_MODULE_7__.composeStarter)(name, {
+      composePage: _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_6__.composePage,
       tokens: tokens,
       convertForm: Boolean((_window$inkBuilderCli = window.inkBuilderClientConfig) === null || _window$inkBuilderCli === void 0 || (_window$inkBuilderCli = _window$inkBuilderCli.convert) === null || _window$inkBuilderCli === void 0 ? void 0 : _window$inkBuilderCli.enabled)
     });
@@ -6865,10 +6873,10 @@ function createCopilotTools(runtime, builder) {
   var composeSection = function composeSection(args) {
     var _parent$children2;
     var name = args.archetype || args.name;
-    if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
-    if (!(0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.archetype)(name)) throw new TypeError("Unknown archetype \"".concat(name, "\". Call list_archetypes first."));
-    var tokens = args.tokens ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.normalizeTokens)(args.tokens) : liveTokens();
-    var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.buildSection)(name, {
+    if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_15__.isArchetypeHidden)(name)) throw new TypeError("Archetype \"".concat(name, "\" is not available on this site."));
+    if (!(0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_6__.archetype)(name)) throw new TypeError("Unknown archetype \"".concat(name, "\". Call list_archetypes first."));
+    var tokens = args.tokens ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.normalizeTokens)(args.tokens) : liveTokens();
+    var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_6__.buildSection)(name, {
       variant: args.variant,
       content: args.content || {},
       tokens: tokens,
@@ -6886,7 +6894,7 @@ function createCopilotTools(runtime, builder) {
       index: parent ? ((_parent$children2 = parent.children) === null || _parent$children2 === void 0 ? void 0 : _parent$children2.length) || 0 : runtime.rootAppendIndex()
     };
     var settingsBefore = clone(runtime.document.data.settings);
-    var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.designSystemPatch)(settingsBefore, tokens);
+    var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.designSystemPatch)(settingsBefore, tokens);
     runtime.history.execute({
       label: "AI add ".concat(name, " section"),
       "do": function _do() {
@@ -6915,10 +6923,10 @@ function createCopilotTools(runtime, builder) {
   var setDesignTokens = function setDesignTokens(args) {
     var _args$tokens2, _args$tokens3, _args$tokens4, _args$tokens5, _args$tokens6;
     var current = liveTokens();
-    var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.applyDesignTokens)({
+    var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.applyDesignTokens)({
       runtime: runtime,
       customCode: builder.customCode
-    }, (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.normalizeTokens)(_objectSpread(_objectSpread(_objectSpread({}, current), args.tokens || {}), {}, {
+    }, (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.normalizeTokens)(_objectSpread(_objectSpread(_objectSpread({}, current), args.tokens || {}), {}, {
       colors: _objectSpread(_objectSpread({}, current.colors), ((_args$tokens2 = args.tokens) === null || _args$tokens2 === void 0 ? void 0 : _args$tokens2.colors) || {}),
       typography: _objectSpread(_objectSpread({}, current.typography), ((_args$tokens3 = args.tokens) === null || _args$tokens3 === void 0 ? void 0 : _args$tokens3.typography) || {}),
       shape: _objectSpread(_objectSpread({}, current.shape), ((_args$tokens4 = args.tokens) === null || _args$tokens4 === void 0 ? void 0 : _args$tokens4.shape) || {}),
@@ -6931,7 +6939,7 @@ function createCopilotTools(runtime, builder) {
     return asJson({
       ok: true,
       tokens: tokens,
-      summary: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.describeTokens)(tokens)
+      summary: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.describeTokens)(tokens)
     });
   };
   var cssEdit = function cssEdit(selector, property, value) {
@@ -7084,7 +7092,7 @@ function createCopilotTools(runtime, builder) {
     });
     // The store-level rules read the same data the compiler does, so "it renders" and "it means
     // what the design says" are checked by one pass instead of by eye.
-    var storeIssues = (0,_designAudit_js__WEBPACK_IMPORTED_MODULE_8__.auditStore)({
+    var storeIssues = (0,_designAudit_js__WEBPACK_IMPORTED_MODULE_9__.auditStore)({
       nodes: allNodes,
       cssText: stylesheetText(),
       diagnostics: ((_runtime$styles = runtime.styles) === null || _runtime$styles === void 0 ? void 0 : _runtime$styles.diagnostics) || []
@@ -7188,18 +7196,18 @@ function createCopilotTools(runtime, builder) {
         case 'search_icons':
           return asJson({
             query: args.query,
-            results: (0,_icons_js__WEBPACK_IMPORTED_MODULE_10__.searchIcons)(args.query, Number(args.limit) || 24)
+            results: (0,_icons_js__WEBPACK_IMPORTED_MODULE_11__.searchIcons)(args.query, Number(args.limit) || 24)
           });
         case 'fetch_web_page':
-          return settle((0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.fetchWebPage)(args));
+          return settle((0,_webTools_js__WEBPACK_IMPORTED_MODULE_13__.fetchWebPage)(args));
         case 'web_search':
-          return settle((0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.webSearch)(args));
+          return settle((0,_webTools_js__WEBPACK_IMPORTED_MODULE_13__.webSearch)(args));
         case 'list_media':
-          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.listMedia)(args));
+          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_12__.listMedia)(args));
         case 'search_images':
-          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.searchImages)(args));
+          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_12__.searchImages)(args));
         case 'generate_image':
-          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.generateImage)(args));
+          return settle((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_12__.generateImage)(args));
         case 'compose_landing_page':
           return asJson(composeLandingPage(args));
         case 'compose_page':
@@ -7210,10 +7218,10 @@ function createCopilotTools(runtime, builder) {
           return setDesignTokens(args);
         case 'list_archetypes':
           return asJson({
-            archetypes: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_5__.listArchetypes)(),
-            presets: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.presetNames)(),
-            currentTokens: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.describeTokens)(liveTokens()),
-            tokenNames: Object.keys((0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.tokenVariables)(_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.DEFAULT_TOKENS)),
+            archetypes: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_6__.listArchetypes)(),
+            presets: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.presetNames)(),
+            currentTokens: (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.describeTokens)(liveTokens()),
+            tokenNames: Object.keys((0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.tokenVariables)(_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_TOKENS)),
             guidance: 'Pass sections as [{ name, variant, content }] to compose_page, or one { archetype, variant, content } to compose_section. Set the palette once with set_design_tokens and every archetype section follows it.'
           });
         case 'set_shader_fill':
@@ -7247,7 +7255,7 @@ function createCopilotTools(runtime, builder) {
               ok: false,
               error: "\"".concat(args.type, "\" is retired; build it from frames, text and layer styles.")
             });
-            if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.isElementHidden)(args.type)) return "\"".concat(args.type, "\" is not available on this site");
+            if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_15__.isElementHidden)(args.type)) return "\"".concat(args.type, "\" is not available on this site");
             if (target && !runtime.elements.get(target.node.type).acceptsChildren) return 'target cannot contain children';
             var node = runtime.insert(args.type, {
               parentId: (target === null || target === void 0 ? void 0 : target.node.id) || null,
@@ -7406,7 +7414,7 @@ function createCopilotTools(runtime, builder) {
           {
             var _target2 = resolve(args.path || args.id);
             if (!_target2) throw new TypeError('Element not found; read_design for current IDs.');
-            var group = args.motionGroup == null ? null : (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.normalizeMotionGroup)(args.motionGroup);
+            var group = args.motionGroup == null ? null : (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_4__.normalizeMotionGroup)(args.motionGroup);
             if (args.motionGroup != null && !group) throw new TypeError('motionGroup must be an object with a valid kind and trigger.');
             if (group && !runtime.elements.get(_target2.node.type).acceptsChildren) throw new TypeError("".concat(_target2.node.type, " cannot own children, so it cannot orchestrate a timeline."));
             runtime.update(_target2.node.id, {
@@ -7418,8 +7426,8 @@ function createCopilotTools(runtime, builder) {
               ok: true,
               id: _target2.node.id,
               motionGroup: group,
-              timeline: (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.motionGroupItems)(_target2.node),
-              summary: group ? (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.describeMotionGroup)(group) : ''
+              timeline: (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_4__.motionGroupItems)(_target2.node),
+              summary: group ? (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_4__.describeMotionGroup)(group) : ''
             });
           }
         case 'set_sticky':
@@ -8268,7 +8276,7 @@ function createCopilotTools(runtime, builder) {
   var MUTATING_TOOLS = new Set(['set_shader_fill', 'set_interactions', 'set_motion_group', 'set_sticky', 'compose_landing_page', 'compose_page', 'compose_section', 'set_design_tokens', 'replace_page', 'append_tree', 'insert_element', 'update_element', 'set_styles', 'move_element', 'remove_element', 'duplicate_element', 'create_component', 'insert_component', 'update_component_copies', 'set_custom_css', 'set_custom_js', 'css_edit', 'undo', 'redo']);
   var context = function context() {
     var _builder$iframe, _builder$iframe2;
-    return {
+    return _objectSpread(_objectSpread({
       selection: _toConsumableArray(runtime.selection.selectedIds).map(function (id) {
         var node = runtime.document.get(id);
         return node ? {
@@ -8282,9 +8290,21 @@ function createCopilotTools(runtime, builder) {
         width: (_builder$iframe = builder.iframe) === null || _builder$iframe === void 0 ? void 0 : _builder$iframe.clientWidth,
         height: (_builder$iframe2 = builder.iframe) === null || _builder$iframe2 === void 0 ? void 0 : _builder$iframe2.clientHeight
       },
-      page: clone(runtime.document.data.settings),
+      page: clone(runtime.document.data.settings)
+    }, _convertForms_js__WEBPACK_IMPORTED_MODULE_3__.convertForms.state.forms.length ? {
+      convertForms: _convertForms_js__WEBPACK_IMPORTED_MODULE_3__.convertForms.state.forms.map(function (_ref18) {
+        var id = _ref18.id,
+          name = _ref18.name,
+          status = _ref18.status;
+        return {
+          form_id: id,
+          name: name,
+          status: status
+        };
+      })
+    } : {}), {}, {
       guidance: 'Selected IDs identify this/these layers. Preserve the existing page for targeted edits. Use responsive native styles so inspector controls remain authoritative.'
-    };
+    });
   };
   var execute = function execute(name) {
     var args = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
@@ -8315,7 +8335,7 @@ function createCopilotTools(runtime, builder) {
     MUTATING_TOOLS: MUTATING_TOOLS,
     resetReviewBudget: review.resetReviewBudget,
     get TOOLS() {
-      return TOOLS.concat(review.available() ? [review.tool] : []).concat((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_11__.availableMediaTools)()).concat((0,_webTools_js__WEBPACK_IMPORTED_MODULE_12__.availableWebTools)());
+      return TOOLS.concat(review.available() ? [review.tool] : []).concat((0,_mediaTools_js__WEBPACK_IMPORTED_MODULE_12__.availableMediaTools)()).concat((0,_webTools_js__WEBPACK_IMPORTED_MODULE_13__.availableWebTools)());
     },
     isMutation: function isMutation(name) {
       return MUTATING_TOOLS.has(name);
@@ -10785,29 +10805,30 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ EditorRuntime)
 /* harmony export */ });
-/* harmony import */ var _elementCatalog_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./elementCatalog.js */ "./src/core/elementCatalog.js");
-/* harmony import */ var _inkShaderElement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./inkShaderElement.js */ "./src/core/inkShaderElement.js");
-/* harmony import */ var _EventBus_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./EventBus.js */ "./src/core/EventBus.js");
-/* harmony import */ var _ElementRegistry_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ElementRegistry.js */ "./src/core/ElementRegistry.js");
-/* harmony import */ var _EditorDocument_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./EditorDocument.js */ "./src/core/EditorDocument.js");
-/* harmony import */ var _CommandHistory_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./CommandHistory.js */ "./src/core/CommandHistory.js");
-/* harmony import */ var _ResponsiveManager_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./ResponsiveManager.js */ "./src/core/ResponsiveManager.js");
-/* harmony import */ var _StyleEngine_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./StyleEngine.js */ "./src/core/StyleEngine.js");
-/* harmony import */ var _ControlRegistry_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./ControlRegistry.js */ "./src/core/ControlRegistry.js");
-/* harmony import */ var _SelectionManager_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./SelectionManager.js */ "./src/core/SelectionManager.js");
-/* harmony import */ var _CanvasRenderer_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./CanvasRenderer.js */ "./src/core/CanvasRenderer.js");
-/* harmony import */ var _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./inkFoundationElements.js */ "./src/core/inkFoundationElements.js");
-/* harmony import */ var _inkMagicElements_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./inkMagicElements.js */ "./src/core/inkMagicElements.js");
-/* harmony import */ var _inkElements_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./inkElements.js */ "./src/core/inkElements.js");
-/* harmony import */ var _PanelManager_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./PanelManager.js */ "./src/core/PanelManager.js");
-/* harmony import */ var _controls_index_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./controls/index.js */ "./src/core/controls/index.js");
-/* harmony import */ var _DragDropManager_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./DragDropManager.js */ "./src/core/DragDropManager.js");
-/* harmony import */ var _CanvasSpacingManager_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./CanvasSpacingManager.js */ "./src/core/CanvasSpacingManager.js");
-/* harmony import */ var _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./ContextMenuManager.js */ "./src/core/ContextMenuManager.js");
-/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
-/* harmony import */ var _childHost_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./childHost.js */ "./src/core/childHost.js");
-/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
-/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _convertForms_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./convertForms.js */ "./src/core/convertForms.js");
+/* harmony import */ var _elementCatalog_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./elementCatalog.js */ "./src/core/elementCatalog.js");
+/* harmony import */ var _inkShaderElement_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./inkShaderElement.js */ "./src/core/inkShaderElement.js");
+/* harmony import */ var _EventBus_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./EventBus.js */ "./src/core/EventBus.js");
+/* harmony import */ var _ElementRegistry_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./ElementRegistry.js */ "./src/core/ElementRegistry.js");
+/* harmony import */ var _EditorDocument_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./EditorDocument.js */ "./src/core/EditorDocument.js");
+/* harmony import */ var _CommandHistory_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./CommandHistory.js */ "./src/core/CommandHistory.js");
+/* harmony import */ var _ResponsiveManager_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./ResponsiveManager.js */ "./src/core/ResponsiveManager.js");
+/* harmony import */ var _StyleEngine_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./StyleEngine.js */ "./src/core/StyleEngine.js");
+/* harmony import */ var _ControlRegistry_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./ControlRegistry.js */ "./src/core/ControlRegistry.js");
+/* harmony import */ var _SelectionManager_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./SelectionManager.js */ "./src/core/SelectionManager.js");
+/* harmony import */ var _CanvasRenderer_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./CanvasRenderer.js */ "./src/core/CanvasRenderer.js");
+/* harmony import */ var _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./inkFoundationElements.js */ "./src/core/inkFoundationElements.js");
+/* harmony import */ var _inkMagicElements_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./inkMagicElements.js */ "./src/core/inkMagicElements.js");
+/* harmony import */ var _inkElements_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./inkElements.js */ "./src/core/inkElements.js");
+/* harmony import */ var _PanelManager_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./PanelManager.js */ "./src/core/PanelManager.js");
+/* harmony import */ var _controls_index_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./controls/index.js */ "./src/core/controls/index.js");
+/* harmony import */ var _DragDropManager_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./DragDropManager.js */ "./src/core/DragDropManager.js");
+/* harmony import */ var _CanvasSpacingManager_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./CanvasSpacingManager.js */ "./src/core/CanvasSpacingManager.js");
+/* harmony import */ var _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./ContextMenuManager.js */ "./src/core/ContextMenuManager.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _childHost_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./childHost.js */ "./src/core/childHost.js");
+/* harmony import */ var _layerNames_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./layerNames.js */ "./src/core/layerNames.js");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
@@ -10850,37 +10871,38 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 
 
 
+
 var EditorRuntime = /*#__PURE__*/function () {
   function EditorRuntime() {
     var _data$settings,
       _this = this;
     var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
     _classCallCheck(this, EditorRuntime);
-    this.events = new _EventBus_js__WEBPACK_IMPORTED_MODULE_2__["default"]();
-    this.elements = (0,_elementCatalog_js__WEBPACK_IMPORTED_MODULE_0__.curateCatalog)((0,_inkShaderElement_js__WEBPACK_IMPORTED_MODULE_1__["default"])((0,_inkMagicElements_js__WEBPACK_IMPORTED_MODULE_12__["default"])((0,_inkElements_js__WEBPACK_IMPORTED_MODULE_13__["default"])((0,_inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_11__["default"])(new _ElementRegistry_js__WEBPACK_IMPORTED_MODULE_3__["default"]())))));
-    this.controls = new _ControlRegistry_js__WEBPACK_IMPORTED_MODULE_8__["default"]();
-    this.responsive = new _ResponsiveManager_js__WEBPACK_IMPORTED_MODULE_6__["default"]({
+    this.events = new _EventBus_js__WEBPACK_IMPORTED_MODULE_3__["default"]();
+    this.elements = (0,_elementCatalog_js__WEBPACK_IMPORTED_MODULE_1__.curateCatalog)((0,_inkShaderElement_js__WEBPACK_IMPORTED_MODULE_2__["default"])((0,_inkMagicElements_js__WEBPACK_IMPORTED_MODULE_13__["default"])((0,_inkElements_js__WEBPACK_IMPORTED_MODULE_14__["default"])((0,_inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_12__["default"])(new _ElementRegistry_js__WEBPACK_IMPORTED_MODULE_4__["default"]())))));
+    this.controls = new _ControlRegistry_js__WEBPACK_IMPORTED_MODULE_9__["default"]();
+    this.responsive = new _ResponsiveManager_js__WEBPACK_IMPORTED_MODULE_7__["default"]({
       events: this.events,
       breakpoints: (_data$settings = data.settings) === null || _data$settings === void 0 ? void 0 : _data$settings.breakpoints
     });
-    this.document = new _EditorDocument_js__WEBPACK_IMPORTED_MODULE_4__["default"]({
+    this.document = new _EditorDocument_js__WEBPACK_IMPORTED_MODULE_5__["default"]({
       registry: this.elements,
       events: this.events,
       data: data
     });
-    this.history = new _CommandHistory_js__WEBPACK_IMPORTED_MODULE_5__["default"]({
+    this.history = new _CommandHistory_js__WEBPACK_IMPORTED_MODULE_6__["default"]({
       events: this.events
     });
-    this.selection = new _SelectionManager_js__WEBPACK_IMPORTED_MODULE_9__["default"]({
+    this.selection = new _SelectionManager_js__WEBPACK_IMPORTED_MODULE_10__["default"]({
       document: this.document,
       events: this.events
     });
-    this.styles = new _StyleEngine_js__WEBPACK_IMPORTED_MODULE_7__["default"]({
+    this.styles = new _StyleEngine_js__WEBPACK_IMPORTED_MODULE_8__["default"]({
       registry: this.elements,
       responsive: this.responsive,
       events: this.events
     });
-    this.canvas = new _CanvasRenderer_js__WEBPACK_IMPORTED_MODULE_10__["default"]({
+    this.canvas = new _CanvasRenderer_js__WEBPACK_IMPORTED_MODULE_11__["default"]({
       registry: this.elements,
       document: this.document,
       styles: this.styles,
@@ -10920,6 +10942,14 @@ var EditorRuntime = /*#__PURE__*/function () {
       }, 'Resize columns');
     });
     this.registerControls();
+    // Form previews are drawn from Convert's list, which arrives after the canvas does.
+    _convertForms_js__WEBPACK_IMPORTED_MODULE_0__.convertForms.subscribe(function () {
+      return (0,_convertForms_js__WEBPACK_IMPORTED_MODULE_0__.formNodes)(_this.document.data.children).forEach(function (node) {
+        return _this.events.emit('document:update', {
+          id: node.id
+        });
+      });
+    });
   }
 
   // Ask the author to click a layer on the canvas on a control's behalf. Resolves with the
@@ -10961,49 +10991,50 @@ var EditorRuntime = /*#__PURE__*/function () {
     key: "registerControls",
     value: function registerControls() {
       var controls = this.controls;
-      controls.register('media', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.media);
-      controls.register('imported-background', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.importedBackground);
-      controls.register('motion', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.motion);
-      controls.register('motion-group', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.motionGroup);
-      controls.register('sticky', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.sticky);
-      controls.register('gallery', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.gallery);
-      controls.register('repeater', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.repeater);
-      controls.register('box-shadow', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.shadow);
-      controls.register('text-shadow', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.shadow);
-      controls.register('url', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.url);
-      controls.register('data-binding', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.dataBinding);
-      controls.register('icon', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.icon);
-      controls.register('icons', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.icon);
-      controls.register('border', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.border);
-      controls.register('wysiwyg', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.wysiwyg);
-      controls.register('image-dimensions', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.imageDimensions);
-      controls.register('color', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.color);
-      controls.register('css-filters', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.cssFilters);
-      controls.register('text-stroke', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.textStroke);
-      controls.register('gradient', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.gradient);
-      controls.register('switcher', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.switcher);
-      controls.register('slider', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.slider);
-      controls.register('gaps', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.gaps);
-      controls.register('layout-flow', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.layoutFlow);
-      controls.register('alignment-gap', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.alignmentGap);
-      controls.register('resizing', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.resizing);
-      controls.register('positioning', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.positioning);
-      controls.register('dimensions', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.dimensions);
-      controls.register('background', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.background);
-      controls.register('shape-divider', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.shapeDivider);
-      controls.register('typography', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.typography);
-      controls.register('structure', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.structure);
-      controls.register('popover-toggle', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.popoverToggle);
+      controls.register('media', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.media);
+      controls.register('imported-background', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.importedBackground);
+      controls.register('motion', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.motion);
+      controls.register('motion-group', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.motionGroup);
+      controls.register('sticky', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.sticky);
+      controls.register('gallery', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.gallery);
+      controls.register('repeater', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.repeater);
+      controls.register('box-shadow', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.shadow);
+      controls.register('text-shadow', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.shadow);
+      controls.register('url', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.url);
+      controls.register('data-binding', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.dataBinding);
+      controls.register('icon', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.icon);
+      controls.register('icons', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.icon);
+      controls.register('border', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.border);
+      controls.register('wysiwyg', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.wysiwyg);
+      controls.register('image-dimensions', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.imageDimensions);
+      controls.register('color', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.color);
+      controls.register('css-filters', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.cssFilters);
+      controls.register('text-stroke', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.textStroke);
+      controls.register('gradient', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.gradient);
+      controls.register('switcher', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.switcher);
+      controls.register('slider', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.slider);
+      controls.register('gaps', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.gaps);
+      controls.register('layout-flow', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.layoutFlow);
+      controls.register('alignment-gap', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.alignmentGap);
+      controls.register('resizing', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.resizing);
+      controls.register('positioning', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.positioning);
+      controls.register('dimensions', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.dimensions);
+      controls.register('background', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.background);
+      controls.register('shape-divider', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.shapeDivider);
+      controls.register('typography', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.typography);
+      controls.register('structure', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.structure);
+      controls.register('popover-toggle', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.popoverToggle);
       ['heading', 'divider', 'raw-html', 'notice', 'alert'].forEach(function (type) {
-        return controls.register(type, _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.notice);
+        return controls.register(type, _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.notice);
       });
-      controls.register('button', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.actionButton);
-      controls.register('hidden', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.hidden);
-      controls.register('number', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.number);
-      controls.register('size', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.size);
-      controls.register('grid-tracks', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.gridTracks);
-      controls.register('state-names', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.stateNames);
-      controls.register('interactions', _controls_index_js__WEBPACK_IMPORTED_MODULE_15__.interactions);
+      controls.register('button', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.actionButton);
+      controls.register('hidden', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.hidden);
+      controls.register('number', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.number);
+      controls.register('size', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.size);
+      controls.register('grid-tracks', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.gridTracks);
+      controls.register('state-names', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.stateNames);
+      controls.register('interactions', _controls_index_js__WEBPACK_IMPORTED_MODULE_16__.interactions);
+      controls.register('convert-form-picker', _convertForms_js__WEBPACK_IMPORTED_MODULE_0__.convertFormPicker);
     }
   }, {
     key: "create",
@@ -11018,27 +11049,27 @@ var EditorRuntime = /*#__PURE__*/function () {
         settingsPanel = _ref6.settingsPanel;
       this.canvas.mount(root);
       if (panel) {
-        this.panel = new _PanelManager_js__WEBPACK_IMPORTED_MODULE_14__["default"]({
+        this.panel = new _PanelManager_js__WEBPACK_IMPORTED_MODULE_15__["default"]({
           runtime: this,
           container: panel,
           role: 'main'
         }).mount();
-        this.dragDrop = new _DragDropManager_js__WEBPACK_IMPORTED_MODULE_16__["default"]({
+        this.dragDrop = new _DragDropManager_js__WEBPACK_IMPORTED_MODULE_17__["default"]({
           runtime: this,
           canvas: root,
           library: panel
         }).mount();
-        this.spacing = new _CanvasSpacingManager_js__WEBPACK_IMPORTED_MODULE_17__["default"]({
+        this.spacing = new _CanvasSpacingManager_js__WEBPACK_IMPORTED_MODULE_18__["default"]({
           runtime: this,
           canvas: root
         }).mount();
       }
-      if (settingsPanel) this.settingsPanel = new _PanelManager_js__WEBPACK_IMPORTED_MODULE_14__["default"]({
+      if (settingsPanel) this.settingsPanel = new _PanelManager_js__WEBPACK_IMPORTED_MODULE_15__["default"]({
         runtime: this,
         container: settingsPanel,
         role: 'settings'
       }).mount();
-      this.contextMenu = new _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_18__["default"]({
+      this.contextMenu = new _ContextMenuManager_js__WEBPACK_IMPORTED_MODULE_19__["default"]({
         runtime: this,
         canvas: root
       }).mount();
@@ -11050,7 +11081,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       var _this3 = this;
       var target = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var overrides = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_19__.isElementHidden)(type)) throw new TypeError("\"".concat(type, "\" is not available on this site."));
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_20__.isElementHidden)(type)) throw new TypeError("\"".concat(type, "\" is not available on this site."));
       var node = this.create(type, overrides);
       this.history.execute({
         label: "Add ".concat(this.elements.get(type).title),
@@ -11384,7 +11415,7 @@ var EditorRuntime = /*#__PURE__*/function () {
         return (_this13$canvas$instan = _this13.canvas.instances.get(node.id)) === null || _this13$canvas$instan === void 0 ? void 0 : _this13$canvas$instan.element;
       }).filter(Boolean);
       var parentElement = parent ? (_this$canvas$instance = this.canvas.instances.get(parent.id)) === null || _this$canvas$instance === void 0 ? void 0 : _this$canvas$instance.element : this.canvas.root;
-      var childHost = (0,_childHost_js__WEBPACK_IMPORTED_MODULE_20__.childHostOf)(parentElement);
+      var childHost = (0,_childHost_js__WEBPACK_IMPORTED_MODULE_21__.childHostOf)(parentElement);
       if (nodes.length !== ordered.length || !parentElement || !childHost) return null;
       var rects = nodes.map(function (element) {
         return element.getBoundingClientRect();
@@ -11676,7 +11707,7 @@ var EditorRuntime = /*#__PURE__*/function () {
   }, {
     key: "componentOf",
     value: function componentOf(id) {
-      return (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.componentRootOf)(this.document, id);
+      return (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.componentRootOf)(this.document, id);
     }
 
     // Where a new top-level layer goes: the end of the page, but above the site footer, so content
@@ -11714,7 +11745,7 @@ var EditorRuntime = /*#__PURE__*/function () {
             case 3:
               _context.prev = 3;
               _context.next = 6;
-              return (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.saveSiteComponent)(entry);
+              return (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.saveSiteComponent)(entry);
             case 6:
               saved = _context.sent;
               if (saved) {
@@ -11725,7 +11756,7 @@ var EditorRuntime = /*#__PURE__*/function () {
             case 9:
               current = (_this$document$data$s2 = this.document.data.settings.components) === null || _this$document$data$s2 === void 0 ? void 0 : _this$document$data$s2[componentId];
               if (current) current.version = saved.version;
-              (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.instancesOf)(this.document, componentId).forEach(function (copy) {
+              (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.instancesOf)(this.document, componentId).forEach(function (copy) {
                 copy.settings.componentVersion = saved.version;
               });
               this.events.emit('components:saved', {
@@ -11761,11 +11792,11 @@ var EditorRuntime = /*#__PURE__*/function () {
       var node = this.document.get(id);
       if (!node || this.componentOf(id)) return null;
       var componentId = "cmp_".concat(Math.random().toString(36).slice(2, 10));
-      var label = name || (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_21__.layerName)(node, this.elements.get(node.type));
+      var label = name || (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_22__.layerName)(node, this.elements.get(node.type));
       this.snapshotStep("Create component \u201C".concat(label, "\u201D"), function () {
         var live = _this17.document.get(id);
-        var keyedRoot = (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.keyed)(live);
-        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.designFrom)(keyedRoot);
+        var keyedRoot = (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.keyed)(live);
+        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.designFrom)(keyedRoot);
         design.settings = _objectSpread(_objectSpread({}, design.settings), {}, {
           label: label
         });
@@ -11778,7 +11809,7 @@ var EditorRuntime = /*#__PURE__*/function () {
         _this17.document.data.settings = _objectSpread(_objectSpread({}, _this17.document.data.settings), {}, {
           components: components
         });
-        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.instantiate)(design, componentId, keyedRoot));
+        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.instantiate)(design, componentId, keyedRoot));
       });
       this.publishComponent(componentId);
       return componentId;
@@ -11791,7 +11822,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       var target = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var entry = (_this$document$data$s3 = this.document.data.settings.components) === null || _this$document$data$s3 === void 0 ? void 0 : _this$document$data$s3[componentId];
       if (!entry) return null;
-      var node = (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.instantiate)(entry.tree, componentId, null, entry.version || null);
+      var node = (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.instantiate)(entry.tree, componentId, null, entry.version || null);
       if (target.parentId === undefined && target.index === undefined) target = {
         parentId: null,
         index: this.rootAppendIndex()
@@ -11823,7 +11854,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       if (!entry) return false;
       this.snapshotStep("Update all \u201C".concat(entry.name, "\u201D"), function () {
         var _entry$tree;
-        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.designFrom)((0,_components_js__WEBPACK_IMPORTED_MODULE_22__.keyed)(_this19.document.get(root.id)));
+        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.designFrom)((0,_components_js__WEBPACK_IMPORTED_MODULE_23__.keyed)(_this19.document.get(root.id)));
         delete design.settings.componentId;
         // Which variant this copy shows is its own choice, not the design's: new copies keep
         // starting on the design's variant (its first, unless one was set before).
@@ -11835,8 +11866,8 @@ var EditorRuntime = /*#__PURE__*/function () {
             tree: design
           })))
         });
-        (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.instancesOf)(_this19.document, componentId).forEach(function (copy) {
-          return Object.assign(copy, (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.instantiate)(design, componentId, copy));
+        (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.instancesOf)(_this19.document, componentId).forEach(function (copy) {
+          return Object.assign(copy, (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.instantiate)(design, componentId, copy));
         });
       });
       this.publishComponent(componentId);
@@ -11855,7 +11886,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       if (!entry) return false;
       this.snapshotStep("Reset \u201C".concat(entry.name, "\u201D"), function () {
         var live = _this20.document.get(root.id);
-        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.instantiate)(entry.tree, entry.id, live));
+        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.instantiate)(entry.tree, entry.id, live));
       });
       return true;
     }
@@ -11868,7 +11899,7 @@ var EditorRuntime = /*#__PURE__*/function () {
       if (!root) return false;
       this.snapshotStep('Detach from component', function () {
         var live = _this21.document.get(root.id);
-        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_22__.detached)(live));
+        Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.detached)(live));
       });
       return true;
     }
@@ -23516,6 +23547,268 @@ function interactions(panel, control, node, value, row) {
 
 /***/ }),
 
+/***/ "./src/core/convertForms.js":
+/*!**********************************!*\
+  !*** ./src/core/convertForms.js ***!
+  \**********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   convertFormPicker: () => (/* binding */ convertFormPicker),
+/* harmony export */   convertForms: () => (/* binding */ convertForms),
+/* harmony export */   formNodes: () => (/* binding */ _formNodes),
+/* harmony export */   formPreview: () => (/* binding */ formPreview),
+/* harmony export */   formProblems: () => (/* binding */ formProblems)
+/* harmony export */ });
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+// The site's Convert forms, shared by the panel's picker, the canvas preview and the publish check.
+// Loaded once per editing session, and again when the author returns from creating one in Convert.
+
+var listeners = new Set();
+var state = {
+  status: 'idle',
+  forms: [],
+  newUrl: ''
+};
+var request = null;
+var awaitingReturn = false;
+var clientConfig = function clientConfig() {
+  var _window$inkBuilderCli;
+  return typeof window !== 'undefined' && ((_window$inkBuilderCli = window.inkBuilderClientConfig) === null || _window$inkBuilderCli === void 0 ? void 0 : _window$inkBuilderCli.convert) || {};
+};
+var notify = function notify() {
+  return listeners.forEach(function (listener) {
+    return listener(state);
+  });
+};
+var convertForms = {
+  get enabled() {
+    return Boolean(clientConfig().enabled);
+  },
+  get state() {
+    return state;
+  },
+  find: function find(id) {
+    return state.forms.find(function (form) {
+      return form.id === id;
+    }) || null;
+  },
+  subscribe: function subscribe(listener) {
+    listeners.add(listener);
+    return function () {
+      return listeners["delete"](listener);
+    };
+  },
+  load: function load() {
+    if (!this.enabled) return Promise.resolve(state);
+    if (request) return request;
+    state.status = state.forms.length ? 'ready' : 'loading';
+    notify();
+    request = fetch('/convert/forms', {
+      headers: {
+        Accept: 'application/json'
+      },
+      credentials: 'same-origin'
+    }).then(function (response) {
+      return response.json().then(function (body) {
+        if (!response.ok || !body.ok) throw new Error('unavailable');
+        return body;
+      });
+    }).then(function (body) {
+      Object.assign(state, {
+        status: 'ready',
+        forms: body.forms || [],
+        newUrl: body.new_url || ''
+      });
+    })["catch"](function () {
+      state.status = 'error';
+    }).then(function () {
+      request = null;
+      notify();
+      return state;
+    });
+    return request;
+  },
+  // Open Convert in a new tab, then pick up what changed there when the author comes back.
+  visit: function visit(url) {
+    var _this = this;
+    if (!url) return;
+    window.open(url, '_blank', 'noopener');
+    if (awaitingReturn) return;
+    awaitingReturn = true;
+    window.addEventListener('focus', function () {
+      awaitingReturn = false;
+      _this.load();
+    }, {
+      once: true
+    });
+  }
+};
+var _formNodes = function formNodes() {
+  var nodes = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  return nodes.flatMap(function (node) {
+    return [].concat(_toConsumableArray(node.type === 'convert-form' ? [node] : []), _toConsumableArray(_formNodes(node.children)));
+  });
+};
+
+// Forms on the page that visitors would not see: none chosen, or the chosen one isn't live in Convert.
+
+function formProblems(nodes) {
+  var _ref = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : state,
+    status = _ref.status,
+    forms = _ref.forms;
+  return _formNodes(nodes).flatMap(function (node) {
+    var _node$settings;
+    var id = String(((_node$settings = node.settings) === null || _node$settings === void 0 ? void 0 : _node$settings.form_id) || '').trim();
+    if (!id) return [{
+      node: node.id,
+      reason: 'missing'
+    }];
+    if (status !== 'ready') return [];
+    var form = forms.find(function (entry) {
+      return entry.id === id;
+    });
+    if (!form) return [{
+      node: node.id,
+      reason: 'gone'
+    }];
+    return form.status === 'published' ? [] : [{
+      node: node.id,
+      reason: 'draft',
+      name: form.name,
+      url: form.edit_url
+    }];
+  });
+}
+var COLOR = /^#[0-9a-f]{3,8}$/i;
+
+// A likeness of the form for the canvas; the live one is drawn by Convert's own script.
+function formPreview(domDocument, id) {
+  var make = function make(tag, css, text) {
+    var element = domDocument.createElement(tag);
+    element.style.cssText = css;
+    if (text) element.textContent = text;
+    return element;
+  };
+  var form = convertForms.find(id);
+  if (!form) {
+    var text = !id ? 'Choose a Convert form' : state.status === 'ready' ? 'This form is no longer in Convert' : 'Convert form';
+    var hint = !id ? 'Select this layer, then pick one in the panel. Visitors see nothing here until you do.' : '';
+    var _box = make('div', 'display:grid;gap:4px;place-content:center;justify-items:center;min-height:120px;padding:20px;border:1.5px dashed color-mix(in srgb,currentColor 35%,transparent);border-radius:12px;text-align:center;font:600 15px/1.4 system-ui,sans-serif;');
+    _box.append(make('span', '', text));
+    if (hint) _box.append(make('span', 'font-weight:400;font-size:13px;opacity:.7;', hint));
+    return _box;
+  }
+  var style = form.style || {};
+  var pick = function pick(value, fallback) {
+    return COLOR.test(value || '') ? value : fallback;
+  };
+  var radius = "".concat(Math.min(40, Math.max(0, Number.parseInt(style.radius, 10) || 8)), "px");
+  var width = Math.min(1200, Math.max(240, Number.parseInt(style.width, 10) || 520));
+  var align = ['center', 'right'].includes(style.alignment) ? style.alignment : 'left';
+  var box = make('div', "display:grid;gap:14px;box-sizing:border-box;width:100%;max-width:".concat(width, "px;margin:0 auto;padding:24px;border:1px solid rgba(0,0,0,.1);border-radius:").concat(radius, ";background:").concat(pick(style.background, '#ffffff'), ";color:").concat(pick(style.text_color, '#14161a'), ";font:400 14px/1.5 system-ui,sans-serif;text-align:").concat(align, ";"));
+  if (form.status !== 'published') box.append(make('span', 'justify-self:start;padding:3px 10px;border-radius:99px;background:#fff3d6;color:#7a4b00;font-size:12px;font-weight:600;', 'Draft in Convert, hidden from visitors'));
+  (form.blocks || []).forEach(function (block) {
+    if (block.type === 'heading') box.append(make('strong', 'font-size:20px;line-height:1.25;', block.text));else if (block.type === 'submit') box.append(make('span', "padding:12px 16px;border-radius:".concat(radius, ";background:").concat(pick(style.primary_color, '#14161a'), ";color:#fff;text-align:center;font-weight:600;"), block.text || 'Submit'));else if (block.type === 'consent') box.append(make('span', 'font-size:12px;opacity:.75;', "\u2610 ".concat(block.text || '')));else if (block.label) {
+      var field = make('span', 'display:grid;gap:5px;');
+      field.append(make('span', 'font-size:13px;font-weight:600;', "".concat(block.label).concat(block.required ? ' *' : '')), make('span', "min-height:20px;padding:10px 12px;border:1px solid rgba(128,128,128,.4);border-radius:".concat(radius, ";opacity:.6;"), block.placeholder || ''));
+      box.append(field);
+    } else if (block.text) box.append(make('span', '', block.text));
+  });
+  return box;
+}
+
+// Panel control: the form list, with creating and editing one step away in Convert.
+function convertFormPicker(panel, control, node, value, row) {
+  var wrapper = document.createElement('div');
+  wrapper.className = 'ink-form-picker';
+  row.appendChild(wrapper);
+  var action = function action(text, handler) {
+    var className = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = text;
+    button.className = className;
+    button.addEventListener('click', handler);
+    return button;
+  };
+  var note = function note(text) {
+    var element = document.createElement('p');
+    element.textContent = text;
+    return element;
+  };
+  var _draw = function draw() {
+    var _panel$runtime$docume;
+    var status = state.status,
+      forms = state.forms,
+      newUrl = state.newUrl;
+    var current = String(((_panel$runtime$docume = panel.runtime.document.get(node.id)) === null || _panel$runtime$docume === void 0 || (_panel$runtime$docume = _panel$runtime$docume.settings) === null || _panel$runtime$docume === void 0 ? void 0 : _panel$runtime$docume.form_id) || '');
+    wrapper.replaceChildren();
+    if (!convertForms.enabled) {
+      wrapper.append(note('This site isn’t connected to Convert.'));
+      return;
+    }
+    if (status === 'loading' || status === 'idle') {
+      wrapper.append(note('Loading your forms…'));
+      return;
+    }
+    if (status === 'error') {
+      wrapper.append(note('Your forms couldn’t be loaded from Convert.'), action('Try again', function () {
+        return convertForms.load();
+      }));
+      return;
+    }
+    var list = document.createElement('div');
+    list.className = 'ink-form-picker-list';
+    list.setAttribute('role', 'radiogroup');
+    list.setAttribute('aria-label', 'Convert form');
+    forms.forEach(function (form) {
+      var option = action('', function () {
+        panel.setValue(control, node, form.id);
+        _draw();
+      });
+      var active = form.id === current;
+      option.classList.toggle('is-active', active);
+      option.setAttribute('role', 'radio');
+      option.setAttribute('aria-checked', String(active));
+      var name = document.createElement('strong');
+      name.textContent = form.name;
+      var detail = document.createElement('span');
+      detail.textContent = [form.status === 'published' ? 'Live' : form.status === 'paused' ? 'Paused' : 'Draft', form.kind === 'popup' ? 'opens as a popup' : ''].filter(Boolean).join(' · ');
+      option.append(name, detail);
+      list.append(option);
+    });
+    var chosen = convertForms.find(current);
+    if (forms.length) wrapper.append(list);else wrapper.append(note('You have no forms yet. Create one in Convert and it will appear here.'));
+    if (current && !chosen) wrapper.append(note('The form chosen before is no longer in Convert. Pick another.'));
+    if (chosen && chosen.status !== 'published') wrapper.append(note('Visitors won’t see this form until you publish it in Convert.'));
+    var actions = document.createElement('div');
+    actions.className = 'ink-form-picker-actions';
+    if (chosen) actions.append(action('Edit in Convert', function () {
+      return convertForms.visit(chosen.edit_url);
+    }));
+    actions.append(action('Create a form', function () {
+      return convertForms.visit(newUrl);
+    }, forms.length ? '' : 'is-primary'));
+    wrapper.append(actions);
+  };
+  _draw();
+  var off = convertForms.subscribe(function () {
+    if (wrapper.isConnected) _draw();else off();
+  });
+  if (state.status === 'idle') convertForms.load();
+  return row;
+}
+
+/***/ }),
+
 /***/ "./src/core/designAudit.js":
 /*!*********************************!*\
   !*** ./src/core/designAudit.js ***!
@@ -26574,9 +26867,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ registerInkElements)
 /* harmony export */ });
-/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
-/* harmony import */ var _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./inkFoundationElements.js */ "./src/core/inkFoundationElements.js");
-/* harmony import */ var _placeholders_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./placeholders.js */ "./src/core/placeholders.js");
+/* harmony import */ var _convertForms_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./convertForms.js */ "./src/core/convertForms.js");
+/* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
+/* harmony import */ var _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./inkFoundationElements.js */ "./src/core/inkFoundationElements.js");
+/* harmony import */ var _placeholders_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./placeholders.js */ "./src/core/placeholders.js");
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
@@ -26604,9 +26898,10 @@ var make = function make(document, tag) {
 
 
 
+
 var icon = function icon(document, name) {
   var className = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
-  return (0,_icons_js__WEBPACK_IMPORTED_MODULE_0__.renderIcon)(document, name, className);
+  return (0,_icons_js__WEBPACK_IMPORTED_MODULE_1__.renderIcon)(document, name, className);
 };
 var url = function url(value) {
   return _typeof(value) === 'object' ? value.url : value;
@@ -27132,13 +27427,13 @@ function registerInkElements(registry) {
       root: '&',
       overlay: '::before'
     },
-    styleMap: _objectSpread({}, _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_1__.boxedLayerStyleMap)
+    styleMap: _objectSpread({}, _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_2__.boxedLayerStyleMap)
   }, "selectors", {
     root: '&',
     overlay: '::before'
-  }), "styleMap", _objectSpread({}, _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_1__.boxedLayerStyleMap)), "render", function render(_ref4, node) {
+  }), "styleMap", _objectSpread({}, _inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_2__.boxedLayerStyleMap)), "render", function render(_ref4, node) {
     var domDocument = _ref4.domDocument;
-    return (0,_inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_1__.renderShell)(domDocument, node, 'ink-el-section', 'section');
+    return (0,_inkFoundationElements_js__WEBPACK_IMPORTED_MODULE_2__.renderShell)(domDocument, node, 'ink-el-section', 'section');
   }));
 
   // Columns: a flex row that only accepts columns. Structure presets drive widths.
@@ -27951,30 +28246,8 @@ function registerInkElements(registry) {
       tab: 'content',
       section: 'Convert form',
       name: 'form_id',
-      type: 'text',
-      label: 'Form public ID',
-      placeholder: 'form_abc123',
-      description: 'The public_id of a published form in Convert.'
-    }, {
-      tab: 'content',
-      section: 'Convert form',
-      name: 'layout',
-      type: 'select',
-      label: 'Layout',
-      options: [{
-        value: 'stacked',
-        label: 'Stacked'
-      }, {
-        value: 'inline',
-        label: 'Inline'
-      }]
-    }, {
-      tab: 'content',
-      section: 'Convert form',
-      name: 'button_text',
-      type: 'text',
-      label: 'Button text',
-      placeholder: 'Submit'
+      type: 'convert-form-picker',
+      label: 'Form'
     }].concat(spacing),
     render: function render(_ref22, node) {
       var domDocument = _ref22.domDocument;
@@ -27986,10 +28259,10 @@ function registerInkElements(registry) {
       root.dataset.convertUrl = clientConfig.url || '';
       root.dataset.convertLayout = layout;
       if (settings.button_text) root.dataset.convertButtonText = settings.button_text;
-      var preview = make(domDocument, 'div', 'ink-el-convert-form-preview', settings.form_id ? "Convert form \xB7 ".concat(settings.form_id) : 'Convert form — choose a form ID');
+      var preview = make(domDocument, 'div', 'ink-el-convert-form-preview');
       preview.dataset.inkEditorOnly = '';
       preview.setAttribute('aria-hidden', 'true');
-      preview.style.cssText = 'display:flex;align-items:center;justify-content:center;min-height:96px;padding:16px;border:1px dashed currentColor;border-radius:8px;opacity:.72;font-size:13px;';
+      preview.appendChild((0,_convertForms_js__WEBPACK_IMPORTED_MODULE_0__.formPreview)(domDocument, String(settings.form_id || '').trim()));
       root.appendChild(preview);
       return root;
     }
@@ -28604,7 +28877,7 @@ function registerInkElements(registry) {
           link.href = targetUrl;
           if (type === 'icon-box') link.append(icon(domDocument, node.settings.icon, 'ink-el-icon'));else {
             var image = make(domDocument, 'img', 'ink-el-box-media');
-            (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_2__.setImageSource)(image, node.settings.image);
+            (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_3__.setImageSource)(image, node.settings.image);
             image.alt = node.settings.title || '';
             link.append(image);
           }
@@ -28613,7 +28886,7 @@ function registerInkElements(registry) {
         } else {
           if (type === 'icon-box') root.append(icon(domDocument, node.settings.icon, 'ink-el-icon'));else {
             var _image = make(domDocument, 'img', 'ink-el-box-media');
-            (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_2__.setImageSource)(_image, node.settings.image);
+            (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_3__.setImageSource)(_image, node.settings.image);
             _image.alt = node.settings.title || '';
             root.append(_image);
           }
@@ -28981,7 +29254,7 @@ function registerInkElements(registry) {
       root.append(make(domDocument, 'blockquote', '', node.settings.quote));
       var caption = make(domDocument, 'figcaption');
       var avatar = make(domDocument, 'img', 'ink-el-avatar');
-      (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_2__.setImageSource)(avatar, node.settings.avatar, (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_2__.avatarPlaceholder)(node.settings.name));
+      (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_3__.setImageSource)(avatar, node.settings.avatar, (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_3__.avatarPlaceholder)(node.settings.name));
       avatar.alt = node.settings.name || '';
       var copy = make(domDocument, 'div');
       copy.append(make(domDocument, 'div', 'ink-el-testimonial-name', node.settings.name), make(domDocument, 'div', 'ink-el-testimonial-role', node.settings.role));
@@ -29623,7 +29896,7 @@ function registerInkElements(registry) {
       root.dataset.lightbox = node.settings.lightbox === false ? 'false' : 'true';
       galleryItems(node).forEach(function (item) {
         var image = make(domDocument, 'img');
-        (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_2__.setImageSource)(image, typeof item === 'string' ? item : item.url);
+        (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_3__.setImageSource)(image, typeof item === 'string' ? item : item.url);
         image.alt = item.alt || '';
         image.loading = 'lazy';
         root.append(image);
@@ -29692,7 +29965,7 @@ function registerInkElements(registry) {
       galleryItems(node).forEach(function (item) {
         var slide = make(domDocument, 'div', 'ink-el-carousel-slide');
         var image = make(domDocument, 'img');
-        (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_2__.setImageSource)(image, typeof item === 'string' ? item : item.url);
+        (0,_placeholders_js__WEBPACK_IMPORTED_MODULE_3__.setImageSource)(image, typeof item === 'string' ? item : item.url);
         image.alt = item.alt || '';
         image.loading = 'lazy';
         image.draggable = false;
@@ -29705,11 +29978,11 @@ function registerInkElements(registry) {
         var prev = make(domDocument, 'button', 'ink-el-carousel-nav is-prev');
         prev.type = 'button';
         prev.setAttribute('aria-label', 'Previous slide');
-        prev.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_0__.renderIcon)(domDocument, 'chevron_left', 'ink-carousel-icon'));
+        prev.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_1__.renderIcon)(domDocument, 'chevron_left', 'ink-carousel-icon'));
         var next = make(domDocument, 'button', 'ink-el-carousel-nav is-next');
         next.type = 'button';
         next.setAttribute('aria-label', 'Next slide');
-        next.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_0__.renderIcon)(domDocument, 'chevron_right', 'ink-carousel-icon'));
+        next.appendChild((0,_icons_js__WEBPACK_IMPORTED_MODULE_1__.renderIcon)(domDocument, 'chevron_right', 'ink-carousel-icon'));
         root.append(prev, next);
       }
       if (navigation === 'dots' || navigation === 'both') {

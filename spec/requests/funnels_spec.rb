@@ -50,6 +50,9 @@ RSpec.describe "Funnels", type: :request do
 
     it "lists and shows funnels, and adds, moves and removes steps" do
       funnel = Funnels::Funnel.create!(site: site, name: "Webinar")
+      get "/plugins/funnels?new=1"
+      dialog = Nokogiri::HTML5(response.body).at_css("#new-funnel-dialog")
+      expect(dialog["data-ink-dialog-open-value"]).to be_in([ "", "true" ])
       get "/plugins/funnels"
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Webinar")

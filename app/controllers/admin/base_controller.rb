@@ -22,7 +22,7 @@ module Admin
     EDITOR_CONTROLLERS = %w[
       admin/dashboard admin/pages admin/media admin/profiles admin/post_revisions
       ai_writer/completions ai_writer/images ai_writer/web ai_writer/visual_reviews
-      image_sources/searches funnels/funnels funnels/steps plugins/funnels
+      image_sources/searches funnels/funnels funnels/steps plugins/funnels convert/forms
     ].freeze
 
     def require_admin_access!

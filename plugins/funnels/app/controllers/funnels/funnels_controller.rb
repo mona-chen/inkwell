@@ -11,7 +11,7 @@ module Funnels
 
     def index
       funnels = Funnels::Funnel.where(site_id: Current.site.id).includes(steps: :page).order(updated_at: :desc)
-      render Funnels::IndexPage.new(funnels: funnels, templates: TEMPLATES)
+      render Funnels::IndexPage.new(funnels: funnels, templates: TEMPLATES, creating: params[:new].present?)
     end
 
     def show

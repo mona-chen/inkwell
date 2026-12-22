@@ -141,7 +141,12 @@ class Page < ApplicationRecord
 
   # Nothing on it yet, in the draft or live: the Builder is the right place to open it.
   def blank_canvas?
-    editing_blocks.blank? && content_blocks.blank?
+    [ editing_blocks, content_blocks ].all? { |blocks| blocks.blank? || blocks.all? { |block| empty_text_block?(block) } }
+  end
+
+  # The text editor saves an untouched page as one empty paragraph.
+  def empty_text_block?(block)
+    %w[paragraph heading].include?(block["type"]) && ActionController::Base.helpers.strip_tags(block.dig("data", "text").to_s).gsub("&nbsp;", " ").blank?
   end
 
   # True when the builder page asked for page transitions. The canvas layout then repeats the

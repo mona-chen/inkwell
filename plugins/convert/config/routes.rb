@@ -1,6 +1,7 @@
 Convert::Engine.routes.draw do
   get "sso" => "sso#show", as: :sso
   post "events" => "events#create", as: :events
+  get "forms" => "forms#index", as: :forms
   get "settings" => "settings#show", as: :settings
 
   namespace :api do

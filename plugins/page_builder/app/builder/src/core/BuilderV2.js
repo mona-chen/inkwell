@@ -1,3 +1,4 @@
+import { convertForms, formProblems } from './convertForms.js';
 import EditorRuntime from './EditorRuntime.js';
 import CustomCodeManager from '../includes/CustomCodeManager.js';
 import ViewportManager from './ViewportManager.js';
@@ -273,6 +274,8 @@ export default class BuilderV2 {
         this.runtime.events.on('components:error', ({ message }) => this.studio.showSaveError(new Error(`Component not shared with the site: ${message}`)));
         if (this.options.collaboration) this.collaboration = new CollaborationManager(this, this.options.collaboration).mount();
         this.copilotTools = createCopilotTools(this.runtime, this);
+        this.convertForms = convertForms;
+        this.formProblems = () => formProblems(this.runtime.document.data.children);
         // One entry point for both the Elements library and section drag & drop, so a dropped
         // section and a clicked one are the same operation.
         this.runtime.events.on('archetype:insert', ({ name, variant, parentId = null, index = null, content, media, sticky } = {}) => {
