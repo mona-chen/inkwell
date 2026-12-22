@@ -15,8 +15,7 @@ module Convert
       return unless themeless?(site)
       return if site.posts.published.exists?
 
-      page(title: site.name, brand: brand(site), heading: "Coming soon",
-           message: "We're putting the finishing touches on our website. Please check back shortly.")
+      Convert::ComingSoonPage.html(site)
     end
 
     def missing_page(site)

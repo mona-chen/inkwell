@@ -36,9 +36,24 @@ RSpec.describe "Convert public pages", type: :request do
     it "shows a coming soon page instead of the blog theme" do
       get "/"
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Coming soon", "Acme &lt;Studio&gt;", "noindex", "data-convert-branding")
+      expect(response.body).to include("data-convert-starter", "coming soon", "Acme &lt;Studio&gt;", "noindex", "data-convert-branding")
       expect(response.body).not_to include("RSS")
       expect(response.body).not_to include("publication-")
+    end
+
+    it "injects scripts that parse as JavaScript" do
+      skip "node is not installed" unless system("node", "--version", out: File::NULL, err: File::NULL)
+
+      get "/"
+      scripts = Nokogiri::HTML5.parse(response.body).css("script:not([src])").map(&:text)
+      expect(scripts.join).to include("__inkConvertVisitorLoaded")
+      scripts.each do |script|
+        Tempfile.create([ "inline", ".js" ]) do |file|
+          file.write(script)
+          file.flush
+          expect(system("node", "--check", file.path, err: File::NULL)).to be(true), "invalid script: #{script.first(200)}"
+        end
+      end
     end
 
     it "gives way to a published homepage" do
@@ -47,14 +62,14 @@ RSpec.describe "Convert public pages", type: :request do
       site.set_setting!("page_on_front", page.id)
       get "/"
       expect(response.body).to include("Welcome in")
-      expect(response.body).not_to include("Coming soon")
+      expect(response.body).not_to include("data-convert-starter")
     end
 
     it "gives way to published posts" do
       site.posts.create!(title: "First post", slug: "first", status: "published", published_at: 1.hour.ago, author: author)
       get "/"
       expect(response.body).to include("First post")
-      expect(response.body).not_to include("Coming soon")
+      expect(response.body).not_to include("data-convert-starter")
     end
 
     it "shows a plain not found page for a missing page" do
@@ -69,7 +84,7 @@ RSpec.describe "Convert public pages", type: :request do
     host! "lvh.me"
     get "/"
     expect(response.body).to include("publication-")
-    expect(response.body).not_to include("Coming soon")
+    expect(response.body).not_to include("data-convert-starter")
   end
 
   describe "addresses nobody has claimed" do
@@ -87,7 +102,7 @@ RSpec.describe "Convert public pages", type: :request do
     it "still serves a claimed custom domain under the same base" do
       Multisite::SiteCustomDomain.create!(site: site, domain: "nobody.lvh.me", status: "active")
       get "/"
-      expect(response.body).to include("Coming soon")
+      expect(response.body).to include("data-convert-starter")
     end
 
     it "does nothing when no customer sites domain is configured" do

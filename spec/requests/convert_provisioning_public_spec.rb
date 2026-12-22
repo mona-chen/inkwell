@@ -66,7 +66,7 @@ RSpec.describe "Convert provisioning public hooks", type: :request do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("data-convert-visitor")
     expect(response.body).to include("data-convert-branding")
-    expect(response.body).to include("Made with Ruut")
+    expect(response.body).to include("Made with <b>Ruut</b>")
     expect(response.body).to include("data-convert-form-script")
     expect(response.body).to include(%(src="#{ConvertSpecHelpers::CONVERT_URL}/forms/embed.js"))
     expect(response.body).to include("newsletter")

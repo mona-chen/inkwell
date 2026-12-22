@@ -116,14 +116,14 @@ RSpec.describe "Convert entitlements and site status", type: :request do
 
       get "/"
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Made with Ruut")
+      expect(response.body).to include("Made with <b>Ruut</b>")
       expect(response.body).to include("data-convert-branding")
       expect(response.body).to include("data-convert-visitor")
 
       link.update!(entitlements: link.entitlements.merge("remove_branding" => true))
       get "/"
       expect(response).to have_http_status(:ok)
-      expect(response.body).not_to include("Made with Ruut")
+      expect(response.body).not_to include("Made with <b>Ruut</b>")
     end
 
     it "serves a 503 page publicly and blocks non-trusted admins when suspended" do
