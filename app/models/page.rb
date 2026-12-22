@@ -71,6 +71,7 @@ class Page < ApplicationRecord
   before_validation { self.template_for = nil if template_for.blank? }
 
   validates :template_for, uniqueness: { scope: :site_id }, allow_nil: true
+  validate :parent_belongs_to_site
 
   # Public routes only resolve published templates. Drafts remain available in admin.
   def self.template_for(site, role)
@@ -206,6 +207,11 @@ class Page < ApplicationRecord
   end
 
   private
+
+  def parent_belongs_to_site
+    return unless parent
+    errors.add(:parent, "must belong to this site") unless parent.site_id == site_id
+  end
 
   def parse_json_value(value)
     return value unless value.is_a?(String)

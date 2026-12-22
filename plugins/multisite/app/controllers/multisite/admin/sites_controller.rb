@@ -110,14 +110,17 @@ module Multisite
       end
 
       def site_params
-        params.require(:site).permit(:name, :domain, :subdomain, :is_default, :plan, :logo_url)
+        params.require(:site).permit(:name, :domain, :subdomain, :is_default, :plan, :logo_url, :capability_tier)
       end
 
       def add_custom_domain(site)
         domain = params[:custom_domain].to_s.strip.downcase
         return if domain.blank?
         return if site.custom_domains.exists?(domain: domain)
-        site.custom_domains.create!(domain: domain, status: "setup_required")
+        record = site.custom_domains.new(domain: domain, status: "setup_required")
+        record.save!
+      rescue ActiveRecord::RecordInvalid => error
+        flash[:alert] = error.record.errors.full_messages.to_sentence
       end
     end
   end

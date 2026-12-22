@@ -1,5 +1,6 @@
 class AgentCredential < ApplicationRecord
   SCOPES = %w[site:read content:write content:publish builder:write plugins:read plugins:deploy settings:write theme:read theme:write theme:release].freeze
+  READ_ONLY_SCOPES = %w[site:read plugins:read theme:read].freeze
   SCOPE_DETAILS = {
     "site:read" => ["Read site content", "Inspect pages, drafts, SEO and public site configuration."],
     "content:write" => ["Create and edit drafts", "Create posts and pages; update content and metadata."],

@@ -2,11 +2,13 @@ module Admin
   # User row management: list every account, create editors/authors/subscribers, change
   # roles, and deactivate (soft-delete) accounts without destroying their authored content.
   class UsersController < BaseController
+    require_admin_capability! :manage_users, :manage_site
+
     before_action :set_user, only: %i[update deactivate reactivate destroy]
 
     def index
       @users = Current.site.users.includes(:role).order(:name)
-      render Admin::UsersPage.new(users: @users, roles: Role.order(:name), current_user: current_user)
+      render Admin::UsersPage.new(users: @users, roles: Role.order(:name), current_user: current_user, site: Current.site)
     end
 
     def create

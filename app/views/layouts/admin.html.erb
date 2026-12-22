@@ -23,6 +23,7 @@
   when %r{\A/plugins/newsletter} then "Subscribers"
   when %r{\A/plugins/image_sources} then "Image sources"
   when %r{\A/plugins/multisite} then "Sites"
+  when %r{\A/convert/settings} then "Plan details"
   else "Overview"
   end
   admin_title = content_for?(:title) ? yield(:title) : route_title

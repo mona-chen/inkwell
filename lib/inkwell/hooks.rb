@@ -73,6 +73,15 @@ module Inkwell
         false
       end
 
+      # True when at least one active listener exists for an action or filter (including
+      # whether the listener's plugin is enabled for the current site). Used by core hooks
+      # that only pay document-processing cost when a plugin actually wants to participate.
+      def listened?(name)
+        key = name.to_sym
+        list = registry[:filters][key] + registry[:actions][key]
+        list.any? { |listener| !skipped_for_current_site?(listener.source) }
+      end
+
       def listeners_for(source)
         actions = registry[:actions].flat_map { |name, list| list.select { |l| l.source == source }.map { |l| [ name, l ] } }
         filters = registry[:filters].flat_map { |name, list| list.select { |l| l.source == source }.map { |l| [ name, l ] } }

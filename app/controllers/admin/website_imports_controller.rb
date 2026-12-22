@@ -1,5 +1,7 @@
 module Admin
   class WebsiteImportsController < BaseController
+    require_site_capability! :raw_html_server
+
     def index
       render Admin::WebsiteImportsPage.new(imports: Current.site.website_imports.recent)
     end

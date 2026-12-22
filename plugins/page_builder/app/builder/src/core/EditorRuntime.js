@@ -15,6 +15,7 @@ import PanelManager from './PanelManager.js';
 import * as controlsModule from './controls/index.js';
 import DragDropManager from './DragDropManager.js';
 import ContextMenuManager from './ContextMenuManager.js';
+import { isElementHidden } from './clientConfig.js';
 
 export default class EditorRuntime {
     constructor(data = {}) {
@@ -119,6 +120,7 @@ export default class EditorRuntime {
     }
 
     insert(type, target = {}, overrides = {}) {
+        if (isElementHidden(type)) throw new TypeError(`"${type}" is not available on this site.`);
         const node = this.create(type, overrides);
         this.history.execute({
             label: `Add ${this.elements.get(type).title}`,

@@ -1,5 +1,8 @@
 module Admin
   class LivePluginsController < BaseController
+    require_admin_capability! :manage_site
+    require_site_capability! :live_plugins
+
     def update
       head :forbidden and return unless current_user.admin? || current_user.manages_site?(Current.site)
       plugin = Current.site.live_plugins.find(params[:id])

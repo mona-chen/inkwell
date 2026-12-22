@@ -1,5 +1,8 @@
 module Admin
   class ThemeRegionsController < BaseController
+    require_admin_capability! :manage_themes, :manage_site
+    require_site_capability! :theme_code_edit
+
     def index
       render json: { regions: regions.read, theme: Current.site.active_theme, revision: regions_revision }
     end

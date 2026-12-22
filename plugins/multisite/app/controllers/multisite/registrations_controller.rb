@@ -116,13 +116,15 @@ module Multisite
     end
 
     def build_site!(name:, subdomain:)
+      # Self-serve sites are customer-operated: safe capability subset only.
       site = Site.create!(
         name: name,
         domain: "#{subdomain}.#{base_domain}",
         subdomain: subdomain,
         active_theme: "default",
         plan: "free",
-        active: true
+        active: true,
+        capability_tier: "customer"
       )
       # New sites inherit the platform's currently active plugins so per-site mode
       # starts from sensible defaults instead of nothing.

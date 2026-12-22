@@ -25,17 +25,17 @@ module AgentAccess
 
     def tools
       tools = []
-      add = ->(name, scope, description, schema, read_only = false, &handler) { tools << Inkwell::Mcp::Tool.new(name: "inkwell.#{name}", scope: scope, description: description, schema: schema, read_only: read_only, &handler) }
+      add = ->(name, scope, description, schema, read_only = false, capability: nil, &handler) { tools << Inkwell::Mcp::Tool.new(name: "inkwell.#{name}", scope: scope, description: description, schema: schema, read_only: read_only, capability: capability, &handler) }
       add.call("plugins_list", "plugins:read", "List installed Rails engines, exposed tools, and versioned live frontend plugins. Rails source, gems and migrations require normal deployment/restart; live packages are CSS/JS plus typed settings.", CoreTools.object, true) do |ctx, _|
         { rails: Inkwell::PluginManager.discovered.map { |engine| { slug: engine.plugin_slug, version: engine.plugin_version, active: Registry.plugin_active?(ctx.site, engine.plugin_slug), tools: engine.mcp_tools.keys } }, live: ctx.site.live_plugins.includes(:releases).order(:slug).map { |plugin| summary(plugin) } }
       end
-      add.call("plugin_stage", "plugins:deploy", "Stage an immutable live frontend plugin release. Does not activate. Supports public-page CSS/JavaScript and typed plugin settings with auto-discovered MCP tools. No Ruby, shell commands, dependencies or migrations.", CoreTools.object({ slug: { type: "string", pattern: "^[a-z][a-z0-9_]{0,39}$" }, manifest: { type: "object" } }, %w[slug manifest])) do |ctx, args|
+      add.call("plugin_stage", "plugins:deploy", "Stage an immutable live frontend plugin release. Does not activate. Supports public-page CSS/JavaScript and typed plugin settings with auto-discovered MCP tools. No Ruby, shell commands, dependencies or migrations.", CoreTools.object({ slug: { type: "string", pattern: "^[a-z][a-z0-9_]{0,39}$" }, manifest: { type: "object" } }, %w[slug manifest]), false, capability: :live_plugins) do |ctx, args|
         validate_manifest!(args["manifest"])
         plugin = ctx.site.live_plugins.find_or_create_by!(slug: args["slug"])
         release = plugin.releases.create!(manifest: args["manifest"], digest: Digest::SHA256.hexdigest(args["manifest"].to_json))
         summary(plugin).merge(staged_release_id: release.id)
       end
-      add.call("plugin_activate", "plugins:deploy", "Activate a staged release immediately on new public page loads. Use any previous release ID to roll back; null disables it. Requires the current active release ID to prevent overwriting other deployments.", CoreTools.object({ slug: { type: "string" }, release_id: { type: ["integer", "null"] }, expected_active_release_id: { type: ["integer", "null"] } }, %w[slug release_id expected_active_release_id])) do |ctx, args|
+      add.call("plugin_activate", "plugins:deploy", "Activate a staged release immediately on new public page loads. Use any previous release ID to roll back; null disables it. Requires the current active release ID to prevent overwriting other deployments.", CoreTools.object({ slug: { type: "string" }, release_id: { type: ["integer", "null"] }, expected_active_release_id: { type: ["integer", "null"] } }, %w[slug release_id expected_active_release_id]), false, capability: :live_plugins) do |ctx, args|
         plugin = ctx.site.live_plugins.find_by!(slug: args["slug"])
         plugin.with_lock do
           raise Error, "Active release changed. List plugins again." unless plugin.active_release_id == args["expected_active_release_id"]
@@ -52,11 +52,11 @@ module AgentAccess
     def plugin_tools(site)
       site.live_plugins.where.not(active_release_id: nil).includes(:active_release).flat_map do |plugin|
         schema = plugin.active_release.manifest.fetch("settings", {})
-        read = Inkwell::Mcp::Tool.new(name: "live.#{plugin.slug}.settings_read", scope: "plugins:read", read_only: true, description: "Read #{plugin.slug}'s public configuration.", schema: CoreTools.object) do |ctx, _|
+        read = Inkwell::Mcp::Tool.new(name: "live.#{plugin.slug}.settings_read", scope: "plugins:read", read_only: true, capability: :live_plugins, description: "Read #{plugin.slug}'s public configuration.", schema: CoreTools.object) do |ctx, _|
           current = ctx.site.live_plugins.find(plugin.id)
           { settings: schema.transform_values { |definition| definition["default"] }.merge(current.settings.slice(*schema.keys)), updated_at: current.updated_at.iso8601(6) }
         end
-        write = Inkwell::Mcp::Tool.new(name: "live.#{plugin.slug}.settings_update", scope: "settings:write", description: "Update #{plugin.slug}'s declared public configuration. Values are exposed to frontend JavaScript, so do not store secrets.", schema: CoreTools.object({ values: { type: "object", properties: schema.transform_values { |definition| definition.slice("type", "description") }, additionalProperties: false }, expected_updated_at: { type: "string" } }, %w[values expected_updated_at])) do |ctx, args|
+        write = Inkwell::Mcp::Tool.new(name: "live.#{plugin.slug}.settings_update", scope: "settings:write", capability: :live_plugins, description: "Update #{plugin.slug}'s declared public configuration. Values are exposed to frontend JavaScript, so do not store secrets.", schema: CoreTools.object({ values: { type: "object", properties: schema.transform_values { |definition| definition.slice("type", "description") }, additionalProperties: false }, expected_updated_at: { type: "string" } }, %w[values expected_updated_at])) do |ctx, args|
           current = ctx.site.live_plugins.find(plugin.id)
           current.with_lock do
             ctx.check_version!(current, args["expected_updated_at"])

@@ -37,14 +37,14 @@ module AgentAccess
       { type: "object", properties: properties, required: required, additionalProperties: false }
     end
 
-    def author_json(user)
-      { id: user.id, name: user.name, job_title: user.job_title, bio: user.bio, avatar_url: user.avatar_display_url, avatar_media_id: user.avatar_item_id, links: user.profile_links, published_posts: user.posts.published.count }
+    def author_json(user, site)
+      { id: user.id, name: user.name, job_title: user.job_title, bio: user.bio, avatar_url: user.avatar_display_url, avatar_media_id: user.avatar_item_id, links: user.profile_links, published_posts: site.posts.published.where(author: user).count }
     end
 
     def tools
       definitions = []
-      add = ->(name, scope, description, schema, read_only = false, &handler) do
-        definitions << Inkwell::Mcp::Tool.new(name: "inkwell.#{name}", scope: scope, description: description, schema: schema, read_only: read_only, &handler)
+      add = ->(name, scope, description, schema, read_only = false, capability: nil, &handler) do
+        definitions << Inkwell::Mcp::Tool.new(name: "inkwell.#{name}", scope: scope, description: description, schema: schema, read_only: read_only, capability: capability, &handler)
       end
 
       add.call("content_guide", "site:read", "Read this first when writing. Returns every content block type with its exact data shape and an example, plus the editorial workflow, structure and SEO standards for publishing excellent articles.", object, true) do |_ctx, _args|
@@ -52,7 +52,7 @@ module AgentAccess
       end
 
       add.call("terms_list", "site:read", "List categories and tags with published post counts. Reuse existing terms before creating new ones.", object, true) do |ctx, _args|
-        counts = PostTerm.where(termable_type: "Post").group(:term_id).count
+        counts = PostTerm.where(termable_type: "Post", term_id: ctx.site.terms.select(:id)).group(:term_id).count
         terms = ctx.site.terms.where(taxonomy: %w[category tag]).order(:name)
         grouped = terms.group_by(&:taxonomy)
         {
@@ -76,7 +76,7 @@ module AgentAccess
       end
 
       add.call("authors_list", "site:read", "List active authors on this site with their public profiles.", object, true) do |ctx, _args|
-        { authors: ctx.site.users.active.order(:name).map { |user| author_json(user) }, you: ctx.user.id }
+        { authors: ctx.site.users.active.order(:name).map { |user| author_json(user, ctx.site) }, you: ctx.user.id }
       end
 
       add.call("profile_update", "content:write", "Update an author's public profile: name, job_title, bio, avatar (avatar_media_id from inkwell.media_upload, or null), and links ([{ label, url }]). Without user_id it updates the credential's own account; editing someone else requires an admin credential.", object({
@@ -100,7 +100,7 @@ module AgentAccess
           attributes["avatar_item_id"] = args["avatar_media_id"]
         end
         user.update!(attributes)
-        author_json(user)
+        author_json(user, ctx.site)
       end
 
       definitions

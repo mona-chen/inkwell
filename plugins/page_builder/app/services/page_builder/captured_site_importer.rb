@@ -65,7 +65,7 @@ module PageBuilder
           block = {
             "type" => "page_builder",
             "data" => {
-              "html" => ErbConverter.convert(rewrite_import_html_links(payload["initialHtml"].to_s, desired_slugs), document_root: "@page"),
+              "html" => rewrite_import_html_links(payload["initialHtml"].to_s, desired_slugs),
               "store" => store,
               "custom_css" => payload["customCss"].to_s,
               "custom_js" => payload["customJs"].to_s

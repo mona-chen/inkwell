@@ -4,10 +4,11 @@ module Admin
   # User row management: every account on the site, with inline role editing and
   # deactivate/reactivate. New accounts are invited from the side card.
   class UsersPage < ApplicationComponent
-    def initialize(users:, roles:, current_user:)
+    def initialize(users:, roles:, current_user:, site: nil)
       @users = users
       @roles = roles
       @current_user = current_user
+      @site = site || Current.site
     end
 
     def view_template
@@ -78,7 +79,8 @@ module Admin
               status_badge(user)
             end
             div(class: "truncate text-xs text-muted-foreground") do
-              "#{user.email} · #{user.posts.count} posts · joined #{user.created_at.strftime("%b %Y")}"
+              posts_count = @site ? @site.posts.where(author: user).count : user.posts.count
+              "#{user.email} · #{posts_count} posts · joined #{user.created_at.strftime("%b %Y")}"
             end
           end
 

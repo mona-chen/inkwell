@@ -1,6 +1,7 @@
 module Admin
   class GithubConnectionsController < BaseController
     before_action :platform_admin!
+    require_site_capability! :theme_install
     rescue_from GithubApps::Client::Error, ActiveRecord::RecordInvalid, KeyError, OpenSSL::PKey::PKeyError, with: :connection_error
 
     def manifest

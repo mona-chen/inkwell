@@ -2,17 +2,21 @@ module Admin
   class Topbar < ApplicationComponent
     include Phlex::Rails::Helpers::ButtonTo
 
-    def initialize(title:, user:, current_site: nil)
+    def initialize(title:, user:, current_site: nil, experience: nil)
       @title = title
       @user = user
       @current_site = current_site
+      @experience = experience || Inkwell::AdminExperience.for(site: current_site, user: user)
     end
 
     def view_template
       div(class: "ink-topbar", data: { controller: "appearance" }) do
         div(class: "ink-topbar-context") do
           div(class: "ink-topbar-site") do
-            if multisite_switcher_available?
+            if @experience.ruut?
+              render Icon.new(:layout_template, size: :sm)
+              span { "Pages" }
+            elsif multisite_switcher_available?
               render Multisite::Admin::SiteSwitcher.new(current_site: @current_site, accessible_sites: multisite_sites, current_user: @user)
             else
               render Icon.new(:globe_2, size: :sm)
@@ -73,12 +77,26 @@ module Admin
 
     def render_create_menu
       render Dropdown.new(placement: :bottom_end) do |menu|
-        menu.trigger("New", variant: :outline, size: :sm, icon: :plus)
-        menu.item("New post", href: new_admin_post_path, icon: :file_text)
-        menu.item("New page", href: new_admin_page_path, icon: :layout)
-        menu.separator
-        menu.item("Upload media", href: admin_media_path, icon: :upload)
+        menu.trigger("New", variant: (@experience.ruut? ? :primary : :outline), size: :sm, icon: :plus)
+        create_items.each_with_index do |item, index|
+          menu.separator if item[:separator_before] && index.positive?
+          menu.item(item[:label], href: item[:href], icon: item[:icon])
+        end
       end
+    end
+
+    def create_items
+      [
+        { label: "New post", href: new_admin_post_path, icon: :file_text },
+        { label: "New page", href: new_admin_page_path, icon: :layout },
+        { label: "Upload media", href: admin_media_path, icon: :upload, separator_before: true }
+      ].reject do |item|
+        Array(@experience.hidden_create_items).include?(item[:label]) || @experience.hidden_path?(item[:href]) || !nav_allowed?(item[:href])
+      end
+    end
+
+    def nav_allowed?(href)
+      Admin::Shell.nav_path_allowed?(href, user: @user, site: @current_site)
     end
 
     def render_command_palette
@@ -103,10 +121,12 @@ module Admin
         { label: "Comments", href: admin_comments_path, description: "Review conversations" },
         { label: "Site design", href: admin_design_path, description: "Themes and visual identity" },
         { label: "Navigation", href: admin_menus_path, description: "Menus and site structure" },
-        { label: "Plugins", href: admin_plugins_path, description: "Extend the platform" },
+        { label: "Plugins", href: admin_plugins_path, description: "Extend the platform", capability: :plugin_management },
         { label: "Users", href: admin_users_path, description: "People and access" },
         { label: "Settings", href: admin_settings_path, description: "Site-wide configuration" }
-      ]
+      ].select { |destination| destination[:capability].blank? || @current_site.nil? || @current_site.capability?(destination[:capability]) }
+        .reject { |destination| @experience.hidden_path?(destination[:href]) || (destination[:href] != admin_root_path && !nav_allowed?(destination[:href])) }
+        .map { |destination| destination.merge(label: @experience.title_for(@experience.nav_label(destination[:href], destination[:label]))) }
     end
   end
 end

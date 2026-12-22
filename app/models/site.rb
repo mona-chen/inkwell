@@ -1,4 +1,6 @@
 class Site < ApplicationRecord
+  include SiteCapabilities
+
   has_many :users, dependent: :destroy
   has_many :posts, dependent: :destroy
   has_many :pages, dependent: :destroy

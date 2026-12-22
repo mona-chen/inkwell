@@ -357,12 +357,26 @@ const PRICING_CSS = COMPONENT_CSS;
 
 export const ARCHETYPE_NAMES = Object.keys(ARCHETYPES);
 
+const configuredHiddenArchetypes = () => {
+    if (typeof window === 'undefined' || !window) return new Set();
+    const config = window.inkBuilderClientConfig;
+    const hidden = config && typeof config === 'object' && !Array.isArray(config) ? config.hiddenArchetypes : null;
+    if (!Array.isArray(hidden)) return new Set();
+    return new Set(hidden
+        .filter((name) => typeof name === 'string')
+        .map((name) => name.trim().toLowerCase())
+        .filter(Boolean));
+};
+
 export function listArchetypes() {
-    return ARCHETYPE_NAMES.map((name) => ({
-        name, label: ARCHETYPES[name].label, category: ARCHETYPES[name].category,
-        description: ARCHETYPES[name].description, variants: ARCHETYPES[name].variants,
-        role: ARCHETYPES[name].role, sectionClass: sectionClass(name),
-    }));
+    const hidden = configuredHiddenArchetypes();
+    return ARCHETYPE_NAMES
+        .filter((name) => !hidden.has(name.toLowerCase()))
+        .map((name) => ({
+            name, label: ARCHETYPES[name].label, category: ARCHETYPES[name].category,
+            description: ARCHETYPES[name].description, variants: ARCHETYPES[name].variants,
+            role: ARCHETYPES[name].role, sectionClass: sectionClass(name),
+        }));
 }
 
 // Names are camelCase (`blogList`), so lookup is a lowercase index: a model writing "bloglist" or

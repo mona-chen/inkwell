@@ -70,6 +70,9 @@ gem "rack-attack"
 # Sanitization for user HTML (comments, plugin-rendered content)
 gem "loofah"
 
+# Safe, sandboxed templating for author-stored Builder content (never evaluates Ruby)
+gem "liquid", "~> 5.8"
+
 # Multitenancy-ready (single-site by default, but sites table supports future multi-site)
 gem "request_store"
 

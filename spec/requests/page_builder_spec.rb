@@ -3,9 +3,28 @@ require "rails_helper"
 RSpec.describe "Page builder ↔ block editor", type: :request do
   include Devise::Test::IntegrationHelpers
 
-  it "expands {{ blocks }} into a render_block_content call" do
-    erb = PageBuilder::ErbConverter.convert('<div>{{ blocks }}</div>', document_root: "@page")
-    expect(erb).to include('<div><%= render_block_content(@page) %></div>')
+  it "stores {{ }} tokens verbatim instead of converting them to ERB" do
+    site = Site.create!(name: "S", domain: "s.test")
+    role = Role.create!(name: "admin")
+    user = User.create!(name: "A", email: "tokens@example.com", password: "password123", site: site, role: role)
+    page = site.pages.create!(title: "About", template: "default", author: user)
+    sign_in user
+    html = '<main><h1>{{ site.name }}</h1><p><%= `id` %></p></main>'
+
+    post "/builder/save", params: {
+      record_type: "page", record_id: page.id,
+      html: html,
+      store: { version: 2, type: "page", settings: { title: "About" }, children: [] },
+      custom_css: '.a::after { content: "{{ page.title }}"; }',
+      custom_js: "console.log('{{ site.name }}')"
+    }, as: :json
+
+    expect(response).to have_http_status(:ok)
+    block = page.reload.draft_content.find { |b| b["type"] == "page_builder" }
+    expect(block.dig("data", "html")).to eq(html)
+    expect(block.dig("data", "html")).not_to include("Current.site")
+    expect(block.dig("data", "custom_css")).to eq('.a::after { content: "{{ page.title }}"; }')
+    expect(block.dig("data", "custom_js")).to eq("console.log('{{ site.name }}')")
   end
 
   it "persists custom_css and custom_js alongside the builder HTML" do
@@ -119,6 +138,22 @@ RSpec.describe "Page builder ↔ block editor", type: :request do
     expect(response.body).to include("Draft rendered privately")
     expect(response.body).not_to include("ink-appbar")
     expect(response.body).not_to include('<header class="sticky')
+  end
+
+  it "resolves Liquid tokens in a private draft preview" do
+    site = Site.create!(name: "Preview Site", domain: "preview.test")
+    role = Role.create!(name: "admin")
+    user = User.create!(name: "A", email: "previewer-tokens@example.com", password: "password123", site: site, role: role)
+    page = site.pages.create!(title: "Dynamic Preview", slug: "dynamic-preview", status: "draft", template: "landing", author: user)
+    page.update!(content: [ { "type" => "page_builder", "data" => { "html" => "<main><h1>{{ page.title }}</h1><p>{{ page.slug }}</p></main>" } } ])
+    sign_in user
+
+    get "/builder/page/#{page.id}/preview"
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("<h1>Dynamic Preview</h1>")
+    expect(response.body).to include("<p>dynamic-preview</p>")
+    expect(response.body).not_to include("{{ page.title }}")
   end
 
   it "renders a record's blocks (excluding the page_builder block) via BlockRenderer" do

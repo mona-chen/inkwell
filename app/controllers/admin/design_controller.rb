@@ -1,5 +1,8 @@
 module Admin
   class DesignController < BaseController
+    require_admin_capability! :manage_themes, :manage_site
+    require_site_capability! :theme_code_edit, only: :edit_part
+
     def edit_part
       key = params[:part].to_s
       raise ActiveRecord::RecordNotFound unless %w[header footer].include?(key)

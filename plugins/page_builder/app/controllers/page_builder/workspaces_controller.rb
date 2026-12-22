@@ -62,7 +62,8 @@ module PageBuilder
     private
 
     def authorize_editor!
-      head :forbidden unless current_user.site_id == Current.site.id && (current_user.can?(:manage_site) || current_user.admin?)
+      allowed = current_user && current_user.accesses_site?(Current.site) && current_user.can_access_admin?(Current.site)
+      head :forbidden unless allowed
     end
 
     def set_workspace

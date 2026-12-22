@@ -16,7 +16,8 @@ module AppliesPublicCustomization
     head_scripts = public_page ? Current.site&.setting("custom_scripts_head", "").to_s : ""
     body_scripts = public_page ? Current.site&.setting("custom_scripts_body", "").to_s : ""
     plugin_tags = public_page ? AgentAccess::LivePlugins.public_tags(Current.site, nonce: content_security_policy_nonce) : ""
-    return if style.blank? && head_scripts.blank? && body_scripts.blank? && plugin_tags.blank?
+    document_hooks = public_page && Inkwell::Hooks.filter(:public_document_applies, false, site: Current.site) == true
+    return if style.blank? && head_scripts.blank? && body_scripts.blank? && plugin_tags.blank? && !document_hooks
     document = Nokogiri::HTML5.parse(response.body)
     document.css("style[data-ink-site-custom-css]").remove
     document.at_css("head").add_child(style) if style.present?
@@ -30,6 +31,9 @@ module AppliesPublicCustomization
       document.at_css(target).add_child(fragment)
     end
     document.at_css("body").add_child(Nokogiri::HTML5.fragment(plugin_tags)) if plugin_tags.present?
+    if document_hooks
+      document = Inkwell::Hooks.filter(:public_document, document, site: Current.site, controller: self, request: request)
+    end
     response.body = document.to_html
   end
 end

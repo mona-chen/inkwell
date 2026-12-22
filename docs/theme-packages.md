@@ -180,3 +180,19 @@ when a package lock exists (otherwise `npm install`), followed by `npm run build
 in that theme directory. Build scripts and transitive lifecycle scripts execute
 only when this deployment command is explicitly run. Keep lockfiles with source.
 No source changes or gem/package installations occur during activation.
+
+## Shared releases and customer capability tiers
+
+Installed theme releases are installation-wide: they live under `app/themes/<slug>`, have no
+`site_id`, and are shared by every site. `ThemePackages::Remover` deletes a slug across the
+installation (refusing while any site is using it). Installing, deleting, importing from
+GitHub/ZIP, connecting a GitHub App, and managing repository sources are platform-admin
+actions guarded by the `theme_install` / `theme_delete` capabilities.
+
+Sites with `capability_tier: "customer"` may only **activate** an allow-listed installed
+release. The default allow-list is the bundled `default` and `mono` themes
+(`SiteCapabilities::DEFAULT_CUSTOMER_THEME_ALLOWLIST`); override it per site with the
+`customer_theme_allowlist` setting (option value or `sites.settings`, array or comma-separated
+string). `ThemeRuntime::Releases.activate!` enforces the allow-list for every activation and
+rollback path, including admin, onboarding and MCP. See
+[site-capabilities.md](site-capabilities.md).

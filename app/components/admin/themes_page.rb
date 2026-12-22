@@ -3,7 +3,8 @@ module Admin
   class ThemesPage < ApplicationComponent
     def initialize(themes:, active_theme:, tab: "installed", install_method: "github")
       @themes, @active_theme = themes, active_theme
-      @tab = %w[installed add github].include?(tab) ? tab : "installed"
+      install_allowed = Current.site.nil? || Current.site.capability?(:theme_install)
+      @tab = install_allowed && %w[installed add github].include?(tab) ? tab : "installed"
       @install_method = install_method == "zip" ? "zip" : "github"
     end
 
@@ -14,7 +15,7 @@ module Admin
             h1 { "Themes" }
             p { "Manage your site’s appearance and its deployments." }
           end
-          if Current.user&.admin?
+          if Current.user&.admin? && (Current.site.nil? || Current.site.capability?(:theme_install))
             render Button.new("Add theme", href: admin_themes_path(tab: "add"), variant: :primary, size: :sm, icon: :plus)
           end
         end
@@ -22,6 +23,7 @@ module Admin
         nav(class: "theme-hub-tabs", aria: { label: "Theme management" }) do
           [["installed", "Installed"], ["add", "Add theme"], ["github", "GitHub connection"]].each do |key, label|
             next if key != "installed" && !Current.user&.admin?
+            next if key != "installed" && Current.site && !Current.site.capability?(:theme_install)
             a(href: admin_themes_path(tab: key), aria: { current: @tab == key ? "page" : nil }) { label }
           end
         end
@@ -206,7 +208,9 @@ module Admin
                   code { release["sha"].first(8) }
                   span { release["slug"] == @active_theme ? "Live" : "Installed" }
                   render Button.new("Preview", href: preview_admin_theme_path(release["slug"]), variant: :ghost, size: :sm)
-                  render ButtonTo.new("Activate", href: activate_admin_theme_repository_source_path(source, slug: release["slug"]), method: :post, variant: :outline, size: :sm)
+                  if Current.site.nil? || Current.site.theme_activation_allowed?(release["slug"])
+                    render ButtonTo.new("Activate", href: activate_admin_theme_repository_source_path(source, slug: release["slug"]), method: :post, variant: :outline, size: :sm)
+                  end
                 end
               end
             end
@@ -239,10 +243,10 @@ module Admin
           render Button.new("Preview", href: preview_admin_theme_path(slug), variant: :ghost, size: :sm, icon: :eye)
           if active
             span(class: "themes-current") { "Currently live" }
-          elsif ready
+          elsif ready && (Current.site.nil? || Current.site.theme_activation_allowed?(slug))
             render ButtonTo.new("Activate", href: activate_admin_theme_path(slug), method: :post, variant: :outline, size: :sm)
           end
-          if !active && Current.user&.admin? && !ThemePackages::Remover::PROTECTED.include?(slug)
+          if !active && Current.user&.admin? && !ThemePackages::Remover::PROTECTED.include?(slug) && (Current.site.nil? || Current.site.capability?(:theme_delete))
             render ButtonTo.new("Delete", href: admin_theme_path(slug), method: :delete, variant: :ghost, size: :sm, data: { turbo_confirm: "Delete this installed theme and its release files? Linked automatic deployments will be paused. This cannot be undone; you can reinstall from its repository or ZIP." })
           end
         end

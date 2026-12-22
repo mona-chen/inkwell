@@ -2,6 +2,8 @@ module Admin
   # Manage per-site API tokens for the read-only JSON API. Tokens are scoped to the current
   # site and grant read access to drafts/unpublished content.
   class ApiTokensController < BaseController
+    require_admin_capability! :manage_site
+
     before_action :set_token, only: :destroy
 
     def create

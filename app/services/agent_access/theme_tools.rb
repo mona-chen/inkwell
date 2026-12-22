@@ -41,8 +41,8 @@ module AgentAccess
 
     def tools
       definitions = []
-      add = ->(name, scope, description, schema, read_only = false, &handler) do
-        definitions << Inkwell::Mcp::Tool.new(name: "theme.#{name}", scope: scope, description: description, schema: schema, read_only: read_only, &handler)
+      add = ->(name, scope, description, schema, read_only = false, capability: nil, &handler) do
+        definitions << Inkwell::Mcp::Tool.new(name: "theme.#{name}", scope: scope, description: description, schema: schema, read_only: read_only, capability: capability, &handler)
       end
 
       add.call("routes_read", "theme:read", "List CMS routes for the active theme release, including SEO, publication state and optimistic-concurrency revision.", CoreTools.object({ status: { type: "string", enum: ThemeRoute::STATUSES } }), true) do |ctx, args|
@@ -55,7 +55,7 @@ module AgentAccess
         id: { type: "integer", minimum: 1 }, path: { type: "string" },
         expected_revision: { type: "integer", minimum: 0 }, expected_updated_at: { type: "string" },
         values: CoreTools.object(ROUTE_VALUES)
-      }, [ "values" ])) do |ctx, args|
+      }, [ "values" ]), false, capability: :theme_code_edit) do |ctx, args|
         raise Error, "Provide id or path" if args["id"].blank? && args["path"].blank?
         route = ctx.site.theme_routes.where(theme_release_id: ctx.site.active_theme).find_by(id: args["id"]) ||
           ctx.site.theme_routes.where(theme_release_id: ctx.site.active_theme).find_by(path: args["path"])
@@ -95,7 +95,7 @@ module AgentAccess
         { regions: ThemeRuntime::EditableRegions.new(site: ctx.site, theme_slug: ctx.site.active_theme).read }
       end
 
-      add.call("release_build", "theme:release", "Queue an explicit deployment-time build for a theme source. Never runs package scripts during this request.", CoreTools.object({ slug: { type: "string" } })) do |ctx, args|
+      add.call("release_build", "theme:release", "Queue an explicit deployment-time build for a theme source. Never runs package scripts during this request.", CoreTools.object({ slug: { type: "string" } }), false, capability: :theme_install) do |ctx, args|
         slug = args["slug"].presence || ctx.site.active_theme
         runtime = ThemePackages::Runtime.for(slug)
         raise Error, "Theme package not found" unless runtime
@@ -106,19 +106,27 @@ module AgentAccess
         { slug: slug, status: "queued", readiness_errors: runtime.readiness_errors }
       end
 
-      add.call("release_activate", "theme:release", "Explicitly activate an installed theme release. Requires the expected active release so a concurrent change is never overwritten.", CoreTools.object({ slug: { type: "string" }, expected_active_release: { type: "string" } }, [ "slug", "expected_active_release" ])) do |ctx, args|
+      add.call("release_activate", "theme:release", "Explicitly activate an installed theme release. Requires the expected active release so a concurrent change is never overwritten.", CoreTools.object({ slug: { type: "string" }, expected_active_release: { type: "string" } }, [ "slug", "expected_active_release" ]), false, capability: :theme_install) do |ctx, args|
         raise Error, "Active theme changed. Read the site again." unless ctx.site.active_theme == args["expected_active_release"]
         ctx.activity.before_state = { "active_theme" => ctx.site.active_theme }
-        result = ThemeRuntime::Releases.activate!(site: ctx.site, slug: args["slug"])
+        result = begin
+          ThemeRuntime::Releases.activate!(site: ctx.site, slug: args["slug"])
+        rescue ThemeRuntime::Releases::Disallowed => error
+          raise Error, error.message
+        end
         ctx.activity.after_state = { "active_theme" => ctx.site.reload.active_theme }
         { active_theme: ctx.site.active_theme, previous: result[:previous], routes: ctx.site.theme_routes.where(theme_release_id: ctx.site.active_theme).count }
       end
 
-      add.call("release_rollback", "theme:release", "Explicitly restore the previously active theme release and audit the operation.", CoreTools.object({ expected_active_release: { type: "string" } }, [ "expected_active_release" ])) do |ctx, args|
+      add.call("release_rollback", "theme:release", "Explicitly restore the previously active theme release and audit the operation.", CoreTools.object({ expected_active_release: { type: "string" } }, [ "expected_active_release" ]), false, capability: :theme_install) do |ctx, args|
         raise Error, "Active theme changed. Read the site again." unless ctx.site.active_theme == args["expected_active_release"]
         before = ctx.site.active_theme
         ctx.activity.before_state = { "active_theme" => before }
-        result = ThemeRuntime::Releases.rollback!(site: ctx.site)
+        result = begin
+          ThemeRuntime::Releases.rollback!(site: ctx.site)
+        rescue ThemeRuntime::Releases::Disallowed => error
+          raise Error, error.message
+        end
         ctx.activity.after_state = { "active_theme" => ctx.site.reload.active_theme }
         { active_theme: ctx.site.active_theme, rolled_back_from: before, previous: result[:previous] }
       end

@@ -1,5 +1,7 @@
 module Admin
   class SettingsController < BaseController
+    require_admin_capability! :manage_site
+
     SECTIONS = %w[general discussion homepage custom_css custom_scripts agents api maintenance].freeze
     # Columns on Site edited directly from the settings form.
     SITE_ATTRIBUTES = %w[name].freeze
@@ -8,8 +10,18 @@ module Admin
       tagline timezone registration_mode comments_enabled site_logo
       show_on_front page_on_front custom_css custom_scripts_head custom_scripts_body
     ].freeze
+    CUSTOM_CODE_SETTINGS = %w[custom_css custom_scripts_head custom_scripts_body].freeze
+
+    # Custom CSS/scripts are code that affects public rendering; gated by :custom_code.
+    before_action :require_custom_code_capability!, only: :update
 
     def show
+      if admin_experience.hidden_settings_section?(settings_section)
+        return redirect_to admin_settings_path, status: :see_other, alert: admin_experience.hidden_message
+      end
+      if %w[custom_css custom_scripts].include?(settings_section) && !site_capability_granted?(:custom_code)
+        return deny_site_capability!(:custom_code)
+      end
       @site = Current.site
       render Admin::SettingsPage.new(
         site: @site,
@@ -67,6 +79,14 @@ module Admin
     def settings_section
       section = params[:section].to_s
       SECTIONS.include?(section) ? section : "general"
+    end
+
+    def require_custom_code_capability!
+      incoming = params[:settings]
+      return unless incoming.respond_to?(:key?)
+      return unless CUSTOM_CODE_SETTINGS.any? { |key| incoming.key?(key) }
+
+      enforce_site_capability!(:custom_code)
     end
   end
 end

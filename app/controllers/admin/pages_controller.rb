@@ -77,6 +77,8 @@ module Admin
     end
 
     def publish_original_import
+      return deny_site_capability!(:raw_html_server) unless site_capability_granted?(:raw_html_server)
+
       authorize @page
       @page.publish_original_import!
       redirect_to edit_admin_page_path(@page), notice: "Original import is live. Your native Builder version remains a draft."

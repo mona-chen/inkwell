@@ -15,6 +15,7 @@ import { iconCount, libraryTitle, searchIcons } from './icons.js';
 import { availableMediaTools, generateImage, imageProviders, imageSearchUrl, listMedia, mediaLibraryUrl, searchImages } from './mediaTools.js';
 import { availableWebTools, fetchWebPage, webSearch, webSearchProvider } from './webTools.js';
 import { createReviewTools } from './reviewTools.js';
+import { isArchetypeHidden, isElementHidden } from './clientConfig.js';
 // Client-side design tools for the AI Copilot. The design lives in the browser as the v2
 // builder store, so every mutation is applied to the live runtime and recorded as one or more
 // undoable commands. Whole pages are composed atomically; surgical follow-up edits still use
@@ -103,7 +104,7 @@ export function createCopilotTools(runtime, builder) {
         const groups = {};
         // Legacy and shelved types stay registered (existing pages keep rendering, tools can still
         // target them by id), but they are not vocabulary the AI should compose new work from.
-        runtime.elements.list().filter((definition) => !definition.internal && !definition.legacy).forEach((definition) => {
+        runtime.elements.list().filter((definition) => !definition.internal && !definition.legacy && !isElementHidden(definition.type)).forEach((definition) => {
             const category = definition.category || 'Other';
             const compact = compactDefinition(definition);
             if (!['frame', 'container', 'heading', 'paragraph', 'button', 'image', 'shader'].includes(definition.type)) delete compact.defaults;
@@ -245,7 +246,16 @@ export function createCopilotTools(runtime, builder) {
     // single leftover section with no explanation.
     const specRejection = (specs, label) => {
         const problems = [];
-        specs.forEach((spec, index) => specProblems(runtime, spec, `${label === 'replace_page' ? 'children' : 'tree'}[${index}]`, null, problems));
+        const hiddenElementProblems = (spec, path) => {
+            if (!spec || typeof spec !== 'object' || Array.isArray(spec)) return;
+            if (typeof spec.type === 'string' && isElementHidden(spec.type)) problems.push(`${path} uses "${spec.type}", which is not available on this site`);
+            if (Array.isArray(spec.children)) spec.children.forEach((child, index) => hiddenElementProblems(child, `${path}.children[${index}]`));
+        };
+        specs.forEach((spec, index) => {
+            const path = `${label === 'replace_page' ? 'children' : 'tree'}[${index}]`;
+            specProblems(runtime, spec, path, null, problems);
+            hiddenElementProblems(spec, path);
+        });
         if (!problems.length) return null;
 
         const shown = problems.slice(0, 8);
@@ -397,7 +407,16 @@ export function createCopilotTools(runtime, builder) {
     // page still renders, and never duplicate it.
     const ensureArchetypeCss = (tokens) => ensureDesignCss(builder.customCode.getCss(), tokens);
 
+    const assertVisibleSections = (sections) => {
+        const requested = Array.isArray(sections) ? sections : [];
+        requested.forEach((entry) => {
+            const name = typeof entry === 'string' ? entry : entry?.name;
+            if (isArchetypeHidden(name)) throw new TypeError(`Archetype "${name}" is not available on this site.`);
+        });
+    };
+
     const composeLandingPage = (args) => {
+        assertVisibleSections(args.sections);
         const tokens = tokensFromArgs(args);
         const composed = composePage(args.sections, { tokens, content: mergeContent(args), media: args.media });
         return replacePage({
@@ -409,6 +428,7 @@ export function createCopilotTools(runtime, builder) {
     };
 
     const composeArchetypePage = (args) => {
+        assertVisibleSections(args.sections);
         const tokens = tokensFromArgs(args);
         const composed = composePage(args.sections, { tokens, content: args.content || {}, media: args.media });
         const result = replacePage({
@@ -422,6 +442,7 @@ export function createCopilotTools(runtime, builder) {
 
     const composeSection = (args) => {
         const name = args.archetype || args.name;
+        if (isArchetypeHidden(name)) throw new TypeError(`Archetype "${name}" is not available on this site.`);
         if (!archetype(name)) throw new TypeError(`Unknown archetype "${name}". Call list_archetypes first.`);
         const tokens = args.tokens ? normalizeTokens(args.tokens) : liveTokens();
         const built = buildSection(name, { variant: args.variant, content: args.content || {}, tokens, media: args.media, uid: `ink-arch-${Date.now().toString(36)}`, sticky: args.sticky });
@@ -592,6 +613,7 @@ export function createCopilotTools(runtime, builder) {
                 case 'append_tree': return asJson(appendTree(args));
                 case 'insert_element': {
                     if (!runtime.elements.has(args.type)) return `unknown element type: ${args.type}`;
+                    if (isElementHidden(args.type)) return `"${args.type}" is not available on this site`;
                     if (target && !runtime.elements.get(target.node.type).acceptsChildren) return 'target cannot contain children';
                     const node = runtime.insert(args.type, { parentId: target?.node.id || null, index: target ? (target.node.children?.length || 0) : runtime.document.data.children.length }, { settings: args.settings, styles: args.styles });
                     runtime.selection.select(node.id);

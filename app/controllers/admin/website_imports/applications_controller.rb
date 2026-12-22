@@ -1,6 +1,8 @@
 module Admin
   module WebsiteImports
     class ApplicationsController < BaseController
+      require_site_capability! :raw_html_server
+
       def create
         website_import = Current.site.website_imports.find(params[:website_import_id])
         return redirect_to(admin_website_import_path(website_import), status: :see_other, alert: "Capture is not ready yet.") unless website_import.ready?

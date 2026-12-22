@@ -6,7 +6,13 @@ module Admin
 
     def view_template
       render Toolbar.new do |bar|
-        bar.leading { render ToolbarTitle.new(title: "Site design", subtitle: "Templates, shared parts, and your frontend theme.") }
+        bar.leading do
+          if experience&.ruut?
+            render ToolbarTitle.new(title: "Brand & design", subtitle: "Colours, type and the header and footer every page shares.")
+          else
+            render ToolbarTitle.new(title: "Site design", subtitle: "Templates, shared parts, and your frontend theme.")
+          end
+        end
         bar.trailing { render Button.new("View site", href: "/", variant: :outline, size: :sm, icon: :external_link) }
       end
       render DesignNavigation.new(current: @section)
@@ -20,6 +26,8 @@ module Admin
     private
 
     def row(title, description, label, href)
+      return if experience&.hidden_path?(href)
+
       section(class: "design-row") do
         div do
           h2 { title }
@@ -27,6 +35,10 @@ module Admin
         end
         render Button.new(label, href: href, variant: :outline, size: :sm, icon: :arrow_right)
       end
+    end
+
+    def experience
+      helpers.admin_experience if helpers.respond_to?(:admin_experience)
     end
 
     def render_overview

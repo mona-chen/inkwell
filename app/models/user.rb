@@ -86,6 +86,35 @@ class User < ApplicationRecord
     site_id == site.id || user_sites.exists?(site: site, role: "admin")
   end
 
+  # Whether the user holds any membership (home site or granted role) on the site.
+  def accesses_site?(site)
+    return false unless site
+
+    site_id == site.id || user_sites.exists?(site_id: site.id)
+  end
+
+  # Entry to the admin workspace is capability + membership: owners/admins manage the
+  # site. Content editors (edit_pages) get the limited editor workspace only on
+  # customer-tier sites; trusted sites keep the original manage_site-only rule.
+  def can_access_admin?(site)
+    return true if admin?
+    return false unless site
+
+    manages_admin?(site) || editor_admin?(site)
+  end
+
+  def manages_admin?(site)
+    site.present? && can?(:manage_site) && manages_site?(site)
+  end
+
+  # Editor-only admin access: no manage_site, edit_pages on a customer-tier site.
+  def editor_admin?(site)
+    return false if admin? || site.blank? || manages_admin?(site)
+    return false unless site.respond_to?(:customer_tier?) && site.customer_tier?
+
+    can?(:edit_pages) && accesses_site?(site)
+  end
+
   # Deactivated accounts can't sign in or receive reset instructions.
   def active_for_authentication?
     super && deactivated_at.nil?

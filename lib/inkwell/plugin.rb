@@ -42,6 +42,12 @@ module Inkwell
         val ? (@_plugin_version = val) : @_plugin_version
       end
 
+      # Optional capability a plugin needs for a site. Provisioning helpers use this to
+      # avoid activating plugins a customer-tier site is not allowed to run.
+      def plugin_required_capability(val = nil)
+        val ? (@_plugin_required_capability = val) : @_plugin_required_capability
+      end
+
       # Called by a plugin to add an entry to the admin sidebar, e.g.:
       #   register_admin_nav(label: "SEO", path: "/admin/plugins/seo/settings", icon: "search", section: "Site")
       #   register_admin_nav(label: "Sites", path: "/plugins/multisite/admin/sites", icon: "globe_2", admin_only: true, section: "Workspace")
@@ -52,7 +58,7 @@ module Inkwell
       #     { label: "Products", path: "/plugins/commerce/products", icon: "package" }
       #   ])
       #   register_admin_nav(label: "Custom CSS", path: "/plugins/css", icon: "palette", section: "Site", parent: "Appearance")
-      def register_admin_nav(label:, path: nil, icon: "puzzle-piece", admin_only: false, section: "Extensions", parent: nil, children: [])
+      def register_admin_nav(label:, path: nil, icon: "puzzle-piece", admin_only: false, section: "Extensions", parent: nil, children: [], capability: nil, visible: nil)
         (@_admin_nav_items ||= []) << {
           label: label,
           path: path,
@@ -60,16 +66,18 @@ module Inkwell
           admin_only: admin_only,
           section: section,
           parent: parent,
-          children: normalize_nav_children(children)
+          children: normalize_nav_children(children),
+          capability: capability,
+          visible: visible
         }
       end
 
       # Definitions live on the engine class, not activation callbacks. Discovery is
       # evaluated per request so deactivation works in every web process immediately.
-      def register_mcp_tool(name:, scope:, description:, schema:, read_only: false, &handler)
+      def register_mcp_tool(name:, scope:, description:, schema:, read_only: false, capability: nil, &handler)
         @_mcp_tools ||= {}
         raise ArgumentError, "Duplicate MCP tool #{name}" if @_mcp_tools.key?(name)
-        @_mcp_tools[name] = { scope: scope, description: description, schema: schema, read_only: read_only, handler: handler }
+        @_mcp_tools[name] = { scope: scope, description: description, schema: schema, read_only: read_only, capability: capability, handler: handler }
       end
 
       def mcp_tools
