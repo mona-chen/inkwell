@@ -32,6 +32,7 @@ class SyncThemeRepositoryJob < ApplicationJob
       errors = runtime.readiness_errors
       source.update!(deployed_sha: sha, installed_slug: slug, status: errors.any? ? "needs_build" : "installed", error_message: errors.presence&.join(". "), releases: source.releases.reject { |release| release["slug"] == slug } + [{ "sha" => sha, "slug" => slug, "installed_at" => Time.current.iso8601 }])
       activate_if_authorized!(source, slug) if errors.empty?
+      ThemePackages::Pruner.call(source)
     end
   rescue StandardError => error
     source&.update!(status: "failed", error_message: error.message.to_s.truncate(1000), checked_at: Time.current)
