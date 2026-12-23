@@ -27,6 +27,12 @@ module AiWriter
       connection_pool.with_connection { |db| db.exec_query(sql).any? }
     end
 
+    # Gives one request back when the server's own account, not the site, was the reason it failed.
+    def self.refund!(site)
+      where(site_id: site.id, month: Time.current.beginning_of_month.to_date).where("requests > 0")
+        .update_all([ "requests = requests - 1, updated_at = ?", Time.current ])
+    end
+
     def self.limit_message
       "This site has used its #{monthly_limit} agent requests for the month. They start again on " \
         "#{Time.current.next_month.beginning_of_month.strftime('%-d %B')}. You can keep editing the page yourself."

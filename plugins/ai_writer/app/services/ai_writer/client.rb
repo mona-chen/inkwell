@@ -475,6 +475,10 @@ module AiWriter
       end
     end
 
+    OWNER_ACCOUNT_ERRORS = [ 401, 402, 403, 429 ].freeze
+    OWNER_ACCOUNT_MESSAGE = "The agent is taking a short break. Your page is safe and this request was not counted. " \
+      "Please try again later; you can keep editing in the meantime."
+
     private
 
     # A provider's refusal always says what is actually wrong — "The supported API model names
@@ -497,7 +501,14 @@ module AiWriter
         (error.is_a?(Hash) ? error["message"] : error).presence || parsed["message"].presence
       end
       detail = body.strip[0, 300].presence unless detail.is_a?(String) && detail.present?
-      "AI request failed (#{response.code}): #{detail.presence || 'the provider gave no reason.'}"
+      message = "AI request failed (#{response.code}): #{detail.presence || 'the provider gave no reason.'}"
+      return message unless connection.shared? && OWNER_ACCOUNT_ERRORS.include?(response.code.to_i)
+
+      # The key, its balance and its limits belong to the server's owner. A customer can do nothing
+      # about them, so the reason goes to the log, and the request goes back on their allowance.
+      Rails.logger.error("[ai_writer] shared key refused for site #{@site.id}: #{message}")
+      AiWriter::Usage.refund!(@site)
+      OWNER_ACCOUNT_MESSAGE
     end
 
     def connection = @connection ||= Connection.new(@site)

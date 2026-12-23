@@ -6942,13 +6942,27 @@ function createCopilotTools(runtime, builder) {
       }
     });
     runtime.selection.select(node.id);
-    return asJson({
+    var all = [];
+    var _visit = function visit(list) {
+      return list.forEach(function (entry) {
+        all.push(entry);
+        _visit(entry.children || []);
+      });
+    };
+    _visit(runtime.document.data.children);
+    var warnings = (0,_renderedAudit_js__WEBPACK_IMPORTED_MODULE_10__.stockAfterCustom)(all).map(function (issue) {
+      return issue.message;
+    });
+    if (JSON.stringify(built.spec).includes('"type":"image"') && /"src":""/.test(JSON.stringify(built.spec))) warnings.push('This section has empty pictures. Pass real ones in content (gallery: [{ src, alt }]) or set each image src now.');
+    return asJson(_objectSpread({
       ok: true,
       archetype: name,
       variant: built.variant,
       id: node.id,
       nodes: countSpec(built.spec)
-    });
+    }, warnings.length ? {
+      warnings: warnings
+    } : {}));
   };
   var setDesignTokens = function setDesignTokens(args) {
     var _args$tokens2, _args$tokens3, _args$tokens4, _args$tokens5, _args$tokens6;
@@ -7012,11 +7026,11 @@ function createCopilotTools(runtime, builder) {
     var elements = root ? _toConsumableArray(root.querySelectorAll('[data-ink-element-id]')) : [];
     var roots = runtime.document.data.children;
     var allNodes = [];
-    var _visit = function visit(node) {
+    var _visit2 = function visit(node) {
       allNodes.push(node);
-      (node.children || []).forEach(_visit);
+      (node.children || []).forEach(_visit2);
     };
-    roots.forEach(_visit);
+    roots.forEach(_visit2);
     var issues = [];
     var h1s = root ? root.querySelectorAll('h1').length : 0;
     var actions = root ? _toConsumableArray(root.querySelectorAll('a[href], button, [role="button"]')).filter(function (element) {
@@ -28103,6 +28117,26 @@ function searchIcons(query) {
       _iterator.f();
     }
   }
+  // Several words that no one icon has together ("sun lightbulb") are several ideas: answer each in turn.
+  if (!hits.length && terms.length > 1) {
+    var each = terms.map(function (term) {
+        return searchIcons(term, limit);
+      }),
+      mixed = [];
+    var _loop = function _loop(i) {
+      each.forEach(function (list) {
+        if (list[i] && !mixed.some(function (hit) {
+          return hit.value === list[i].value;
+        })) mixed.push(list[i]);
+      });
+    };
+    for (var i = 0; mixed.length < limit && each.some(function (list) {
+      return list[i];
+    }); i += 1) {
+      _loop(i);
+    }
+    return mixed.slice(0, limit);
+  }
   return hits.sort(function (a, b) {
     return a.rank - b.rank || a.name.length - b.name.length || a.name.localeCompare(b.name);
   }).slice(0, limit).map(function (_ref) {
@@ -37004,7 +37038,8 @@ function setImageSource(image, src) {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   auditRendered: () => (/* binding */ auditRendered)
+/* harmony export */   auditRendered: () => (/* binding */ auditRendered),
+/* harmony export */   stockAfterCustom: () => (/* binding */ stockAfterCustom)
 /* harmony export */ });
 /* harmony import */ var _surfaceContext_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./surfaceContext.js */ "./src/core/surfaceContext.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
@@ -37024,6 +37059,42 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
 // faint for their background, a row of cards with a hole in it, copy with no air between its parts,
 // and section headings that change size from one section to the next.
 var TEXT = '.ink-el-heading, .ink-el-paragraph, .ink-el-link, .ink-el-button, .ink-el-counter-number, li';
+// A page that opens with a hand-built hero and continues with ready-made sections reads as two designs.
+// Questions and footers are furniture and may stay ready-made.
+var FURNITURE = /ink-arch-(nav|faq|footer|contact)\b/;
+function stockAfterCustom() {
+  var nodes = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  var roots = nodes.filter(function (node) {
+    return !nodes.some(function (other) {
+      return (other.children || []).some(function (child) {
+        return child.id === node.id;
+      });
+    });
+  });
+  var classes = function classes(node) {
+    var _node$settings;
+    return String(((_node$settings = node.settings) === null || _node$settings === void 0 ? void 0 : _node$settings.cssClasses) || '');
+  };
+  var custom = roots.filter(function (node) {
+    return node.type === 'frame' && !/ink-arch-/.test(classes(node)) && (node.children || []).length;
+  });
+  var stock = roots.filter(function (node) {
+    return /ink-arch-/.test(classes(node)) && !FURNITURE.test(classes(node));
+  });
+  if (!custom.length || stock.length < 2) return [];
+  return [{
+    severity: 'error',
+    code: 'stock-sections',
+    message: "".concat(stock.length, " ready-made sections follow a custom design, so the page falls flat after its opening. Rebuild each with append_tree in the same language as the hero: a different composition per section, large pictures, alternating surfaces. Then remove the ready-made one."),
+    elements: stock.map(function (node) {
+      var _node$settings2;
+      return {
+        id: node.id,
+        section: ((_node$settings2 = node.settings) === null || _node$settings2 === void 0 ? void 0 : _node$settings2.role) || ''
+      };
+    })
+  }];
+}
 function auditRendered(root) {
   var nodes = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
   if (!root) return [];
@@ -37146,6 +37217,23 @@ function auditRendered(root) {
     message: "".concat(cramped.length, " groups stack their heading, text and button with no space between them. Give the group a gap of 12-20px, and more before its button."),
     elements: cramped.slice(0, 8)
   });
+  var pictures = nodes.filter(function (node) {
+    var _node$settings3, _node$settings4;
+    return node.type === 'image' && !((_node$settings3 = node.settings) !== null && _node$settings3 !== void 0 && _node$settings3.src) && !((_node$settings4 = node.settings) !== null && _node$settings4 !== void 0 && _node$settings4.__bind_src);
+  });
+  if (pictures.length) issues.push({
+    severity: 'error',
+    code: 'empty-picture',
+    message: "".concat(pictures.length, " image layers have no picture, so visitors see grey boxes. Set each src with search_images or list_media, or remove the layer."),
+    elements: pictures.slice(0, 8).map(function (node) {
+      var _node$settings5;
+      return {
+        id: node.id,
+        alt: ((_node$settings5 = node.settings) === null || _node$settings5 === void 0 ? void 0 : _node$settings5.alt) || ''
+      };
+    })
+  });
+  issues.push.apply(issues, _toConsumableArray(stockAfterCustom(nodes)));
   var h2 = _toConsumableArray(root.querySelectorAll('h2')).filter(seen).map(function (el) {
     return {
       id: idOf(el),

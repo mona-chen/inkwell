@@ -60,6 +60,15 @@ RSpec.describe "AiWriter shared key", type: :request do
     expect(response.body).to include("used its 2 agent requests")
   end
 
+  it "hides the owner's billing trouble from customers and gives the request back" do
+    refusal = instance_double(Net::HTTPResponse, code: "402", body: { error: { message: "Insufficient Balance" } }.to_json)
+    AiWriter::Usage.consume!(site)
+
+    expect(AiWriter::Client.new(site: site).send(:failure_message, refusal)).to eq(AiWriter::Client::OWNER_ACCOUNT_MESSAGE)
+    expect(AiWriter::Usage.find_by(site: site).requests).to eq(0)
+    expect(AiWriter::Client.new(site: operator).send(:failure_message, refusal)).to include("Insufficient Balance")
+  end
+
   it "hides the AI settings from Ruut customers" do
     enable_convert_plugin!
     create_convert_link(site, organisation_id: "42", site_secret: "s" * 64)
