@@ -40,7 +40,7 @@ module ImageSources
       errors = []
 
       adapters.each do |adapter|
-        adapter.search(query: query, limit: per_source_limit).each do |result|
+        find(adapter, query).each do |result|
           begin
             items << Sideload.call(adapter: adapter, result: result, site: Current.site, user: current_user)
           rescue StandardError => e
@@ -52,6 +52,19 @@ module ImageSources
       end
 
       [ items, errors.uniq ]
+    end
+
+    # Photo libraries want every word to match, so a careful description ("vertical farm indoor growing
+    # racks led lights") finds nothing. Fall back to its opening words, which carry the subject.
+    def find(adapter, query)
+      words = query.split
+      phrases = [ query ]
+      phrases += [ words.first(3).join(" "), words.first(2).join(" ") ] if adapter.kind == "photo" && words.size > 2
+      phrases.uniq.each do |phrase|
+        results = adapter.search(query: phrase, limit: per_source_limit)
+        return results if results.any?
+      end
+      []
     end
 
     def per_source_limit

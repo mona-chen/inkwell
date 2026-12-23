@@ -8,6 +8,7 @@ import CollaborationManager from './CollaborationManager.js';
 import NavigatorManager from './NavigatorManager.js';
 import FinderManager from './FinderManager.js';
 import { createCopilotTools } from './CopilotTools.js';
+import { liftStyleSettings } from './styleSettings.js';
 import { designSystemPatch, extractInstalledDesignCss, tokensFromPageSettings } from './designTokens.js';
 import { archetype, buildSection, sectionClass } from './sectionArchetypes.js';
 import { isArchetypeHidden } from './clientConfig.js';
@@ -211,6 +212,8 @@ export default class BuilderV2 {
         const canonical = (value) => JSON.stringify(value, (key, entry) => (entry && typeof entry === 'object' && !Array.isArray(entry) ? Object.fromEntries(Object.keys(entry).sort().map((name) => [name, entry[name]])) : entry));
         const defaults = new Map(['container', 'button', 'heading', 'paragraph', 'link'].map((type) => [type, canonical(this.runtime.elements.create(type).styles?.desktop?.base || {})]));
         const visit = (node) => {
+            const lift = this.runtime.elements.has(node.type) ? liftStyleSettings(this.runtime.elements.get(node.type), node.settings, node.styles) : null;
+            if (lift?.lifted.length) { node.settings = lift.settings; node.styles = lift.styles; }
             // FAQ sections saved before the accordion took `items` carried their questions as child
             // layers the accordion never drew; lift them into rows.
             if (node.type === 'timeline-accordion' && /\bink-arch-faq(?:-list)*(?![\w-])/.test(node.settings?.cssClasses || '')) {

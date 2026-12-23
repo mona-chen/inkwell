@@ -95,6 +95,9 @@ function withDefaults(options = {}) {
 // per-instance handle interactions point at.
 export const sectionClass = (name) => `ink-arch-${String(name).replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()}`;
 
+// Columns follow the number of items, so a row never ends in an empty column.
+const gridClass = (count, wide = false) => (count === 2 || (count === 4 && !wide) ? 'ink-arch-grid ink-arch-grid--2' : count === 4 ? 'ink-arch-grid ink-arch-grid--4' : 'ink-arch-grid');
+
 function sectionShell(name, children, options, extraClass = '') {
     return node('section', {
         tag: 'section', layout: 'full',
@@ -167,7 +170,7 @@ const ARCHETYPES = {
                 ], index === 0 ? 'ink-arch-card--wide' : '')));
                 return sectionShell('features', [...body, bento], options);
             }
-            const grid = container(options.variant === 'grid' ? 'ink-arch-grid ink-arch-grid--4' : 'ink-arch-grid', items.map((item) => card([heading(text(item.title), 'h3', 'ink-arch-subtitle'), paragraph(text(item.body))])));
+            const grid = container(gridClass(items.length, options.variant === 'grid'), items.map((item) => card([heading(text(item.title), 'h3', 'ink-arch-subtitle'), paragraph(text(item.body))])));
             return sectionShell('features', [...body, grid], options);
         },
     },
@@ -175,7 +178,7 @@ const ARCHETYPES = {
         label: 'Stats', category: 'Value', role: 'content',
         description: 'A row of numbers that proves the claim.',
         variants: ['row'],
-        build: (options) => sectionShell('stats', [container('ink-arch-grid ink-arch-grid--4', list(options.content.stats, DEFAULT_CONTENT.stats).map((stat) => card([
+        build: (options) => sectionShell('stats', [container(gridClass(list(options.content.stats, DEFAULT_CONTENT.stats).length, true), list(options.content.stats, DEFAULT_CONTENT.stats).map((stat) => card([
             node('counter', { number: text(stat.number), suffix: text(stat.suffix), title: '', cssClasses: 'ink-arch-stat' }),
             paragraph(text(stat.title), 'ink-arch-body'),
         ], 'ink-arch-card--plain')))], options),
@@ -255,7 +258,7 @@ const ARCHETYPES = {
                 heading(text(person.name), 'h3', 'ink-arch-subtitle'),
                 paragraph(text(person.role), 'ink-arch-body'),
             ], 'ink-arch-card--plain'));
-            if (options.variant !== 'orbit') return sectionShell('team', [eyebrow('Team'), heading(options.content.teamTitle || 'The people behind it'), container(`ink-arch-grid ink-arch-grid--4 ink-arch-orbit-${options.uid}`, cards)], options);
+            if (options.variant !== 'orbit') return sectionShell('team', [eyebrow('Team'), heading(options.content.teamTitle || 'The people behind it'), container(`${gridClass(cards.length, true)} ink-arch-orbit-${options.uid}`, cards)], options);
             // A 3D orbit is a motion group: the container owns the timeline, each card carries the
             // pose cycle. Same data the importer reconstructs from a captured site.
             const poses = [

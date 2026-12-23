@@ -571,7 +571,7 @@ export default function registerInkElements(registry) {
             const prefix = node.settings.prefix ? make(domDocument, 'span', '', node.settings.prefix) : null;
             const suffix = node.settings.suffix ? make(domDocument, 'span', '', node.settings.suffix) : null;
             if (prefix) number.appendChild(prefix);
-            number.appendChild(make(domDocument, 'span', '', node.settings.number || ''));
+            number.appendChild(make(domDocument, 'span', '', node.settings.number ?? ''));
             if (suffix) number.appendChild(suffix);
             root.append(number, make(domDocument, 'p', 'ink-el-counter-title', node.settings.title));
             return root;

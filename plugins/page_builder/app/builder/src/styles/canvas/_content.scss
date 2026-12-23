@@ -46,7 +46,7 @@
   padding: 1.35rem 1.5rem; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer;
 }
 .ink-el-timeline-copy, .ink-el-timeline-eyebrow, .ink-el-timeline-title { display: block; }
-.ink-el-timeline-eyebrow { margin-bottom: .35rem; color: #a970ff; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.ink-el-timeline-eyebrow { margin-bottom: .35rem; color: currentColor; opacity: .7; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .ink-el-timeline-title { font-size: clamp(1rem, 2vw, 1.35rem); }
 .ink-el-timeline-glyph { font-size: 1.6rem; font-weight: 300; transition: transform var(--ink-timeline-duration, 280ms) ease; }
 .ink-el-timeline-content { padding: 0 1.5rem 1.5rem; color: #aaa; line-height: 1.65; }

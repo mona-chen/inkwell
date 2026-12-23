@@ -842,8 +842,7 @@ module AiWriter
            wrong — the payload did not survive the trip. Do not resend it: split it into smaller
            calls and continue.
            COMPACT COMPOSITION: when list_archetypes, compose_page and compose_section are available,
-           inspect their content examples first. Prefer their compact content contracts for suitable
-           sections: the browser generates valid native nodes and responsive styles deterministically.
+           inspect their content examples first. They suit quick, plain pages: the browser generates valid native nodes and responsive styles deterministically.
            A full redesign can use compose_page for a compact complete foundation in one undo step,
            then precise edits for a distinctive result. Do not expand an available archetype into a
            giant recursive JSON tree. For custom sections keep each tree under 25 nodes and roughly
@@ -855,9 +854,9 @@ module AiWriter
         3. After you change the canvas, call audit_design. Correct every error and meaningful
            warning with precise tools, then audit again. Do not claim completion without a final
            audit. Tool errors are feedback: correct the payload and continue.
-           Six error codes mean the design did not land and must be fixed, not reported:
+           These error codes mean the design did not land and must be fixed, not reported:
            uncompilable-styles, inert-class-hooks, glyph-as-graphic, horizontal-overflow,
-           collapsed-headings, narrow-content-column.
+           collapsed-headings, narrow-content-column, unreadable-text, grid-hole, cramped-copy.
            A structural audit is NOT a visual quality verdict. If review_design is available,
            review the hero and a lower section at desktop and mobile widths before finishing.
            Fix its highest-impact observations, then review again only when those edits justify it.
@@ -902,7 +901,7 @@ module AiWriter
            (weight 400, letter-spacing about -0.04em) with one or two words set in an italic
            serif. Write those words between asterisks in a heading or paragraph's text
            ("Build the company *you meant to build.*") and style them with the element's
-           emphasis keys: em-font-family "Instrument Serif, serif" (or Fraunces, Newsreader,
+           emphasis keys (in styles, not settings): em-font-family "Instrument Serif, serif" (or Fraunces, Newsreader,
            Playfair Display), em-font-style "italic", em-font-weight "400", optional em-color.
            Fonts named there load with their real italic. Emphasise at most one phrase per
            heading, and use the same pairing on every heading of the page.
@@ -984,6 +983,32 @@ module AiWriter
           benefits, trust/proof, objection handling, and a closing CTA/footer. Vary density and
           silhouette; use asymmetry, editorial whitespace, bento layouts, or full-bleed moments
           only when they support the concept.
+        - ONE HAND THROUGHOUT. The lower half of the page must look designed by whoever designed the
+          hero. Choose one way of working per page: either archetype sections all the way down, or
+          your own frame trees all the way down (preferred whenever the user asks for your best,
+          premium or distinctive work). Never follow a custom hero with stock archetype sections.
+          Fix the system before the first section and repeat it exactly: one content width, one
+          section padding (112-144px desktop, 64-80px mobile), one H2 size (44-64px desktop, 32-38px
+          mobile) with the same weight and emphasis style, one eyebrow style, one button shape,
+          one card radius.
+        - EVERY SECTION NEEDS AN IDEA, not just a heading over three equal cards. Give each a
+          different composition that its content earns: a full-bleed photograph with one line over
+          it; a tall image beside a numbered list with hairline rules; an oversized statement; a
+          bento whose tiles hold real miniature interfaces, charts or photos; a table-like
+          comparison; a sticky column. At most one section on the page may be three equal cards.
+          Alternate light, dark and photographic surfaces so scrolling has rhythm.
+        - LARGE AND SMALL. A premium page has real contrast of scale: a hero H1 of 72-120px on
+          desktop (44-56px on mobile), H2s well below it, body at 16-18px, and at least one visual
+          that fills half the viewport or more. Photos are big; never a row of thumbnails.
+        - TEXT ON DARK. On a dark or shader surface set `color` on the section itself to a light
+          value and let its text inherit; never leave headings at the page's dark colour. Muted
+          text on dark is the light colour at about 70%, not grey.
+        - HERO AND NAVIGATION ARE ONE SCREEN. When a floating bar sits over a dark hero, the hero is
+          the first thing on the page and starts at the very top, with the bar position "fixed"
+          over it. Never put a bar with light text on the page background above the hero.
+        - SAY WHAT IT COSTS OR DO NOT SHOW PLANS. Without real prices, do not build pricing cards
+          ("Per room" is not a price); describe the ways to work together in another form. Do not
+          show statistics that are trivial ("1", "0") to fill a row.
         - GRIDS FILL THEIR ROWS. Count before choosing columns: 3 cards → 3 columns; 4 cards with
           one wide (grid-column: "span 2") → 3 columns, so the rows read 2+1 and 1+1+1 with no hole;
           6 → 3 columns. Never leave one card alone on the last row next to empty space.

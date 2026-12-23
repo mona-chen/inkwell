@@ -78,6 +78,20 @@ RSpec.describe "Image Sources plugin", type: :request do
       expect(stored.credit_line).to eq("Kamil Porembiński · CC BY-SA 2.0")
     end
 
+    it "widens a long description that matches nothing to its opening words" do
+      stub_download
+      asked = []
+      allow(ImageSources::Http).to receive(:get_json) do |url|
+        asked << URI.decode_www_form(URI.parse(url).query).to_h["q"]
+        asked.size == 1 ? { "results" => [] } : { "results" => [ { "url" => "https://images.test/farm.png", "title" => "Farm", "license" => "cc0" } ] }
+      end
+
+      get "/plugins/image_sources/search", params: { q: "vertical farm indoor racks led", kind: "photo" }
+
+      expect(asked).to eq([ "vertical farm indoor racks led", "vertical farm indoor" ])
+      expect(response.parsed_body["total"]).to eq(1)
+    end
+
     it "leaves the keyed stock libraries off until the site has a key" do
       with_current_site do
         providers = ImageSources::Registry.enabled(site).map(&:provider)

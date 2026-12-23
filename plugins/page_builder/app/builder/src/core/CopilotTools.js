@@ -13,6 +13,8 @@ import { archetype, buildSection, composePage, listArchetypes } from './sectionA
 import { composeStarter } from './pageStarters.js';
 import { materializeSpec, specNodeCount, specProblems } from './elementSpec.js';
 import { auditStore } from './designAudit.js';
+import { auditRendered } from './renderedAudit.js';
+import { liftStyleSettings } from './styleSettings.js';
 import { isUnsupportedValue, previewValue, shapeOf } from './styleValues.js';
 import { iconCount, libraryTitle, searchIcons } from './icons.js';
 import { availableMediaTools, generateImage, imageProviders, imageSearchUrl, listMedia, mediaLibraryUrl, searchImages } from './mediaTools.js';
@@ -295,7 +297,19 @@ export function createCopilotTools(runtime, builder) {
         if (definition?.legacy) throw new TypeError(`${path} uses "${spec.type}", which is retired. Build it from frames, text and layer styles instead (get_capabilities lists what is available).`);
         (Array.isArray(spec.children) ? spec.children : []).forEach((child, index) => refuseRetired(child, `${path}.children[${index}]`));
     };
-    const materializeAi = (spec, parent = null) => { refuseRetired(spec); return materialize(cssFlexTree(spec), parent); };
+    // A section at the top of the page paints from edge to edge. The page gutter is for loose content;
+    // around a coloured band it reads as a mistake, so a painted or padded root layer bleeds past it.
+    const bleedRoot = (spec) => {
+        const base = spec?.styles?.desktop?.base || spec?.styles?.base || {}, classes = String(spec?.settings?.cssClasses || '');
+        if (!['frame', 'container', 'section'].includes(spec?.type) || /\bink-(arch|bleed)/.test(classes) || ['fixed', 'absolute', 'sticky'].includes(base.position)) return spec;
+        const padding = Number(base.padding?.left ?? base['padding-left']?.size ?? 0);
+        if (!base.background && !base['background-color'] && !spec.settings?.shaderFill?.enabled && !(padding > 0)) return spec;
+        const { width, margin, ...rest } = base;
+        const keep = { ...rest, ...(width && !['100%', '100vw', 'auto'].includes(String(width)) ? { width } : {}), ...(margin && typeof margin === 'object' && (margin.top || margin.bottom) ? { 'margin-top': { size: margin.top || 0, unit: margin.unit || 'px' }, 'margin-bottom': { size: margin.bottom || 0, unit: margin.unit || 'px' } } : {}) };
+        const styles = spec.styles.desktop ? { ...spec.styles, desktop: { ...spec.styles.desktop, base: keep } } : { ...spec.styles, base: keep };
+        return { ...spec, styles, settings: { ...spec.settings, cssClasses: `${classes} ink-bleed`.trim() } };
+    };
+    const materializeAi = (spec, parent = null) => { refuseRetired(spec); const tree = cssFlexTree(spec); return materialize(parent ? tree : bleedRoot(tree), parent); };
 
     // A whole tree is rejected as one unit — that is what keeps the page atomic — so the rejection
     // has to carry everything needed to fix it in ONE retry. Naming only the first problem, or only
@@ -391,7 +405,7 @@ export function createCopilotTools(runtime, builder) {
         if (broken) throw new TypeError(broken);
         const nodeCount = specs.reduce((sum, spec) => sum + countSpec(spec), 0);
         if (nodeCount > MAX_TREE_NODES) throw new RangeError(`Page has ${nodeCount} nodes; maximum is ${MAX_TREE_NODES}.`);
-        const children = specs.map((spec) => build(spec));
+        const children = specs.map((spec) => build(spec, null));
         const before = { store: runtime.serialize(), css: builder.customCode.getCss(), js: builder.customCode.getJs() };
         const after = {
             store: {
@@ -542,7 +556,8 @@ export function createCopilotTools(runtime, builder) {
             colors: { ...current.colors, ...(args.tokens?.colors || {}) },
             typography: { ...current.typography, ...(args.tokens?.typography || {}) },
             shape: { ...current.shape, ...(args.tokens?.shape || {}) },
-            spacing: { ...current.spacing, ...(args.tokens?.spacing || {}) },
+            // Sections carry their own padding; a gap on top of it leaves empty bands between them.
+            spacing: { ...current.spacing, ...(args.tokens?.spacing || {}), sectionGap: 0 },
             motion: { ...current.motion, ...(args.tokens?.motion || {}) },
         }), { label: 'AI set design tokens', commit: updateCustomCode });
         return asJson({ ok: true, tokens, summary: describeTokens(tokens) });
@@ -590,7 +605,10 @@ export function createCopilotTools(runtime, builder) {
         const rootRect = root?.getBoundingClientRect();
         const overflow = rootRect ? elements.filter((element) => {
             const rect = element.getBoundingClientRect();
-            return rect.right > rootRect.right + 2 || rect.left < rootRect.left - 2;
+            if (rect.right <= rootRect.right + 2 && rect.left >= rootRect.left - 2) return false;
+            // A ticker or a drifting shape inside a frame that clips it is meant to run past the edge.
+            for (let at = element.parentElement; at && at !== root; at = at.parentElement) if (/hidden|clip/.test(at.ownerDocument.defaultView.getComputedStyle(at).overflowX)) return false;
+            return true;
         }).slice(0, 8).map((element) => ({ id: element.dataset.inkElementId, type: element.dataset.inkElementType })) : [];
         const tinyText = elements.filter((element) => {
             const text = element.textContent?.trim();
@@ -626,7 +644,7 @@ export function createCopilotTools(runtime, builder) {
         // The store-level rules read the same data the compiler does, so "it renders" and "it means
         // what the design says" are checked by one pass instead of by eye.
         const storeIssues = auditStore({ nodes: allNodes, cssText: stylesheetText(), diagnostics: runtime.styles?.diagnostics || [] });
-        issues.push(...storeIssues);
+        issues.push(...storeIssues, ...auditRendered(root, allNodes));
         let score = 100;
         issues.forEach((issue) => { score -= issue.severity === 'error' ? 20 : 8; });
         return {
@@ -693,7 +711,7 @@ export function createCopilotTools(runtime, builder) {
                 }
                 case 'update_element':
                     if (!target) return 'element not found';
-                    runtime.update(target.node.id, { settings: args.settings || {} }, 'AI edit element'); return 'ok';
+                    { const lift = liftStyleSettings(runtime.elements.get(target.node.type), args.settings || {}); runtime.update(target.node.id, { settings: lift.settings, ...(lift.lifted.length ? { styles: lift.styles } : {}) }, 'AI edit element'); return 'ok'; }
                 case 'set_styles':
                     if (!target) return 'element not found';
                     runtime.update(target.node.id, { styles: args.styles || {} }, 'AI set styles');

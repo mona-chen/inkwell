@@ -9,7 +9,8 @@ const STATE_ORDER = ['base', 'hover', 'focus', 'active'];
 const componentStateSelector = (state) => `[data-ink-state="${stateNameFromKey(state).replace(/["\\]/g, '')}"]`;
 const DEVICE_WIDTHS = { desktop: null, tablet: 'tablet', mobile: 'mobile' };
 import { usedFonts, fontImportUrl, customFontFaces } from './fonts.js';
-import { designSystemCss } from './designTokens.js';
+import { designSystemCss, normalizeTokens } from './designTokens.js';
+import { parseColour, surfaceCss, surfaceOf } from './surfaceContext.js';
 import { pageTransitionCss, sharedTransitionName } from './pageTransitions.js';
 import { filterCss, RADIUS_WORDS } from './styleValues.js';
 
@@ -223,6 +224,15 @@ export default class StyleEngine {
         return css;
     }
 
+    // Layers in a row may shrink, but one-line text and strips made to run past their frame (tickers)
+    // must not: squeezed, their words are drawn on top of each other.
+    keepWidthRule(node, context) {
+        const base = node.styles?.desktop?.base || {};
+        if (base['flex-shrink'] != null || base.flex != null) return '';
+        const oneLine = base['white-space'] === 'nowrap' && !base['text-overflow'] && base.overflow !== 'hidden';
+        return oneLine || context.strip || base.width === 'max-content' ? `${this.selector(node.id)}{flex-shrink:0}` : '';
+    }
+
     // Sticky is a plain layout capability: any layer can pin inside its scroll container. It is
     // what makes a pinned scroll timeline composable by hand -- a tall group section whose stage
     // is sticky -- without ever restructuring the editable tree.
@@ -294,8 +304,15 @@ export default class StyleEngine {
         // node rules, so a node's own style always wins over the shared vocabulary.
         css += designSystemCss(settings);
         css += pageTransitionCss(settings);
+        const tokens = settings.designTokens ? normalizeTokens(settings.designTokens).colors : null;
+        const page = tokens && (parseColour(settings.backgroundColor, tokens) || parseColour(tokens.background, tokens));
         const visit = (node, context = {}) => {
             css += this.nodeRules(node, context);
+            css += this.keepWidthRule(node, context);
+            const painted = tokens ? surfaceOf(node, tokens, context.surface) : null;
+            if (painted) css += surfaceCss(this.selector(node.id), node, painted, tokens);
+            const surface = painted || context.surface;
+            const strip = node.styles?.desktop?.base?.width === 'max-content';
             css += this.stickyRules(node);
             css += this.pinRules(node);
             css += this.motionRules(node, context);
@@ -305,9 +322,9 @@ export default class StyleEngine {
             const children = node.children || [];
             const names = elementStateNames(this.registry.get(node.type), node.settings);
             const providers = names.length ? [{ id: node.id, names }, ...(context.providers || [])] : (context.providers || []);
-            children.forEach((child, index) => visit(child, { ...(group ? { group, index, groupSelector: this.selector(node.id) } : {}), providers }));
+            children.forEach((child, index) => visit(child, { ...(group ? { group, index, groupSelector: this.selector(node.id) } : {}), providers, surface, strip }));
         };
-        document.data.children.forEach((node) => visit(node, {}));
+        document.data.children.forEach((node) => visit(node, { surface: page || { r: 255, g: 255, b: 255, a: 1 } }));
         css += document.data.settings.customCss || '';
         // Google Fonts: @import must be the first rules in the stylesheet so the font survives
         // published output (the body keeps this style tag; the head is dropped).

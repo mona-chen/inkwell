@@ -1,3 +1,4 @@
+import { liftStyleSettings } from './styleSettings.js';
 const clone = (value) => value == null ? value : structuredClone(value);
 import { mergeStyles, normalizeStyles, emptyStyles, yieldSizeFloors } from './StyleValueModel.js';
 
@@ -93,6 +94,7 @@ export default class ElementRegistry {    constructor() { this.definitions = new
 
     create(type, overrides = {}) {
         const definition = this.get(type);
+        if (overrides.settings) overrides = { ...overrides, ...liftStyleSettings(definition, overrides.settings, overrides.styles || {}) };
         const defaults = typeof definition.defaults === 'function' ? definition.defaults() : (definition.defaults || {});
         const authored = normalizeStyles(overrides.styles || {});
         const merged = mergeStyles(emptyStyles(), { ...(defaults.styles || {}), ...(overrides.styles || {}) });
