@@ -18396,7 +18396,7 @@ function siteComponentsFromHost() {
 }
 
 // Bring a page in line with the site library. Mutates `data` (the document's raw store) and returns
-// the ids of page components the site does not know yet, so the caller can upload them.
+// the ids of placed components the site does not know yet, so the caller can upload them.
 function syncWithSite(data, siteComponents) {
   var settings = data.settings || (data.settings = {});
   var local = _objectSpread({}, settings.components || {});
@@ -18426,6 +18426,20 @@ function syncWithSite(data, siteComponents) {
     });
   };
   _visit2(data.children || []);
+  // A design the site no longer has, and this page places no copy of, was deleted from another
+  // page or came along with a template: sharing it again would bring it back for the whole site.
+  var placed = new Set();
+  var _note = function note(nodes) {
+    return nodes.forEach(function (node) {
+      var _node$settings6;
+      if ((_node$settings6 = node.settings) !== null && _node$settings6 !== void 0 && _node$settings6.componentId) placed.add(node.settings.componentId);
+      _note(node.children || []);
+    });
+  };
+  _note(data.children || []);
+  Object.keys(local).forEach(function (id) {
+    if (!site.has(id) && !placed.has(id)) delete local[id];
+  });
   return Object.keys(local).filter(function (id) {
     return !site.has(id);
   });

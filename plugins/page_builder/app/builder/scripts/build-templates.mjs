@@ -52,7 +52,9 @@ const compose = async (template, { convert }) => {
 // What a page created from the template starts with. Ids of the authoring site stay out of it.
 const exported = () => editor.evaluate(() => {
   const { builder } = window;
-  return { html: builder.getHtml().replace(/data-convert-url="[^"]*"/g, 'data-convert-url=""'), store: JSON.parse(JSON.stringify(builder.getData())) };
+  const store = JSON.parse(JSON.stringify(builder.getData()));
+  delete store.settings.components; // The authoring site's component library.
+  return { html: builder.getHtml().replace(/data-convert-url="[^"]*"/g, 'data-convert-url=""'), store };
 });
 
 const photograph = async (url, name, viewport, preview) => {

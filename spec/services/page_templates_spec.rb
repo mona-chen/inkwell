@@ -21,7 +21,7 @@ RSpec.describe PageTemplates do
         expect(Rails.public_path.join(template.preview.delete_prefix("/"))).to exist
         expect(data["store"]["children"]).to be_present
         expect(data["store"]["settings"]["title"]).to eq("Mine")
-        expect(data.to_json).not_to match(/localhost|frm_|#next/)
+        expect(data.to_json).not_to match(/localhost|frm_|#next|cmp_/)
       end
     end
   end

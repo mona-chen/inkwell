@@ -85,7 +85,7 @@ export function siteComponentsFromHost() {
 }
 
 // Bring a page in line with the site library. Mutates `data` (the document's raw store) and returns
-// the ids of page components the site does not know yet, so the caller can upload them.
+// the ids of placed components the site does not know yet, so the caller can upload them.
 export function syncWithSite(data, siteComponents) {
     const settings = data.settings || (data.settings = {});
     const local = { ...(settings.components || {}) };
@@ -105,6 +105,12 @@ export function syncWithSite(data, siteComponents) {
         visit(node.children || []);
     });
     visit(data.children || []);
+    // A design the site no longer has, and this page places no copy of, was deleted from another
+    // page or came along with a template: sharing it again would bring it back for the whole site.
+    const placed = new Set();
+    const note = (nodes) => nodes.forEach((node) => { if (node.settings?.componentId) placed.add(node.settings.componentId); note(node.children || []); });
+    note(data.children || []);
+    Object.keys(local).forEach((id) => { if (!site.has(id) && !placed.has(id)) delete local[id]; });
     return Object.keys(local).filter((id) => !site.has(id));
 }
 

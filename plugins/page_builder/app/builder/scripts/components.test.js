@@ -29,7 +29,7 @@ test('a page catches up with the site library and keeps each copy\'s content', a
     const oldDesign = { type: 'container', settings: { componentKey: 'r' }, styles: { desktop: { base: { padding: '8px' } } }, children: [{ type: 'heading', settings: { componentKey: 'h', text: 'Default' }, styles: {} }] };
     const copy = instantiate(oldDesign, 'cmp_a', null, 1);
     copy.children[0].settings.text = 'This page’s words';
-    const data = { settings: { components: { cmp_a: { id: 'cmp_a', name: 'Card', tree: oldDesign, version: 1 }, cmp_local: { id: 'cmp_local', name: 'Mine', tree: oldDesign } } }, children: [{ id: 's', type: 'section', settings: {}, styles: {}, children: [copy] }] };
+    const data = { settings: { components: { cmp_a: { id: 'cmp_a', name: 'Card', tree: oldDesign, version: 1 }, cmp_local: { id: 'cmp_local', name: 'Mine', tree: oldDesign } } }, children: [{ id: 's', type: 'section', settings: {}, styles: {}, children: [copy, instantiate(oldDesign, 'cmp_local')] }] };
     const newDesign = structuredClone(oldDesign); newDesign.styles.desktop.base.padding = '40px';
     const unshared = syncWithSite(data, [{ id: 'cmp_a', name: 'Card', tree: newDesign, version: 3 }]);
     const synced = data.children[0].children[0];
@@ -39,4 +39,13 @@ test('a page catches up with the site library and keeps each copy\'s content', a
     assert.equal(synced.settings.componentVersion, 3);
     assert.equal(synced.id, copy.id);
     assert.equal(data.settings.components.cmp_a.version, 3);
+});
+
+test('a design nobody placed and the site does not have is not shared again', async () => {
+    const { syncWithSite, instantiate } = await import('../src/core/components.js');
+    const design = { type: 'container', settings: { componentKey: 'r' }, styles: {} };
+    const entry = (id) => ({ id, name: id, tree: design });
+    const data = { settings: { components: { cmp_deleted: entry('cmp_deleted'), cmp_nested: entry('cmp_nested') } }, children: [{ id: 's', type: 'section', settings: {}, styles: {}, children: [instantiate(design, 'cmp_nested')] }] };
+    assert.deepEqual(syncWithSite(data, [{ ...entry('cmp_site'), version: 1 }]), ['cmp_nested']);
+    assert.deepEqual(Object.keys(data.settings.components).sort(), ['cmp_nested', 'cmp_site']);
 });
