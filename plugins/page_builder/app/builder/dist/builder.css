@@ -6360,7 +6360,7 @@ body.loading {
 
 .ink-canvas-stage {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   padding: 0;
   display: block;
   background: var(--ink-editor-stage);

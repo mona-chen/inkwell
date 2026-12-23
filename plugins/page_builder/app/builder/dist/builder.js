@@ -1763,7 +1763,8 @@ var BuilderV2 = /*#__PURE__*/function () {
     }
 
     // Lets the author watch the AI work: the canvas follows each change, a new section settles in,
-    // and an edited layer glows once. Scrolling is skipped while the author is dragging or typing.
+    // and an edited layer glows once. It stays put while the author is
+    // dragging, typing, or has just moved the canvas to look at something else.
   }, {
     key: "revealAiChange",
     value: function revealAiChange(id) {
@@ -1773,14 +1774,11 @@ var BuilderV2 = /*#__PURE__*/function () {
         entering = _ref3$entering === void 0 ? false : _ref3$entering;
       if (!id || !this.canvasRoot) return;
       requestAnimationFrame(function () {
-        var _this4$iframeDoc, _this4$runtime$drag, _this4$iframeDoc2;
+        var _this4$iframeDoc, _this4$runtime$drag;
         var element = _this4.canvasRoot.querySelector("[data-ink-element-id=\"".concat(CSS.escape(id), "\"]"));
         if (!element) return;
         var busy = ((_this4$iframeDoc = _this4.iframeDoc) === null || _this4$iframeDoc === void 0 || (_this4$iframeDoc = _this4$iframeDoc.activeElement) === null || _this4$iframeDoc === void 0 ? void 0 : _this4$iframeDoc.isContentEditable) || ((_this4$runtime$drag = _this4.runtime.drag) === null || _this4$runtime$drag === void 0 ? void 0 : _this4$runtime$drag.active);
-        if (!busy) element.scrollIntoView({
-          behavior: 'smooth',
-          block: element.offsetHeight > (((_this4$iframeDoc2 = _this4.iframeDoc) === null || _this4$iframeDoc2 === void 0 || (_this4$iframeDoc2 = _this4$iframeDoc2.defaultView) === null || _this4$iframeDoc2 === void 0 ? void 0 : _this4$iframeDoc2.innerHeight) || 800) * 0.8 ? 'start' : 'center'
-        });
+        if (!busy && !_this4.viewport.userIsLooking) _this4.viewport.reveal(element);
         var cls = entering ? 'ink-ai-enter' : 'ink-ai-touched';
         element.classList.remove('ink-ai-enter', 'ink-ai-touched');
         void element.offsetWidth;
@@ -1794,11 +1792,16 @@ var BuilderV2 = /*#__PURE__*/function () {
     key: "bindEditorState",
     value: function bindEditorState() {
       var _this5 = this;
-      this.runtime.events.on('selection:change', function (_ref4) {
+      this.runtime.events.on('canvas:reveal', function (_ref4) {
+        var _this5$runtime$canvas;
+        var id = _ref4.id;
+        return _this5.viewport.reveal((_this5$runtime$canvas = _this5.runtime.canvas.instances.get(id)) === null || _this5$runtime$canvas === void 0 ? void 0 : _this5$runtime$canvas.element);
+      });
+      this.runtime.events.on('selection:change', function (_ref5) {
         var _document$querySelect;
-        var id = _ref4.id,
-          _ref4$ids = _ref4.ids,
-          ids = _ref4$ids === void 0 ? id ? [id] : [] : _ref4$ids;
+        var id = _ref5.id,
+          _ref5$ids = _ref5.ids,
+          ids = _ref5$ids === void 0 ? id ? [id] : [] : _ref5$ids;
         _this5.canvasRoot.querySelectorAll('.ink-is-selected').forEach(function (element) {
           return element.classList.remove('ink-is-selected');
         });
@@ -1812,25 +1815,25 @@ var BuilderV2 = /*#__PURE__*/function () {
         var agentOpen = ((_document$querySelect = document.querySelector('[data-tab="copilot"]')) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.getAttribute('aria-selected')) === 'true';
         if (id && !agentOpen && window.sidebarTabManager) window.sidebarTabManager.openTab(document.querySelector('[data-tab="controls"]'));
       });
-      this.runtime.events.on('responsive:change', function (_ref5) {
-        var device = _ref5.device;
+      this.runtime.events.on('responsive:change', function (_ref6) {
+        var device = _ref6.device;
         return _this5.applyDeviceWidth(device);
       });
-      this.runtime.events.on('document:settings', function (_ref6) {
-        var settings = _ref6.settings;
+      this.runtime.events.on('document:settings', function (_ref7) {
+        var settings = _ref7.settings;
         var title = document.querySelector('.ink-appbar-document-name');
         if (title) title.textContent = (settings === null || settings === void 0 ? void 0 : settings.title) || 'Untitled';
       });
       this.runtime.events.on('library:open', function () {
-        var _ref7 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
-          parentId = _ref7.parentId;
+        var _ref8 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+          parentId = _ref8.parentId;
         return _this5.openPanelScreen('elements', {
           preserveSelection: Boolean(parentId)
         });
       });
-      this.runtime.events.on('history:change', function (_ref8) {
-        var canUndo = _ref8.canUndo,
-          canRedo = _ref8.canRedo;
+      this.runtime.events.on('history:change', function (_ref9) {
+        var canUndo = _ref9.canUndo,
+          canRedo = _ref9.canRedo;
         var undo = document.querySelector('.ink-appbar button[title="Undo"]');
         if (undo) undo.disabled = !canUndo;
         var redo = document.querySelector('.ink-appbar button[title="Redo"]');
@@ -1869,9 +1872,9 @@ var BuilderV2 = /*#__PURE__*/function () {
     key: "openPanelScreen",
     value: function openPanelScreen(screen) {
       var _this$runtime;
-      var _ref9 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
-        _ref9$preserveSelecti = _ref9.preserveSelection,
-        preserveSelection = _ref9$preserveSelecti === void 0 ? false : _ref9$preserveSelecti;
+      var _ref10 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+        _ref10$preserveSelect = _ref10.preserveSelection,
+        preserveSelection = _ref10$preserveSelect === void 0 ? false : _ref10$preserveSelect;
       var panel = (_this$runtime = this.runtime) === null || _this$runtime === void 0 ? void 0 : _this$runtime.panel;
       if (panel && ['elements', 'site', 'history'].includes(screen)) {
         if (screen === 'elements' && !preserveSelection) panel.insertionParentId = null;
@@ -1994,10 +1997,10 @@ var BuilderV2 = /*#__PURE__*/function () {
           return row([(0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.displayKey)(command.keys[0])], command.name || (0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.labelOf)(command));
         }).join(''), "</dl></section>");
       }).join('');
-      this.hotkeys.innerHTML = "<div class=\"ink-hotkeys-surface\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Keyboard shortcuts\"><header><strong>Keyboard shortcuts</strong><small>The keys you know from Framer and Figma</small><button type=\"button\" data-close aria-label=\"Close\">\xD7</button></header><div class=\"ink-hotkeys-groups\"><div class=\"ink-hotkeys-columns\"><section><h3>Mouse</h3><dl>".concat(gestures.map(function (_ref10) {
-        var _ref11 = _slicedToArray(_ref10, 2),
-          keys = _ref11[0],
-          label = _ref11[1];
+      this.hotkeys.innerHTML = "<div class=\"ink-hotkeys-surface\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Keyboard shortcuts\"><header><strong>Keyboard shortcuts</strong><small>The keys you know from Framer and Figma</small><button type=\"button\" data-close aria-label=\"Close\">\xD7</button></header><div class=\"ink-hotkeys-groups\"><div class=\"ink-hotkeys-columns\"><section><h3>Mouse</h3><dl>".concat(gestures.map(function (_ref11) {
+        var _ref12 = _slicedToArray(_ref11, 2),
+          keys = _ref12[0],
+          label = _ref12[1];
         return row(keys, label);
       }).join(''), "</dl></section>").concat(groups, "</div></div></div>");
       this.hotkeys.addEventListener('pointerdown', function (event) {
@@ -2135,15 +2138,15 @@ var BuilderV2 = /*#__PURE__*/function () {
     key: "insertArchetype",
     value: function insertArchetype(name) {
       var _parent, _parent$children;
-      var _ref12 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
-        variant = _ref12.variant,
-        _ref12$parentId = _ref12.parentId,
-        parentId = _ref12$parentId === void 0 ? null : _ref12$parentId,
-        _ref12$index = _ref12.index,
-        index = _ref12$index === void 0 ? null : _ref12$index,
-        content = _ref12.content,
-        media = _ref12.media,
-        sticky = _ref12.sticky;
+      var _ref13 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+        variant = _ref13.variant,
+        _ref13$parentId = _ref13.parentId,
+        parentId = _ref13$parentId === void 0 ? null : _ref13$parentId,
+        _ref13$index = _ref13.index,
+        index = _ref13$index === void 0 ? null : _ref13$index,
+        content = _ref13.content,
+        media = _ref13.media,
+        sticky = _ref13.sticky;
       var definition = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_11__.archetype)(name);
       if (!definition) throw new TypeError("Unknown section \"".concat(name, "\"."));
       if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_12__.isArchetypeHidden)(name)) throw new TypeError("Section \"".concat(name, "\" is not available on this site."));
@@ -2271,10 +2274,10 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.pendingSitePartSync = new Map();
       var contextFor = function contextFor() {
         var _root$settings, _instanceRoot, _candidate$settings;
-        var _ref13 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
-          id = _ref13.id,
-          node = _ref13.node,
-          parentId = _ref13.parentId;
+        var _ref14 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+          id = _ref14.id,
+          node = _ref14.node,
+          parentId = _ref14.parentId;
         var candidate = id && _this11.runtime.document.get(id) || parentId && _this11.runtime.document.get(parentId) || node;
         if (!candidate) return null;
         var path = candidate.id && _this11.runtime.document.get(candidate.id) ? _this11.runtime.document.pathTo(candidate.id) : [];
@@ -2319,10 +2322,10 @@ var BuilderV2 = /*#__PURE__*/function () {
           _this11.sitePartSyncQueued = false;
           var pending = _toConsumableArray(_this11.pendingSitePartSync.entries());
           _this11.pendingSitePartSync.clear();
-          pending.forEach(function (_ref14) {
-            var _ref15 = _slicedToArray(_ref14, 2),
-              key = _ref15[0],
-              instanceId = _ref15[1];
+          pending.forEach(function (_ref15) {
+            var _ref16 = _slicedToArray(_ref15, 2),
+              key = _ref16[0],
+              instanceId = _ref16[1];
             return _this11.syncSitePartInstances(key, instanceId);
           });
         });
@@ -12723,11 +12726,9 @@ var FinderManager = /*#__PURE__*/function () {
           button.type = 'button';
           button.innerHTML = "<span class=\"material-symbols-rounded\">".concat(definition.icon, "</span><span><strong>").concat((0,_layerNames_js__WEBPACK_IMPORTED_MODULE_1__.layerName)(node, definition), "</strong><small>").concat(definition.title, "</small></span>");
           button.addEventListener('click', function () {
-            var _this2$runtime$canvas;
             _this2.runtime.selection.select(node.id);
-            (_this2$runtime$canvas = _this2.runtime.canvas.instances.get(node.id)) === null || _this2$runtime$canvas === void 0 || _this2$runtime$canvas.element.scrollIntoView({
-              behavior: 'smooth',
-              block: 'center'
+            _this2.runtime.events.emit('canvas:reveal', {
+              id: node.id
             });
             _this2.hide();
           });
@@ -15753,11 +15754,8 @@ var PanelManager = /*#__PURE__*/function () {
   }, {
     key: "scrollCanvasTo",
     value: function scrollCanvasTo(id) {
-      var _this$runtime$canvas$;
-      var canvasEl = (_this$runtime$canvas$ = this.runtime.canvas.instances.get(id)) === null || _this$runtime$canvas$ === void 0 ? void 0 : _this$runtime$canvas$.element;
-      if (canvasEl) canvasEl.scrollIntoView({
-        block: 'center',
-        behavior: 'smooth'
+      this.runtime.events.emit('canvas:reveal', {
+        id: id
       });
     }
   }, {
@@ -17674,7 +17672,8 @@ function resolveLocation(control, device) {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* binding */ ViewportManager)
+/* harmony export */   "default": () => (/* binding */ ViewportManager),
+/* harmony export */   revealCamera: () => (/* binding */ revealCamera)
 /* harmony export */ });
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
@@ -17706,6 +17705,29 @@ var editable = function editable(target) {
   var _target$closest;
   return (target === null || target === void 0 ? void 0 : target.isContentEditable) || (target === null || target === void 0 || (_target$closest = target.closest) === null || _target$closest === void 0 ? void 0 : _target$closest.call(target, 'input,textarea,select'));
 };
+
+// Where the camera has to be for a layer to be in view: unchanged when it already is, centred when it
+// fits, and its top edge near the top of the stage when it is taller than the stage.
+function revealCamera(camera, rect, stage) {
+  var _ref = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {},
+    _ref$top = _ref.top,
+    top = _ref$top === void 0 ? 72 : _ref$top,
+    _ref$bottom = _ref.bottom,
+    bottom = _ref$bottom === void 0 ? 84 : _ref$bottom,
+    _ref$side = _ref.side,
+    side = _ref$side === void 0 ? 24 : _ref$side;
+  var place = function place(at, start, size, length, before, after) {
+    var from = at + start * camera.scale,
+      extent = size * camera.scale,
+      room = length - before - after;
+    if (extent > room) return from <= before + 1 && from + extent >= length - after - 1 ? at : before - start * camera.scale;
+    return from >= before && from + extent <= length - after ? at : before + (room - extent) / 2 - start * camera.scale;
+  };
+  return {
+    x: place(camera.x, rect.left, rect.width, stage.width, side, side),
+    y: place(camera.y, rect.top, rect.height, stage.height, top, bottom)
+  };
+}
 
 // Real iframe dimensions retain browser breakpoints. The surrounding editor camera owns
 // translation and scale; panning never changes the design or writes element positions.
@@ -17934,9 +17956,9 @@ var ViewportManager = /*#__PURE__*/function () {
     key: "setSize",
     value: function setSize(width, height) {
       var _this$handles, _this$builder$breakpo2;
-      var _ref = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {},
-        _ref$manual = _ref.manual,
-        manual = _ref$manual === void 0 ? true : _ref$manual;
+      var _ref2 = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {},
+        _ref2$manual = _ref2.manual,
+        manual = _ref2$manual === void 0 ? true : _ref2$manual;
       width = Math.round(Math.max(240, Math.min(3840, Number.isFinite(width) && width > 0 ? width : DEFAULTS[this.device].width)));
       height = Math.round(Math.max(320, Math.min(20000, Number.isFinite(height) && height > 0 ? height : DEFAULTS[this.device].height)));
       if (manual) this.autoHeight[this.device] = false;
@@ -17963,6 +17985,7 @@ var ViewportManager = /*#__PURE__*/function () {
     key: "fitScale",
     value: function fitScale() {
       var _this$builder$breakpo3;
+      this.stopCamera();
       var width = (_this$builder$breakpo3 = this.builder.breakpoints) !== null && _this$builder$breakpo3 !== void 0 && _this$builder$breakpo3.enabled ? this.builder.breakpoints.totalWidth() : Number(this.widthInput.value) || DEFAULTS[this.device].width;
       this.scale = Math.max(.1, Math.min(1, (this.stage.clientWidth - 96) / width));
       this.x = (this.stage.clientWidth - width * this.scale) / 2;
@@ -17978,6 +18001,7 @@ var ViewportManager = /*#__PURE__*/function () {
         y: this.stage.clientHeight / 2
       };
       if (!Number.isFinite(value)) return;
+      this.stopCamera();
       var next = Math.max(.1, Math.min(4, Math.round(value * 1000) / 1000));
       var ratio = next / this.scale;
       this.x = point.x - (point.x - this.x) * ratio;
@@ -18005,6 +18029,7 @@ var ViewportManager = /*#__PURE__*/function () {
       var _this$builder$runtime2,
         _this4 = this,
         _this$builder$breakpo6;
+      this.stopCamera();
       var ids = _toConsumableArray(((_this$builder$runtime2 = this.builder.runtime) === null || _this$builder$runtime2 === void 0 ? void 0 : _this$builder$runtime2.selection.selectedIds) || []);
       var elements = ids.map(function (id) {
         var _this4$builder$runtim;
@@ -18035,6 +18060,92 @@ var ViewportManager = /*#__PURE__*/function () {
       this.fitted = false;
       this.applyCamera();
     }
+    // Bring a layer into view by moving the camera. Never `scrollIntoView` in design mode: the frame
+    // is as tall as the page, so the browser would scroll the workspace around it instead.
+  }, {
+    key: "reveal",
+    value: function reveal(element) {
+      var _this$builder$breakpo7;
+      var _ref3 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+        _ref3$instant = _ref3.instant,
+        instant = _ref3$instant === void 0 ? false : _ref3$instant;
+      if (!element) return;
+      if (this.builder.mode !== 'design') {
+        element.scrollIntoView({
+          behavior: instant ? 'auto' : 'smooth',
+          block: 'center'
+        });
+        return;
+      }
+      var rect = element.getBoundingClientRect(),
+        offset = ((_this$builder$breakpo7 = this.builder.breakpoints) === null || _this$builder$breakpo7 === void 0 ? void 0 : _this$builder$breakpo7.activeOffset()) || 0;
+      var target = revealCamera({
+        x: this.x,
+        y: this.y,
+        scale: this.scale
+      }, {
+        left: rect.left + offset,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height
+      }, {
+        width: this.stage.clientWidth,
+        height: this.stage.clientHeight
+      });
+      this.moveCamera(target.x, target.y, {
+        instant: instant
+      });
+    }
+  }, {
+    key: "moveCamera",
+    value: function moveCamera(x, y) {
+      var _window$matchMedia,
+        _window,
+        _this5 = this;
+      var _ref4 = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {},
+        _ref4$instant = _ref4.instant,
+        instant = _ref4$instant === void 0 ? false : _ref4$instant;
+      this.stopCamera();
+      if (Math.abs(x - this.x) + Math.abs(y - this.y) < 1) return;
+      this.fitted = false;
+      if (instant || (_window$matchMedia = (_window = window).matchMedia) !== null && _window$matchMedia !== void 0 && _window$matchMedia.call(_window, '(prefers-reduced-motion: reduce)').matches) {
+        this.x = x;
+        this.y = y;
+        this.applyCamera();
+        return;
+      }
+      var fromX = this.x,
+        fromY = this.y,
+        start = performance.now(),
+        duration = 420;
+      var _step = function step(now) {
+        var t = Math.min(1, Math.max(0, (now - start) / duration)),
+          eased = 1 - Math.pow(1 - t, 3);
+        _this5.x = fromX + (x - fromX) * eased;
+        _this5.y = fromY + (y - fromY) * eased;
+        _this5.applyCamera();
+        _this5.cameraFrame = t < 1 ? requestAnimationFrame(_step) : null;
+      };
+      this.cameraFrame = requestAnimationFrame(_step);
+    }
+  }, {
+    key: "stopCamera",
+    value: function stopCamera() {
+      if (this.cameraFrame) cancelAnimationFrame(this.cameraFrame);
+      this.cameraFrame = null;
+    }
+    // The author took the camera: end any travel, and let followers (the AI) leave it alone a while.
+  }, {
+    key: "userMovedCamera",
+    value: function userMovedCamera() {
+      this.stopCamera();
+      this.userMovedAt = Date.now();
+    }
+  }, {
+    key: "userIsLooking",
+    get: function get() {
+      return Date.now() - (this.userMovedAt || 0) < 4000;
+    }
   }, {
     key: "setPanMode",
     value: function setPanMode(enabled) {
@@ -18046,7 +18157,7 @@ var ViewportManager = /*#__PURE__*/function () {
     value: function startPan(event) {
       var _event$target$closest,
         _event$target,
-        _this5 = this;
+        _this6 = this;
       // The camera may own the canvas, but never gestures that start on editor controls.
       if ((_event$target$closest = (_event$target = event.target).closest) !== null && _event$target$closest !== void 0 && _event$target$closest.call(_event$target, '.ink-canvas-toolbar,.ink-v2-responsive-bar,.ink-v2-viewport-handle,.ink-canvas-chrome,button,input,select,textarea')) return;
       // Preview scrolls natively, so dragging the background would move the frame around inside a
@@ -18054,6 +18165,7 @@ var ViewportManager = /*#__PURE__*/function () {
       if (this.builder.mode !== 'design' && !this.panEnabled) return;
       if (event.button !== 1 && !(event.button === 0 && (this.panEnabled || event.target === this.stage))) return;
       event.preventDefault();
+      this.userMovedCamera();
       var x = this.x,
         y = this.y,
         startX = event.clientX,
@@ -18063,18 +18175,18 @@ var ViewportManager = /*#__PURE__*/function () {
       this.panSurface.classList.add('is-panning');
       this.panSurface.setPointerCapture(event.pointerId);
       var move = function move(pointer) {
-        _this5.x = x + pointer.clientX - startX;
-        _this5.y = y + pointer.clientY - startY;
-        _this5.fitted = false;
-        _this5.applyCamera();
+        _this6.x = x + pointer.clientX - startX;
+        _this6.y = y + pointer.clientY - startY;
+        _this6.fitted = false;
+        _this6.applyCamera();
       };
       var _stop = function stop() {
-        if (Math.abs(_this5.x - x) + Math.abs(_this5.y - y) < 3 && !wasEnabled) _this5.builder.runtime.selection.clear();
-        _this5.panSurface.removeEventListener('pointermove', move);
-        _this5.panSurface.removeEventListener('pointerup', _stop);
-        _this5.panSurface.removeEventListener('pointercancel', _stop);
-        _this5.panSurface.classList.remove('is-panning');
-        _this5.panSurface.hidden = !_this5.panEnabled;
+        if (Math.abs(_this6.x - x) + Math.abs(_this6.y - y) < 3 && !wasEnabled) _this6.builder.runtime.selection.clear();
+        _this6.panSurface.removeEventListener('pointermove', move);
+        _this6.panSurface.removeEventListener('pointerup', _stop);
+        _this6.panSurface.removeEventListener('pointercancel', _stop);
+        _this6.panSurface.classList.remove('is-panning');
+        _this6.panSurface.hidden = !_this6.panEnabled;
       };
       this.panSurface.addEventListener('pointermove', move);
       this.panSurface.addEventListener('pointerup', _stop);
@@ -18089,6 +18201,7 @@ var ViewportManager = /*#__PURE__*/function () {
       // Design frames are artwork: wheel pans the workspace, never the page interior.
       // Preview leaves native page scrolling and interactions to the browser.
       event.preventDefault();
+      this.userMovedCamera();
       if (event.ctrlKey || event.metaKey) {
         var stageRect = this.stage.getBoundingClientRect(),
           frameRect = frame.getBoundingClientRect();
@@ -18108,7 +18221,7 @@ var ViewportManager = /*#__PURE__*/function () {
   }, {
     key: "startResize",
     value: function startResize(event, edge) {
-      var _this6 = this;
+      var _this7 = this;
       event.preventDefault();
       event.stopPropagation();
       var startX = event.clientX,
@@ -18122,12 +18235,12 @@ var ViewportManager = /*#__PURE__*/function () {
       var move = function move(pointer) {
         var dx = (pointer.clientX - startX) / scale,
           dy = (pointer.clientY - startY) / scale;
-        _this6.setSize(edge === 'e' ? width + dx : edge === 'w' ? width - dx : width, edge === 's' ? height + dy : height, {
+        _this7.setSize(edge === 'e' ? width + dx : edge === 'w' ? width - dx : width, edge === 's' ? height + dy : height, {
           manual: edge === 's'
         });
-        if (edge === 'w') _this6.x = startCameraX + (width - Number(_this6.widthInput.value)) * scale;
-        _this6.fitted = false;
-        _this6.applyCamera();
+        if (edge === 'w') _this7.x = startCameraX + (width - Number(_this7.widthInput.value)) * scale;
+        _this7.fitted = false;
+        _this7.applyCamera();
       };
       var _stop2 = function stop() {
         handle.removeEventListener('pointermove', move);

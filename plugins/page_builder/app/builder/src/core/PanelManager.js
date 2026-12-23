@@ -1257,8 +1257,7 @@ export default class PanelManager {
     }
 
     scrollCanvasTo(id) {
-        const canvasEl = this.runtime.canvas.instances.get(id)?.element;
-        if (canvasEl) canvasEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        this.runtime.events.emit('canvas:reveal', { id });
     }
 
     renameNavigatorNode(node, button) {

@@ -1,6 +1,17 @@
 const DEFAULTS = { desktop: { width: 1440, height: 900 }, tablet: { width: 768, height: 1024 }, mobile: { width: 375, height: 667 } };
 const editable = (target) => target?.isContentEditable || target?.closest?.('input,textarea,select');
 
+// Where the camera has to be for a layer to be in view: unchanged when it already is, centred when it
+// fits, and its top edge near the top of the stage when it is taller than the stage.
+export function revealCamera(camera, rect, stage, { top = 72, bottom = 84, side = 24 } = {}) {
+    const place = (at, start, size, length, before, after) => {
+        const from = at + start * camera.scale, extent = size * camera.scale, room = length - before - after;
+        if (extent > room) return from <= before + 1 && from + extent >= length - after - 1 ? at : before - start * camera.scale;
+        return from >= before && from + extent <= length - after ? at : before + (room - extent) / 2 - start * camera.scale;
+    };
+    return { x: place(camera.x, rect.left, rect.width, stage.width, side, side), y: place(camera.y, rect.top, rect.height, stage.height, top, bottom) };
+}
+
 // Real iframe dimensions retain browser breakpoints. The surrounding editor camera owns
 // translation and scale; panning never changes the design or writes element positions.
 export default class ViewportManager {
@@ -120,12 +131,14 @@ export default class ViewportManager {
         this.builder.breakpoints?.layout();
     }
     fitScale() {
+        this.stopCamera();
         const width = this.builder.breakpoints?.enabled ? this.builder.breakpoints.totalWidth() : Number(this.widthInput.value) || DEFAULTS[this.device].width;
         this.scale = Math.max(.1, Math.min(1, (this.stage.clientWidth - 96) / width));
         this.x = (this.stage.clientWidth - width * this.scale) / 2; this.y = 64; this.fitted = true; this.applyCamera();
     }
     setScale(value, point = { x: this.stage.clientWidth / 2, y: this.stage.clientHeight / 2 }) {
         if (!Number.isFinite(value)) return;
+        this.stopCamera();
         const next = Math.max(.1, Math.min(4, Math.round(value * 1000) / 1000));
         const ratio = next / this.scale;
         this.x = point.x - (point.x - this.x) * ratio; this.y = point.y - (point.y - this.y) * ratio;
@@ -139,6 +152,7 @@ export default class ViewportManager {
         this.builder.runtime?.events.emit('viewport:change', { scale: this.scale });
     }
     focusSelection() {
+        this.stopCamera();
         const ids = [...(this.builder.runtime?.selection.selectedIds || [])];
         const elements = ids.map((id) => this.builder.runtime.canvas.instances.get(id)?.element).filter(Boolean);
         if (!elements.length) { this.fitScale(); return; }
@@ -150,6 +164,36 @@ export default class ViewportManager {
         this.y = (this.stage.clientHeight - height * this.scale) / 2 - top * this.scale;
         this.fitted = false; this.applyCamera();
     }
+    // Bring a layer into view by moving the camera. Never `scrollIntoView` in design mode: the frame
+    // is as tall as the page, so the browser would scroll the workspace around it instead.
+    reveal(element, { instant = false } = {}) {
+        if (!element) return;
+        if (this.builder.mode !== 'design') { element.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'center' }); return; }
+        const rect = element.getBoundingClientRect(), offset = this.builder.breakpoints?.activeOffset() || 0;
+        const target = revealCamera(
+            { x: this.x, y: this.y, scale: this.scale },
+            { left: rect.left + offset, top: rect.top, width: rect.width, height: rect.height },
+            { width: this.stage.clientWidth, height: this.stage.clientHeight },
+        );
+        this.moveCamera(target.x, target.y, { instant });
+    }
+    moveCamera(x, y, { instant = false } = {}) {
+        this.stopCamera();
+        if (Math.abs(x - this.x) + Math.abs(y - this.y) < 1) return;
+        this.fitted = false;
+        if (instant || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { this.x = x; this.y = y; this.applyCamera(); return; }
+        const fromX = this.x, fromY = this.y, start = performance.now(), duration = 420;
+        const step = (now) => {
+            const t = Math.min(1, Math.max(0, (now - start) / duration)), eased = 1 - (1 - t) ** 3;
+            this.x = fromX + (x - fromX) * eased; this.y = fromY + (y - fromY) * eased; this.applyCamera();
+            this.cameraFrame = t < 1 ? requestAnimationFrame(step) : null;
+        };
+        this.cameraFrame = requestAnimationFrame(step);
+    }
+    stopCamera() { if (this.cameraFrame) cancelAnimationFrame(this.cameraFrame); this.cameraFrame = null; }
+    // The author took the camera: end any travel, and let followers (the AI) leave it alone a while.
+    userMovedCamera() { this.stopCamera(); this.userMovedAt = Date.now(); }
+    get userIsLooking() { return Date.now() - (this.userMovedAt || 0) < 4000; }
     setPanMode(enabled) { this.panSurface.hidden = !enabled; this.panEnabled = enabled; }
     startPan(event) {
         // The camera may own the canvas, but never gestures that start on editor controls.
@@ -159,6 +203,7 @@ export default class ViewportManager {
         if (this.builder.mode !== 'design' && !this.panEnabled) return;
         if (event.button !== 1 && !(event.button === 0 && (this.panEnabled || event.target === this.stage))) return;
         event.preventDefault();
+        this.userMovedCamera();
         const x = this.x, y = this.y, startX = event.clientX, startY = event.clientY;
         const wasEnabled = this.panEnabled; this.panSurface.hidden = false; this.panSurface.classList.add('is-panning');
         this.panSurface.setPointerCapture(event.pointerId);
@@ -174,7 +219,7 @@ export default class ViewportManager {
         if (this.builder.mode !== 'design' || (!inFrame && (editable(event.target) || event.target.closest('.ink-canvas-toolbar,.ink-v2-responsive-bar')))) return;
         // Design frames are artwork: wheel pans the workspace, never the page interior.
         // Preview leaves native page scrolling and interactions to the browser.
-        event.preventDefault();
+        event.preventDefault(); this.userMovedCamera();
         if (event.ctrlKey || event.metaKey) {
             const stageRect = this.stage.getBoundingClientRect(), frameRect = frame.getBoundingClientRect();
             const x = inFrame ? frameRect.left - stageRect.left + event.clientX * this.scale : event.clientX - stageRect.left;

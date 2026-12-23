@@ -22,7 +22,9 @@
 .ink-v2-panel-resizer { right: auto; left: -3px; }
 .ink-v2-panel-collapse { right: auto; left: -16px; width: 16px; height: 38px; border-radius: 5px 0 0 5px; }
 .ink-copilot-dock { order: 4; }
-.ink-canvas-stage { position: relative; overflow: hidden; padding: 0; display: block; background: var(--ink-editor-stage); }
+// `clip`, not `hidden`: hidden content can still be scrolled by script or focus, which would carry
+// the toolbar off with it. Only the camera (ViewportManager) moves the canvas.
+.ink-canvas-stage { position: relative; overflow: clip; padding: 0; display: block; background: var(--ink-editor-stage); }
 .ink-canvas-stage > .content-container { position: absolute; left: 0; top: 0; min-width: 0; flex: none; margin: 0; transform-origin: top left; transform: translate(var(--ink-preview-x, 48px), var(--ink-preview-y, 64px)) scale(var(--ink-preview-scale, 1)); transition: none; box-shadow: 0 0 0 1px rgba(127,127,127,.15), 0 10px 40px rgba(0,0,0,.12); }
 .content-container iframe { flex: none; }
 .content-container .ink-v2-responsive-bar { position: absolute; top: -34px; left: 0; right: 0; height: 30px; display: flex !important; gap: 10px; border: 0; padding: 0; background: transparent; font: 500 12px/1 var(--ink-editor-font); }

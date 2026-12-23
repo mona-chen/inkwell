@@ -9,6 +9,8 @@ const SURFACES = [
     ['insert', click('[data-explorer="insert"]')], ['page-tab', click('[data-explorer="page"]')], ['agent', click('.tab-item[data-tab="copilot"]')], ['code-tab', click('.tab-item[data-tab="code"]')],
     ['pages-menu', click('#pageSwitcherButton')], ['actions-menu', click('[data-action="menu"]')], ['finder', click('[data-action="studio-finder"]')], ['shortcuts', 'window.builder.toggleHotkeys()'],
     ['history', click('[data-panel="history"]')], ['site-settings', click('[data-panel="site"]')], ['breakpoints', click('[data-studio-breakpoints]')], ['tablet', click('#tabletModeButton')], ['phone', click('#mobileModeButton')], ['code-editor', click('[data-smenu="code"]')],
+    // Following a layer the AI just changed, down to the last section and back, must only move the camera.
+    ['follow-changes', `const kids = window.builder.runtime.document.data.children; window.builder.revealAiChange(kids[kids.length - 1].id); setTimeout(() => window.builder.revealAiChange(kids[0].id), 200)`],
     ['layer-menu', `${pick('heading')}; setTimeout(() => { const row = document.querySelector('.ink-explorer [data-ink-navigator-id]'); const r = row.getBoundingClientRect(); row.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: r.left + 40, clientY: r.top + 8 })); }, 100)`],
 ];
 const VIEWS = [[1440, 900, 'dark'], [1180, 760, 'dark'], [1440, 900, 'light']];

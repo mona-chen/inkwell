@@ -23,5 +23,7 @@ window.inkSurfaceAudit = function audit() {
         if (!bg || el.closest('[disabled], [aria-disabled="true"]')) return; const lum = (c) => { const v = c.slice(0, 3).map((x) => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
         const a = color[3] ?? 1; const mixed = color.slice(0, 3).map((v, i) => v * a + bg[i] * (1 - a)); const [hi, lo] = [lum(mixed), lum(bg)].sort((x, y) => y - x); const ratio = (hi + .05) / (lo + .05); if (ratio < 3) flag('faint-text', `${el.textContent.trim().slice(0, 40)} ${ratio.toFixed(1)}:1 <${el.className || el.parentElement.className}>`);
     });
+    // The workspace itself never scrolls: if it has, the bars that float over the canvas went with it.
+    document.querySelectorAll('html, body, .ink-editor-workspace, .ink-editor-design, .ink-canvas-stage').forEach((el) => { if (el.scrollTop || el.scrollLeft) flag('scrolled-away', `${el.className || el.tagName} by ${Math.round(el.scrollTop)}px`); });
     return [...new Set(found)];
 };

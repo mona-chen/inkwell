@@ -317,14 +317,15 @@ export default class BuilderV2 {
     }
 
     // Lets the author watch the AI work: the canvas follows each change, a new section settles in,
-    // and an edited layer glows once. Scrolling is skipped while the author is dragging or typing.
+    // and an edited layer glows once. It stays put while the author is
+    // dragging, typing, or has just moved the canvas to look at something else.
     revealAiChange(id, { entering = false } = {}) {
         if (!id || !this.canvasRoot) return;
         requestAnimationFrame(() => {
             const element = this.canvasRoot.querySelector(`[data-ink-element-id="${CSS.escape(id)}"]`);
             if (!element) return;
             const busy = this.iframeDoc?.activeElement?.isContentEditable || this.runtime.drag?.active;
-            if (!busy) element.scrollIntoView({ behavior: 'smooth', block: element.offsetHeight > (this.iframeDoc?.defaultView?.innerHeight || 800) * 0.8 ? 'start' : 'center' });
+            if (!busy && !this.viewport.userIsLooking) this.viewport.reveal(element);
             const cls = entering ? 'ink-ai-enter' : 'ink-ai-touched';
             element.classList.remove('ink-ai-enter', 'ink-ai-touched'); void element.offsetWidth; element.classList.add(cls);
             setTimeout(() => element.classList.remove(cls), entering ? 700 : 1700);
@@ -332,6 +333,7 @@ export default class BuilderV2 {
     }
 
     bindEditorState() {
+        this.runtime.events.on('canvas:reveal', ({ id }) => this.viewport.reveal(this.runtime.canvas.instances.get(id)?.element));
         this.runtime.events.on('selection:change', ({ id, ids = id ? [id] : [] }) => {
             this.canvasRoot.querySelectorAll('.ink-is-selected').forEach((element) => element.classList.remove('ink-is-selected'));
             ids.forEach((selectedId) => this.canvasRoot.querySelector(`[data-ink-element-id="${CSS.escape(selectedId)}"]`)?.classList.add('ink-is-selected'));

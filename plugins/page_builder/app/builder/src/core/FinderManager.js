@@ -50,7 +50,7 @@ export default class FinderManager {
             });
         }
         const matches = []; const visit = (node) => { const definition = this.runtime.elements.get(node.type); if (`${layerName(node, definition)} ${definition.title}`.toLowerCase().includes(query)) matches.push({ node, definition }); (node.children || []).forEach(visit); }; this.runtime.document.data.children.forEach(visit);
-        if (matches.length) { const section = group('On this page'); matches.slice(0, 12).forEach(({ node, definition }) => { const button = document.createElement('button'); button.type = 'button'; button.innerHTML = `<span class="material-symbols-rounded">${definition.icon}</span><span><strong>${layerName(node, definition)}</strong><small>${definition.title}</small></span>`; button.addEventListener('click', () => { this.runtime.selection.select(node.id); this.runtime.canvas.instances.get(node.id)?.element.scrollIntoView({ behavior:'smooth', block:'center' }); this.hide(); }); section.appendChild(button); }); }
+        if (matches.length) { const section = group('On this page'); matches.slice(0, 12).forEach(({ node, definition }) => { const button = document.createElement('button'); button.type = 'button'; button.innerHTML = `<span class="material-symbols-rounded">${definition.icon}</span><span><strong>${layerName(node, definition)}</strong><small>${definition.title}</small></span>`; button.addEventListener('click', () => { this.runtime.selection.select(node.id); this.runtime.events.emit('canvas:reveal', { id: node.id }); this.hide(); }); section.appendChild(button); }); }
         if (!this.results.children.length) this.results.innerHTML = '<p class="ink-finder-empty">No matching elements.</p>';
     }
     destroy() { this.dialog?.remove(); }
