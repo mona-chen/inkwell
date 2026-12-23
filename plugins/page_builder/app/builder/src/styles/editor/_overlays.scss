@@ -49,3 +49,16 @@
 .ink-v2-media-dialog header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--ink-editor-border); }
 .ink-v2-media-dialog header button { border: 0; background: transparent; color: var(--ink-editor-muted); font-size: 20px; cursor: pointer; }
 .ink-v2-media-dialog iframe { display: block; width: 100%; height: 62vh; border: 0; }
+
+// Find and replace text (⌘F)
+.ink-text-finder { position: absolute; z-index: 40; top: 12px; right: 12px; display: grid; width: 340px; max-width: calc(100% - 24px); gap: 6px; padding: 8px; border: 1px solid var(--ink-editor-border); border-radius: 10px; background: var(--ink-editor-panel); box-shadow: 0 12px 32px rgba(0, 0, 0, .28); font: 11px/16px var(--ink-editor-font); }
+.ink-text-finder[hidden] { display: none; }
+.ink-text-finder > div { display: flex; gap: 4px; align-items: center; }
+.ink-text-finder input { flex: 1; min-width: 0; height: 28px; padding: 0 8px; border: 1px solid transparent; border-radius: 6px; outline: 0; background: var(--ink-editor-surface); color: var(--ink-editor-text); font: inherit; }
+.ink-text-finder input::-webkit-search-cancel-button { display: none; }
+.ink-text-finder input:focus { border-color: var(--ink-editor-accent); }
+.ink-text-finder output { min-width: 44px; color: var(--ink-editor-muted); text-align: right; white-space: nowrap; }
+.ink-text-finder button { flex: none; min-width: 24px; height: 28px; padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: var(--ink-editor-text); font: inherit; cursor: pointer; }
+.ink-text-finder button:is(:hover, :focus-visible):not(:disabled), .ink-text-finder button[aria-pressed="true"] { outline: 0; background: var(--ink-editor-surface); }
+.ink-text-finder button[aria-pressed="true"] { color: var(--ink-editor-accent-bright); }
+.ink-text-finder button:disabled { opacity: .45; cursor: default; }

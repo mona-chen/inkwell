@@ -1,3 +1,4 @@
+import { masonryRules } from './masonry.js';
 import { isComponentStateKey, stateNameFromKey, elementStateNames } from './states.js';
 import { EASING_CSS_PATTERN } from './easing.js';
 import { normalizeMotionGroup, effectiveMotion } from './motionGroups.js';
@@ -37,6 +38,8 @@ const TEXT_FILLS = {
     aurora: 'linear-gradient(90deg, #22d3ee, #a78bfa 50%, #f472b6)', mono: 'linear-gradient(180deg, #ffffff, #9ca3af)',
 };
 const LAYER_STYLE_MAP = {
+    display: (value) => ({ display: value === 'masonry' ? 'block' : value }),
+    'masonry-columns': () => ({}),
     'shared-name': (value) => { const name = sharedTransitionName(value); return name ? { 'view-transition-name': name } : {}; },
     'clip-shape': (value) => ({ 'clip-path': CLIP_SHAPES[value] || 'none' }),
     'mask-fade': (value) => (MASK_FADES[value] ? { 'mask-image': MASK_FADES[value], '-webkit-mask-image': MASK_FADES[value] } : { 'mask-image': 'none', '-webkit-mask-image': 'none' }),
@@ -224,6 +227,12 @@ export default class StyleEngine {
         return css;
     }
 
+    // A few elements (Shader) lay their children out in an inner part, not on the element itself.
+    layoutHost(node) {
+        const definition = this.registry.get(node.type);
+        return this.partSelector(definition, definition?.styleMap?.display?.part) || '';
+    }
+
     // Layers in a row may shrink, but one-line text and strips made to run past their frame (tickers)
     // must not: squeezed, their words are drawn on top of each other.
     keepWidthRule(node, context) {
@@ -309,6 +318,7 @@ export default class StyleEngine {
         const visit = (node, context = {}) => {
             css += this.nodeRules(node, context);
             css += this.keepWidthRule(node, context);
+            css += masonryRules(this.selector(node.id, this.layoutHost(node)), node.styles, this.responsive.breakpoints, (value) => this.value(value));
             const painted = tokens ? surfaceOf(node, tokens, context.surface) : null;
             if (painted) css += surfaceCss(this.selector(node.id), node, painted, tokens);
             const surface = painted || context.surface;

@@ -33,6 +33,7 @@ function archetypeName(node) {
 function layoutName(node) {
     const base = node.styles?.desktop?.base || {};
     if (base.display === 'grid') return 'Grid';
+    if (base.display === 'masonry') return 'Masonry';
     if (base.display === 'flex') return base['flex-direction'] === 'row' ? 'Row' : 'Stack';
     return '';
 }

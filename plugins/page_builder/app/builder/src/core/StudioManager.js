@@ -3,19 +3,22 @@ import CanvasChromeManager from './CanvasChromeManager.js';
 import PanelManager from './PanelManager.js';
 import { renderIcon } from './icons.js';
 import { editText, setOpacity } from './layerActions.js';
+import { uploadMedia } from './MediaPicker.js';
 
 const pixels = (size) => ({ size, unit: 'px' });
 const gap = (size) => ({ row: size, column: size, unit: 'px', linked: true });
-const cells = (runtime, count) => Array.from({ length: count }, () => {
-    const cell = runtime.create('frame'); Object.assign(cell.styles.desktop.base, { 'flex-grow': 1, 'min-height': pixels(80), 'background-color': '#ececec' }); return cell;
+const cells = (runtime, count, height = () => 80) => Array.from({ length: count }, (_, index) => {
+    const cell = runtime.create('frame'); Object.assign(cell.styles.desktop.base, { 'flex-grow': 1, 'min-height': pixels(height(index)), 'background-color': '#ececec' }); return cell;
 });
 const DRAW_PRESETS = {
     stack: () => ({ label: 'Stack', base: { display: 'flex', 'flex-direction': 'column', gap: gap(16) } }),
     rectangle: () => ({ label: 'Rectangle', base: { 'background-color': '#d9d9d9' } }),
+    rounded: () => ({ label: 'Rounded', base: { 'background-color': '#d9d9d9', 'border-radius': pixels(16) } }),
     oval: () => ({ label: 'Oval', base: { 'background-color': '#d9d9d9', 'border-radius': { top: 50, right: 50, bottom: 50, left: 50, unit: '%', linked: true } } }),
     rows: (runtime) => ({ label: 'Rows', base: { display: 'flex', 'flex-direction': 'column', gap: gap(16) }, children: cells(runtime, 2) }),
     columns: (runtime) => ({ label: 'Columns', base: { display: 'flex', 'flex-direction': 'row', gap: gap(16) }, children: cells(runtime, 2) }),
     grid: (runtime) => ({ label: 'Grid', base: { display: 'grid', 'grid-template-columns': 'repeat(2, minmax(0, 1fr))', gap: gap(16) }, children: cells(runtime, 4) }),
+    masonry: (runtime) => ({ label: 'Masonry', base: { display: 'masonry', 'masonry-columns': 2, gap: gap(16) }, children: cells(runtime, 5, (index) => [120, 72, 88, 136, 72][index]) }),
 };
 
 // Source-owned workspace coordination. Every design action goes through the live runtime;
@@ -160,6 +163,27 @@ export default class StudioManager {
         this.openExplorer('layers'); this.layers.revealNavigatorSelection(); this.layers.render();
         const button = this.layers.container.querySelector(`[data-ink-navigator-id="${CSS.escape(selectedId)}"]`);
         if (button) { button.scrollIntoView({ block: 'nearest' }); this.layers.renameNavigatorNode(node, button); }
+    }
+
+    // Pick a file and place it where the next layer would go.
+    uploadImage() {
+        const url = this.builder.assetUploadHandler || '/builder/upload_asset';
+        uploadMedia(url, 'image/*', (src) => { this.insert('image'); this.runtime.update(this.runtime.selection.selectedId, { settings: { src } }, 'Add image'); });
+    }
+
+    // Preview the next smaller or larger screen.
+    stepDevice(by) {
+        const buttons = ['desktop', 'tablet', 'mobile'], at = buttons.indexOf(this.builder.viewport.device);
+        document.getElementById(`${buttons[(at + by + 3) % 3]}ModeButton`)?.click();
+    }
+
+    // Take a colour from anywhere on screen for the selected layer: its words, or its fill.
+    async sampleColour() {
+        const ids = [...this.runtime.selection.selectedIds]; if (!ids.length || !window.EyeDropper) return;
+        let colour; try { colour = (await new window.EyeDropper().open()).sRGBHex; } catch { return; }
+        this.runtime.history.begin('Sample colour');
+        ids.forEach((id) => { const node = this.runtime.document.get(id); if (node && !node.settings.locked) this.runtime.update(id, { styles: { [this.runtime.responsive.device]: { base: ['heading', 'paragraph', 'link', 'icon'].includes(node.type) ? { color: colour } : { background: '', 'background-color': colour } } } }, 'Sample colour'); });
+        this.runtime.history.commit();
     }
 
     collapseLayers() { this.layers.expandedNodes.clear(); this.layers.persistNavigatorExpansion(); this.layers.render(); }

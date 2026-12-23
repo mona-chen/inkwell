@@ -361,6 +361,22 @@ export default class EditorRuntime {
     copy(id) { const node = this.document.get(id); this.clipboard = node ? structuredClone(node) : null; }
     copyStyles(id) { const node = this.document.get(id); this.styleClipboard = node ? structuredClone(node.styles) : null; }
     pasteStyles(id) { if (this.styleClipboard && this.document.get(id)) this.update(id, { styles: structuredClone(this.styleClipboard) }, 'Paste styles'); }
+    // Only the fill travels: Paste style then recolours a layer and leaves the rest of it alone.
+    copyFill(id) {
+        const base = this.document.get(id)?.styles; if (!base) return;
+        const fill = (from = {}) => Object.fromEntries(['background', 'background-color', 'background-image', 'background-overlay', 'text-fill', 'color'].filter((name) => from[name] !== undefined).map((name) => [name, structuredClone(from[name])]));
+        const own = fill(base.desktop?.base);
+        this.styleClipboard = { desktop: { base: { ...(own.background || own['background-color'] ? { background: '', 'background-color': '' } : {}), ...own } } };
+    }
+    // Back beside the original, not at the end of the page.
+    pasteInPlace() {
+        const original = this.clipboard && this.document.get(this.clipboard.id); if (!original) return this.paste();
+        const regenerate = (node) => ({ ...structuredClone(node), id: crypto.randomUUID(), ...(node.children ? { children: node.children.map(regenerate) } : {}) });
+        const copy = regenerate(this.clipboard), parent = this.document.parentOf(original.id);
+        const place = { parentId: parent?.id || null, index: (parent || this.document.data).children.indexOf(original) + 1 };
+        this.history.execute({ label: 'Paste in place', do: () => this.document.insert(copy, place), undo: () => this.document.remove(copy.id) });
+        this.selection.select(copy.id); return copy;
+    }
     resetStyles(id) { const node = this.document.get(id); if (node) this.update(id, { styles: this.create(node.type).styles }, 'Reset styles'); }
 
     paste(targetId = null) {

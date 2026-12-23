@@ -1472,17 +1472,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _CollaborationManager_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./CollaborationManager.js */ "./src/core/CollaborationManager.js");
 /* harmony import */ var _NavigatorManager_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./NavigatorManager.js */ "./src/core/NavigatorManager.js");
 /* harmony import */ var _FinderManager_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./FinderManager.js */ "./src/core/FinderManager.js");
-/* harmony import */ var _CopilotTools_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./CopilotTools.js */ "./src/core/CopilotTools.js");
-/* harmony import */ var _styleSettings_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./styleSettings.js */ "./src/core/styleSettings.js");
-/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
-/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
-/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
-/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
-/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
-/* harmony import */ var _styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../styles/canvas.scss?asString */ "./src/styles/canvas.scss?asString");
-/* harmony import */ var _styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../styles/canvas-editor.scss?asString */ "./src/styles/canvas-editor.scss?asString");
-/* harmony import */ var _styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../styles/canvas-magic.scss?asString */ "./src/styles/canvas-magic.scss?asString");
-/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
+/* harmony import */ var _TextFinder_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./TextFinder.js */ "./src/core/TextFinder.js");
+/* harmony import */ var _CopilotTools_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./CopilotTools.js */ "./src/core/CopilotTools.js");
+/* harmony import */ var _styleSettings_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./styleSettings.js */ "./src/core/styleSettings.js");
+/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./sectionArchetypes.js */ "./src/core/sectionArchetypes.js");
+/* harmony import */ var _clientConfig_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./clientConfig.js */ "./src/core/clientConfig.js");
+/* harmony import */ var _elementSpec_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./elementSpec.js */ "./src/core/elementSpec.js");
+/* harmony import */ var _editorIcons_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./editorIcons.js */ "./src/core/editorIcons.js");
+/* harmony import */ var _styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../styles/canvas.scss?asString */ "./src/styles/canvas.scss?asString");
+/* harmony import */ var _styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../styles/canvas-editor.scss?asString */ "./src/styles/canvas-editor.scss?asString");
+/* harmony import */ var _styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../styles/canvas-magic.scss?asString */ "./src/styles/canvas-magic.scss?asString");
+/* harmony import */ var _components_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./components.js */ "./src/core/components.js");
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -1506,6 +1507,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 
 
 
@@ -1569,7 +1571,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       }));
       var _visit = function visit(node) {
         var _node$settings, _node$settings2, _node$children, _node$settings3, _node$styles;
-        var lift = _this.runtime.elements.has(node.type) ? (0,_styleSettings_js__WEBPACK_IMPORTED_MODULE_10__.liftStyleSettings)(_this.runtime.elements.get(node.type), node.settings, node.styles) : null;
+        var lift = _this.runtime.elements.has(node.type) ? (0,_styleSettings_js__WEBPACK_IMPORTED_MODULE_11__.liftStyleSettings)(_this.runtime.elements.get(node.type), node.settings, node.styles) : null;
         if (lift !== null && lift !== void 0 && lift.lifted.length) {
           node.settings = lift.settings;
           node.styles = lift.styles;
@@ -1608,14 +1610,14 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "syncSiteComponents",
     value: function syncSiteComponents() {
-      var unshared = (0,_components_js__WEBPACK_IMPORTED_MODULE_19__.syncWithSite)(this.runtime.document.data, (0,_components_js__WEBPACK_IMPORTED_MODULE_19__.siteComponentsFromHost)());
+      var unshared = (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.syncWithSite)(this.runtime.document.data, (0,_components_js__WEBPACK_IMPORTED_MODULE_20__.siteComponentsFromHost)());
       this.runtime.document.reindex();
       return unshared;
     }
   }, {
     key: "migrateInstalledDesignCss",
     value: function migrateInstalledDesignCss() {
-      var _extractInstalledDesi = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.extractInstalledDesignCss)(this.customCode.getCss()),
+      var _extractInstalledDesi = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_12__.extractInstalledDesignCss)(this.customCode.getCss()),
         css = _extractInstalledDesi.css,
         tokens = _extractInstalledDesi.tokens;
       if (!tokens) return;
@@ -1682,12 +1684,13 @@ var BuilderV2 = /*#__PURE__*/function () {
               };
               this.finder = new _FinderManager_js__WEBPACK_IMPORTED_MODULE_8__["default"](this.runtime).mount();
               this.studio = new _StudioManager_js__WEBPACK_IMPORTED_MODULE_5__["default"](this).mount();
+              this.textFinder = new _TextFinder_js__WEBPACK_IMPORTED_MODULE_9__["default"](this).mount();
               this.runtime.events.on('components:error', function (_ref) {
                 var message = _ref.message;
                 return _this2.studio.showSaveError(new Error("Component not shared with the site: ".concat(message)));
               });
               if (this.options.collaboration) this.collaboration = new _CollaborationManager_js__WEBPACK_IMPORTED_MODULE_6__["default"](this, this.options.collaboration).mount();
-              this.copilotTools = (0,_CopilotTools_js__WEBPACK_IMPORTED_MODULE_9__.createCopilotTools)(this.runtime, this);
+              this.copilotTools = (0,_CopilotTools_js__WEBPACK_IMPORTED_MODULE_10__.createCopilotTools)(this.runtime, this);
               this.convertForms = _convertForms_js__WEBPACK_IMPORTED_MODULE_1__.convertForms;
               this.formProblems = function () {
                 return (0,_convertForms_js__WEBPACK_IMPORTED_MODULE_1__.formProblems)(_this2.runtime.document.data.children);
@@ -1729,7 +1732,7 @@ var BuilderV2 = /*#__PURE__*/function () {
               });
               document.addEventListener('keydown', this.onKeyDown);
               callback === null || callback === void 0 || callback();
-            case 42:
+            case 43:
             case "end":
               return _context.stop();
           }
@@ -1751,9 +1754,9 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.mainContainer.appendChild(this.iframe);
       this.iframeDoc = this.iframe.contentDocument;
       this.iframeDoc.open();
-      this.iframeDoc.write("<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded\"><style id=\"ink-canvas-base\">".concat(CANVAS_BASE_CSS, "</style><style id=\"ink-site-styles\">").concat(this.options.siteStylesCss || '', "</style><style id=\"ink-canvas-styles\">").concat(_styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_16__, "</style><style id=\"ink-magic-canvas-styles\">").concat(_styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_18__, "</style><style id=\"ink-editor-canvas-styles\">").concat(EDITOR_CANVAS_CSS).concat(_styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_17__, "</style></head><body><main class=\"ink-canvas-root\" data-ink-canvas-root></main></body></html>"));
+      this.iframeDoc.write("<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded\"><style id=\"ink-canvas-base\">".concat(CANVAS_BASE_CSS, "</style><style id=\"ink-site-styles\">").concat(this.options.siteStylesCss || '', "</style><style id=\"ink-canvas-styles\">").concat(_styles_canvas_scss_asString__WEBPACK_IMPORTED_MODULE_17__, "</style><style id=\"ink-magic-canvas-styles\">").concat(_styles_canvas_magic_scss_asString__WEBPACK_IMPORTED_MODULE_19__, "</style><style id=\"ink-editor-canvas-styles\">").concat(EDITOR_CANVAS_CSS).concat(_styles_canvas_editor_scss_asString__WEBPACK_IMPORTED_MODULE_18__, "</style></head><body><main class=\"ink-canvas-root\" data-ink-canvas-root></main></body></html>"));
       this.iframeDoc.close();
-      this.canvasIconObserver = (0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_15__.installLucideIcons)(this.iframeDoc, {
+      this.canvasIconObserver = (0,_editorIcons_js__WEBPACK_IMPORTED_MODULE_16__.installLucideIcons)(this.iframeDoc, {
         filter: function filter(icon) {
           return Boolean(icon.closest('.ink-editor-toolbar, .ink-editor-context-menu, .ink-editor-empty, .ink-empty-action, .ink-empty-back, .ink-lightbox'));
         }
@@ -1941,7 +1944,13 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "onKeyDown",
     value: function onKeyDown(event) {
-      var _event$target, _event$target2, _event$target2$closes, _event$target3, _event$target$closest, _event$target4;
+      var _event$target,
+        _event$target2,
+        _event$target2$closes,
+        _this6 = this,
+        _event$target3,
+        _event$target$closest,
+        _event$target4;
       if (event.defaultPrevented) return;
       var key = (0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.keyOf)(event);
       var editable = ((_event$target = event.target) === null || _event$target === void 0 ? void 0 : _event$target.isContentEditable) || ((_event$target2 = event.target) === null || _event$target2 === void 0 || (_event$target2$closes = _event$target2.closest) === null || _event$target2$closes === void 0 ? void 0 : _event$target2$closes.call(_event$target2, 'input,textarea,select,[role="textbox"],.CodeMirror'));
@@ -1955,7 +1964,13 @@ var BuilderV2 = /*#__PURE__*/function () {
       var command = (0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.matchCommand)(this.commands, key);
       if (this.mode !== 'design') {
         // Escape leaves the preview, as it does everywhere else.
-        var run = key === 'escape' ? function () {
+        var step = {
+          'mod+.': 1,
+          'mod+,': -1
+        }[key];
+        var run = step ? function () {
+          return _this6.studio.stepDevice(step);
+        } : key === 'escape' ? function () {
           var _window$toggleDesignM, _window;
           return (_window$toggleDesignM = (_window = window).toggleDesignMode) === null || _window$toggleDesignM === void 0 ? void 0 : _window$toggleDesignM.call(_window);
         } : command !== null && command !== void 0 && command.anywhere ? command.run : null;
@@ -1987,7 +2002,7 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "initHotkeys",
     value: function initHotkeys() {
-      var _this6 = this;
+      var _this7 = this;
       this.hotkeys = document.createElement('div');
       this.hotkeys.className = 'ink-hotkeys';
       this.hotkeys.hidden = true;
@@ -1998,7 +2013,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       };
       var gestures = [[['Double-click'], 'Edit text'], [['⇧ click'], 'Select several'], [['⌥ drag'], 'Duplicate while moving'], [['Space drag'], 'Pan the canvas'], [["".concat((0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.displayKey)('mod+scroll').replace('SCROLL', ' scroll'))], 'Zoom'], [['Arrows'], 'Move 1 px, or reorder in a stack'], [['⇧ arrows'], 'Move 10 px'], [['1 – 9, 0'], 'Opacity 10 – 90%, 100%']];
       var groups = _editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.GROUPS.map(function (group) {
-        return "<section><h3>".concat(group, "</h3><dl>").concat(_this6.commands.filter(function (command) {
+        return "<section><h3>".concat(group, "</h3><dl>").concat(_this7.commands.filter(function (command) {
           return command.group === group && command.keys.length;
         }).map(function (command) {
           return row([(0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.displayKey)(command.keys[0])], command.name || (0,_editorCommands_js__WEBPACK_IMPORTED_MODULE_0__.labelOf)(command));
@@ -2011,10 +2026,10 @@ var BuilderV2 = /*#__PURE__*/function () {
         return row(keys, label);
       }).join(''), "</dl></section>").concat(groups, "</div></div></div>");
       this.hotkeys.addEventListener('pointerdown', function (event) {
-        if (event.target === _this6.hotkeys) _this6.hotkeys.hidden = true;
+        if (event.target === _this7.hotkeys) _this7.hotkeys.hidden = true;
       });
       this.hotkeys.querySelector('[data-close]').addEventListener('click', function () {
-        _this6.hotkeys.hidden = true;
+        _this7.hotkeys.hidden = true;
       });
       document.body.appendChild(this.hotkeys);
     }
@@ -2031,7 +2046,7 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "clear",
     value: function clear() {
-      var _this7 = this;
+      var _this8 = this;
       var before = this.runtime.serialize();
       var empty = {
         version: 2,
@@ -2042,10 +2057,10 @@ var BuilderV2 = /*#__PURE__*/function () {
       this.runtime.history.execute({
         label: 'Clear page',
         "do": function _do() {
-          return _this7.runtime.document.replace(empty);
+          return _this8.runtime.document.replace(empty);
         },
         undo: function undo() {
-          return _this7.runtime.document.replace(before);
+          return _this8.runtime.document.replace(before);
         }
       });
       this.runtime.selection.clear();
@@ -2154,12 +2169,12 @@ var BuilderV2 = /*#__PURE__*/function () {
         content = _ref13.content,
         media = _ref13.media,
         sticky = _ref13.sticky;
-      var definition = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_12__.archetype)(name);
+      var definition = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_13__.archetype)(name);
       if (!definition) throw new TypeError("Unknown section \"".concat(name, "\"."));
-      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_13__.isArchetypeHidden)(name)) throw new TypeError("Section \"".concat(name, "\" is not available on this site."));
+      if ((0,_clientConfig_js__WEBPACK_IMPORTED_MODULE_14__.isArchetypeHidden)(name)) throw new TypeError("Section \"".concat(name, "\" is not available on this site."));
       var runtime = this.runtime;
-      var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.tokensFromPageSettings)(runtime.document.data.settings);
-      var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_12__.buildSection)(name, {
+      var tokens = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_12__.tokensFromPageSettings)(runtime.document.data.settings);
+      var built = (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_13__.buildSection)(name, {
         variant: variant,
         content: content || {},
         media: media,
@@ -2174,7 +2189,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       // drop re-targets, so a drop never silently disappears.
       var probe = runtime.create('section', {});
       while (parent && !runtime.elements.accepts(parent, probe)) parent = runtime.document.parentOf(parent.id);
-      var node = (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_14__.materializeSpec)(runtime, built.spec, parent);
+      var node = (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_15__.materializeSpec)(runtime, built.spec, parent);
       var insertion = {
         parentId: ((_parent = parent) === null || _parent === void 0 ? void 0 : _parent.id) || null,
         index: index == null ? parent ? ((_parent$children = parent.children) === null || _parent$children === void 0 ? void 0 : _parent$children.length) || 0 : runtime.document.data.children.length : index
@@ -2182,7 +2197,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       // The design system rides in page settings (compiled by StyleEngine), in the same undoable
       // step, so a section dropped into an empty page cannot render unstyled and undo removes both.
       var settingsBefore = structuredClone(runtime.document.data.settings);
-      var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_11__.designSystemPatch)(settingsBefore, tokens);
+      var patch = (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_12__.designSystemPatch)(settingsBefore, tokens);
       runtime.history.execute({
         label: "Add ".concat(definition.label, " section"),
         "do": function _do() {
@@ -2205,8 +2220,8 @@ var BuilderV2 = /*#__PURE__*/function () {
         archetype: name,
         variant: built.variant,
         role: built.role,
-        nodes: (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_14__.specNodeCount)(built.spec),
-        sectionClass: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_12__.sectionClass)(name)
+        nodes: (0,_elementSpec_js__WEBPACK_IMPORTED_MODULE_15__.specNodeCount)(built.spec),
+        sectionClass: (0,_sectionArchetypes_js__WEBPACK_IMPORTED_MODULE_13__.sectionClass)(name)
       };
     }
   }, {
@@ -2217,14 +2232,14 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "cloneSitePartInstance",
     value: function cloneSitePartInstance(part) {
-      var _this8 = this,
+      var _this9 = this,
         _reference$settings,
         _part$settings;
       var reference = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var instanceId = reference.id || crypto.randomUUID();
       var _cloneNode = function cloneNode(source) {
         var root = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
-        var node = _this8.cloneData(source);
+        var node = _this9.cloneData(source);
         var sourceId = source._sitePartSourceId || source.id || crypto.randomUUID();
         node.id = root ? instanceId : crypto.randomUUID();
         node._sitePartSourceId = sourceId;
@@ -2244,9 +2259,9 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "canonicalSitePart",
     value: function canonicalSitePart(instance) {
-      var _this9 = this;
+      var _this10 = this;
       var _canonicalize = function canonicalize(source) {
-        var node = _this9.cloneData(source);
+        var node = _this10.cloneData(source);
         node.id = source._sitePartSourceId || source.id || crypto.randomUUID();
         delete node._sitePartSourceId;
         delete node._sitePartInstanceId;
@@ -2258,15 +2273,15 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "hydrateSiteParts",
     value: function hydrateSiteParts(store) {
-      var _this10 = this;
+      var _this11 = this;
       var result = this.cloneData(store);
       var _hydrate = function hydrate(source) {
         var node = source;
         if ((source === null || source === void 0 ? void 0 : source.type) === 'site-part') {
-          var _source$settings, _this10$siteParts;
+          var _source$settings, _this11$siteParts;
           var key = (_source$settings = source.settings) === null || _source$settings === void 0 ? void 0 : _source$settings.partKey;
-          var part = key && ((_this10$siteParts = _this10.siteParts) === null || _this10$siteParts === void 0 ? void 0 : _this10$siteParts[key]);
-          if (part) return _this10.cloneSitePartInstance(part, source);
+          var part = key && ((_this11$siteParts = _this11.siteParts) === null || _this11$siteParts === void 0 ? void 0 : _this11$siteParts[key]);
+          if (part) return _this11.cloneSitePartInstance(part, source);
         }
         node.children = (node.children || []).map(_hydrate);
         return node;
@@ -2277,7 +2292,7 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "bindSitePartSync",
     value: function bindSitePartSync() {
-      var _this11 = this;
+      var _this12 = this;
       this.pendingSitePartSync = new Map();
       var contextFor = function contextFor() {
         var _root$settings, _instanceRoot, _candidate$settings;
@@ -2285,9 +2300,9 @@ var BuilderV2 = /*#__PURE__*/function () {
           id = _ref14.id,
           node = _ref14.node,
           parentId = _ref14.parentId;
-        var candidate = id && _this11.runtime.document.get(id) || parentId && _this11.runtime.document.get(parentId) || node;
+        var candidate = id && _this12.runtime.document.get(id) || parentId && _this12.runtime.document.get(parentId) || node;
         if (!candidate) return null;
-        var path = candidate.id && _this11.runtime.document.get(candidate.id) ? _this11.runtime.document.pathTo(candidate.id) : [];
+        var path = candidate.id && _this12.runtime.document.get(candidate.id) ? _this12.runtime.document.pathTo(candidate.id) : [];
         var root = _toConsumableArray(path).reverse().find(function (item) {
           return item.type === 'site-part';
         });
@@ -2311,7 +2326,7 @@ var BuilderV2 = /*#__PURE__*/function () {
             }
             return null;
           };
-          instanceRoot = _find2(_this11.runtime.document.data.children || []);
+          instanceRoot = _find2(_this12.runtime.document.data.children || []);
         }
         var key = (root === null || root === void 0 || (_root$settings = root.settings) === null || _root$settings === void 0 ? void 0 : _root$settings.partKey) || ((_instanceRoot = instanceRoot) === null || _instanceRoot === void 0 || (_instanceRoot = _instanceRoot.settings) === null || _instanceRoot === void 0 ? void 0 : _instanceRoot.partKey) || ((_candidate$settings = candidate.settings) === null || _candidate$settings === void 0 ? void 0 : _candidate$settings.partKey);
         return key && instanceId ? {
@@ -2322,29 +2337,29 @@ var BuilderV2 = /*#__PURE__*/function () {
       var queue = function queue(payload) {
         var context = contextFor(payload);
         if (!context) return;
-        _this11.pendingSitePartSync.set(context.key, context.instanceId);
-        if (_this11.sitePartSyncQueued) return;
-        _this11.sitePartSyncQueued = true;
+        _this12.pendingSitePartSync.set(context.key, context.instanceId);
+        if (_this12.sitePartSyncQueued) return;
+        _this12.sitePartSyncQueued = true;
         queueMicrotask(function () {
-          _this11.sitePartSyncQueued = false;
-          var pending = _toConsumableArray(_this11.pendingSitePartSync.entries());
-          _this11.pendingSitePartSync.clear();
+          _this12.sitePartSyncQueued = false;
+          var pending = _toConsumableArray(_this12.pendingSitePartSync.entries());
+          _this12.pendingSitePartSync.clear();
           pending.forEach(function (_ref15) {
             var _ref16 = _slicedToArray(_ref15, 2),
               key = _ref16[0],
               instanceId = _ref16[1];
-            return _this11.syncSitePartInstances(key, instanceId);
+            return _this12.syncSitePartInstances(key, instanceId);
           });
         });
       };
       ['document:update', 'document:insert', 'document:remove', 'document:move'].forEach(function (event) {
-        return _this11.runtime.events.on(event, queue);
+        return _this12.runtime.events.on(event, queue);
       });
     }
   }, {
     key: "syncSitePartInstances",
     value: function syncSitePartInstances(key, sourceInstanceId) {
-      var _this12 = this;
+      var _this13 = this;
       var roots = [];
       var _collect = function collect(nodes) {
         return nodes.forEach(function (node) {
@@ -2373,7 +2388,7 @@ var BuilderV2 = /*#__PURE__*/function () {
         return nodes.forEach(function (node, index) {
           var _node$settings5;
           if (node.type === 'site-part' && ((_node$settings5 = node.settings) === null || _node$settings5 === void 0 ? void 0 : _node$settings5.partKey) === key && node.id !== source.id) {
-            nodes[index] = _this12.cloneSitePartInstance(canonical, {
+            nodes[index] = _this13.cloneSitePartInstance(canonical, {
               id: node.id,
               settings: node.settings
             });
@@ -2389,13 +2404,13 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "getSiteParts",
     value: function getSiteParts() {
-      var _this13 = this,
+      var _this14 = this,
         _this$runtime6;
       var parts = {};
       var _visit2 = function visit(node) {
         var _node$settings6;
         if (node.type === 'site-part' && (_node$settings6 = node.settings) !== null && _node$settings6 !== void 0 && _node$settings6.partKey && !parts[node.settings.partKey]) {
-          parts[node.settings.partKey] = _this13.cloneData(_this13.siteParts[node.settings.partKey] || _this13.canonicalSitePart(node));
+          parts[node.settings.partKey] = _this14.cloneData(_this14.siteParts[node.settings.partKey] || _this14.canonicalSitePart(node));
         }
         (node.children || []).forEach(_visit2);
       };
@@ -2427,7 +2442,7 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "exportClone",
     value: function exportClone() {
-      var _this14 = this,
+      var _this15 = this,
         _clone$querySelector,
         _clone$querySelector2,
         _clone$querySelector3;
@@ -2439,7 +2454,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       // Dynamic content elements serialize as their server token (e.g. {{ blocks }}) so the
       // published page renders live data. The canvas keeps the labelled placeholder.
       clone.querySelectorAll('[data-ink-dynamic]').forEach(function (element) {
-        element.replaceWith(_this14.iframeDoc.createTextNode(element.getAttribute('data-ink-dynamic') || ''));
+        element.replaceWith(_this15.iframeDoc.createTextNode(element.getAttribute('data-ink-dynamic') || ''));
       });
       this.customCode.injectIntoClone(clone);
       (_clone$querySelector = clone.querySelector('#ink-editor-canvas-styles')) === null || _clone$querySelector === void 0 || _clone$querySelector.remove();
@@ -2517,7 +2532,7 @@ var BuilderV2 = /*#__PURE__*/function () {
   }, {
     key: "destroy",
     value: function destroy() {
-      var _this15 = this,
+      var _this16 = this,
         _this$collaboration,
         _this$breakpoints,
         _this$studio,
@@ -2525,13 +2540,14 @@ var BuilderV2 = /*#__PURE__*/function () {
         _this$iframeDoc,
         _this$canvasIconObser,
         _this$finder,
+        _this$textFinder,
         _this$navigator,
         _this$runtime7,
         _this$runtime8,
         _this$runtime9,
         _this$runtime10;
       [document, this.iframeDoc].forEach(function (owner) {
-        return owner === null || owner === void 0 ? void 0 : owner.removeEventListener('keydown', _this15.noteGesture, true);
+        return owner === null || owner === void 0 ? void 0 : owner.removeEventListener('keydown', _this16.noteGesture, true);
       });
       (_this$collaboration = this.collaboration) === null || _this$collaboration === void 0 || _this$collaboration.destroy();
       (_this$breakpoints = this.breakpoints) === null || _this$breakpoints === void 0 || _this$breakpoints.destroy();
@@ -2541,6 +2557,7 @@ var BuilderV2 = /*#__PURE__*/function () {
       (_this$iframeDoc = this.iframeDoc) === null || _this$iframeDoc === void 0 || _this$iframeDoc.removeEventListener('keydown', this.onKeyDown);
       (_this$canvasIconObser = this.canvasIconObserver) === null || _this$canvasIconObser === void 0 || _this$canvasIconObser.disconnect();
       (_this$finder = this.finder) === null || _this$finder === void 0 || _this$finder.destroy();
+      (_this$textFinder = this.textFinder) === null || _this$textFinder === void 0 || _this$textFinder.destroy();
       (_this$navigator = this.navigator) === null || _this$navigator === void 0 || _this$navigator.destroy();
       (_this$runtime7 = this.runtime) === null || _this$runtime7 === void 0 || (_this$runtime7 = _this$runtime7.contextMenu) === null || _this$runtime7 === void 0 || _this$runtime7.destroy();
       (_this$runtime8 = this.runtime) === null || _this$runtime8 === void 0 || _this$runtime8.canvas.destroy();
@@ -6322,7 +6339,7 @@ function createCopilotTools(runtime, builder) {
       },
       styleContract: {
         shape: 'styles is { desktop|tablet|mobile: { base|hover|focus|active|"state:<name>": { controlName: value } } }. A flat { base: {...} } is accepted and normalized.',
-        layout: 'A Frame with no display stacks its children vertically. display: "flex" with no flex-direction is a ROW, as in CSS: navigation bars, button groups, logo rows and side-by-side splits. Set flex-direction: "column" on tablet/mobile where a row should stack. Use display: "grid" with grid-template-columns for card grids and bento layouts.',
+        layout: 'Layers of different heights that should pack together (photos, quotes, notes) use display: "masonry" with "masonry-columns": 3 and a gap; phones get one column by themselves. A Frame with no display stacks its children vertically. display: "flex" with no flex-direction is a ROW, as in CSS: navigation bars, button groups, logo rows and side-by-side splits. Set flex-direction: "column" on tablet/mobile where a row should stack. Use display: "grid" with grid-template-columns for card grids and bento layouts.',
         valueShapes: {
           size: '{ size: 7, unit: "px" } — width, height, min/max width and height, font-size, border-radius, border-width, icon-size',
           box: '{ top, right, bottom, left, unit } — padding, margin, inset',
@@ -11749,6 +11766,63 @@ var EditorRuntime = /*#__PURE__*/function () {
         styles: structuredClone(this.styleClipboard)
       }, 'Paste styles');
     }
+    // Only the fill travels: Paste style then recolours a layer and leaves the rest of it alone.
+  }, {
+    key: "copyFill",
+    value: function copyFill(id) {
+      var _this$document$get, _base$desktop;
+      var base = (_this$document$get = this.document.get(id)) === null || _this$document$get === void 0 ? void 0 : _this$document$get.styles;
+      if (!base) return;
+      var fill = function fill() {
+        var from = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+        return Object.fromEntries(['background', 'background-color', 'background-image', 'background-overlay', 'text-fill', 'color'].filter(function (name) {
+          return from[name] !== undefined;
+        }).map(function (name) {
+          return [name, structuredClone(from[name])];
+        }));
+      };
+      var own = fill((_base$desktop = base.desktop) === null || _base$desktop === void 0 ? void 0 : _base$desktop.base);
+      this.styleClipboard = {
+        desktop: {
+          base: _objectSpread(_objectSpread({}, own.background || own['background-color'] ? {
+            background: '',
+            'background-color': ''
+          } : {}), own)
+        }
+      };
+    }
+    // Back beside the original, not at the end of the page.
+  }, {
+    key: "pasteInPlace",
+    value: function pasteInPlace() {
+      var _this15 = this;
+      var original = this.clipboard && this.document.get(this.clipboard.id);
+      if (!original) return this.paste();
+      var _regenerate2 = function regenerate(node) {
+        return _objectSpread(_objectSpread({}, structuredClone(node)), {}, {
+          id: crypto.randomUUID()
+        }, node.children ? {
+          children: node.children.map(_regenerate2)
+        } : {});
+      };
+      var copy = _regenerate2(this.clipboard),
+        parent = this.document.parentOf(original.id);
+      var place = {
+        parentId: (parent === null || parent === void 0 ? void 0 : parent.id) || null,
+        index: (parent || this.document.data).children.indexOf(original) + 1
+      };
+      this.history.execute({
+        label: 'Paste in place',
+        "do": function _do() {
+          return _this15.document.insert(copy, place);
+        },
+        undo: function undo() {
+          return _this15.document.remove(copy.id);
+        }
+      });
+      this.selection.select(copy.id);
+      return copy;
+    }
   }, {
     key: "resetStyles",
     value: function resetStyles(id) {
@@ -11760,17 +11834,17 @@ var EditorRuntime = /*#__PURE__*/function () {
   }, {
     key: "paste",
     value: function paste() {
-      var _this15 = this;
+      var _this16 = this;
       var targetId = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
       if (!this.clipboard) return null;
-      var _regenerate2 = function regenerate(node) {
+      var _regenerate3 = function regenerate(node) {
         return _objectSpread(_objectSpread({}, structuredClone(node)), {}, {
           id: crypto.randomUUID()
         }, node.children ? {
-          children: node.children.map(_regenerate2)
+          children: node.children.map(_regenerate3)
         } : {});
       };
-      var copy = _regenerate2(this.clipboard);
+      var copy = _regenerate3(this.clipboard);
       var target = targetId ? this.document.get(targetId) : null;
       var insertion = target && this.elements.accepts(target, copy) ? {
         parentId: target.id
@@ -11778,10 +11852,10 @@ var EditorRuntime = /*#__PURE__*/function () {
       this.history.execute({
         label: 'Paste element',
         "do": function _do() {
-          return _this15.document.insert(copy, insertion);
+          return _this16.document.insert(copy, insertion);
         },
         undo: function undo() {
-          return _this15.document.remove(copy.id);
+          return _this16.document.remove(copy.id);
         }
       });
       this.selection.select(copy.id);
@@ -11793,22 +11867,22 @@ var EditorRuntime = /*#__PURE__*/function () {
   }, {
     key: "snapshotStep",
     value: function snapshotStep(label, mutate) {
-      var _this16 = this;
+      var _this17 = this;
       var before = this.serialize();
       var after = null;
       this.history.execute({
         label: label,
         "do": function _do() {
           if (after) {
-            _this16.document.replace(after);
+            _this17.document.replace(after);
             return;
           }
           mutate();
-          after = _this16.serialize();
-          _this16.document.replace(after);
+          after = _this17.serialize();
+          _this17.document.replace(after);
         },
         undo: function undo() {
-          return _this16.document.replace(before);
+          return _this17.document.replace(before);
         }
       });
     }
@@ -11894,7 +11968,7 @@ var EditorRuntime = /*#__PURE__*/function () {
   }, {
     key: "createComponent",
     value: function createComponent() {
-      var _this17 = this;
+      var _this18 = this;
       var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.selection.selectedId;
       var name = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
       var node = this.document.get(id);
@@ -11902,19 +11976,19 @@ var EditorRuntime = /*#__PURE__*/function () {
       var componentId = "cmp_".concat(Math.random().toString(36).slice(2, 10));
       var label = name || (0,_layerNames_js__WEBPACK_IMPORTED_MODULE_22__.layerName)(node, this.elements.get(node.type));
       this.snapshotStep("Create component \u201C".concat(label, "\u201D"), function () {
-        var live = _this17.document.get(id);
+        var live = _this18.document.get(id);
         var keyedRoot = (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.keyed)(live);
         var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.designFrom)(keyedRoot);
         design.settings = _objectSpread(_objectSpread({}, design.settings), {}, {
           label: label
         });
         delete design.settings.componentId;
-        var components = _objectSpread(_objectSpread({}, _this17.document.data.settings.components || {}), {}, _defineProperty({}, componentId, {
+        var components = _objectSpread(_objectSpread({}, _this18.document.data.settings.components || {}), {}, _defineProperty({}, componentId, {
           id: componentId,
           name: label,
           tree: design
         }));
-        _this17.document.data.settings = _objectSpread(_objectSpread({}, _this17.document.data.settings), {}, {
+        _this18.document.data.settings = _objectSpread(_objectSpread({}, _this18.document.data.settings), {}, {
           components: components
         });
         Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.instantiate)(design, componentId, keyedRoot));
@@ -11926,7 +12000,7 @@ var EditorRuntime = /*#__PURE__*/function () {
     key: "insertComponent",
     value: function insertComponent(componentId) {
       var _this$document$data$s3,
-        _this18 = this;
+        _this19 = this;
       var target = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var entry = (_this$document$data$s3 = this.document.data.settings.components) === null || _this$document$data$s3 === void 0 ? void 0 : _this$document$data$s3[componentId];
       if (!entry) return null;
@@ -11938,10 +12012,10 @@ var EditorRuntime = /*#__PURE__*/function () {
       this.history.execute({
         label: "Add ".concat(entry.name),
         "do": function _do() {
-          return _this18.document.insert(node, target);
+          return _this19.document.insert(node, target);
         },
         undo: function undo() {
-          return _this18.document.remove(node.id);
+          return _this19.document.remove(node.id);
         }
       });
       this.selection.select(node.id);
@@ -11953,7 +12027,7 @@ var EditorRuntime = /*#__PURE__*/function () {
     key: "pushComponent",
     value: function pushComponent() {
       var _this$document$data$s4,
-        _this19 = this;
+        _this20 = this;
       var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.selection.selectedId;
       var root = this.componentOf(id);
       if (!root) return false;
@@ -11962,19 +12036,19 @@ var EditorRuntime = /*#__PURE__*/function () {
       if (!entry) return false;
       this.snapshotStep("Update all \u201C".concat(entry.name, "\u201D"), function () {
         var _entry$tree;
-        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.designFrom)((0,_components_js__WEBPACK_IMPORTED_MODULE_23__.keyed)(_this19.document.get(root.id)));
+        var design = (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.designFrom)((0,_components_js__WEBPACK_IMPORTED_MODULE_23__.keyed)(_this20.document.get(root.id)));
         delete design.settings.componentId;
         // Which variant this copy shows is its own choice, not the design's: new copies keep
         // starting on the design's variant (its first, unless one was set before).
         var names = Array.isArray(design.settings.stateNames) ? design.settings.stateNames : [];
         var start = (_entry$tree = entry.tree) === null || _entry$tree === void 0 || (_entry$tree = _entry$tree.settings) === null || _entry$tree === void 0 ? void 0 : _entry$tree.state;
         if (names.length) design.settings.state = names.includes(start) ? start : names[0];else delete design.settings.state;
-        _this19.document.data.settings = _objectSpread(_objectSpread({}, _this19.document.data.settings), {}, {
-          components: _objectSpread(_objectSpread({}, _this19.document.data.settings.components), {}, _defineProperty({}, componentId, _objectSpread(_objectSpread({}, entry), {}, {
+        _this20.document.data.settings = _objectSpread(_objectSpread({}, _this20.document.data.settings), {}, {
+          components: _objectSpread(_objectSpread({}, _this20.document.data.settings.components), {}, _defineProperty({}, componentId, _objectSpread(_objectSpread({}, entry), {}, {
             tree: design
           })))
         });
-        (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.instancesOf)(_this19.document, componentId).forEach(function (copy) {
+        (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.instancesOf)(_this20.document, componentId).forEach(function (copy) {
           return Object.assign(copy, (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.instantiate)(design, componentId, copy));
         });
       });
@@ -11987,13 +12061,13 @@ var EditorRuntime = /*#__PURE__*/function () {
     key: "resetComponent",
     value: function resetComponent() {
       var _this$document$data$s5,
-        _this20 = this;
+        _this21 = this;
       var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.selection.selectedId;
       var root = this.componentOf(id);
       var entry = root && ((_this$document$data$s5 = this.document.data.settings.components) === null || _this$document$data$s5 === void 0 ? void 0 : _this$document$data$s5[root.settings.componentId]);
       if (!entry) return false;
       this.snapshotStep("Reset \u201C".concat(entry.name, "\u201D"), function () {
-        var live = _this20.document.get(root.id);
+        var live = _this21.document.get(root.id);
         Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.instantiate)(entry.tree, entry.id, live));
       });
       return true;
@@ -12001,12 +12075,12 @@ var EditorRuntime = /*#__PURE__*/function () {
   }, {
     key: "detachComponent",
     value: function detachComponent() {
-      var _this21 = this;
+      var _this22 = this;
       var id = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.selection.selectedId;
       var root = this.componentOf(id);
       if (!root) return false;
       this.snapshotStep('Detach from component', function () {
-        var live = _this21.document.get(root.id);
+        var live = _this22.document.get(root.id);
         Object.assign(live, (0,_components_js__WEBPACK_IMPORTED_MODULE_23__.detached)(live));
       });
       return true;
@@ -12042,50 +12116,18 @@ var EditorRuntime = /*#__PURE__*/function () {
   }, {
     key: "insertSection",
     value: function insertSection() {
-      var _this22 = this;
+      var _this23 = this;
       var structure = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '50,50';
       var section = this.create('section');
       this.history.execute({
         label: 'Add section',
         "do": function _do() {
-          return _this22.document.insert(section, {});
+          return _this23.document.insert(section, {});
         },
         undo: function undo() {
-          return _this22.document.remove(section.id);
+          return _this23.document.remove(section.id);
         }
       });
-      var columns = this.create('columns', {
-        settings: {
-          structure: structure
-        },
-        children: String(structure).split(',').map(function () {
-          return _this22.create('column');
-        })
-      });
-      this.history.execute({
-        label: 'Add columns',
-        "do": function _do() {
-          return _this22.document.insert(columns, {
-            parentId: section.id
-          });
-        },
-        undo: function undo() {
-          return _this22.document.remove(columns.id);
-        }
-      });
-      this.selection.select(section.id);
-      return section;
-    }
-
-    // Insert a column structure into an existing container (empty-container "Add structure").
-  }, {
-    key: "insertStructureAt",
-    value: function insertStructureAt(parentId) {
-      var _this23 = this;
-      var structure = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '50,50';
-      if (!parentId) return this.insertSection(structure);
-      var parent = this.document.get(parentId);
-      if (!parent) return null;
       var columns = this.create('columns', {
         settings: {
           structure: structure
@@ -12097,14 +12139,46 @@ var EditorRuntime = /*#__PURE__*/function () {
       this.history.execute({
         label: 'Add columns',
         "do": function _do() {
-          var _parent$children;
           return _this23.document.insert(columns, {
+            parentId: section.id
+          });
+        },
+        undo: function undo() {
+          return _this23.document.remove(columns.id);
+        }
+      });
+      this.selection.select(section.id);
+      return section;
+    }
+
+    // Insert a column structure into an existing container (empty-container "Add structure").
+  }, {
+    key: "insertStructureAt",
+    value: function insertStructureAt(parentId) {
+      var _this24 = this;
+      var structure = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '50,50';
+      if (!parentId) return this.insertSection(structure);
+      var parent = this.document.get(parentId);
+      if (!parent) return null;
+      var columns = this.create('columns', {
+        settings: {
+          structure: structure
+        },
+        children: String(structure).split(',').map(function () {
+          return _this24.create('column');
+        })
+      });
+      this.history.execute({
+        label: 'Add columns',
+        "do": function _do() {
+          var _parent$children;
+          return _this24.document.insert(columns, {
             parentId: parentId,
             index: ((_parent$children = parent.children) === null || _parent$children === void 0 ? void 0 : _parent$children.length) || 0
           });
         },
         undo: function undo() {
-          return _this23.document.remove(columns.id);
+          return _this24.document.remove(columns.id);
         }
       });
       this.selection.select(columns.id);
@@ -14572,7 +14646,7 @@ var PanelManager = /*#__PURE__*/function () {
         layout.innerHTML = '<strong>Layout</strong><div role="group" aria-label="Layout mode"></div>';
         var device = this.runtime.responsive.device;
         var base = _objectSpread(_objectSpread(_objectSpread({}, (_node$styles$desktop = node.styles.desktop) === null || _node$styles$desktop === void 0 ? void 0 : _node$styles$desktop.base), device === 'tablet' || device === 'mobile' ? (_node$styles$tablet = node.styles.tablet) === null || _node$styles$tablet === void 0 ? void 0 : _node$styles$tablet.base : {}), device === 'mobile' ? (_node$styles$mobile = node.styles.mobile) === null || _node$styles$mobile === void 0 ? void 0 : _node$styles$mobile.base : {});
-        var active = base.display === 'flex' ? base['flex-direction'] === 'row' ? 'Row' : 'Stack' : base.display === 'grid' ? 'Grid' : 'Flow';
+        var active = base.display === 'flex' ? base['flex-direction'] === 'row' ? 'Row' : 'Stack' : base.display === 'grid' ? 'Grid' : base.display === 'masonry' ? 'Masonry' : 'Flow';
         [['Flow', {
           display: 'block'
         }], ['Row', {
@@ -14584,6 +14658,8 @@ var PanelManager = /*#__PURE__*/function () {
         }], ['Grid', {
           display: 'grid',
           'grid-template-columns': 'repeat(2, minmax(0, 1fr))'
+        }], ['Masonry', {
+          display: 'masonry'
         }]].forEach(function (_ref17) {
           var _ref18 = _slicedToArray(_ref17, 2),
             label = _ref18[0],
@@ -16259,15 +16335,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _PanelManager_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./PanelManager.js */ "./src/core/PanelManager.js");
 /* harmony import */ var _icons_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./icons.js */ "./src/core/icons.js");
 /* harmony import */ var _layerActions_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./layerActions.js */ "./src/core/layerActions.js");
+/* harmony import */ var _MediaPicker_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./MediaPicker.js */ "./src/core/MediaPicker.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -16279,6 +16356,7 @@ function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = 
 function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
 
 
 
@@ -16299,13 +16377,16 @@ var gap = function gap(size) {
   };
 };
 var cells = function cells(runtime, count) {
+  var height = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : function () {
+    return 80;
+  };
   return Array.from({
     length: count
-  }, function () {
+  }, function (_, index) {
     var cell = runtime.create('frame');
     Object.assign(cell.styles.desktop.base, {
       'flex-grow': 1,
-      'min-height': pixels(80),
+      'min-height': pixels(height(index)),
       'background-color': '#ececec'
     });
     return cell;
@@ -16327,6 +16408,15 @@ var DRAW_PRESETS = {
       label: 'Rectangle',
       base: {
         'background-color': '#d9d9d9'
+      }
+    };
+  },
+  rounded: function rounded() {
+    return {
+      label: 'Rounded',
+      base: {
+        'background-color': '#d9d9d9',
+        'border-radius': pixels(16)
       }
     };
   },
@@ -16377,6 +16467,19 @@ var DRAW_PRESETS = {
         gap: gap(16)
       },
       children: cells(runtime, 4)
+    };
+  },
+  masonry: function masonry(runtime) {
+    return {
+      label: 'Masonry',
+      base: {
+        display: 'masonry',
+        'masonry-columns': 2,
+        gap: gap(16)
+      },
+      children: cells(runtime, 5, function (index) {
+        return [120, 72, 88, 136, 72][index];
+      })
     };
   }
 };
@@ -16741,6 +16844,88 @@ var StudioManager = /*#__PURE__*/function () {
         this.layers.renameNavigatorNode(node, button);
       }
     }
+
+    // Pick a file and place it where the next layer would go.
+  }, {
+    key: "uploadImage",
+    value: function uploadImage() {
+      var _this4 = this;
+      var url = this.builder.assetUploadHandler || '/builder/upload_asset';
+      (0,_MediaPicker_js__WEBPACK_IMPORTED_MODULE_5__.uploadMedia)(url, 'image/*', function (src) {
+        _this4.insert('image');
+        _this4.runtime.update(_this4.runtime.selection.selectedId, {
+          settings: {
+            src: src
+          }
+        }, 'Add image');
+      });
+    }
+
+    // Preview the next smaller or larger screen.
+  }, {
+    key: "stepDevice",
+    value: function stepDevice(by) {
+      var _document$getElementB2;
+      var buttons = ['desktop', 'tablet', 'mobile'],
+        at = buttons.indexOf(this.builder.viewport.device);
+      (_document$getElementB2 = document.getElementById("".concat(buttons[(at + by + 3) % 3], "ModeButton"))) === null || _document$getElementB2 === void 0 || _document$getElementB2.click();
+    }
+
+    // Take a colour from anywhere on screen for the selected layer: its words, or its fill.
+  }, {
+    key: "sampleColour",
+    value: function () {
+      var _sampleColour = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var _this5 = this;
+        var ids, colour;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              ids = _toConsumableArray(this.runtime.selection.selectedIds);
+              if (!(!ids.length || !window.EyeDropper)) {
+                _context.next = 3;
+                break;
+              }
+              return _context.abrupt("return");
+            case 3:
+              _context.prev = 3;
+              _context.next = 6;
+              return new window.EyeDropper().open();
+            case 6:
+              colour = _context.sent.sRGBHex;
+              _context.next = 12;
+              break;
+            case 9:
+              _context.prev = 9;
+              _context.t0 = _context["catch"](3);
+              return _context.abrupt("return");
+            case 12:
+              this.runtime.history.begin('Sample colour');
+              ids.forEach(function (id) {
+                var node = _this5.runtime.document.get(id);
+                if (node && !node.settings.locked) _this5.runtime.update(id, {
+                  styles: _defineProperty({}, _this5.runtime.responsive.device, {
+                    base: ['heading', 'paragraph', 'link', 'icon'].includes(node.type) ? {
+                      color: colour
+                    } : {
+                      background: '',
+                      'background-color': colour
+                    }
+                  })
+                }, 'Sample colour');
+              });
+              this.runtime.history.commit();
+            case 15:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, this, [[3, 9]]);
+      }));
+      function sampleColour() {
+        return _sampleColour.apply(this, arguments);
+      }
+      return sampleColour;
+    }()
   }, {
     key: "collapseLayers",
     value: function collapseLayers() {
@@ -16751,18 +16936,18 @@ var StudioManager = /*#__PURE__*/function () {
   }, {
     key: "nudge",
     value: function nudge(key, distance) {
-      var _this4 = this;
+      var _this6 = this;
       var horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
       var sign = key === 'ArrowLeft' || key === 'ArrowUp' ? -1 : 1;
       var ids = _toConsumableArray(this.runtime.selection.selectedIds);
       var changes = ids.filter(function (id) {
-        return !_this4.runtime.document.pathTo(id).slice(0, -1).some(function (node) {
+        return !_this6.runtime.document.pathTo(id).slice(0, -1).some(function (node) {
           return ids.includes(node.id);
         });
       }).map(function (id) {
-        var _this4$runtime$canvas;
-        var node = _this4.runtime.document.get(id),
-          element = (_this4$runtime$canvas = _this4.runtime.canvas.instances.get(id)) === null || _this4$runtime$canvas === void 0 ? void 0 : _this4$runtime$canvas.element;
+        var _this6$runtime$canvas;
+        var node = _this6.runtime.document.get(id),
+          element = (_this6$runtime$canvas = _this6.runtime.canvas.instances.get(id)) === null || _this6$runtime$canvas === void 0 ? void 0 : _this6$runtime$canvas.element;
         if (!node || node.settings.locked || !element) return null;
         var style = element.ownerDocument.defaultView.getComputedStyle(element);
         if (!['absolute', 'fixed'].includes(style.position)) return null;
@@ -16773,7 +16958,7 @@ var StudioManager = /*#__PURE__*/function () {
         return {
           id: id,
           before: structuredClone(node.styles),
-          patch: _defineProperty({}, _this4.runtime.responsive.device, {
+          patch: _defineProperty({}, _this6.runtime.responsive.device, {
             base: _defineProperty({}, side, {
               size: value,
               unit: 'px'
@@ -16788,7 +16973,7 @@ var StudioManager = /*#__PURE__*/function () {
           return changes.forEach(function (_ref5) {
             var id = _ref5.id,
               patch = _ref5.patch;
-            return _this4.runtime.document.update(id, {
+            return _this6.runtime.document.update(id, {
               styles: patch
             });
           });
@@ -16797,10 +16982,10 @@ var StudioManager = /*#__PURE__*/function () {
           return changes.forEach(function (_ref6) {
             var id = _ref6.id,
               before = _ref6.before;
-            var node = _this4.runtime.document.get(id);
+            var node = _this6.runtime.document.get(id);
             if (node) {
               node.styles = structuredClone(before);
-              _this4.runtime.events.emit('document:update', {
+              _this6.runtime.events.emit('document:update', {
                 id: id,
                 patch: {
                   styles: before
@@ -16840,10 +17025,10 @@ var StudioManager = /*#__PURE__*/function () {
   }, {
     key: "renderSaveStatus",
     value: function renderSaveStatus(state) {
-      var _document$getElementB2;
+      var _document$getElementB3;
       var status = document.querySelector('[data-save-status]');
       if (status) status.textContent = state || (this.revision === this.savedRevision ? 'Saved' : 'Save draft');
-      (_document$getElementB2 = document.getElementById('draftSaveButton')) === null || _document$getElementB2 === void 0 || _document$getElementB2.classList.toggle('is-unsaved', this.revision !== this.savedRevision);
+      (_document$getElementB3 = document.getElementById('draftSaveButton')) === null || _document$getElementB3 === void 0 || _document$getElementB3.classList.toggle('is-unsaved', this.revision !== this.savedRevision);
     }
 
     // A save that fails must say so where the author is looking, with the server's reason, and stay
@@ -16851,7 +17036,7 @@ var StudioManager = /*#__PURE__*/function () {
   }, {
     key: "showSaveError",
     value: function showSaveError(error) {
-      var _this5 = this;
+      var _this7 = this;
       var notice = document.getElementById('inkSaveError');
       if (!notice) {
         notice = document.createElement('div');
@@ -16861,7 +17046,7 @@ var StudioManager = /*#__PURE__*/function () {
         notice.innerHTML = '<strong>Your changes are not saved.</strong><span data-reason></span><button type="button" data-retry>Try again</button><button type="button" data-dismiss aria-label="Dismiss">×</button>';
         notice.querySelector('[data-retry]').addEventListener('click', function () {
           notice.remove();
-          _this5.saveDraft();
+          _this7.saveDraft();
         });
         notice.querySelector('[data-dismiss]').addEventListener('click', function () {
           return notice.remove();
@@ -16873,30 +17058,30 @@ var StudioManager = /*#__PURE__*/function () {
   }, {
     key: "scheduleAutosave",
     value: function scheduleAutosave() {
-      var _this6 = this;
+      var _this8 = this;
       var delay = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 2500;
       clearTimeout(this.autosaveTimer);
       if (typeof window.persistBuilderDocument !== 'function') return;
       this.autosaveTimer = setTimeout(function () {
-        if (_this6.revision === _this6.savedRevision) return;
-        if (_this6.saving || document.getElementById('inkSaveError')) return _this6.scheduleAutosave(delay);
-        _this6.saveDraft();
+        if (_this8.revision === _this8.savedRevision) return;
+        if (_this8.saving || document.getElementById('inkSaveError')) return _this8.scheduleAutosave(delay);
+        _this8.saveDraft();
       }, delay);
     }
   }, {
     key: "saveDraft",
     value: function () {
-      var _saveDraft = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+      var _saveDraft = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
         var _window$applyCustomCo, _window;
         var revision, button, payload;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
             case 0:
               if (!(this.saving || typeof window.persistBuilderDocument !== 'function')) {
-                _context.next = 2;
+                _context2.next = 2;
                 break;
               }
-              return _context.abrupt("return");
+              return _context2.abrupt("return");
             case 2:
               (_window$applyCustomCo = (_window = window).applyCustomCode) === null || _window$applyCustomCo === void 0 || _window$applyCustomCo.call(_window);
               revision = this.revision;
@@ -16904,36 +17089,36 @@ var StudioManager = /*#__PURE__*/function () {
               this.renderSaveStatus('Saving…');
               button = document.getElementById('draftSaveButton');
               if (button) button.disabled = true;
-              _context.prev = 8;
-              _context.next = 11;
+              _context2.prev = 8;
+              _context2.next = 11;
               return window.persistBuilderDocument(false);
             case 11:
-              payload = _context.sent;
+              payload = _context2.sent;
               if (payload.preview_url) window.previewPageUrl = payload.preview_url;
               this.savedRevision = revision;
               this.renderSaveStatus();
               if (this.revision !== revision) this.scheduleAutosave();
-              return _context.abrupt("return", payload);
+              return _context2.abrupt("return", payload);
             case 19:
-              _context.prev = 19;
-              _context.t0 = _context["catch"](8);
+              _context2.prev = 19;
+              _context2.t0 = _context2["catch"](8);
               this.renderSaveStatus('Retry save');
-              this.showSaveError(_context.t0);
-              console.error(_context.t0);
-              return _context.abrupt("return", {
+              this.showSaveError(_context2.t0);
+              console.error(_context2.t0);
+              return _context2.abrupt("return", {
                 ok: false,
-                error: (_context.t0 === null || _context.t0 === void 0 ? void 0 : _context.t0.message) || 'Save failed'
+                error: (_context2.t0 === null || _context2.t0 === void 0 ? void 0 : _context2.t0.message) || 'Save failed'
               });
             case 25:
-              _context.prev = 25;
+              _context2.prev = 25;
               this.saving = false;
               if (button) button.disabled = false;
-              return _context.finish(25);
+              return _context2.finish(25);
             case 29:
             case "end":
-              return _context.stop();
+              return _context2.stop();
           }
-        }, _callee, this, [[8, 19, 25, 29]]);
+        }, _callee2, this, [[8, 19, 25, 29]]);
       }));
       function saveDraft() {
         return _saveDraft.apply(this, arguments);
@@ -16957,15 +17142,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ StyleEngine)
 /* harmony export */ });
-/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./states.js */ "./src/core/states.js");
-/* harmony import */ var _easing_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./easing.js */ "./src/core/easing.js");
-/* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./motionGroups.js */ "./src/core/motionGroups.js");
-/* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./fonts.js */ "./src/core/fonts.js");
-/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
-/* harmony import */ var _surfaceContext_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./surfaceContext.js */ "./src/core/surfaceContext.js");
-/* harmony import */ var _pageTransitions_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./pageTransitions.js */ "./src/core/pageTransitions.js");
-/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
-/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
+/* harmony import */ var _masonry_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./masonry.js */ "./src/core/masonry.js");
+/* harmony import */ var _states_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./states.js */ "./src/core/states.js");
+/* harmony import */ var _easing_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./easing.js */ "./src/core/easing.js");
+/* harmony import */ var _motionGroups_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./motionGroups.js */ "./src/core/motionGroups.js");
+/* harmony import */ var _fonts_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./fonts.js */ "./src/core/fonts.js");
+/* harmony import */ var _designTokens_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./designTokens.js */ "./src/core/designTokens.js");
+/* harmony import */ var _surfaceContext_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./surfaceContext.js */ "./src/core/surfaceContext.js");
+/* harmony import */ var _pageTransitions_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./pageTransitions.js */ "./src/core/pageTransitions.js");
+/* harmony import */ var _styleValues_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./styleValues.js */ "./src/core/styleValues.js");
+/* harmony import */ var _themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./themeDefaults.js */ "./src/core/themeDefaults.js");
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -16989,6 +17175,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 
 
 
+
 var STATE_PSEUDOS = {
   hover: 'hover',
   focus: 'focus',
@@ -16998,7 +17185,7 @@ var STATE_ORDER = ['base', 'hover', 'focus', 'active'];
 // Component states compile to an attribute selector on the element that carries the state, so
 // `.ink-el-<id>[data-ink-state="open"] .ink-el-tab-panel` styles a part while the element is open.
 var componentStateSelector = function componentStateSelector(state) {
-  return "[data-ink-state=\"".concat((0,_states_js__WEBPACK_IMPORTED_MODULE_0__.stateNameFromKey)(state).replace(/["\\]/g, ''), "\"]");
+  return "[data-ink-state=\"".concat((0,_states_js__WEBPACK_IMPORTED_MODULE_1__.stateNameFromKey)(state).replace(/["\\]/g, ''), "\"]");
 };
 var DEVICE_WIDTHS = {
   desktop: null,
@@ -17042,8 +17229,16 @@ var TEXT_FILLS = {
   mono: 'linear-gradient(180deg, #ffffff, #9ca3af)'
 };
 var LAYER_STYLE_MAP = {
+  display: function display(value) {
+    return {
+      display: value === 'masonry' ? 'block' : value
+    };
+  },
+  'masonry-columns': function masonryColumns() {
+    return {};
+  },
   'shared-name': function sharedName(value) {
-    var name = (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_6__.sharedTransitionName)(value);
+    var name = (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_7__.sharedTransitionName)(value);
     return name ? {
       'view-transition-name': name
     } : {};
@@ -17171,17 +17366,17 @@ var StyleEngine = /*#__PURE__*/function () {
       // `{ value, unit }` is the CSS-native spelling of the canonical `{ size, unit }`. Normalizing
       // it here means a payload that says "7px" renders as 7px instead of falling back to whatever
       // the element's default size was.
-      if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.isRecord)(_value) && !Object.hasOwn(_value, 'size') && (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.shapeOf)(_value) === 'size') {
-        var converted = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.sizeCss)(_value);
+      if ((0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.isRecord)(_value) && !Object.hasOwn(_value, 'size') && (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.shapeOf)(_value) === 'size') {
+        var converted = (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.sizeCss)(_value);
         if (converted) return converted;
       }
       // Shadow records also have a blur field. They must reach the x/y branch below;
       // only a record without positional axes is a CSS-filter control value.
       if (_value && _typeof(_value) === 'object' && !('x' in _value || 'y' in _value) && ['blur', 'brightness', 'contrast', 'saturate', 'hue'].some(function (key) {
         return key in _value;
-      })) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.filterCss)(_value);
+      })) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.filterCss)(_value);
       if (_value && _typeof(_value) === 'object' && 'strokeWidth' in _value) return "".concat(Number(_value.strokeWidth) || 0).concat(_value.unit || 'px', " ").concat(_value.color || 'currentColor');
-      if (_value && _typeof(_value) === 'object' && 'size' in _value) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.sizeCss)(_value);
+      if (_value && _typeof(_value) === 'object' && 'size' in _value) return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.sizeCss)(_value);
       if (_value && _typeof(_value) === 'object' && ['top', 'right', 'bottom', 'left'].some(function (side) {
         return side in _value;
       })) {
@@ -17208,7 +17403,7 @@ var StyleEngine = /*#__PURE__*/function () {
       }
       // An object the compiler cannot express is dropped by `declarations` and reported there.
       // Stringifying it would publish "[object Object]" as a real declaration.
-      return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.isRecord)(_value) ? null : _value;
+      return (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.isRecord)(_value) ? null : _value;
     }
   }, {
     key: "declarations",
@@ -17234,7 +17429,7 @@ var StyleEngine = /*#__PURE__*/function () {
         var _ref9 = _slicedToArray(_ref8, 2),
           property = _ref9[0],
           value = _ref9[1];
-        var css = property === 'background-image' && typeof value === 'string' && value && !/^(url|linear-gradient|radial-gradient)/.test(value) ? "url(\"".concat(value.replaceAll('"', '\\"'), "\")") : property === 'border-radius' && typeof value === 'string' && _styleValues_js__WEBPACK_IMPORTED_MODULE_7__.RADIUS_WORDS[value.trim().toLowerCase()] ? _styleValues_js__WEBPACK_IMPORTED_MODULE_7__.RADIUS_WORDS[value.trim().toLowerCase()] : _this2.value(value);
+        var css = property === 'background-image' && typeof value === 'string' && value && !/^(url|linear-gradient|radial-gradient)/.test(value) ? "url(\"".concat(value.replaceAll('"', '\\"'), "\")") : property === 'border-radius' && typeof value === 'string' && _styleValues_js__WEBPACK_IMPORTED_MODULE_8__.RADIUS_WORDS[value.trim().toLowerCase()] ? _styleValues_js__WEBPACK_IMPORTED_MODULE_8__.RADIUS_WORDS[value.trim().toLowerCase()] : _this2.value(value);
         if (css === null) {
           _this2.reportUnsupported(property, value, context);
           return '';
@@ -17255,8 +17450,8 @@ var StyleEngine = /*#__PURE__*/function () {
         device: (context === null || context === void 0 ? void 0 : context.device) || null,
         state: (context === null || context === void 0 ? void 0 : context.state) || null,
         property: property,
-        problem: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.shapeOf)(value) === 'unknown' ? 'unrecognized value shape' : 'unrecognized value',
-        value: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_7__.previewValue)(value)
+        problem: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.shapeOf)(value) === 'unknown' ? 'unrecognized value shape' : 'unrecognized value',
+        value: (0,_styleValues_js__WEBPACK_IMPORTED_MODULE_8__.previewValue)(value)
       });
     }
   }, {
@@ -17265,7 +17460,7 @@ var StyleEngine = /*#__PURE__*/function () {
       var _this3 = this;
       var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       var definition = this.registry.get(node.type);
-      var own = new Set((0,_states_js__WEBPACK_IMPORTED_MODULE_0__.elementStateNames)(definition, node.settings));
+      var own = new Set((0,_states_js__WEBPACK_IMPORTED_MODULE_1__.elementStateNames)(definition, node.settings));
       var providers = context.providers || [];
       var variantStyled = false;
       var map = definition.styleMap || {};
@@ -17277,7 +17472,7 @@ var StyleEngine = /*#__PURE__*/function () {
         var deviceStyles = ((_node$styles = node.styles) === null || _node$styles === void 0 ? void 0 : _node$styles[device]) || {};
         var width = DEVICE_WIDTHS[device] ? _this3.responsive.breakpoints[DEVICE_WIDTHS[device]] : null;
         var declared = Object.keys(deviceStyles).filter(function (state) {
-          return !STATE_ORDER.includes(state) && (0,_states_js__WEBPACK_IMPORTED_MODULE_0__.isComponentStateKey)(state);
+          return !STATE_ORDER.includes(state) && (0,_states_js__WEBPACK_IMPORTED_MODULE_1__.isComponentStateKey)(state);
         }).sort();
         var _loop2 = function _loop2() {
           var state = _arr2[_i2];
@@ -17306,10 +17501,10 @@ var StyleEngine = /*#__PURE__*/function () {
             }
             bySelector.set(suffix, target);
           });
-          var pseudo = STATE_PSEUDOS[state] ? ":".concat(state) : (0,_states_js__WEBPACK_IMPORTED_MODULE_0__.isComponentStateKey)(state) ? componentStateSelector(state) : '';
+          var pseudo = STATE_PSEUDOS[state] ? ":".concat(state) : (0,_states_js__WEBPACK_IMPORTED_MODULE_1__.isComponentStateKey)(state) ? componentStateSelector(state) : '';
           // A state this layer does not offer itself belongs to the nearest provider above it
           // that does: the layer changes when that provider (a component's root) switches.
-          var stateName = (0,_states_js__WEBPACK_IMPORTED_MODULE_0__.isComponentStateKey)(state) ? (0,_states_js__WEBPACK_IMPORTED_MODULE_0__.stateNameFromKey)(state) : null;
+          var stateName = (0,_states_js__WEBPACK_IMPORTED_MODULE_1__.isComponentStateKey)(state) ? (0,_states_js__WEBPACK_IMPORTED_MODULE_1__.stateNameFromKey)(state) : null;
           var provider = stateName && !own.has(stateName) ? providers.find(function (entry) {
             return entry.names.includes(stateName);
           }) : null;
@@ -17343,6 +17538,15 @@ var StyleEngine = /*#__PURE__*/function () {
         css += "".concat(this.selector(node.id), "{transition-property:opacity,transform,translate,scale,rotate,background-color,color,border-color,box-shadow,filter,width,height,max-height,padding,gap,border-radius;transition-duration:var(--ink-variant-duration,.35s);transition-timing-function:cubic-bezier(.22,1,.36,1)}@media(prefers-reduced-motion:reduce){").concat(this.selector(node.id), "{transition:none}}");
       }
       return css;
+    }
+
+    // A few elements (Shader) lay their children out in an inner part, not on the element itself.
+  }, {
+    key: "layoutHost",
+    value: function layoutHost(node) {
+      var _definition$styleMap;
+      var definition = this.registry.get(node.type);
+      return this.partSelector(definition, definition === null || definition === void 0 || (_definition$styleMap = definition.styleMap) === null || _definition$styleMap === void 0 || (_definition$styleMap = _definition$styleMap.display) === null || _definition$styleMap === void 0 ? void 0 : _definition$styleMap.part) || '';
     }
 
     // Layers in a row may shrink, but one-line text and strips made to run past their frame (tickers)
@@ -17380,7 +17584,7 @@ var StyleEngine = /*#__PURE__*/function () {
     key: "pinRules",
     value: function pinRules(node) {
       var _node$settings2, _group$pin;
-      var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_2__.normalizeMotionGroup)((_node$settings2 = node.settings) === null || _node$settings2 === void 0 ? void 0 : _node$settings2.motionGroup);
+      var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.normalizeMotionGroup)((_node$settings2 = node.settings) === null || _node$settings2 === void 0 ? void 0 : _node$settings2.motionGroup);
       if (!(group !== null && group !== void 0 && (_group$pin = group.pin) !== null && _group$pin !== void 0 && _group$pin.enabled)) return '';
       var distance = group.pin.distance;
       return "".concat(this.selector(node.id), "{position:relative;min-height:calc(100vh + ").concat(distance, "vh)}").concat(this.selector(node.id), " > [data-ink-children]{position:sticky;top:0}");
@@ -17394,7 +17598,7 @@ var StyleEngine = /*#__PURE__*/function () {
     value: function motionRules(node) {
       var _node$settings3;
       var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-      var motion = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_2__.effectiveMotion)((_node$settings3 = node.settings) === null || _node$settings3 === void 0 ? void 0 : _node$settings3.motion, context.group, context.index || 0);
+      var motion = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.effectiveMotion)((_node$settings3 = node.settings) === null || _node$settings3 === void 0 ? void 0 : _node$settings3.motion, context.group, context.index || 0);
       if (!motion || !Array.isArray(motion.keyframes) || motion.keyframes.length < 2) return '';
       if (['scroll', 'enter'].includes(motion.trigger)) return ''; // Shared runtime controls progress.
       var safeId = String(node.id).replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -17419,7 +17623,7 @@ var StyleEngine = /*#__PURE__*/function () {
       var duration = Math.max(1, Number(motion.duration) || 800);
       var delay = Number(motion.delay) || 0;
       var iterations = motion.iterations === 'infinite' ? 'infinite' : Math.max(1, Number(motion.iterations) || 1);
-      var easing = _easing_js__WEBPACK_IMPORTED_MODULE_1__.EASING_CSS_PATTERN.test(String(motion.easing || '').trim()) ? String(motion.easing).trim() : 'ease';
+      var easing = _easing_js__WEBPACK_IMPORTED_MODULE_2__.EASING_CSS_PATTERN.test(String(motion.easing || '').trim()) ? String(motion.easing).trim() : 'ease';
       var direction = ['normal', 'reverse', 'alternate', 'alternate-reverse'].includes(motion.direction) ? motion.direction : 'normal';
       // A group hover plays every child when the *group* is hovered -- this is what makes an
       // unfold card work, and it is the difference between real choreography and a per-layer
@@ -17441,29 +17645,32 @@ var StyleEngine = /*#__PURE__*/function () {
       this.diagnostics = [];
       var settings = document.data.settings || {};
       var theme = settings.theme || {};
-      var colors = Object.fromEntries(Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_COLORS).map(function (_ref16) {
+      var colors = Object.fromEntries(Object.entries(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_COLORS).map(function (_ref16) {
         var _theme$colors;
         var _ref17 = _slicedToArray(_ref16, 2),
           key = _ref17[0],
           fallback = _ref17[1];
         return [key, ((_theme$colors = theme.colors) === null || _theme$colors === void 0 ? void 0 : _theme$colors[key]) || "var(--ink-site-color-".concat(key, ",").concat(fallback, ")")];
       }));
-      var typography = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_TYPOGRAPHY), theme.typography || {});
-      var spacing = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_SPACING), theme.spacing || {});
-      var css = ":root{--ink-color-primary:".concat(colors.primary, ";--ink-color-secondary:").concat(colors.secondary, ";--ink-color-text:").concat(colors.text, ";--ink-color-accent:").concat(colors.accent, ";--ink-content-width:").concat((_theme$spacing = theme.spacing) !== null && _theme$spacing !== void 0 && _theme$spacing.contentWidth ? "".concat(Number(spacing.contentWidth), "px") : "var(--ink-site-content-width,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_SPACING.contentWidth, "px)"), ";--ink-page-gutter:").concat(((_theme$spacing2 = theme.spacing) === null || _theme$spacing2 === void 0 ? void 0 : _theme$spacing2.pageGutter) != null ? "".concat(Number(spacing.pageGutter) || 0, "px") : "var(--ink-site-page-gutter,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_SPACING.pageGutter, "px)"), ";--ink-section-gap:").concat(((_theme$spacing3 = theme.spacing) === null || _theme$spacing3 === void 0 ? void 0 : _theme$spacing3.sectionGap) != null ? "".concat(Number(spacing.sectionGap) || 0, "px") : "var(--ink-site-section-gap,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_SPACING.sectionGap, "px)"), "}body{background:").concat(settings.backgroundColor || '#ffffff', ";color:var(--ink-color-text);font-family:").concat(((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || "var(--ink-site-font-family,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, ")"), ";font-size:").concat((_theme$typography2 = theme.typography) !== null && _theme$typography2 !== void 0 && _theme$typography2.baseSize ? "".concat(Number(typography.baseSize), "px") : "var(--ink-site-base-size,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_TYPOGRAPHY.baseSize, "px)"), ";line-height:").concat(((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || "var(--ink-site-line-height,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, ")"), "}.ink-canvas-root{display:flex;flex-direction:column;gap:var(--ink-section-gap);padding-inline:var(--ink-page-gutter);color:inherit}");
+      var typography = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_TYPOGRAPHY), theme.typography || {});
+      var spacing = _objectSpread(_objectSpread({}, _themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_SPACING), theme.spacing || {});
+      var css = ":root{--ink-color-primary:".concat(colors.primary, ";--ink-color-secondary:").concat(colors.secondary, ";--ink-color-text:").concat(colors.text, ";--ink-color-accent:").concat(colors.accent, ";--ink-content-width:").concat((_theme$spacing = theme.spacing) !== null && _theme$spacing !== void 0 && _theme$spacing.contentWidth ? "".concat(Number(spacing.contentWidth), "px") : "var(--ink-site-content-width,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_SPACING.contentWidth, "px)"), ";--ink-page-gutter:").concat(((_theme$spacing2 = theme.spacing) === null || _theme$spacing2 === void 0 ? void 0 : _theme$spacing2.pageGutter) != null ? "".concat(Number(spacing.pageGutter) || 0, "px") : "var(--ink-site-page-gutter,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_SPACING.pageGutter, "px)"), ";--ink-section-gap:").concat(((_theme$spacing3 = theme.spacing) === null || _theme$spacing3 === void 0 ? void 0 : _theme$spacing3.sectionGap) != null ? "".concat(Number(spacing.sectionGap) || 0, "px") : "var(--ink-site-section-gap,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_SPACING.sectionGap, "px)"), "}body{background:").concat(settings.backgroundColor || '#ffffff', ";color:var(--ink-color-text);font-family:").concat(((_theme$typography = theme.typography) === null || _theme$typography === void 0 ? void 0 : _theme$typography.fontFamily) || "var(--ink-site-font-family,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_TYPOGRAPHY.fontFamily, ")"), ";font-size:").concat((_theme$typography2 = theme.typography) !== null && _theme$typography2 !== void 0 && _theme$typography2.baseSize ? "".concat(Number(typography.baseSize), "px") : "var(--ink-site-base-size,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_TYPOGRAPHY.baseSize, "px)"), ";line-height:").concat(((_theme$typography3 = theme.typography) === null || _theme$typography3 === void 0 ? void 0 : _theme$typography3.lineHeight) || "var(--ink-site-line-height,".concat(_themeDefaults_js__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_THEME_TYPOGRAPHY.lineHeight, ")"), "}.ink-canvas-root{display:flex;flex-direction:column;gap:var(--ink-section-gap);padding-inline:var(--ink-page-gutter);color:inherit}");
       // Token variables + section vocabulary, for pages that opted into the design system. Ahead of
       // node rules, so a node's own style always wins over the shared vocabulary.
-      css += (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.designSystemCss)(settings);
-      css += (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_6__.pageTransitionCss)(settings);
-      var tokens = settings.designTokens ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_4__.normalizeTokens)(settings.designTokens).colors : null;
-      var page = tokens && ((0,_surfaceContext_js__WEBPACK_IMPORTED_MODULE_5__.parseColour)(settings.backgroundColor, tokens) || (0,_surfaceContext_js__WEBPACK_IMPORTED_MODULE_5__.parseColour)(tokens.background, tokens));
+      css += (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.designSystemCss)(settings);
+      css += (0,_pageTransitions_js__WEBPACK_IMPORTED_MODULE_7__.pageTransitionCss)(settings);
+      var tokens = settings.designTokens ? (0,_designTokens_js__WEBPACK_IMPORTED_MODULE_5__.normalizeTokens)(settings.designTokens).colors : null;
+      var page = tokens && ((0,_surfaceContext_js__WEBPACK_IMPORTED_MODULE_6__.parseColour)(settings.backgroundColor, tokens) || (0,_surfaceContext_js__WEBPACK_IMPORTED_MODULE_6__.parseColour)(tokens.background, tokens));
       var _visit = function visit(node) {
         var _node$styles4, _node$settings4;
         var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
         css += _this4.nodeRules(node, context);
         css += _this4.keepWidthRule(node, context);
-        var painted = tokens ? (0,_surfaceContext_js__WEBPACK_IMPORTED_MODULE_5__.surfaceOf)(node, tokens, context.surface) : null;
-        if (painted) css += (0,_surfaceContext_js__WEBPACK_IMPORTED_MODULE_5__.surfaceCss)(_this4.selector(node.id), node, painted, tokens);
+        css += (0,_masonry_js__WEBPACK_IMPORTED_MODULE_0__.masonryRules)(_this4.selector(node.id, _this4.layoutHost(node)), node.styles, _this4.responsive.breakpoints, function (value) {
+          return _this4.value(value);
+        });
+        var painted = tokens ? (0,_surfaceContext_js__WEBPACK_IMPORTED_MODULE_6__.surfaceOf)(node, tokens, context.surface) : null;
+        if (painted) css += (0,_surfaceContext_js__WEBPACK_IMPORTED_MODULE_6__.surfaceCss)(_this4.selector(node.id), node, painted, tokens);
         var surface = painted || context.surface;
         var strip = ((_node$styles4 = node.styles) === null || _node$styles4 === void 0 || (_node$styles4 = _node$styles4.desktop) === null || _node$styles4 === void 0 || (_node$styles4 = _node$styles4.base) === null || _node$styles4 === void 0 ? void 0 : _node$styles4.width) === 'max-content';
         css += _this4.stickyRules(node);
@@ -17471,9 +17678,9 @@ var StyleEngine = /*#__PURE__*/function () {
         css += _this4.motionRules(node, context);
         // A group on this node orchestrates its own children; grandchildren inherit nothing, so
         // nesting a group inside a group stays explicit and each timeline has one owner.
-        var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_2__.normalizeMotionGroup)((_node$settings4 = node.settings) === null || _node$settings4 === void 0 ? void 0 : _node$settings4.motionGroup);
+        var group = (0,_motionGroups_js__WEBPACK_IMPORTED_MODULE_3__.normalizeMotionGroup)((_node$settings4 = node.settings) === null || _node$settings4 === void 0 ? void 0 : _node$settings4.motionGroup);
         var children = node.children || [];
-        var names = (0,_states_js__WEBPACK_IMPORTED_MODULE_0__.elementStateNames)(_this4.registry.get(node.type), node.settings);
+        var names = (0,_states_js__WEBPACK_IMPORTED_MODULE_1__.elementStateNames)(_this4.registry.get(node.type), node.settings);
         var providers = names.length ? [{
           id: node.id,
           names: names
@@ -17503,10 +17710,10 @@ var StyleEngine = /*#__PURE__*/function () {
       css += document.data.settings.customCss || '';
       // Google Fonts: @import must be the first rules in the stylesheet so the font survives
       // published output (the body keeps this style tag; the head is dropped).
-      var fonts = (0,_fonts_js__WEBPACK_IMPORTED_MODULE_3__.usedFonts)(document);
-      css = (0,_fonts_js__WEBPACK_IMPORTED_MODULE_3__.customFontFaces)(document) + css;
+      var fonts = (0,_fonts_js__WEBPACK_IMPORTED_MODULE_4__.usedFonts)(document);
+      css = (0,_fonts_js__WEBPACK_IMPORTED_MODULE_4__.customFontFaces)(document) + css;
       if (fonts.length) css = fonts.map(function (family) {
-        return "@import url('".concat((0,_fonts_js__WEBPACK_IMPORTED_MODULE_3__.fontImportUrl)(family), "');");
+        return "@import url('".concat((0,_fonts_js__WEBPACK_IMPORTED_MODULE_4__.fontImportUrl)(family), "');");
       }).join('') + css;
       return css;
     }
@@ -17521,7 +17728,7 @@ var StyleEngine = /*#__PURE__*/function () {
       }
       style.textContent = this.compile(document);
       // Load used Google Fonts into the editor iframe so live editing shows them immediately.
-      var fonts = (0,_fonts_js__WEBPACK_IMPORTED_MODULE_3__.usedFonts)(document);
+      var fonts = (0,_fonts_js__WEBPACK_IMPORTED_MODULE_4__.usedFonts)(document);
       var existing = targetDocument.querySelectorAll('link[data-ink-google-font]');
       var loaded = new Set();
       existing.forEach(function (link) {
@@ -17534,7 +17741,7 @@ var StyleEngine = /*#__PURE__*/function () {
         link.rel = 'stylesheet';
         link.dataset.inkGoogleFont = '';
         link.dataset.inkFont = family;
-        link.href = (0,_fonts_js__WEBPACK_IMPORTED_MODULE_3__.fontImportUrl)(family);
+        link.href = (0,_fonts_js__WEBPACK_IMPORTED_MODULE_4__.fontImportUrl)(family);
         targetDocument.head.appendChild(link);
       });
       return style;
@@ -17771,6 +17978,235 @@ function resolveLocation(control, device) {
     state: control.state || 'base'
   };
 }
+
+/***/ }),
+
+/***/ "./src/core/TextFinder.js":
+/*!********************************!*\
+  !*** ./src/core/TextFinder.js ***!
+  \********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ TextFinder)
+/* harmony export */ });
+/* harmony import */ var _pageText_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./pageText.js */ "./src/core/pageText.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
+
+// ⌘F: find words on the page, walk through them on the canvas, and replace one or all of them.
+var TextFinder = /*#__PURE__*/function () {
+  function TextFinder(builder) {
+    _classCallCheck(this, TextFinder);
+    this.builder = builder;
+    this.runtime = builder.runtime;
+    this.at = 0;
+    this.matches = [];
+  }
+  return _createClass(TextFinder, [{
+    key: "mount",
+    value: function mount() {
+      var _this = this,
+        _this$builder$viewpor;
+      this.bar = document.createElement('form');
+      this.bar.className = 'ink-text-finder';
+      this.bar.hidden = true;
+      this.bar.setAttribute('role', 'search');
+      this.bar.setAttribute('aria-label', 'Find text on this page');
+      this.bar.innerHTML = "<div><input type=\"search\" name=\"find\" placeholder=\"Find on this page\" aria-label=\"Find on this page\" autocomplete=\"off\"><output aria-live=\"polite\"></output>\n            <button type=\"button\" data-step=\"-1\" aria-label=\"Previous match\" title=\"Previous match\">\u2191</button><button type=\"submit\" data-step=\"1\" aria-label=\"Next match\" title=\"Next match\">\u2193</button>\n            <button type=\"button\" data-case aria-pressed=\"false\" aria-label=\"Match case\" title=\"Match case\">Aa</button><button type=\"button\" data-close aria-label=\"Close\" title=\"Close\">\xD7</button></div>\n            <div><input type=\"text\" name=\"replace\" placeholder=\"Replace with\" aria-label=\"Replace with\" autocomplete=\"off\"><button type=\"button\" data-one>Replace</button><button type=\"button\" data-all>Replace all</button></div>";
+      var _this$bar$querySelect = this.bar.querySelectorAll('input');
+      var _this$bar$querySelect2 = _slicedToArray(_this$bar$querySelect, 2);
+      this.find = _this$bar$querySelect2[0];
+      this.replacement = _this$bar$querySelect2[1];
+      this.output = this.bar.querySelector('output');
+      this.caseButton = this.bar.querySelector('[data-case]');
+      this.find.addEventListener('input', function () {
+        _this.at = 0;
+        _this.refresh();
+        _this.reveal();
+      });
+      this.bar.addEventListener('submit', function (event) {
+        event.preventDefault();
+        _this.step(1);
+      });
+      this.bar.querySelector('[data-step="-1"]').addEventListener('click', function () {
+        return _this.step(-1);
+      });
+      this.caseButton.addEventListener('click', function () {
+        _this.caseButton.setAttribute('aria-pressed', String(!_this.matchCase));
+        _this.at = 0;
+        _this.refresh();
+        _this.reveal();
+      });
+      this.bar.querySelector('[data-close]').addEventListener('click', function () {
+        return _this.hide();
+      });
+      this.bar.querySelector('[data-one]').addEventListener('click', function () {
+        return _this.replaceOne();
+      });
+      this.bar.querySelector('[data-all]').addEventListener('click', function () {
+        return _this.replaceAll();
+      });
+      this.bar.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          event.stopPropagation();
+          _this.hide();
+        }
+        if (event.key === 'Enter' && event.shiftKey) {
+          event.preventDefault();
+          _this.step(-1);
+        }
+      });
+      this.off = this.runtime.events.on('history:change', function () {
+        if (!_this.bar.hidden) _this.refresh();
+      });
+      (((_this$builder$viewpor = this.builder.viewport) === null || _this$builder$viewpor === void 0 ? void 0 : _this$builder$viewpor.stage) || document.body).appendChild(this.bar);
+      return this;
+    }
+  }, {
+    key: "matchCase",
+    get: function get() {
+      return this.caseButton.getAttribute('aria-pressed') === 'true';
+    }
+  }, {
+    key: "show",
+    value: function show() {
+      this.bar.hidden = false;
+      this.refresh();
+      this.find.focus();
+      this.find.select();
+    }
+  }, {
+    key: "hide",
+    value: function hide() {
+      this.bar.hidden = true;
+    }
+  }, {
+    key: "fields",
+    value: function fields() {
+      var _this2 = this;
+      var all = [];
+      var _visit = function visit(node) {
+        var _node$settings;
+        if (!((_node$settings = node.settings) !== null && _node$settings !== void 0 && _node$settings.hidden)) {
+          all.push.apply(all, _toConsumableArray((0,_pageText_js__WEBPACK_IMPORTED_MODULE_0__.textFields)(node, _this2.runtime.elements.get(node.type))));
+          (node.children || []).forEach(_visit);
+        }
+      };
+      this.runtime.document.data.children.forEach(_visit);
+      return all;
+    }
+  }, {
+    key: "refresh",
+    value: function refresh() {
+      var _this3 = this;
+      var query = this.find.value;
+      this.matches = this.fields().flatMap(function (field) {
+        return Array.from({
+          length: (0,_pageText_js__WEBPACK_IMPORTED_MODULE_0__.countIn)(field.value, query, _this3.matchCase)
+        }, function (_, nth) {
+          return _objectSpread(_objectSpread({}, field), {}, {
+            nth: nth
+          });
+        });
+      });
+      this.at = Math.min(this.at, Math.max(0, this.matches.length - 1));
+      this.output.textContent = !query ? '' : this.matches.length ? "".concat(this.at + 1, " of ").concat(this.matches.length) : 'None';
+      this.bar.querySelectorAll('[data-step],[data-one],[data-all]').forEach(function (button) {
+        button.disabled = !_this3.matches.length;
+      });
+    }
+  }, {
+    key: "step",
+    value: function step(by) {
+      if (!this.matches.length) return;
+      this.at = (this.at + by + this.matches.length) % this.matches.length;
+      this.refresh();
+      this.reveal();
+    }
+  }, {
+    key: "reveal",
+    value: function reveal() {
+      var match = this.matches[this.at];
+      if (!match) return;
+      this.runtime.selection.select(match.id);
+      this.runtime.events.emit('canvas:reveal', {
+        id: match.id
+      });
+    }
+  }, {
+    key: "write",
+    value: function write(field, only) {
+      var node = this.runtime.document.get(field.id);
+      if (!node || node.settings.locked) return false;
+      var value = (0,_pageText_js__WEBPACK_IMPORTED_MODULE_0__.replaceIn)((0,_pageText_js__WEBPACK_IMPORTED_MODULE_0__.readPath)(node.settings, field.path), this.find.value, this.replacement.value, {
+        matchCase: this.matchCase,
+        only: only
+      });
+      this.runtime.update(field.id, {
+        settings: (0,_pageText_js__WEBPACK_IMPORTED_MODULE_0__.patchFor)(node.settings, field.path, value)
+      }, 'Replace text');
+      return true;
+    }
+  }, {
+    key: "replaceOne",
+    value: function replaceOne() {
+      var match = this.matches[this.at];
+      if (!match) return;
+      this.write(match, match.nth);
+      this.refresh();
+      this.reveal();
+      if (!this.matches.length) this.find.focus();
+    }
+  }, {
+    key: "replaceAll",
+    value: function replaceAll() {
+      var _this4 = this;
+      var total = this.matches.length;
+      if (!total) return;
+      var fields = this.matches.filter(function (match) {
+        return match.nth === 0;
+      });
+      this.runtime.history.begin("Replace ".concat(total, " ").concat(total === 1 ? 'match' : 'matches'));
+      var skipped = fields.filter(function (field) {
+        return !_this4.write(field, null);
+      }).length;
+      this.runtime.history.commit();
+      this.refresh();
+      this.find.focus();
+      this.output.textContent = skipped ? "".concat(skipped, " locked") : "".concat(total, " replaced");
+    }
+  }, {
+    key: "destroy",
+    value: function destroy() {
+      var _this$off, _this$bar;
+      (_this$off = this.off) === null || _this$off === void 0 || _this$off.call(this);
+      (_this$bar = this.bar) === null || _this$bar === void 0 || _this$bar.remove();
+    }
+  }]);
+}();
+
 
 /***/ }),
 
@@ -19530,12 +19966,23 @@ function easingEditor() {
 
 // The grid track editor: a count stepper, a proportional preview rail, and one row per track, so a
 // layout can be built by adding columns instead of typing a template string.
+// `minmax(0, 1fr)` is how a safe equal share is written; people see it as one share, like `1fr`.
+var asShare = function asShare(track) {
+  var share = /^minmax\(\s*0(?:px)?\s*,\s*([\d.]+)fr\s*\)$/.exec((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.trackText)(track));
+  return share ? {
+    unit: 'fr',
+    size: Number(share[1])
+  } : track;
+};
 function tracksEditor() {
   var _ref11 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
     value = _ref11.value,
     onChange = _ref11.onChange,
     _ref11$unitOptions = _ref11.unitOptions,
-    unitOptions = _ref11$unitOptions === void 0 ? _gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.TRACK_UNITS : _ref11$unitOptions;
+    unitOptions = _ref11$unitOptions === void 0 ? _gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.TRACK_UNITS : _ref11$unitOptions,
+    _ref11$noun = _ref11.noun,
+    noun = _ref11$noun === void 0 ? 'track' : _ref11$noun;
+  var custom = false;
   var host = document.createElement('div');
   host.className = 'ink-v2-tracks';
   var commit = function commit(tracks) {
@@ -19544,8 +19991,11 @@ function tracksEditor() {
       css: (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.serializeTracks)(tracks)
     });
   };
-  var render = function render(raw) {
-    var tracks = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.parseTracks)(raw);
+  var _render = function render(raw) {
+    var tracks = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.parseTracks)(raw).map(asShare);
+    var equal = tracks.length > 0 && tracks.every(function (track) {
+      return track.unit === 'fr' && Number(track.size) === Number(tracks[0].size);
+    });
     host.replaceChildren();
     var rail = document.createElement('div');
     rail.className = 'ink-v2-tracks-rail';
@@ -19559,7 +20009,7 @@ function tracksEditor() {
       var segment = document.createElement('span');
       segment.className = 'ink-v2-tracks-segment';
       segment.style.flexGrow = String(weights[index] || 1);
-      segment.textContent = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.trackText)(track);
+      segment.textContent = equal ? '' : (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.trackText)(track);
       rail.appendChild(segment);
     });
     var head = document.createElement('div');
@@ -19570,14 +20020,14 @@ function tracksEditor() {
     less.type = 'button';
     less.textContent = '−';
     less.disabled = tracks.length <= 1;
-    less.setAttribute('aria-label', 'Remove the last track');
+    less.setAttribute('aria-label', "Remove the last ".concat(noun));
     var more = document.createElement('button');
     more.type = 'button';
     more.textContent = '+';
     more.disabled = tracks.length >= 24;
-    more.setAttribute('aria-label', 'Add a track');
+    more.setAttribute('aria-label', "Add a ".concat(noun));
     var countLabel = document.createElement('span');
-    countLabel.textContent = "".concat(tracks.length, " track").concat(tracks.length === 1 ? '' : 's');
+    countLabel.textContent = tracks.length ? "".concat(tracks.length, " ").concat(noun).concat(tracks.length === 1 ? '' : 's') : 'Automatic';
     less.addEventListener('click', function () {
       return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.resizeTracks)(raw, tracks.length - 1));
     });
@@ -19594,7 +20044,7 @@ function tracksEditor() {
       var button = document.createElement('button');
       button.type = 'button';
       button.textContent = label;
-      button.setAttribute('aria-label', "".concat(number, " equal tracks"));
+      button.setAttribute('aria-label', "".concat(number, " equal ").concat(noun, "s"));
       button.addEventListener('click', function () {
         return commit((0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.tracksFromCount)(number));
       });
@@ -19621,7 +20071,7 @@ function tracksEditor() {
       row.className = 'ink-v2-tracks-row';
       var unit = document.createElement('select');
       unit.className = 'ink-v2-unit';
-      unit.setAttribute('aria-label', "Track ".concat(index + 1, " unit"));
+      unit.setAttribute('aria-label', "".concat(noun[0].toUpperCase()).concat(noun.slice(1), " ").concat(index + 1, " unit"));
       unitOptions.forEach(function (name) {
         return unit.add(new Option(name, name));
       });
@@ -19629,13 +20079,13 @@ function tracksEditor() {
       var size = document.createElement('input');
       size.type = 'text';
       size.autocomplete = 'off';
-      size.setAttribute('aria-label', "Track ".concat(index + 1, " size"));
+      size.setAttribute('aria-label', "".concat(noun[0].toUpperCase()).concat(noun.slice(1), " ").concat(index + 1, " size"));
       size.value = track.unit === 'raw' || track.unit === 'minmax' || track.unit === 'fit-content' ? (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.trackText)(track) : Number.isFinite(Number(track.size)) ? String(track.size) : '';
       size.readOnly = unit.value === 'auto';
       var remove = document.createElement('button');
       remove.type = 'button';
       remove.textContent = '×';
-      remove.setAttribute('aria-label', "Remove track ".concat(index + 1));
+      remove.setAttribute('aria-label', "Remove ".concat(noun, " ").concat(index + 1));
       remove.disabled = tracks.length <= 1;
       unit.addEventListener('change', function () {
         var next = (0,_gridTracks_js__WEBPACK_IMPORTED_MODULE_13__.parseTracks)(raw);
@@ -19675,13 +20125,26 @@ function tracksEditor() {
       row.append(unit, size, remove);
       rows.appendChild(row);
     });
-    host.append(head, rail, rows);
+    host.append(head);
+    if (tracks.length) host.append(rail);
+    // Equal columns need no sizes. They open on request, and by themselves once one differs.
+    if (equal && !custom) {
+      var open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'ink-v2-tracks-custom';
+      open.textContent = 'Custom sizes';
+      open.addEventListener('click', function () {
+        custom = true;
+        _render(raw);
+      });
+      host.append(open);
+    } else host.append(rows);
   };
-  render(value);
+  _render(value);
   return {
     element: host,
     setValue: function setValue(next) {
-      return render(next);
+      return _render(next);
     }
   };
 }
@@ -19941,6 +20404,7 @@ function size(panel, control, node, value, row) {
 // Grid tracks: columns (or rows) as editable tracks instead of a template string nobody can parse.
 function gridTracks(panel, control, node, value, row) {
   var editor = tracksEditor({
+    noun: control.name === 'grid-template-rows' ? 'row' : 'column',
     value: String(value !== null && value !== void 0 ? value : ''),
     onChange: function onChange(_ref15) {
       var css = _ref15.css;
@@ -19948,10 +20412,6 @@ function gridTracks(panel, control, node, value, row) {
     }
   });
   row.appendChild(editor.element);
-  var hint = document.createElement('small');
-  hint.className = 'ink-v2-control-description';
-  hint.textContent = 'Written straight to the grid template. A uniform list is saved as repeat(n, …).';
-  row.appendChild(hint);
   return row;
 }
 
@@ -20887,6 +21347,7 @@ var flowSvg = function flowSvg(mode) {
   if (mode === 'vertical') return "<svg ".concat(common, "><rect x=\"3\" y=\"2\" width=\"4\" height=\"4\" rx=\".75\"/><rect x=\"9\" y=\"2\" width=\"4\" height=\"4\" rx=\".75\"/><path d=\"M8 8v5m0 0-2-2m2 2 2-2\"/></svg>");
   if (mode === 'horizontal') return "<svg ".concat(common, "><rect x=\"2\" y=\"3\" width=\"4\" height=\"4\" rx=\".75\"/><rect x=\"2\" y=\"9\" width=\"4\" height=\"4\" rx=\".75\"/><path d=\"M8 8h5m0 0-2-2m2 2-2 2\"/></svg>");
   if (mode === 'grid') return "<svg ".concat(common, "><rect x=\"2\" y=\"2\" width=\"4\" height=\"4\" rx=\".75\"/><rect x=\"10\" y=\"2\" width=\"4\" height=\"4\" rx=\".75\"/><rect x=\"2\" y=\"10\" width=\"4\" height=\"4\" rx=\".75\"/><rect x=\"10\" y=\"10\" width=\"4\" height=\"4\" rx=\".75\"/></svg>");
+  if (mode === 'masonry') return "<svg ".concat(common, "><rect x=\"2\" y=\"2\" width=\"5\" height=\"7\" rx=\".75\"/><rect x=\"9\" y=\"2\" width=\"5\" height=\"4\" rx=\".75\"/><rect x=\"2\" y=\"11\" width=\"5\" height=\"3\" rx=\".75\"/><rect x=\"9\" y=\"8\" width=\"5\" height=\"6\" rx=\".75\"/></svg>");
   return "<svg ".concat(common, "><rect x=\"2\" y=\"2\" width=\"4\" height=\"4\" rx=\".75\"/><rect x=\"10\" y=\"3\" width=\"4\" height=\"4\" rx=\".75\"/><rect x=\"5\" y=\"10\" width=\"4\" height=\"4\" rx=\".75\"/></svg>");
 };
 var layoutStyleControl = function layoutStyleControl(control, name) {
@@ -20903,14 +21364,14 @@ function layoutFlow(panel, control, node, _value, row) {
   var directionControl = layoutStyleControl(control, 'flex-direction');
   var display = panel.currentValue(displayControl, node) || 'flex';
   var direction = panel.currentValue(directionControl, node) || 'column';
-  var active = display === 'grid' ? 'grid' : display === 'block' ? 'free' : direction.startsWith('row') ? 'horizontal' : 'vertical';
+  var active = ['grid', 'masonry'].includes(display) ? display : display === 'block' ? 'free' : direction.startsWith('row') ? 'horizontal' : 'vertical';
   var host = document.createElement('div');
   host.className = 'ink-v2-layout-flow-host';
   var choices = document.createElement('div');
   choices.className = 'ink-v2-layout-flow';
   choices.setAttribute('role', 'radiogroup');
   choices.setAttribute('aria-label', 'Layout flow');
-  [['free', 'Freeform'], ['vertical', 'Vertical'], ['horizontal', 'Horizontal'], ['grid', 'Grid']].forEach(function (_ref24) {
+  [['free', 'Freeform'], ['vertical', 'Vertical'], ['horizontal', 'Horizontal'], ['grid', 'Grid'], ['masonry', 'Masonry']].forEach(function (_ref24) {
     var _ref25 = _slicedToArray(_ref24, 2),
       mode = _ref25[0],
       label = _ref25[1];
@@ -20923,7 +21384,12 @@ function layoutFlow(panel, control, node, _value, row) {
     button.innerHTML = flowSvg(mode);
     button.addEventListener('click', function () {
       panel.runtime.history.begin("Change flow to ".concat(label));
-      if (mode === 'grid') panel.setValue(displayControl, node, 'grid');else if (mode === 'free') panel.setValue(displayControl, node, 'block');else {
+      if (mode === 'grid' || mode === 'masonry') {
+        panel.setValue(displayControl, node, mode);
+        // One column is not a grid: start with two, ready to change below.
+        if (mode === 'grid' && !panel.currentValue(layoutStyleControl(control, 'grid-template-columns'), node)) panel.setValue(layoutStyleControl(control, 'grid-template-columns'), node, 'repeat(2, minmax(0, 1fr))');
+        if (mode === 'masonry' && !panel.currentValue(layoutStyleControl(control, 'masonry-columns'), node)) panel.setValue(layoutStyleControl(control, 'masonry-columns'), node, 3);
+      } else if (mode === 'free') panel.setValue(displayControl, node, 'block');else {
         panel.setValue(displayControl, node, 'flex');
         panel.setValue(directionControl, node, mode === 'horizontal' ? 'row' : 'column');
       }
@@ -21192,7 +21658,7 @@ function alignmentGap(panel, control, node, _value, row) {
     linked: false
   };
   var host = document.createElement('div');
-  host.className = "ink-v2-auto-layout is-".concat(display === 'grid' ? 'grid' : display === 'block' ? 'free' : direction.startsWith('row') ? 'horizontal' : 'vertical');
+  host.className = "ink-v2-auto-layout is-".concat(display === 'masonry' ? 'masonry' : display === 'grid' ? 'grid' : display === 'block' ? 'free' : direction.startsWith('row') ? 'horizontal' : 'vertical');
   if (!control.hideSizing) {
     var sizingLabel = document.createElement('span');
     sizingLabel.className = 'ink-v2-auto-layout-label';
@@ -26241,8 +26707,8 @@ function keyOf(event) {
   if (key === '+') key = '=';
   if (key === ' ') key = 'space';
   var mac = isMac();
-  var mod = event.metaKey || event.ctrlKey && !(mac && event.altKey);
-  var ctrl = mac && event.ctrlKey && event.altKey && !event.metaKey;
+  var mod = event.metaKey || event.ctrlKey && !(mac && (event.altKey || key === 'c'));
+  var ctrl = mac && event.ctrlKey && (event.altKey || key === 'c') && !event.metaKey;
   return "".concat(mod ? 'mod+' : '').concat(ctrl ? 'ctrl+' : '').concat(event.shiftKey && key !== '?' ? 'shift+' : '').concat(event.altKey ? 'alt+' : '').concat(key);
 }
 var GLYPHS = {
@@ -26320,6 +26786,10 @@ function createCommands(builder) {
       }
     }, extra);
   };
+  var agentTab = function agentTab() {
+    var _globalThis$document;
+    return (_globalThis$document = globalThis.document) === null || _globalThis$document === void 0 ? void 0 : _globalThis$document.querySelector('.tab-item[data-tab="copilot"]');
+  };
   var component = function component() {
     return has() && runtime.componentOf(selection.selectedId);
   };
@@ -26335,6 +26805,8 @@ function createCommands(builder) {
     return desk().insertText();
   }), command('rectangle-tool', 'Insert', 'Rectangle', 'r', function () {
     return desk().draw('rectangle');
+  }), command('rounded-tool', 'Insert', 'Rounded rectangle', 'u', function () {
+    return desk().draw('rounded');
   }), command('oval-tool', 'Insert', 'Oval', 'o', function () {
     return desk().draw('oval');
   }), command('image-tool', 'Insert', 'Image', 'shift+i', function () {
@@ -26347,6 +26819,10 @@ function createCommands(builder) {
     return desk().draw('columns');
   }), command('grid-tool', 'Insert', 'Grid', 'shift+g', function () {
     return desk().draw('grid');
+  }), command('masonry-tool', 'Insert', 'Masonry', 'shift+m', function () {
+    return desk().draw('masonry');
+  }), command('upload-image', 'Insert', 'Upload image', 'mod+alt+i', function () {
+    return desk().uploadImage();
   }), command('select-tool', 'Insert', 'Select tool', 'v', function () {
     return desk().setTool('select');
   }), command('hand-tool', 'Insert', 'Hand tool', 'h', function () {
@@ -26374,6 +26850,12 @@ function createCommands(builder) {
       return Boolean(runtime.clipboard);
     },
     menu: 1
+  }), command('paste-in-place', 'Edit', 'Paste in place', 'mod+shift+v', function () {
+    return runtime.pasteInPlace();
+  }, {
+    when: function when() {
+      return Boolean(runtime.clipboard);
+    }
   }), command('duplicate', 'Edit', 'Duplicate', 'mod+d', function () {
     return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.duplicateSelection(runtime);
   }, {
@@ -26385,12 +26867,17 @@ function createCommands(builder) {
     when: has,
     menu: 9,
     danger: true
-  }), command('copy-styles', 'Edit', 'Copy style', ['mod+alt+c', 'mod+shift+c'], function () {
+  }), command('copy-styles', 'Edit', 'Copy style', 'mod+alt+c', function () {
     return runtime.copyStyles(selection.selectedId);
   }, {
     when: has,
     menu: 2
-  }), command('paste-styles', 'Edit', 'Paste style', ['mod+alt+v', 'mod+shift+v'], function () {
+  }), command('copy-fill', 'Edit', 'Copy fill', 'mod+shift+c', function () {
+    return runtime.copyFill(selection.selectedId);
+  }, {
+    when: has,
+    menu: 2
+  }), command('paste-styles', 'Edit', 'Paste style', 'mod+alt+v', function () {
     return runtime.pasteStyles(selection.selectedId);
   }, {
     when: function when() {
@@ -26407,9 +26894,24 @@ function createCommands(builder) {
   }, {
     when: has,
     menu: 3
+  }), command('auto-rename', 'Edit', 'Rename automatically', 'alt+r', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.autoRename(runtime);
+  }, {
+    when: function when() {
+      var _node;
+      return Boolean((_node = node()) === null || _node === void 0 ? void 0 : _node.settings.label);
+    }
+  }), command('sample-colour', 'Edit', 'Sample colour', isMac() ? 'ctrl+c' : null, function () {
+    return desk().sampleColour();
+  }, {
+    when: function when() {
+      return has() && Boolean(globalThis.EyeDropper);
+    }
+  }), command('find-text', 'Edit', 'Find and replace text', 'mod+f', function () {
+    return builder.textFinder.show();
   }), command('lock', 'Edit', function () {
-    var _node;
-    return (_node = node()) !== null && _node !== void 0 && _node.settings.locked ? 'Unlock' : 'Lock';
+    var _node2;
+    return (_node2 = node()) !== null && _node2 !== void 0 && _node2.settings.locked ? 'Unlock' : 'Lock';
   }, ['mod+l', 'mod+shift+l'], function () {
     return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.toggleSetting(runtime, 'locked', 'Lock layer', 'Unlock layer');
   }, {
@@ -26417,8 +26919,8 @@ function createCommands(builder) {
     menu: 3,
     name: 'Lock or unlock'
   }), command('hide', 'Edit', function () {
-    var _node2;
-    return (_node2 = node()) !== null && _node2 !== void 0 && _node2.settings.hidden ? 'Show' : 'Hide';
+    var _node3;
+    return (_node3 = node()) !== null && _node3 !== void 0 && _node3.settings.hidden ? 'Show' : 'Hide';
   }, ['mod+;', 'mod+shift+h'], function () {
     return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.toggleSetting(runtime, 'hidden', 'Hide layer', 'Show layer');
   }, {
@@ -26436,11 +26938,15 @@ function createCommands(builder) {
   }, {
     when: has,
     menu: 4
-  }), command('select-child', 'Select', 'Go inside, or edit text', 'enter', function () {
+  }), command('select-child', 'Select', 'Select layers inside, or edit text', 'enter', function () {
     return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.selectChild(runtime);
   }, {
     when: has
-  }), command('deselect', 'Select', 'Deselect', 'mod+escape', function () {
+  }), command('select-top', 'Select', 'Select section', 'mod+escape', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.selectTopParent(runtime);
+  }, {
+    when: has
+  }), command('deselect', 'Select', 'Deselect', null, function () {
     return selection.clear();
   }, {
     when: has
@@ -26489,6 +26995,10 @@ function createCommands(builder) {
     return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.autoLayout(runtime, false);
   }, {
     when: has
+  }), command('fit-content', 'Arrange', 'Resize to fit content', 'ctrl+alt+r', function () {
+    return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.fitContent(runtime);
+  }, {
+    when: has
   }), command('front', 'Arrange', 'Bring to front', ']', function () {
     return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.reorder(runtime, 'front');
   }, {
@@ -26517,13 +27027,13 @@ function createCommands(builder) {
     }, {
       when: has
     });
-  })), [command('distribute-horizontal', 'Arrange', 'Distribute horizontally', 'ctrl+alt+h', function () {
+  })), [command('distribute-horizontal', 'Arrange', 'Distribute horizontally', ['ctrl+alt+h', 'shift+alt+h'], function () {
     return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.distribute(runtime, 'horizontal');
   }, {
     when: function when() {
       return selection.selectedIds.size > 2;
     }
-  }), command('distribute-vertical', 'Arrange', 'Distribute vertically', 'ctrl+alt+v', function () {
+  }), command('distribute-vertical', 'Arrange', 'Distribute vertically', ['ctrl+alt+v', 'shift+alt+v'], function () {
     return _layerActions_js__WEBPACK_IMPORTED_MODULE_0__.distribute(runtime, 'vertical');
   }, {
     when: function when() {
@@ -26568,6 +27078,20 @@ function createCommands(builder) {
   }), command('toggle-interface', 'View', 'Show or hide the panels', ['mod+.', 'mod+\\'], function () {
     document.body.classList.toggle('ink-ui-hidden');
     window.dispatchEvent(new Event('resize'));
+  }), command('agent', 'View', 'Show agent', 'a', function () {
+    return agentTab().click();
+  }, {
+    when: function when() {
+      return Boolean(agentTab());
+    }
+  }), command('new-chat', 'View', 'New agent chat', 'mod+j', function () {
+    var _document$querySelect;
+    agentTab().click();
+    (_document$querySelect = document.querySelector('[data-action~="builder-copilot#newChat"]')) === null || _document$querySelect === void 0 || _document$querySelect.click();
+  }, {
+    when: function when() {
+      return Boolean(agentTab());
+    }
   }), command('show-layers', 'View', 'Show layers', 'alt+1', function () {
     return desk().openExplorer('layers');
   }), command('show-insert', 'View', 'Show insert', 'alt+2', function () {
@@ -26590,23 +27114,36 @@ function createCommands(builder) {
     return (_window$toggleDesignM = (_window = window).toggleDesignMode) === null || _window$toggleDesignM === void 0 ? void 0 : _window$toggleDesignM.call(_window);
   }, {
     anywhere: true
-  }), command('publish', 'File', 'Publish', 'mod+shift+p', function () {
+  }), command('open-site', 'File', 'Open live page', 'mod+shift+o', function () {
     var _document$getElementB;
-    return (_document$getElementB = document.getElementById('btn-save')) === null || _document$getElementB === void 0 ? void 0 : _document$getElementB.click();
+    return (_document$getElementB = document.getElementById('visitPageButton')) === null || _document$getElementB === void 0 ? void 0 : _document$getElementB.click();
+  }, {
+    when: function when() {
+      var _document$getElementB2;
+      return ((_document$getElementB2 = document.getElementById('visitPageButton')) === null || _document$getElementB2 === void 0 ? void 0 : _document$getElementB2.hidden) === false;
+    },
+    anywhere: true
+  }), command('publish', 'File', 'Publish', 'mod+shift+p', function () {
+    var _document$getElementB3;
+    return (_document$getElementB3 = document.getElementById('btn-save')) === null || _document$getElementB3 === void 0 ? void 0 : _document$getElementB3.click();
   }), command('save', 'File', 'Save draft', 'mod+s', function () {
     return desk().saveDraft();
   }, {
     anywhere: true
-  }), command('history', 'File', 'Version history', null, function () {
+  }), command('history', 'View', 'Undo history', null, function () {
     return builder.openPanelScreen('history', {
       preserveSelection: true
     });
   })]);
 }
+
+// Windows and Linux have one Control key, so there ⌃⌥ is Ctrl+Alt.
 function matchCommand(commands, key) {
   return commands.find(function (item) {
     return item.keys.includes(key);
-  });
+  }) || (!isMac() && key.startsWith('mod+alt+') ? commands.find(function (item) {
+    return item.keys.includes(key.replace('mod+', 'ctrl+'));
+  }) : undefined);
 }
 var labelOf = function labelOf(command) {
   return typeof command.label === 'function' ? command.label() : command.label;
@@ -31938,7 +32475,7 @@ var layoutControls = [{
   name: 'display',
   type: 'choose',
   label: 'Display',
-  options: ['flex', 'grid', 'block'],
+  options: ['flex', 'grid', 'masonry', 'block'],
   responsive: true
 }, {
   tab: 'content',
@@ -32000,6 +32537,20 @@ var layoutControls = [{
   label: 'Row / column gap',
   units: ['px', 'rem', '%', 'vw'],
   responsive: true
+}, {
+  tab: 'content',
+  target: 'styles',
+  section: 'Grid',
+  name: 'masonry-columns',
+  type: 'number',
+  label: 'Columns',
+  min: 1,
+  max: 12,
+  "default": 3,
+  responsive: true,
+  condition: {
+    display: 'masonry'
+  }
 }, {
   tab: 'content',
   target: 'styles',
@@ -32084,6 +32635,20 @@ var containerLayoutControls = [{
   hideLabel: true,
   responsive: true,
   units: ['px', '%', 'em', 'rem', 'vw']
+}, {
+  tab: 'content',
+  target: 'styles',
+  section: 'Container',
+  name: 'masonry-columns',
+  type: 'number',
+  label: 'Columns',
+  min: 1,
+  max: 12,
+  "default": 3,
+  responsive: true,
+  condition: {
+    display: 'masonry'
+  }
 }, {
   tab: 'content',
   target: 'styles',
@@ -32782,7 +33347,9 @@ function registerInkFoundationElements(registry) {
       hideLabel: true,
       responsive: true,
       units: ['px', '%', 'em', 'rem', 'vw']
-    }, {
+    }].concat(_toConsumableArray(containerLayoutControls.filter(function (control) {
+      return ['masonry-columns', 'grid-template-columns', 'grid-template-rows'].includes(control.name);
+    })), [{
       tab: 'content',
       section: 'Link',
       name: 'link',
@@ -32804,7 +33371,7 @@ function registerInkFoundationElements(registry) {
       label: 'Overlay fill',
       part: 'overlay',
       states: ['base', 'hover']
-    }].concat(_toConsumableArray(surfaceControls.slice(1)), _toConsumableArray(advancedControls.filter(function (control) {
+    }], _toConsumableArray(surfaceControls.slice(1)), _toConsumableArray(advancedControls.filter(function (control) {
       return control.name !== '__resizing';
     }))),
     render: function render(_ref2, node) {
@@ -34997,11 +35564,11 @@ var LABELS = {
   'image-max-height': 'Max height'
 };
 var ESSENTIAL_TYPES = new Set(['positioning', 'resizing', 'layout-flow', 'alignment-gap', 'background', 'typography', 'structure']);
-var ESSENTIAL_NAMES = new Set(['width', 'height', 'image-width', 'image-height', 'color', 'text-align', 'background-color', 'border-radius', 'opacity', 'gap', 'columns']);
+var ESSENTIAL_NAMES = new Set(['width', 'height', 'image-width', 'image-height', 'color', 'text-align', 'background-color', 'border-radius', 'opacity', 'gap', 'columns', 'masonry-columns', 'grid-template-columns']);
 var ORDER = {
   Position: ['__positioning', 'z-index', 'sticky'],
   Size: ['__resizing', 'width', 'height', 'image-width', 'image-height', 'min-width', 'max-width', 'min-height', 'max-height', 'aspect-ratio'],
-  Layout: ['__layout-flow', '__alignment-gap', 'columns', 'gap', 'padding', 'margin'],
+  Layout: ['__layout-flow', 'masonry-columns', 'grid-template-columns', 'grid-template-rows', '__alignment-gap', 'columns', 'gap', 'padding', 'margin'],
   Text: ['typography', 'color', 'text-align'],
   Styles: ['opacity', 'background', 'background-color', 'background-overlay', 'border-radius', 'border', 'box-shadow', 'filter', 'backdrop-blur', 'overflow', 'mix-blend-mode', 'cursor'],
   Effects: ['motion', 'textReveal', 'interactions', 'sticky', 'motionGroup', 'shared-name'],
@@ -35216,18 +35783,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   align: () => (/* binding */ align),
 /* harmony export */   alignmentPatches: () => (/* binding */ alignmentPatches),
 /* harmony export */   autoLayout: () => (/* binding */ autoLayout),
+/* harmony export */   autoRename: () => (/* binding */ autoRename),
 /* harmony export */   canUnwrap: () => (/* binding */ canUnwrap),
 /* harmony export */   canWrap: () => (/* binding */ canWrap),
 /* harmony export */   cut: () => (/* binding */ cut),
 /* harmony export */   distribute: () => (/* binding */ distribute),
 /* harmony export */   duplicateSelection: () => (/* binding */ duplicateSelection),
 /* harmony export */   editText: () => (/* binding */ editText),
+/* harmony export */   fitContent: () => (/* binding */ fitContent),
 /* harmony export */   reorder: () => (/* binding */ reorder),
 /* harmony export */   selectChild: () => (/* binding */ selectChild),
 /* harmony export */   selectMany: () => (/* binding */ selectMany),
 /* harmony export */   selectParent: () => (/* binding */ selectParent),
 /* harmony export */   selectSibling: () => (/* binding */ selectSibling),
 /* harmony export */   selectSiblings: () => (/* binding */ selectSiblings),
+/* harmony export */   selectTopParent: () => (/* binding */ selectTopParent),
 /* harmony export */   setOpacity: () => (/* binding */ setOpacity),
 /* harmony export */   toggleSetting: () => (/* binding */ toggleSetting),
 /* harmony export */   unwrap: () => (/* binding */ unwrap),
@@ -35298,16 +35868,66 @@ function selectParent(runtime) {
   return true;
 }
 
-// Return goes one level in: to the first layer inside, or into the words of a text layer.
+// Return goes one level in: to every layer inside, or into the words of a text layer.
 function selectChild(runtime) {
   var _node$children;
   var node = runtime.document.get(runtime.selection.selectedId);
   if (!node) return false;
   if ((_node$children = node.children) !== null && _node$children !== void 0 && _node$children.length) {
-    runtime.selection.select(node.children[0].id);
+    selectMany(runtime, node.children.map(function (child) {
+      return child.id;
+    }));
     return true;
   }
   return editText(runtime, node.id);
+}
+
+// Straight to the section this layer belongs to; from there, out of the selection.
+function selectTopParent(runtime) {
+  var selectedId = runtime.selection.selectedId;
+  if (!selectedId) return false;
+  var top = runtime.document.pathTo(selectedId).find(function (node) {
+    return node.id && node.type !== 'page' && runtime.document.get(node.id);
+  });
+  if (!top || top.id === selectedId) runtime.selection.clear();else runtime.selection.select(top.id);
+  return true;
+}
+
+// Forget the names people gave these layers; each is then called after what it is.
+function autoRename(runtime) {
+  var nodes = topmost(runtime).filter(function (node) {
+    return node.settings.label;
+  });
+  if (!nodes.length) return false;
+  runtime.history.begin('Rename automatically');
+  nodes.forEach(function (node) {
+    return runtime.update(node.id, {
+      settings: {
+        label: ''
+      }
+    }, 'Rename automatically');
+  });
+  runtime.history.commit();
+  return true;
+}
+function fitContent(runtime) {
+  var nodes = topmost(runtime).filter(function (node) {
+    return !node.settings.locked;
+  });
+  if (!nodes.length) return false;
+  runtime.history.begin('Resize to fit');
+  nodes.forEach(function (node) {
+    return runtime.update(node.id, {
+      styles: _defineProperty({}, runtime.responsive.device, {
+        base: {
+          width: 'fit-content',
+          height: 'fit-content'
+        }
+      })
+    }, 'Resize to fit');
+  });
+  runtime.history.commit();
+  return true;
 }
 function editText(runtime) {
   var id = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : runtime.selection.selectedId;
@@ -35801,6 +36421,7 @@ function layoutName(node) {
   var _node$styles;
   var base = ((_node$styles = node.styles) === null || _node$styles === void 0 || (_node$styles = _node$styles.desktop) === null || _node$styles === void 0 ? void 0 : _node$styles.base) || {};
   if (base.display === 'grid') return 'Grid';
+  if (base.display === 'masonry') return 'Masonry';
   if (base.display === 'flex') return base['flex-direction'] === 'row' ? 'Row' : 'Stack';
   return '';
 }
@@ -35819,6 +36440,64 @@ function layerName(node, definition) {
   if (fromClass) return fromClass;
   if (['container', 'frame', 'div'].includes(node.type)) return layoutName(node) || (definition === null || definition === void 0 ? void 0 : definition.title) || 'Frame';
   return (definition === null || definition === void 0 ? void 0 : definition.title) || node.type;
+}
+
+/***/ }),
+
+/***/ "./src/core/masonry.js":
+/*!*****************************!*\
+  !*** ./src/core/masonry.js ***!
+  \*****************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   masonryPlan: () => (/* binding */ masonryPlan),
+/* harmony export */   masonryRules: () => (/* binding */ masonryRules)
+/* harmony export */ });
+// Masonry: layers of different heights packed into columns, in plain CSS, so a published page needs
+// no script. It is stored as display: "masonry" with a column count. Phones get one column unless
+// the author chose otherwise there.
+var DEVICES = ['desktop', 'tablet', 'mobile'];
+function masonryPlan() {
+  var styles = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+  var display = '',
+    columns = 3,
+    gap = null;
+  return DEVICES.map(function (device) {
+    var _styles$device, _base$masonryColumns, _base$masonryColumns2;
+    var base = ((_styles$device = styles[device]) === null || _styles$device === void 0 ? void 0 : _styles$device.base) || {};
+    if (base.display) display = base.display;
+    if (base.gap !== undefined && base.gap !== '') gap = base.gap;
+    var chosen = Number((_base$masonryColumns = (_base$masonryColumns2 = base['masonry-columns']) === null || _base$masonryColumns2 === void 0 ? void 0 : _base$masonryColumns2.size) !== null && _base$masonryColumns !== void 0 ? _base$masonryColumns : base['masonry-columns']);
+    if (chosen > 0) columns = Math.min(12, Math.round(chosen));else if (device === 'mobile') columns = 1;
+    return {
+      device: device,
+      active: display === 'masonry',
+      columns: columns,
+      gap: gap
+    };
+  });
+}
+
+// Each size gets rules for its own range only, so turning masonry off on phones leaves nothing behind.
+function masonryRules(selector, styles, breakpoints, cssValue) {
+  return masonryPlan(styles).filter(function (entry) {
+    return entry.active;
+  }).map(function (_ref) {
+    var device = _ref.device,
+      columns = _ref.columns,
+      gap = _ref.gap;
+    var space = gap == null ? '0px' : String(cssValue(gap)).split(' ')[0];
+    var rules = "".concat(selector, "{display:block;column-count:").concat(columns, "}").concat(selector, ">.ink-element{break-inside:avoid;margin-top:0;margin-bottom:").concat(space, "}");
+    var range = {
+      desktop: "(min-width:".concat(breakpoints.tablet + 1, "px)"),
+      tablet: "(min-width:".concat(breakpoints.mobile + 1, "px) and (max-width:").concat(breakpoints.tablet, "px)"),
+      mobile: "(max-width:".concat(breakpoints.mobile, "px)")
+    }[device];
+    return "@media ".concat(range, "{").concat(rules, "}");
+  }).join('');
 }
 
 /***/ }),
@@ -36865,6 +37544,120 @@ function composeStarter(name) {
     });
   });
   return children;
+}
+
+/***/ }),
+
+/***/ "./src/core/pageText.js":
+/*!******************************!*\
+  !*** ./src/core/pageText.js ***!
+  \******************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   countIn: () => (/* binding */ countIn),
+/* harmony export */   patchFor: () => (/* binding */ patchFor),
+/* harmony export */   readPath: () => (/* binding */ readPath),
+/* harmony export */   replaceIn: () => (/* binding */ replaceIn),
+/* harmony export */   textFields: () => (/* binding */ textFields)
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _toArray(r) { return _arrayWithHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+// Every word a visitor can read, as the settings it lives in: { id, path, value }. Markup inside a
+// value is never searched or changed, only the text between its tags.
+var TEXT_CONTROLS = new Set(['text', 'textarea', 'wysiwyg', 'text-editor', 'inline-text']);
+var NOT_WORDS = /^(css|custom)|(id|class|classes|url|href|src|selector|key|anchor|slug|state|role|form_id)$/i;
+var wordy = function wordy(control) {
+  return TEXT_CONTROLS.has(control.type) && (control.target || 'settings') === 'settings' && !NOT_WORDS.test(control.name) && control.name !== 'label' && !control.name.startsWith('__');
+};
+var readPath = function readPath(settings, path) {
+  return path.reduce(function (at, key) {
+    return at === null || at === void 0 ? void 0 : at[key];
+  }, settings);
+};
+function textFields(node, definition) {
+  var fields = [];
+  var _collect = function collect(controls, holder, path) {
+    return (controls || []).forEach(function (control) {
+      var value = holder === null || holder === void 0 ? void 0 : holder[control.name];
+      if (control.type === 'repeater' && Array.isArray(value)) value.forEach(function (item, index) {
+        return _collect(control.fields, item, [].concat(_toConsumableArray(path), [control.name, index]));
+      });else if (typeof value === 'string' && value && wordy(control)) fields.push({
+        id: node.id,
+        path: [].concat(_toConsumableArray(path), [control.name]),
+        value: value
+      });
+    });
+  };
+  _collect(definition === null || definition === void 0 ? void 0 : definition.controls, node.settings || {}, []);
+  return fields.filter(function (field, index) {
+    return fields.findIndex(function (other) {
+      return other.path.join('.') === field.path.join('.');
+    }) === index;
+  });
+}
+var pattern = function pattern(query, matchCase) {
+  return new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), matchCase ? 'g' : 'gi');
+};
+// Tags and {{ dynamic values }} are kept whole.
+var pieces = function pieces(value) {
+  return value.split(/(<[^>]*>|\{\{[^}]*\}\})/);
+};
+var isMarkup = function isMarkup(index) {
+  return index % 2 === 1;
+};
+function countIn(value, query) {
+  var matchCase = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+  if (!query) return 0;
+  return pieces(value).reduce(function (sum, piece, index) {
+    return sum + (isMarkup(index) ? 0 : (piece.match(pattern(query, matchCase)) || []).length);
+  }, 0);
+}
+
+// Replace every match, or only the nth one.
+function replaceIn(value, query, replacement) {
+  var _ref = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {},
+    _ref$matchCase = _ref.matchCase,
+    matchCase = _ref$matchCase === void 0 ? false : _ref$matchCase,
+    _ref$only = _ref.only,
+    only = _ref$only === void 0 ? null : _ref$only;
+  if (!query) return value;
+  var at = -1;
+  return pieces(value).map(function (piece, index) {
+    if (isMarkup(index)) return piece;
+    var safe = /<[a-z/][^>]*>/i.test(value) ? replacement.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : replacement;
+    return piece.replace(pattern(query, matchCase), function (match) {
+      at += 1;
+      return only === null || only === at ? safe : match;
+    });
+  }).join('');
+}
+
+// The settings patch that writes one field back, keeping the rest of a repeater as it was.
+function patchFor(settings, path, value) {
+  var _path = _toArray(path),
+    name = _path[0],
+    rest = _path.slice(1);
+  if (!rest.length) return _defineProperty({}, name, value);
+  var copy = structuredClone(settings[name]);
+  var holder = rest.slice(0, -1).reduce(function (at, key) {
+    return at[key];
+  }, copy);
+  holder[rest.at(-1)] = value;
+  return _defineProperty({}, name, copy);
 }
 
 /***/ }),

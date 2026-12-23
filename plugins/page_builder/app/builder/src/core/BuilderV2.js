@@ -7,6 +7,7 @@ import StudioManager from './StudioManager.js';
 import CollaborationManager from './CollaborationManager.js';
 import NavigatorManager from './NavigatorManager.js';
 import FinderManager from './FinderManager.js';
+import TextFinder from './TextFinder.js';
 import { createCopilotTools } from './CopilotTools.js';
 import { liftStyleSettings } from './styleSettings.js';
 import { designSystemPatch, extractInstalledDesignCss, tokensFromPageSettings } from './designTokens.js';
@@ -276,6 +277,7 @@ export default class BuilderV2 {
         };
         this.finder = new FinderManager(this.runtime).mount();
         this.studio = new StudioManager(this).mount();
+        this.textFinder = new TextFinder(this).mount();
         this.runtime.events.on('components:error', ({ message }) => this.studio.showSaveError(new Error(`Component not shared with the site: ${message}`)));
         if (this.options.collaboration) this.collaboration = new CollaborationManager(this, this.options.collaboration).mount();
         this.copilotTools = createCopilotTools(this.runtime, this);
@@ -413,7 +415,8 @@ export default class BuilderV2 {
         const command = matchCommand(this.commands, key);
         if (this.mode !== 'design') {
             // Escape leaves the preview, as it does everywhere else.
-            const run = key === 'escape' ? () => window.toggleDesignMode?.() : command?.anywhere ? command.run : null;
+            const step = { 'mod+.': 1, 'mod+,': -1 }[key];
+            const run = step ? () => this.studio.stepDevice(step) : key === 'escape' ? () => window.toggleDesignMode?.() : command?.anywhere ? command.run : null;
             if (run) { event.preventDefault(); run(); }
             return;
         }
@@ -738,5 +741,5 @@ export default class BuilderV2 {
         return '<!doctype html>' + clone.outerHTML;
     }
 
-    destroy() { [document, this.iframeDoc].forEach((owner) => owner?.removeEventListener('keydown', this.noteGesture, true)); this.collaboration?.destroy(); this.breakpoints?.destroy(); this.studio?.destroy(); this.viewport?.resizeObserver?.disconnect(); document.removeEventListener('keydown', this.onKeyDown); this.iframeDoc?.removeEventListener('keydown', this.onKeyDown); this.canvasIconObserver?.disconnect(); this.finder?.destroy(); this.navigator?.destroy(); this.runtime?.contextMenu?.destroy(); this.runtime?.canvas.destroy(); this.runtime?.panel?.destroy(); this.runtime?.settingsPanel?.destroy(); this.mainContainer.replaceChildren(); }
+    destroy() { [document, this.iframeDoc].forEach((owner) => owner?.removeEventListener('keydown', this.noteGesture, true)); this.collaboration?.destroy(); this.breakpoints?.destroy(); this.studio?.destroy(); this.viewport?.resizeObserver?.disconnect(); document.removeEventListener('keydown', this.onKeyDown); this.iframeDoc?.removeEventListener('keydown', this.onKeyDown); this.canvasIconObserver?.disconnect(); this.finder?.destroy(); this.textFinder?.destroy(); this.navigator?.destroy(); this.runtime?.contextMenu?.destroy(); this.runtime?.canvas.destroy(); this.runtime?.panel?.destroy(); this.runtime?.settingsPanel?.destroy(); this.mainContainer.replaceChildren(); }
 }

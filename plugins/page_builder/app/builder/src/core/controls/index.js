@@ -368,11 +368,16 @@ export function easingEditor({ value, spring = null, onChange, onDuration = null
 
 // The grid track editor: a count stepper, a proportional preview rail, and one row per track, so a
 // layout can be built by adding columns instead of typing a template string.
-export function tracksEditor({ value, onChange, unitOptions = TRACK_UNITS } = {}) {
+// `minmax(0, 1fr)` is how a safe equal share is written; people see it as one share, like `1fr`.
+const asShare = (track) => { const share = /^minmax\(\s*0(?:px)?\s*,\s*([\d.]+)fr\s*\)$/.exec(trackText(track)); return share ? { unit: 'fr', size: Number(share[1]) } : track; };
+
+export function tracksEditor({ value, onChange, unitOptions = TRACK_UNITS, noun = 'track' } = {}) {
+    let custom = false;
     const host = document.createElement('div'); host.className = 'ink-v2-tracks';
     const commit = (tracks) => onChange({ tracks, css: serializeTracks(tracks) });
     const render = (raw) => {
-        const tracks = parseTracks(raw);
+        const tracks = parseTracks(raw).map(asShare);
+        const equal = tracks.length > 0 && tracks.every((track) => track.unit === 'fr' && Number(track.size) === Number(tracks[0].size));
         host.replaceChildren();
         const rail = document.createElement('div'); rail.className = 'ink-v2-tracks-rail'; rail.setAttribute('aria-hidden', 'true');
         const weights = tracks.map((track) => {
@@ -383,20 +388,20 @@ export function tracksEditor({ value, onChange, unitOptions = TRACK_UNITS } = {}
         tracks.forEach((track, index) => {
             const segment = document.createElement('span'); segment.className = 'ink-v2-tracks-segment';
             segment.style.flexGrow = String(weights[index] || 1);
-            segment.textContent = trackText(track);
+            segment.textContent = equal ? '' : trackText(track);
             rail.appendChild(segment);
         });
         const head = document.createElement('div'); head.className = 'ink-v2-tracks-head';
         const count = document.createElement('div'); count.className = 'ink-v2-tracks-count';
-        const less = document.createElement('button'); less.type = 'button'; less.textContent = '−'; less.disabled = tracks.length <= 1; less.setAttribute('aria-label', 'Remove the last track');
-        const more = document.createElement('button'); more.type = 'button'; more.textContent = '+'; more.disabled = tracks.length >= 24; more.setAttribute('aria-label', 'Add a track');
-        const countLabel = document.createElement('span'); countLabel.textContent = `${tracks.length} track${tracks.length === 1 ? '' : 's'}`;
+        const less = document.createElement('button'); less.type = 'button'; less.textContent = '−'; less.disabled = tracks.length <= 1; less.setAttribute('aria-label', `Remove the last ${noun}`);
+        const more = document.createElement('button'); more.type = 'button'; more.textContent = '+'; more.disabled = tracks.length >= 24; more.setAttribute('aria-label', `Add a ${noun}`);
+        const countLabel = document.createElement('span'); countLabel.textContent = tracks.length ? `${tracks.length} ${noun}${tracks.length === 1 ? '' : 's'}` : 'Automatic';
         less.addEventListener('click', () => commit(resizeTracks(raw, tracks.length - 1)));
         more.addEventListener('click', () => commit(resizeTracks(raw, tracks.length + 1)));
         count.append(less, countLabel, more);
         const presets = document.createElement('div'); presets.className = 'ink-v2-tracks-presets';
         [[2, '2'], [3, '3'], [4, '4']].forEach(([number, label]) => {
-            const button = document.createElement('button'); button.type = 'button'; button.textContent = label; button.setAttribute('aria-label', `${number} equal tracks`);
+            const button = document.createElement('button'); button.type = 'button'; button.textContent = label; button.setAttribute('aria-label', `${number} equal ${noun}s`);
             button.addEventListener('click', () => commit(tracksFromCount(number)));
             presets.appendChild(button);
         });
@@ -409,13 +414,13 @@ export function tracksEditor({ value, onChange, unitOptions = TRACK_UNITS } = {}
         const rows = document.createElement('div'); rows.className = 'ink-v2-tracks-rows';
         tracks.forEach((track, index) => {
             const row = document.createElement('div'); row.className = 'ink-v2-tracks-row';
-            const unit = document.createElement('select'); unit.className = 'ink-v2-unit'; unit.setAttribute('aria-label', `Track ${index + 1} unit`);
+            const unit = document.createElement('select'); unit.className = 'ink-v2-unit'; unit.setAttribute('aria-label', `${noun[0].toUpperCase()}${noun.slice(1)} ${index + 1} unit`);
             unitOptions.forEach((name) => unit.add(new Option(name, name)));
             unit.value = track.unit === 'raw' || track.unit === 'minmax' || track.unit === 'fit-content' ? 'auto' : track.unit;
-            const size = document.createElement('input'); size.type = 'text'; size.autocomplete = 'off'; size.setAttribute('aria-label', `Track ${index + 1} size`);
+            const size = document.createElement('input'); size.type = 'text'; size.autocomplete = 'off'; size.setAttribute('aria-label', `${noun[0].toUpperCase()}${noun.slice(1)} ${index + 1} size`);
             size.value = track.unit === 'raw' || track.unit === 'minmax' || track.unit === 'fit-content' ? trackText(track) : (Number.isFinite(Number(track.size)) ? String(track.size) : '');
             size.readOnly = unit.value === 'auto';
-            const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', `Remove track ${index + 1}`); remove.disabled = tracks.length <= 1;
+            const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', `Remove ${noun} ${index + 1}`); remove.disabled = tracks.length <= 1;
             unit.addEventListener('change', () => { const next = parseTracks(raw); const value = Number(size.value); next[index] = unit.value === 'auto' ? { unit: 'auto' } : { unit: unit.value, size: Number.isFinite(value) ? value : 1 }; commit(next); });
             size.addEventListener('change', () => {
                 const parsed = parseValueInput(size.value, { current: 1, units: unitOptions, defaultUnit: unit.value });
@@ -428,7 +433,14 @@ export function tracksEditor({ value, onChange, unitOptions = TRACK_UNITS } = {}
             row.append(unit, size, remove);
             rows.appendChild(row);
         });
-        host.append(head, rail, rows);
+        host.append(head);
+        if (tracks.length) host.append(rail);
+        // Equal columns need no sizes. They open on request, and by themselves once one differs.
+        if (equal && !custom) {
+            const open = document.createElement('button'); open.type = 'button'; open.className = 'ink-v2-tracks-custom'; open.textContent = 'Custom sizes';
+            open.addEventListener('click', () => { custom = true; render(raw); });
+            host.append(open);
+        } else host.append(rows);
     };
     render(value);
     return { element: host, setValue: (next) => render(next) };
@@ -566,13 +578,11 @@ export function size(panel, control, node, value, row) {
 // Grid tracks: columns (or rows) as editable tracks instead of a template string nobody can parse.
 export function gridTracks(panel, control, node, value, row) {
     const editor = tracksEditor({
+        noun: control.name === 'grid-template-rows' ? 'row' : 'column',
         value: String(value ?? ''),
         onChange: ({ css }) => panel.setValue(control, node, css),
     });
     row.appendChild(editor.element);
-    const hint = document.createElement('small'); hint.className = 'ink-v2-control-description';
-    hint.textContent = 'Written straight to the grid template. A uniform list is saved as repeat(n, …).';
-    row.appendChild(hint);
     return row;
 }
 
@@ -903,6 +913,7 @@ const flowSvg = (mode) => {
     if (mode === 'vertical') return `<svg ${common}><rect x="3" y="2" width="4" height="4" rx=".75"/><rect x="9" y="2" width="4" height="4" rx=".75"/><path d="M8 8v5m0 0-2-2m2 2 2-2"/></svg>`;
     if (mode === 'horizontal') return `<svg ${common}><rect x="2" y="3" width="4" height="4" rx=".75"/><rect x="2" y="9" width="4" height="4" rx=".75"/><path d="M8 8h5m0 0-2-2m2 2-2 2"/></svg>`;
     if (mode === 'grid') return `<svg ${common}><rect x="2" y="2" width="4" height="4" rx=".75"/><rect x="10" y="2" width="4" height="4" rx=".75"/><rect x="2" y="10" width="4" height="4" rx=".75"/><rect x="10" y="10" width="4" height="4" rx=".75"/></svg>`;
+    if (mode === 'masonry') return `<svg ${common}><rect x="2" y="2" width="5" height="7" rx=".75"/><rect x="9" y="2" width="5" height="4" rx=".75"/><rect x="2" y="11" width="5" height="3" rx=".75"/><rect x="9" y="8" width="5" height="6" rx=".75"/></svg>`;
     return `<svg ${common}><rect x="2" y="2" width="4" height="4" rx=".75"/><rect x="10" y="3" width="4" height="4" rx=".75"/><rect x="5" y="10" width="4" height="4" rx=".75"/></svg>`;
 };
 
@@ -914,14 +925,19 @@ export function layoutFlow(panel, control, node, _value, row) {
     const directionControl = layoutStyleControl(control, 'flex-direction');
     const display = panel.currentValue(displayControl, node) || 'flex';
     const direction = panel.currentValue(directionControl, node) || 'column';
-    const active = display === 'grid' ? 'grid' : display === 'block' ? 'free' : direction.startsWith('row') ? 'horizontal' : 'vertical';
+    const active = ['grid', 'masonry'].includes(display) ? display : display === 'block' ? 'free' : direction.startsWith('row') ? 'horizontal' : 'vertical';
     const host = document.createElement('div'); host.className = 'ink-v2-layout-flow-host';
     const choices = document.createElement('div'); choices.className = 'ink-v2-layout-flow'; choices.setAttribute('role', 'radiogroup'); choices.setAttribute('aria-label', 'Layout flow');
-    [['free', 'Freeform'], ['vertical', 'Vertical'], ['horizontal', 'Horizontal'], ['grid', 'Grid']].forEach(([mode, label]) => {
+    [['free', 'Freeform'], ['vertical', 'Vertical'], ['horizontal', 'Horizontal'], ['grid', 'Grid'], ['masonry', 'Masonry']].forEach(([mode, label]) => {
         const button = document.createElement('button'); button.type = 'button'; button.title = label; button.setAttribute('aria-label', label); button.setAttribute('aria-pressed', active === mode ? 'true' : 'false'); button.classList.toggle('is-active', active === mode); button.innerHTML = flowSvg(mode);
         button.addEventListener('click', () => {
             panel.runtime.history.begin(`Change flow to ${label}`);
-            if (mode === 'grid') panel.setValue(displayControl, node, 'grid');
+            if (mode === 'grid' || mode === 'masonry') {
+                panel.setValue(displayControl, node, mode);
+                // One column is not a grid: start with two, ready to change below.
+                if (mode === 'grid' && !panel.currentValue(layoutStyleControl(control, 'grid-template-columns'), node)) panel.setValue(layoutStyleControl(control, 'grid-template-columns'), node, 'repeat(2, minmax(0, 1fr))');
+                if (mode === 'masonry' && !panel.currentValue(layoutStyleControl(control, 'masonry-columns'), node)) panel.setValue(layoutStyleControl(control, 'masonry-columns'), node, 3);
+            }
             else if (mode === 'free') panel.setValue(displayControl, node, 'block');
             else {
                 panel.setValue(displayControl, node, 'flex');
@@ -1045,7 +1061,7 @@ export function alignmentGap(panel, control, node, _value, row) {
     const justify = read('justify-content', 'flex-start'); const align = read('align-items', 'stretch');
     const gap = panel.currentValue(c('gap'), node); const gaps = gap && typeof gap === 'object' ? gap : { row: 0, column: 0, unit: 'px', linked: true };
     const paddingValue = panel.currentValue(c('padding'), node); const padding = paddingValue && typeof paddingValue === 'object' ? paddingValue : { top: 0, right: 0, bottom: 0, left: 0, unit: 'px', linked: false };
-    const host = document.createElement('div'); host.className = `ink-v2-auto-layout is-${display === 'grid' ? 'grid' : display === 'block' ? 'free' : direction.startsWith('row') ? 'horizontal' : 'vertical'}`;
+    const host = document.createElement('div'); host.className = `ink-v2-auto-layout is-${display === 'masonry' ? 'masonry' : display === 'grid' ? 'grid' : display === 'block' ? 'free' : direction.startsWith('row') ? 'horizontal' : 'vertical'}`;
     if (!control.hideSizing) {
         const sizingLabel = document.createElement('span'); sizingLabel.className = 'ink-v2-auto-layout-label'; sizingLabel.textContent = 'Resizing'; host.appendChild(sizingLabel);
         host.appendChild(renderResizingFields(panel, control, node));

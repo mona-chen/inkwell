@@ -21,11 +21,34 @@ export function selectParent(runtime) {
     return true;
 }
 
-// Return goes one level in: to the first layer inside, or into the words of a text layer.
+// Return goes one level in: to every layer inside, or into the words of a text layer.
 export function selectChild(runtime) {
     const node = runtime.document.get(runtime.selection.selectedId); if (!node) return false;
-    if (node.children?.length) { runtime.selection.select(node.children[0].id); return true; }
+    if (node.children?.length) { selectMany(runtime, node.children.map((child) => child.id)); return true; }
     return editText(runtime, node.id);
+}
+
+// Straight to the section this layer belongs to; from there, out of the selection.
+export function selectTopParent(runtime) {
+    const { selectedId } = runtime.selection; if (!selectedId) return false;
+    const top = runtime.document.pathTo(selectedId).find((node) => node.id && node.type !== 'page' && runtime.document.get(node.id));
+    if (!top || top.id === selectedId) runtime.selection.clear(); else runtime.selection.select(top.id);
+    return true;
+}
+
+// Forget the names people gave these layers; each is then called after what it is.
+export function autoRename(runtime) {
+    const nodes = topmost(runtime).filter((node) => node.settings.label); if (!nodes.length) return false;
+    runtime.history.begin('Rename automatically');
+    nodes.forEach((node) => runtime.update(node.id, { settings: { label: '' } }, 'Rename automatically'));
+    runtime.history.commit(); return true;
+}
+
+export function fitContent(runtime) {
+    const nodes = topmost(runtime).filter((node) => !node.settings.locked); if (!nodes.length) return false;
+    runtime.history.begin('Resize to fit');
+    nodes.forEach((node) => runtime.update(node.id, { styles: { [runtime.responsive.device]: { base: { width: 'fit-content', height: 'fit-content' } } } }, 'Resize to fit'));
+    runtime.history.commit(); return true;
 }
 
 export function editText(runtime, id = runtime.selection.selectedId) {

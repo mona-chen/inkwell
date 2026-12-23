@@ -964,6 +964,23 @@
 
       promptKeydown(event) {
         if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); this.send() }
+        if (event.key === "Escape") this.promptTarget.blur()
+        if (event.key === "ArrowUp" || event.key === "ArrowDown") this.recallPrompt(event)
+      }
+
+      // Option+Up and Down walk through earlier requests; plain Up does too while the box is empty.
+      recallPrompt(event) {
+        const up = event.key === "ArrowUp"
+        const asked = this.history.filter((entry) => entry.role === "user" && typeof entry.content === "string").map((entry) => entry.content)
+        const recalling = this.recallAt != null && this.promptTarget.value === asked[this.recallAt]
+        if (!asked.length || !(event.altKey || recalling || (up && !this.promptTarget.value))) return
+        event.preventDefault()
+        if (!recalling) { if (!up) return; this.recallDraft = this.promptTarget.value; this.recallAt = asked.length }
+        const next = Math.max(0, this.recallAt + (up ? -1 : 1))
+        this.recallAt = next < asked.length ? next : null
+        this.promptTarget.value = this.recallAt == null ? this.recallDraft : asked[next]
+        this.autosize()
+        this.promptTarget.setSelectionRange(this.promptTarget.value.length, this.promptTarget.value.length)
       }
 
       useSuggestion(event) {

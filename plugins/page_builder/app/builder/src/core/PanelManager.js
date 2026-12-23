@@ -637,8 +637,8 @@ export default class PanelManager {
             const layout = document.createElement('section'); layout.className = 'ink-inspector-layout'; layout.innerHTML = '<strong>Layout</strong><div role="group" aria-label="Layout mode"></div>';
             const device = this.runtime.responsive.device;
             const base = { ...node.styles.desktop?.base, ...(device === 'tablet' || device === 'mobile' ? node.styles.tablet?.base : {}), ...(device === 'mobile' ? node.styles.mobile?.base : {}) };
-            const active = base.display === 'flex' ? (base['flex-direction'] === 'row' ? 'Row' : 'Stack') : base.display === 'grid' ? 'Grid' : 'Flow';
-            [['Flow', { display: 'block' }], ['Row', { display: 'flex', 'flex-direction': 'row' }], ['Stack', { display: 'flex', 'flex-direction': 'column' }], ['Grid', { display: 'grid', 'grid-template-columns': 'repeat(2, minmax(0, 1fr))' }]].forEach(([label, patch]) => {
+            const active = base.display === 'flex' ? (base['flex-direction'] === 'row' ? 'Row' : 'Stack') : base.display === 'grid' ? 'Grid' : base.display === 'masonry' ? 'Masonry' : 'Flow';
+            [['Flow', { display: 'block' }], ['Row', { display: 'flex', 'flex-direction': 'row' }], ['Stack', { display: 'flex', 'flex-direction': 'column' }], ['Grid', { display: 'grid', 'grid-template-columns': 'repeat(2, minmax(0, 1fr))' }], ['Masonry', { display: 'masonry' }]].forEach(([label, patch]) => {
                 const button = document.createElement('button'); button.type = 'button'; button.textContent = label; button.setAttribute('aria-pressed', String(active === label));
                 button.addEventListener('click', () => this.runtime.update(node.id, { styles: { [device]: { base: patch } } }, `Set ${label.toLowerCase()} layout`)); layout.querySelector('div').appendChild(button);
             });

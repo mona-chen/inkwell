@@ -163,13 +163,14 @@ export const boxedLayerStyleMap = {
 };
 
 const layoutControls = [
-    { tab: 'content', target: 'styles', section: 'Layout', name: 'display', type: 'choose', label: 'Display', options: ['flex', 'grid', 'block'], responsive: true },
+    { tab: 'content', target: 'styles', section: 'Layout', name: 'display', type: 'choose', label: 'Display', options: ['flex', 'grid', 'masonry', 'block'], responsive: true },
     { tab: 'content', target: 'styles', section: 'Layout', name: 'flex-direction', type: 'choose', label: 'Direction', options: ['row', 'column'], responsive: true, condition: { display: 'flex' } },
     { tab: 'content', target: 'styles', section: 'Layout', name: 'flex-wrap', type: 'choose', label: 'Wrap', options: ['nowrap', 'wrap', 'wrap-reverse'], responsive: true, condition: { display: 'flex' } },
     { tab: 'content', target: 'styles', section: 'Layout', name: 'justify-content', type: 'choose', label: 'Justify content', options: ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'], responsive: true },
     { tab: 'content', target: 'styles', section: 'Layout', name: 'align-items', type: 'choose', label: 'Align items', options: ['stretch', 'flex-start', 'center', 'flex-end'], responsive: true },
     { tab: 'content', target: 'styles', section: 'Layout', name: 'align-content', type: 'select', label: 'Align content', options: ['normal', 'stretch', 'flex-start', 'center', 'flex-end', 'space-between', 'space-around'], responsive: true },
     { tab: 'content', target: 'styles', section: 'Layout', name: 'gap', type: 'gaps', label: 'Row / column gap', units: ['px', 'rem', '%', 'vw'], responsive: true },
+    { tab: 'content', target: 'styles', section: 'Grid', name: 'masonry-columns', type: 'number', label: 'Columns', min: 1, max: 12, default: 3, responsive: true, condition: { display: 'masonry' } },
     { tab: 'content', target: 'styles', section: 'Grid', name: 'grid-template-columns', type: 'grid-tracks', label: 'Columns', responsive: true, condition: { display: 'grid' } },
     { tab: 'content', target: 'styles', section: 'Grid', name: 'grid-template-rows', type: 'grid-tracks', label: 'Rows', responsive: true, condition: { display: 'grid' } },
     { tab: 'content', target: 'styles', section: 'Grid', name: 'grid-auto-flow', type: 'select', label: 'Auto flow', options: ['row', 'column', 'dense', 'row dense', 'column dense'], responsive: true, condition: { display: 'grid' } },
@@ -182,6 +183,7 @@ const containerLayoutControls = [
     { tab: 'content', section: 'Container', name: 'layout', type: 'select', label: 'Content Width', options: [{ value: 'boxed', label: 'Boxed' }, { value: 'full', label: 'Full Width' }] },
     { tab: 'content', target: 'styles', section: 'Container', name: 'boxed-width', type: 'slider', label: 'Width', min: 500, max: 1600, default: 1140, units: ['px', '%', 'em', 'rem', 'vw'], responsive: true, condition: { layout: 'boxed' } },
     { tab: 'content', target: 'styles', section: 'Container', name: '__alignment-gap', type: 'alignment-gap', label: 'Alignment and gap', hideLabel: true, responsive: true, units: ['px', '%', 'em', 'rem', 'vw'] },
+    { tab: 'content', target: 'styles', section: 'Container', name: 'masonry-columns', type: 'number', label: 'Columns', min: 1, max: 12, default: 3, responsive: true, condition: { display: 'masonry' } },
     { tab: 'content', target: 'styles', section: 'Container', name: 'grid-template-columns', type: 'grid-tracks', label: 'Columns', responsive: true, condition: { display: 'grid' } },
     { tab: 'content', target: 'styles', section: 'Container', name: 'grid-template-rows', type: 'grid-tracks', label: 'Rows', responsive: true, condition: { display: 'grid' } },
     { tab: 'content', target: 'styles', section: 'Container', name: 'grid-auto-flow', type: 'select', label: 'Auto Flow', options: ['row', 'column'], responsive: true, condition: { display: 'grid' } },
@@ -301,6 +303,7 @@ export default function registerInkFoundationElements(registry) {
         controls: [
             { tab: 'content', target: 'styles', section: 'Frame', name: '__layout-flow', type: 'layout-flow', label: 'Flow', responsive: true },
             { tab: 'content', target: 'styles', section: 'Frame', name: '__alignment-gap', type: 'alignment-gap', label: 'Alignment and gap', hideLabel: true, responsive: true, units: ['px', '%', 'em', 'rem', 'vw'] },
+            ...containerLayoutControls.filter((control) => ['masonry-columns', 'grid-template-columns', 'grid-template-rows'].includes(control.name)),
             { tab: 'content', section: 'Link', name: 'link', type: 'url', label: 'Link to' },
             { tab: 'content', section: 'Semantics', name: 'tag', type: 'select', label: 'HTML tag', options: ['div', 'a', 'section', 'article', 'header', 'footer', 'main', 'nav', 'aside'] },
             surfaceControls[0],
