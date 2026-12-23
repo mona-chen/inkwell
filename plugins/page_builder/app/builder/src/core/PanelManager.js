@@ -633,6 +633,14 @@ export default class PanelManager {
             bar.append(caption, select);
             identity.appendChild(bar);
         }
+        // What a shape is for: its points, and joining it with the others that are selected.
+        const shapeActions = ['unite', 'subtract', 'intersect', 'exclude', ...(node.type === 'vector' || node.type === 'svg' ? ['edit-shape'] : [])]
+            .map((id) => this.runtime.commands?.find((command) => command.id === id)).filter((command) => command?.when());
+        if (shapeActions.length) {
+            const row = document.createElement('div'); row.className = 'ink-inspector-shape'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Shape');
+            shapeActions.forEach((command) => { const button = document.createElement('button'); button.type = 'button'; button.textContent = typeof command.label === 'function' ? command.label() : command.label; button.addEventListener('click', () => command.run()); row.appendChild(button); });
+            identity.after(row);
+        }
         if (['div', 'section', 'column'].includes(node.type) && !definition.controls.some((control) => control.type === 'layout-flow')) {
             const layout = document.createElement('section'); layout.className = 'ink-inspector-layout'; layout.innerHTML = '<strong>Layout</strong><div role="group" aria-label="Layout mode"></div>';
             const device = this.runtime.responsive.device;
@@ -728,7 +736,7 @@ export default class PanelManager {
         let controls = definition.controls.filter((control) => this.controlIsActive(control, node));
         if (node.type !== 'shader' && !controls.some((control) => control.type === 'background')) {
             controls = controls.filter((control) => control.part || !['background-color', 'background-image'].includes(control.name));
-            if (!controls.some((control) => control.name === 'background-color')) controls.push({ name: 'background', type: 'background', target: 'styles', tab: 'style', section: 'Fill', label: 'Fill' });
+            if (node.type !== 'vector' && !controls.some((control) => control.name === 'background-color')) controls.push({ name: 'background', type: 'background', target: 'styles', tab: 'style', section: 'Fill', label: 'Fill' });
         }
         // Named style metadata resolves to the explicit part. Rendering the inherited
         // advanced version too produces two editors for the very same property.

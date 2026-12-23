@@ -34,6 +34,7 @@ const ENTRIES = {
     link: { category: 'Basic' },
     image: { category: 'Basic' },
     icon: { category: 'Basic' },
+    vector: { category: 'Basic' },
     'unordered-list': { category: 'Basic', title: 'Bulleted list' },
     'ordered-list': { category: 'Basic', title: 'Numbered list' },
     divider: { category: 'Basic' },

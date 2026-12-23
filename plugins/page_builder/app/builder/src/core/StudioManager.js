@@ -31,7 +31,7 @@ export default class StudioManager {
         if (!host) return this;
         this.layers = new PanelManager({ runtime: this.runtime, container: host, role: 'navigator' }).mount();
         document.querySelectorAll('[data-explorer]').forEach((button) => button.addEventListener('click', () => this.openExplorer(button.dataset.explorer), { signal: this.abort.signal }));
-        document.querySelectorAll('[data-studio-insert]').forEach((button) => button.addEventListener('click', () => { const type = button.dataset.studioInsert; if (type === 'text') this.insertText(); else if (type === 'stack') this.draw('stack'); else this.insert(type); }, { signal: this.abort.signal }));
+        document.querySelectorAll('[data-studio-insert]').forEach((button) => button.addEventListener('click', () => { const type = button.dataset.studioInsert; if (type === 'text') this.insertText(); else if (type === 'pen') this.builder.vector.pen(); else if (type === 'stack') this.draw('stack'); else this.insert(type); }, { signal: this.abort.signal }));
         document.querySelector('[data-action="studio-finder"]')?.addEventListener('click', () => this.builder.finder.show(), { signal: this.abort.signal });
         this.openExplorer(this.runtime.document.data.children.length ? 'layers' : 'insert');
         this.builder.breakpoints = new BreakpointCanvasManager(this.builder).mount();
@@ -111,6 +111,7 @@ export default class StudioManager {
     }
 
     setTool(tool, arm = true) {
+        if (tool !== 'select' && this.builder.vector?.active) this.builder.vector.exit();
         this.tool = tool;
         this.builder.collaboration?.setCommentMode(tool === 'comment');
         if (tool !== 'frame') this.runtime.dragDrop.cancelFrameDraw();

@@ -75,3 +75,15 @@ body.ink-builder-design {
     border-radius: calc(4px * var(--ink-handle-scale)); background: #ff3b30; color: #fff; font: 600 calc(10px * var(--ink-handle-scale)) / 1.4 Inter, ui-sans-serif, system-ui, sans-serif; white-space: nowrap; }
 }
 body.ink-builder-design:is(.ink-is-resizing, .ink-is-position-dragging, .ink-is-rotating, .ink-is-drawing-frame) .ink-spacing-layer { opacity: 0; pointer-events: none; }
+
+// Pen and point editing: one layer over the canvas.
+.ink-vector-layer { position: fixed; z-index: 9999; inset: 0; width: 100%; height: 100%; overflow: visible; cursor: default; touch-action: none; }
+.ink-vector-layer.is-pen { cursor: crosshair; }
+.ink-vector-layer .is-line, .ink-vector-layer .is-next { fill: none; stroke: #0d99ff; }
+.ink-vector-layer .is-next { opacity: .6; }
+.ink-vector-layer .is-arm { stroke: #0d99ff; }
+.ink-vector-layer .is-guide { stroke: #ff4ec7; }
+.ink-vector-layer .is-handle, .ink-vector-layer .is-point { fill: #fff; stroke: #0d99ff; }
+.ink-vector-layer .is-point.is-on, .ink-vector-layer .is-add { fill: #0d99ff; }
+.ink-vector-layer .is-box { fill: rgb(13 153 255 / 10%); stroke: #0d99ff; }
+body.ink-is-vector-editing :is(.ink-editor-toolbar, .ink-spacing-layer, .ink-resize-handle, .ink-v2-resize-handle) { visibility: hidden !important; }

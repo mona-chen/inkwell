@@ -16,9 +16,11 @@ const SURFACES = [
 const VIEWS = [[1440, 900, 'dark'], [1180, 760, 'dark'], [1440, 900, 'light']];
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
 const login = await browser.newPage(); await login.goto(signIn, { waitUntil: 'domcontentloaded' }); await login.close();
+// The page itself cannot save either: if the browser dies, requests held by interception would go through.
+const noWrites = () => { const real = window.fetch; window.fetch = (input, init = {}) => (/^(GET|HEAD)$/i.test(init.method || input?.method || 'GET') ? real(input, init) : Promise.resolve(new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } }))); navigator.sendBeacon = () => true; const send = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function open(method, ...rest) { return send.call(this, /^(GET|HEAD)$/i.test(method) ? method : 'GET', ...rest); }; };
 const queue = VIEWS.flatMap((view) => SURFACES.map((surface) => [view, surface])); const all = new Map();
 await Promise.all(Array.from({ length: 6 }, async () => {
-    const tab = await browser.newPage(); await tab.setRequestInterception(true);
+    const tab = await browser.newPage(); await tab.evaluateOnNewDocument(noWrites); await tab.setRequestInterception(true);
     tab.on('request', (r) => (['GET', 'HEAD'].includes(r.method()) ? r.continue() : r.respond({ status: 200, contentType: 'application/json', body: '{}' }))); tab.on('dialog', (d) => d.accept());
     while (queue.length) {
         const [[width, height, theme], [surface, open]] = queue.shift(); await tab.setViewport({ width, height });

@@ -37,15 +37,15 @@ const LABELS = {
 };
 
 const ESSENTIAL_TYPES = new Set(['positioning', 'resizing', 'layout-flow', 'alignment-gap', 'background', 'typography', 'structure']);
-const ESSENTIAL_NAMES = new Set(['width', 'height', 'image-width', 'image-height', 'color', 'text-align', 'background-color', 'border-radius', 'opacity', 'gap', 'columns', 'masonry-columns', 'grid-template-columns']);
+const ESSENTIAL_NAMES = new Set(['width', 'height', 'image-width', 'image-height', 'color', 'text-align', 'background-color', 'border-radius', 'opacity', 'gap', 'columns', 'masonry-columns', 'grid-template-columns', 'paint', 'fill', 'gradientFrom', 'gradientTo', 'gradientAngle', 'stroke', 'stroke-width']);
 
 const ORDER = {
     Position: ['__positioning', 'z-index', 'sticky'],
     Size: ['__resizing', 'width', 'height', 'image-width', 'image-height', 'min-width', 'max-width', 'min-height', 'max-height', 'aspect-ratio'],
     Layout: ['__layout-flow', 'masonry-columns', 'grid-template-columns', 'grid-template-rows', '__alignment-gap', 'columns', 'gap', 'padding', 'margin'],
     Text: ['typography', 'color', 'text-align'],
-    Styles: ['opacity', 'background', 'background-color', 'background-overlay', 'border-radius', 'border', 'box-shadow', 'filter', 'backdrop-blur', 'overflow', 'mix-blend-mode', 'cursor'],
-    Effects: ['motion', 'textReveal', 'interactions', 'sticky', 'motionGroup', 'shared-name'],
+    Styles: ['paint', 'fill', 'gradientFrom', 'gradientTo', 'gradientAngle', 'stroke', 'stroke-width', 'opacity', 'background', 'background-color', 'background-overlay', 'border-radius', 'border', 'box-shadow', 'filter', 'backdrop-blur', 'overflow', 'mix-blend-mode', 'cursor'],
+    Effects: ['motion', 'textReveal', 'drawLine', 'drawTime', 'interactions', 'sticky', 'motionGroup', 'shared-name'],
     Transforms: ['rotate', 'scale', 'translate'],
 };
 

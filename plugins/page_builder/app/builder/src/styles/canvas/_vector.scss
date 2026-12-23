@@ -1,0 +1,3 @@
+// Shapes drawn with the pen. The path fills the layer's box and may reach past it while it is edited.
+.ink-el-vector { flex-shrink: 0; }
+.ink-el-vector-svg { display: block; width: 100%; height: 100%; overflow: visible; }

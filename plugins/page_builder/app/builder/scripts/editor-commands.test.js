@@ -4,7 +4,8 @@ const assert = require('node:assert/strict'); const fs = require('node:fs'); con
 const read = (name) => fs.readFileSync(path.join(__dirname, '../src/core', name), 'utf8');
 const url = (source) => `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`;
 const actionsUrl = url(read('layerActions.js'));
-const loadCommands = () => import(url(read('editorCommands.js').replace("'./layerActions.js'", `'${actionsUrl}'`)));
+globalThis.self ??= globalThis; // The shape library behind the merge commands looks for a browser or worker global.
+const loadCommands = () => import('../src/core/editorCommands.js');
 
 function fakeRuntime() {
     const node = (id, extra = {}) => ({ id, type: 'frame', settings: {}, styles: { desktop: { base: {} } }, children: [], ...extra });
@@ -33,6 +34,13 @@ test('every shortcut belongs to one command and every command has a label', asyn
         assert.ok(GROUPS.includes(command.group), command.id);
         command.keys.forEach((key) => { assert.equal(owner.get(key), undefined, `${key}: ${owner.get(key)} and ${command.id}`); owner.set(key, command.id); });
     });
+});
+
+test('merging is offered only for two or more shapes, and pen has its own key', async () => {
+    const { createCommands } = await loadCommands(); const runtime = fakeRuntime(); const find = (id) => createCommands({ runtime }).find((command) => command.id === id);
+    runtime.selection.select('a'); assert.equal(find('unite').when(), false); runtime.selection.select('b', { additive: true }); assert.equal(find('unite').when(), true);
+    runtime.document.get('b').type = 'heading'; assert.equal(find('unite').when(), false);
+    assert.deepEqual(find('pen-tool').keys, ['p']); assert.deepEqual(find('preview').keys, ['mod+p']);
 });
 
 test('keys are read by letter, or by position when Option changes the character', async () => {

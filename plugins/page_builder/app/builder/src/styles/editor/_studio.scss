@@ -75,6 +75,9 @@
 .ink-inspector-states { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
 .ink-inspector-states-label { color: var(--ink-editor-faint); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
 .ink-inspector-states select { flex: 1; min-height: 26px; padding: 0 6px; border: 1px solid var(--ink-editor-border); border-radius: 5px; background: var(--ink-editor-surface); color: var(--ink-editor-text); font-size: 11px; }
+.ink-inspector-shape { display: flex; gap: 4px; padding: 10px 12px; border-bottom: 1px solid var(--ink-editor-border); }
+.ink-inspector-shape button { flex: 1; height: 28px; padding: 0 4px; border: 0; border-radius: 6px; background: var(--ink-editor-surface); color: var(--ink-editor-text); font: 11px/16px var(--ink-editor-font); cursor: pointer; }
+.ink-inspector-shape button:is(:hover, :focus-visible) { outline: 0; background: var(--ink-editor-hover); }
 .ink-inspector-layout { padding: 12px; border-bottom: 1px solid var(--ink-editor-border); }
 .ink-inspector-layout > strong { display: block; margin-bottom: 10px; font-size: 11px; }
 .ink-inspector-layout > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; background: var(--ink-editor-surface); border-radius: 6px; }

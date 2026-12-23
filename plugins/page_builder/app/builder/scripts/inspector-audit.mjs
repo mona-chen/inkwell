@@ -4,8 +4,10 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 const [signIn, page, ...flags] = process.argv.slice(2); const here = path.dirname(fileURLToPath(import.meta.url));
 const source = fs.readFileSync(path.join(here, 'inspector-audit.browser.js'), 'utf8'); const only = flags.find((flag) => flag.startsWith('--types='))?.slice(8).split(',');
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, protocolTimeout: 600000 });
+// The page itself cannot save either: if the browser dies, requests held by interception would go through.
+const noWrites = () => { const real = window.fetch; window.fetch = (input, init = {}) => (/^(GET|HEAD)$/i.test(init.method || input?.method || 'GET') ? real(input, init) : Promise.resolve(new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } }))); navigator.sendBeacon = () => true; const send = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function open(method, ...rest) { return send.call(this, /^(GET|HEAD)$/i.test(method) ? method : 'GET', ...rest); }; };
 const open = async () => {
-    const tab = await browser.newPage(); await tab.setViewport({ width: 1440, height: 900 }); await tab.setRequestInterception(true);
+    const tab = await browser.newPage(); await tab.setViewport({ width: 1440, height: 900 }); await tab.evaluateOnNewDocument(noWrites); await tab.setRequestInterception(true);
     tab.on('request', (request) => (['GET', 'HEAD'].includes(request.method()) ? request.continue() : request.respond({ status: 200, contentType: 'application/json', body: '{}' })));
     await tab.goto(page, { waitUntil: 'domcontentloaded' }); await tab.waitForFunction('window.builder?.studio && window.builder.runtime?.canvas', { timeout: 40000 }); await new Promise((r) => setTimeout(r, 1500)); await tab.evaluate(source); return tab;
 };

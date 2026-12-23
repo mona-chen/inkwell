@@ -11,6 +11,7 @@ import ControlRegistry from './ControlRegistry.js';
 import SelectionManager from './SelectionManager.js';
 import CanvasRenderer from './CanvasRenderer.js';
 import registerInkFoundationElements from './inkFoundationElements.js';
+import registerInkVectorElement from './inkVectorElement.js';
 import registerInkMagicElements from './inkMagicElements.js';
 import registerInkElements from './inkElements.js';
 import PanelManager from './PanelManager.js';
@@ -26,7 +27,7 @@ import { componentRootOf, designFrom, detached, instancesOf, instantiate, keyed,
 export default class EditorRuntime {
     constructor(data = {}) {
         this.events = new EventBus();
-        this.elements = curateCatalog(registerInkShaderElement(registerInkMagicElements(registerInkElements(registerInkFoundationElements(new ElementRegistry())))));
+        this.elements = curateCatalog(registerInkVectorElement(registerInkShaderElement(registerInkMagicElements(registerInkElements(registerInkFoundationElements(new ElementRegistry()))))));
         this.controls = new ControlRegistry();
         this.responsive = new ResponsiveManager({ events: this.events, breakpoints: data.settings?.breakpoints });
         this.document = new EditorDocument({ registry: this.elements, events: this.events, data });

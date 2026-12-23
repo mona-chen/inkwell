@@ -62,3 +62,13 @@
 .ink-text-finder button:is(:hover, :focus-visible):not(:disabled), .ink-text-finder button[aria-pressed="true"] { outline: 0; background: var(--ink-editor-surface); }
 .ink-text-finder button[aria-pressed="true"] { color: var(--ink-editor-accent-bright); }
 .ink-text-finder button:disabled { opacity: .45; cursor: default; }
+
+// Pen and point editing
+.ink-vector-bar { position: absolute; z-index: 41; top: 12px; left: 50%; display: flex; gap: 2px; align-items: center; padding: 4px; border: 1px solid var(--ink-editor-border); border-radius: 10px; transform: translateX(-50%); background: var(--ink-editor-panel); color: var(--ink-editor-text); box-shadow: 0 12px 32px rgba(0, 0, 0, .28); font: 11px/16px var(--ink-editor-font); white-space: nowrap; }
+.ink-vector-bar[hidden], .ink-vector-bar [hidden], .ink-vector-bar.is-message button { display: none; }
+.ink-vector-bar button { height: 28px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.ink-vector-bar button:is(:hover, :focus-visible):not(:disabled) { outline: 0; background: var(--ink-editor-surface); }
+.ink-vector-bar button[aria-pressed="true"], .ink-vector-bar [data-act="done"] { background: var(--ink-editor-accent); color: #fff; }
+.ink-vector-bar button:disabled { opacity: .45; cursor: default; }
+.ink-vector-bar span { padding: 0 10px; color: var(--ink-editor-muted); }
+.ink-vector-bar span:empty { display: none; }

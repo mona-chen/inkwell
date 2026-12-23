@@ -1,4 +1,5 @@
 import * as actions from './layerActions.js';
+import { canConvert, canMerge, merge } from './vectorLayers.js';
 
 // One list of everything the editor can do from the keyboard. The key handler, the right-click
 // menu, ⌘K and the shortcut sheet all read it, so they can never disagree. Keys follow Framer
@@ -52,6 +53,7 @@ export function createCommands(builder) {
         command('rectangle-tool', 'Insert', 'Rectangle', 'r', () => desk().draw('rectangle')),
         command('rounded-tool', 'Insert', 'Rounded rectangle', 'u', () => desk().draw('rounded')),
         command('oval-tool', 'Insert', 'Oval', 'o', () => desk().draw('oval')),
+        command('pen-tool', 'Insert', 'Pen', 'p', () => builder.vector.pen()),
         command('image-tool', 'Insert', 'Image', 'shift+i', () => desk().insert('image')),
         command('video-tool', 'Insert', 'Video', 'shift+v', () => desk().insert('video')),
         command('rows-tool', 'Insert', 'Rows', 'shift+r', () => desk().draw('rows')),
@@ -85,7 +87,7 @@ export function createCommands(builder) {
 
         command('select-all', 'Select', 'Select all', ['mod+a', 'mod+shift+a'], () => actions.selectSiblings(runtime)),
         command('select-parent', 'Select', 'Select parent', ['escape', 'shift+enter'], () => actions.selectParent(runtime), { when: has, menu: 4 }),
-        command('select-child', 'Select', 'Select layers inside, or edit text', 'enter', () => actions.selectChild(runtime), { when: has }),
+        command('select-child', 'Select', 'Select layers inside, or edit text', 'enter', () => (node()?.type === 'vector' ? builder.vector.edit(selection.selectedId) : actions.selectChild(runtime)), { when: has }),
         command('select-top', 'Select', 'Select section', 'mod+escape', () => actions.selectTopParent(runtime), { when: has }),
         command('deselect', 'Select', 'Deselect', null, () => selection.clear(), { when: has }),
         command('next-sibling', 'Select', 'Next layer', 'tab', () => actions.selectSibling(runtime, 1), { when: has }),
@@ -98,6 +100,9 @@ export function createCommands(builder) {
         command('auto-layout', 'Arrange', 'Add stack layout', 'shift+a', () => actions.autoLayout(runtime, true), { when: has }),
         command('remove-auto-layout', 'Arrange', 'Remove stack layout', 'shift+alt+a', () => actions.autoLayout(runtime, false), { when: has }),
         command('fit-content', 'Arrange', 'Resize to fit content', 'ctrl+alt+r', () => actions.fitContent(runtime), { when: has }),
+        command('edit-shape', 'Arrange', () => (node()?.type === 'vector' ? 'Edit points' : 'Edit as shape'), null, () => builder.vector.edit(selection.selectedId), { when: () => selection.selectedIds.size === 1 && (node()?.type === 'vector' || canConvert(runtime, node())), menu: 6, name: 'Edit shape', hideDisabled: true }),
+        ...[['unite', 'Unite', 'u'], ['subtract', 'Subtract', 's'], ['intersect', 'Intersect', 'i'], ['exclude', 'Exclude', 'e']]
+            .map(([operation, label, key]) => command(operation, 'Arrange', label, `shift+alt+${key}`, () => merge(runtime, operation), { when: () => canMerge(runtime), menu: 6, hideDisabled: true })),
         command('front', 'Arrange', 'Bring to front', ']', () => actions.reorder(runtime, 'front'), { when: has, menu: 6 }),
         command('back', 'Arrange', 'Send to back', '[', () => actions.reorder(runtime, 'back'), { when: has, menu: 6 }),
         command('forward', 'Arrange', 'Bring forward', ['mod+alt+arrowup', 'mod+]'], () => actions.reorder(runtime, 'forward'), { when: has }),
@@ -126,7 +131,7 @@ export function createCommands(builder) {
         command('find', 'View', 'Quick actions', ['mod+k', 'mod+/'], () => builder.finder.toggle(), { anywhere: true, hideInFinder: true }),
         command('shortcuts', 'View', 'Keyboard shortcuts', '?', () => builder.toggleHotkeys(), { anywhere: true }),
 
-        command('preview', 'File', 'Preview', ['mod+p', 'p'], () => window.toggleDesignMode?.(), { anywhere: true }),
+        command('preview', 'File', 'Preview', 'mod+p', () => window.toggleDesignMode?.(), { anywhere: true }),
         command('open-site', 'File', 'Open live page', 'mod+shift+o', () => document.getElementById('visitPageButton')?.click(), { when: () => document.getElementById('visitPageButton')?.hidden === false, anywhere: true }),
         command('publish', 'File', 'Publish', 'mod+shift+p', () => document.getElementById('btn-save')?.click()),
         command('save', 'File', 'Save draft', 'mod+s', () => desk().saveDraft(), { anywhere: true }),
