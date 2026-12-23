@@ -3,6 +3,17 @@ import { blend, contrast, parseColour } from './surfaceContext.js';
 // faint for their background, a row of cards with a hole in it, copy with no air between its parts,
 // and section headings that change size from one section to the next.
 const TEXT = '.ink-el-heading, .ink-el-paragraph, .ink-el-link, .ink-el-button, .ink-el-counter-number, li';
+// A page that opens with a hand-built hero and continues with ready-made sections reads as two designs.
+// Questions and footers are furniture and may stay ready-made.
+const FURNITURE = /ink-arch-(nav|faq|footer|contact)\b/;
+export function stockAfterCustom(nodes = []) {
+    const roots = nodes.filter((node) => !nodes.some((other) => (other.children || []).some((child) => child.id === node.id)));
+    const classes = (node) => String(node.settings?.cssClasses || '');
+    const custom = roots.filter((node) => node.type === 'frame' && !/ink-arch-/.test(classes(node)) && (node.children || []).length);
+    const stock = roots.filter((node) => /ink-arch-/.test(classes(node)) && !FURNITURE.test(classes(node)));
+    if (!custom.length || stock.length < 2) return [];
+    return [{ severity: 'error', code: 'stock-sections', message: `${stock.length} ready-made sections follow a custom design, so the page falls flat after its opening. Rebuild each with append_tree in the same language as the hero: a different composition per section, large pictures, alternating surfaces. Then remove the ready-made one.`, elements: stock.map((node) => ({ id: node.id, section: node.settings?.role || '' })) }];
+}
 export function auditRendered(root, nodes = []) {
     if (!root) return [];
     const view = root.ownerDocument.defaultView, issues = [], byId = new Map(nodes.map((node) => [node.id, node]));
@@ -43,6 +54,11 @@ export function auditRendered(root, nodes = []) {
         return tight >= 2 ? { id: idOf(el), text: words(el) } : null;
     }).filter(Boolean);
     if (cramped.length) issues.push({ severity: 'error', code: 'cramped-copy', message: `${cramped.length} groups stack their heading, text and button with no space between them. Give the group a gap of 12-20px, and more before its button.`, elements: cramped.slice(0, 8) });
+
+    const pictures = nodes.filter((node) => node.type === 'image' && !node.settings?.src && !node.settings?.__bind_src);
+    if (pictures.length) issues.push({ severity: 'error', code: 'empty-picture', message: `${pictures.length} image layers have no picture, so visitors see grey boxes. Set each src with search_images or list_media, or remove the layer.`, elements: pictures.slice(0, 8).map((node) => ({ id: node.id, alt: node.settings?.alt || '' })) });
+
+    issues.push(...stockAfterCustom(nodes));
 
     const h2 = [...root.querySelectorAll('h2')].filter(seen).map((el) => ({ id: idOf(el), text: words(el), size: Math.round(parseFloat(style(el).fontSize)) }));
     const sizes = h2.map((entry) => entry.size), low = Math.min(...sizes), high = Math.max(...sizes);

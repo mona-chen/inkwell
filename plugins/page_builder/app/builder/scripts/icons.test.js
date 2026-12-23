@@ -78,6 +78,8 @@ test('search_icons finds a storable value instead of letting a name be guessed',
     assert.ok(values('eye').includes('lucide:eye-off'));
     assert.ok(values('user check').includes('lucide:user-check'));
     assert.ok(values('user-check').includes('lucide:user-check'));
+    const both = values('eye user').slice(0, 2);
+    assert.ok(both.some((v) => /eye/.test(v)) && both.some((v) => /user/.test(v)), both.join());
     assert.equal(searchIcons('').length, 0);
     assert.equal(searchIcons('nothing-matches-this').length, 0);
     assert.ok(searchIcons('eye', 2).length <= 2);

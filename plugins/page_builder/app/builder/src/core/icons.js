@@ -86,6 +86,12 @@ export function searchIcons(query, limit = 24) {
             if (rank >= 0) hits.push({ library, name, value: iconValue(library, name), rank: rank + (library === 'material' ? 0 : 0.5) });
         }
     }
+    // Several words that no one icon has together ("sun lightbulb") are several ideas: answer each in turn.
+    if (!hits.length && terms.length > 1) {
+        const each = terms.map((term) => searchIcons(term, limit)), mixed = [];
+        for (let i = 0; mixed.length < limit && each.some((list) => list[i]); i += 1) each.forEach((list) => { if (list[i] && !mixed.some((hit) => hit.value === list[i].value)) mixed.push(list[i]); });
+        return mixed.slice(0, limit);
+    }
     return hits.sort((a, b) => a.rank - b.rank || a.name.length - b.name.length || a.name.localeCompare(b.name)).slice(0, limit)
         .map(({ library, name, value, rank }) => ({ library, name, value, rank }));
 }

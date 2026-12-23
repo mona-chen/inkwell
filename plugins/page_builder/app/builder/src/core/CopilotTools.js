@@ -13,7 +13,7 @@ import { archetype, buildSection, composePage, listArchetypes } from './sectionA
 import { composeStarter } from './pageStarters.js';
 import { materializeSpec, specNodeCount, specProblems } from './elementSpec.js';
 import { auditStore } from './designAudit.js';
-import { auditRendered } from './renderedAudit.js';
+import { auditRendered, stockAfterCustom } from './renderedAudit.js';
 import { liftStyleSettings } from './styleSettings.js';
 import { isUnsupportedValue, previewValue, shapeOf } from './styleValues.js';
 import { iconCount, libraryTitle, searchIcons } from './icons.js';
@@ -545,7 +545,10 @@ export function createCopilotTools(runtime, builder) {
             undo: () => { runtime.document.remove(node.id); if (patch) { runtime.document.data.settings = clone(settingsBefore); runtime.events.emit('document:settings', { settings: clone(settingsBefore) }); } },
         });
         runtime.selection.select(node.id);
-        return asJson({ ok: true, archetype: name, variant: built.variant, id: node.id, nodes: countSpec(built.spec) });
+        const all = []; const visit = (list) => list.forEach((entry) => { all.push(entry); visit(entry.children || []); }); visit(runtime.document.data.children);
+        const warnings = stockAfterCustom(all).map((issue) => issue.message);
+        if (JSON.stringify(built.spec).includes('"type":"image"') && /"src":""/.test(JSON.stringify(built.spec))) warnings.push('This section has empty pictures. Pass real ones in content (gallery: [{ src, alt }]) or set each image src now.');
+        return asJson({ ok: true, archetype: name, variant: built.variant, id: node.id, nodes: countSpec(built.spec), ...(warnings.length ? { warnings } : {}) });
     };
 
     const setDesignTokens = (args) => {

@@ -842,10 +842,10 @@ module AiWriter
            wrong — the payload did not survive the trip. Do not resend it: split it into smaller
            calls and continue.
            COMPACT COMPOSITION: when list_archetypes, compose_page and compose_section are available,
-           inspect their content examples first. They suit quick, plain pages: the browser generates valid native nodes and responsive styles deterministically.
+           inspect their content examples first. They suit quick, plain pages only; for anything the user wants to look
+           designed, build every section except questions and footer yourself with append_tree. The browser generates valid native nodes and responsive styles deterministically.
            A full redesign can use compose_page for a compact complete foundation in one undo step,
-           then precise edits for a distinctive result. Do not expand an available archetype into a
-           giant recursive JSON tree. For custom sections keep each tree under 25 nodes and roughly
+           then precise edits for a distinctive result. For custom sections keep each tree under 25 nodes and roughly
            4KB; add detail with small edits. cssClasses is a string, never an array. Only elements
            with acceptsChildren:true may contain children. Node count measures complexity, not beauty.
            Establish the visual direction first: audience, one composition idea, type contrast,
@@ -856,7 +856,8 @@ module AiWriter
            audit. Tool errors are feedback: correct the payload and continue.
            These error codes mean the design did not land and must be fixed, not reported:
            uncompilable-styles, inert-class-hooks, glyph-as-graphic, horizontal-overflow,
-           collapsed-headings, narrow-content-column, unreadable-text, grid-hole, cramped-copy.
+           collapsed-headings, narrow-content-column, unreadable-text, grid-hole, cramped-copy,
+           empty-picture, stock-sections.
            A structural audit is NOT a visual quality verdict. If review_design is available,
            review the hero and a lower section at desktop and mobile widths before finishing.
            Fix its highest-impact observations, then review again only when those edits justify it.

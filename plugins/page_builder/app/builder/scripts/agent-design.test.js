@@ -32,3 +32,14 @@ test('rows of numbers and cards use as many columns as they have items', async (
     assert.match(gridOf(4).settings.cssClasses, /--4/);
     assert.match(gridOf(2).settings.cssClasses, /--2/);
 });
+
+test('ready-made sections after a hand-built hero are reported, but questions and a footer are fine', async () => {
+    const { stockAfterCustom } = await import('../src/core/renderedAudit.js');
+    const root = (id, type, cssClasses = '', children = []) => ({ id, type, settings: { cssClasses }, children });
+    const hero = root('h', 'frame', '', [root('t', 'heading')]);
+    const stock = (id, name) => root(id, 'section', `ink-arch-section ink-arch-${name}`);
+    assert.deepEqual(stockAfterCustom([hero, ...hero.children, stock('a', 'features'), stock('b', 'faq'), stock('c', 'footer')]), []);
+    const [issue] = stockAfterCustom([hero, ...hero.children, stock('a', 'features'), stock('d', 'gallery'), stock('b', 'faq')]);
+    assert.equal(issue.code, 'stock-sections'); assert.deepEqual(issue.elements.map((e) => e.id), ['a', 'd']);
+    assert.deepEqual(stockAfterCustom([stock('a', 'hero'), stock('d', 'gallery'), stock('e', 'cta')]), []);
+});
