@@ -26,6 +26,10 @@ module Inkwell
     # Core extensibility lib (Hooks, Plugin mixin, PluginManager).
     config.autoload_lib(ignore: %w[assets tasks])
 
+    # Themes are templates, not Ruby. Uploaded ones have folder names (github-1-<sha>) that
+    # aren't valid constants, which stopped the app from starting.
+    Rails.autoloaders.each { |loader| loader.ignore(Rails.root.join("app/themes")) }
+
     # Vendored JS bundles (e.g. the esbuild-bundled TipTap in vendor/javascript/tiptap.js).
     config.assets.paths << Rails.root.join("vendor/javascript")
 
